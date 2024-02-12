@@ -1,4 +1,4 @@
-package com.example.votify.domain.ValueObjects;
+package com.example.domain.ValueObjects;
 import jakarta.persistence.Embeddable;
 
 @Embeddable

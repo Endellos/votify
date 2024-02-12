@@ -1,5 +1,5 @@
-package com.example.votify.domain.entities;
-import com.example.votify.domain.ValueObjects.Address;
+package com.example.domain.entities;
+import com.example.domain.ValueObjects.Address;
 import jakarta.persistence.*;
 
 @Entity
