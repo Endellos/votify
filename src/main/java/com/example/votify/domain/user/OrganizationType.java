@@ -1,4 +1,4 @@
-package com.example.votify.domain.enums;
+package com.example.votify.domain.user;
 public enum OrganizationType {
     SCHOOL,
     COLLEGE,

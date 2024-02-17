@@ -1,6 +1,24 @@
 # <center> Votify </center>
 ## <center> Docker instructions: </center>
-*--->to stop other containers running:*
+
+
+## Project Overview
+  Votify is an innovative project aimed at engaging young people in local elections through a unique Phygital (physical 
++ digital) approach. This initiative is a collaborative effort among students and industry partners organizations private or piblic.
+
+## Project Members
+- Josiane Popa
+- Omar Hammad
+- Margarita Stoyanova
+- Artem Diakunchak 
+- Hamed Mahdavi Far
+
+## Docker Instructions
+
+To facilitate the development and deployment process, we utilize Docker. Follow these instructions to manage your Docker environment for Votify.
+
+### Stopping Other Containers
+To prevent any conflicts, you might need to stop other Docker containers running on your system:
 ```shell
 docker stop $(docker ps -aq)
 ```

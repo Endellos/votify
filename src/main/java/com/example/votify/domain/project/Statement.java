@@ -1,4 +1,4 @@
-package com.example.votify.domain.entities;
+package com.example.votify.domain.project;
 
 import com.example.votify.domain.ValueObjects.Image;
 import com.example.votify.domain.ValueObjects.Video;
