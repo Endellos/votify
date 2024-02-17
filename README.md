@@ -11,6 +11,7 @@
 - Omar Hammad
 - Margarita Stoyanova
 - Artem Diakunchak 
+- Romaniukha Leonid
 - Hamed Mahdavi Far
 
 ## Docker Instructions
