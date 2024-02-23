@@ -1,4 +1,6 @@
-package com.example.domain.entities;
+package com.example.votify.domain.user;
+
+
 import com.example.domain.ValueObjects.Address;
 import jakarta.persistence.*;
 
