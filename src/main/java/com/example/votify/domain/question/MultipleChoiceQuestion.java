@@ -1,17 +1,40 @@
 package com.example.votify.domain.question;
 import com.example.votify.domain.answer.Choice;
+import com.example.votify.domain.answer.MultipleChoiceAnswer;
+import com.example.votify.domain.answer.YesNoAnswer;
+import jakarta.persistence.Entity;
+import jakarta.persistence.OneToMany;
+
 import java.util.ArrayList;
+import java.util.List;
 
+@Entity
+//Choose one or more
 public class MultipleChoiceQuestion extends Question{
-    private ArrayList<Choice> correctChoice;
 
-    public ArrayList<Choice> getCorrectChoice() {
-        return correctChoice;
-    }
-    public void setCorrectChoice(ArrayList<Choice> correctChoice) {
-        this.correctChoice = correctChoice;
-    }
+    @OneToMany
+    private List<Choice> possibleChoices;
+
+    @OneToMany
+    private List<MultipleChoiceAnswer> answers;
+
     public MultipleChoiceQuestion() {
         super();
+    }
+
+    public List<Choice> getPossibleChoices() {
+        return possibleChoices;
+    }
+
+    public void setPossibleChoices(List<Choice> possibleChoices) {
+        this.possibleChoices = possibleChoices;
+    }
+
+    public List<MultipleChoiceAnswer> getAnswers() {
+        return answers;
+    }
+
+    public void setAnswers(List<MultipleChoiceAnswer> answers) {
+        this.answers = answers;
     }
 }

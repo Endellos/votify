@@ -1,14 +1,45 @@
 package com.example.votify.domain.question;
 
+
+import com.example.votify.domain.answer.ScaleAnswer;
+import jakarta.persistence.*;
+
+import java.util.List;
+import java.util.Map;
+
+//Always 5 options
+@Entity
 public class ScaleQuestion extends Question{
-    private Integer scale;
-    public Integer getScale() {
-        return scale;
-    }
-    public void setScale(Integer scale) {
-        this.scale = scale;
-    }
+
+
+//    Map so that we have the ordinal and the text can be customised
+    @ElementCollection
+    @CollectionTable(name = "scale_options", joinColumns = @JoinColumn(name = "question_id"))
+    @MapKeyColumn(name = "option_number")
+    @Column(name = "option_text")
+    private Map<Integer, String> scale;
+    @OneToMany
+    private List<ScaleAnswer> answers;
+
+
     public ScaleQuestion() {
         super();
+    }
+
+
+    public Map<Integer, String> getScale() {
+        return scale;
+    }
+
+    public void setScale(Map<Integer, String> scale) {
+        this.scale = scale;
+    }
+
+    public List<ScaleAnswer> getAnswers() {
+        return answers;
+    }
+
+    public void setAnswers(List<ScaleAnswer> answers) {
+        this.answers = answers;
     }
 }

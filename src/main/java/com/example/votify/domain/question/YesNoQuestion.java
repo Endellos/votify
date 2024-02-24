@@ -1,15 +1,26 @@
 package com.example.votify.domain.question;
+import com.example.votify.domain.answer.YesNoAnswer;
 import jakarta.persistence.Entity;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.OneToMany;
+
+import java.util.List;
+
 @Entity
 public class YesNoQuestion extends Question{
-    private Boolean isYes;
-    public Boolean getIsYes() {
-        return isYes;
-    }
-    public void setIsYes(Boolean isYes) {
-        this.isYes = isYes;
-    }
+
+    @OneToMany(orphanRemoval=true)
+    private List<YesNoAnswer> answers;
     public YesNoQuestion() {
         super();
     }
+
+    public List<YesNoAnswer> getAnswers() {
+        return answers;
+    }
+
+    public void setAnswers(List<YesNoAnswer> answers) {
+        this.answers = answers;
+    }
+
 }
