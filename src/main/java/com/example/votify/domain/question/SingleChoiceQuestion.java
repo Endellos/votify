@@ -1,14 +1,20 @@
 package com.example.votify.domain.question;
 
+import com.example.votify.domain.answer.Choice;
 import com.example.votify.domain.answer.MultipleChoiceAnswer;
 import com.example.votify.domain.answer.SingleChoiceAnswer;
+import jakarta.persistence.Entity;
 import jakarta.persistence.OneToMany;
 
 import java.util.List;
 
 //Choose one option
+@Entity
 public class SingleChoiceQuestion extends Question{
 
+
+    @OneToMany
+    private List<Choice> possibleChoices;
     @OneToMany
     private List<SingleChoiceAnswer> answers;
 

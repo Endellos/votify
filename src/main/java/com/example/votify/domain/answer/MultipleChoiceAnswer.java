@@ -1,6 +1,7 @@
 package com.example.votify.domain.answer;
 
 import jakarta.persistence.Entity;
+import jakarta.persistence.ManyToMany;
 
 import java.util.List;
 
@@ -8,6 +9,7 @@ import java.util.List;
 public class MultipleChoiceAnswer extends Answer{
     private List<Choice> selectedChoices;
 
+    @ManyToMany
     public List<Choice> getSelectedChoices() {
         return selectedChoices;
     }

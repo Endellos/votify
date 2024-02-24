@@ -31,6 +31,8 @@ public class ScaleQuestion extends Question{
         return scale;
     }
 
+
+
     public void setScale(Map<Integer, String> scale) {
         this.scale = scale;
     }

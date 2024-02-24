@@ -13,6 +13,10 @@ public class Subtheme {
 
     private String description;
 
+//    Does statement go here?
+    @OneToOne
+    private Statement statement;
+
 
 //    Can a subtheme have more than one flow??
     @OneToOne

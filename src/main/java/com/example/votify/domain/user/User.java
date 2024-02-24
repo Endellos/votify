@@ -12,20 +12,19 @@ public class User {
     private LocalDateTime dob;
     private String emailAsUsername;
     private String password;
-//    @Embedded
-//    private Address address;
+
     private Boolean isBlocked;
 public User() {}
 
     public User(String firstName, String lastName, LocalDateTime dob, String emailAsUsername, String password,
-//                Address address,
+
 Boolean isBlocked) {
         this.firstName = firstName;
         this.lastName = lastName;
         this.dob = dob;
         this.emailAsUsername = emailAsUsername;
         this.password = password;
-//        this.address = address;
+
         this.isBlocked = isBlocked;
     }
     public Long getId() {
@@ -46,9 +45,7 @@ Boolean isBlocked) {
     public String getPassword() {
         return password;
     }
-//    public Address getAddress() {
-//        return address;
-//    }
+
     public Boolean getIsBlocked() {
         return isBlocked;
     }
@@ -58,9 +55,7 @@ Boolean isBlocked) {
     public void setPassword(String password) {
         this.password = password;
     }
-//    public void setAddress(Address address) {
-//        this.address = address;
-//    }
+
     public void setEmailAsUsername(String emailAsUsername) {
         this.emailAsUsername = emailAsUsername;
     }
