@@ -8,7 +8,7 @@ public class Comment {
     @Id
     private Long id;
 
-    private ContactInfo contactInfo;
+    private String email;
 
     private String text;
 }

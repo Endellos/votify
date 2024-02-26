@@ -7,9 +7,10 @@ import java.util.List;
 
 @Entity
 public class MultipleChoiceAnswer extends Answer{
+    @ManyToMany
     private List<Choice> selectedChoices;
 
-    @ManyToMany
+
     public List<Choice> getSelectedChoices() {
         return selectedChoices;
     }
