@@ -31,6 +31,9 @@ public class Proposal {
     @OneToMany
     private List<Comment> comments;
 
+    @OneToMany
+    private List<Report> reports;
+
     public Proposal() {
     }
 }
