@@ -4,6 +4,7 @@ package com.example.votify.domain.question;
 import com.example.votify.domain.answer.ScaleAnswer;
 import jakarta.persistence.*;
 
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
@@ -33,8 +34,15 @@ public class ScaleQuestion extends Question{
 
 
 
-    public void setScale(Map<Integer, String> scale) {
-        this.scale = scale;
+    public void setScale(int numberOfOptions, List<String> optionTitles) {
+        scale = new HashMap<>();
+
+        for (int i = 0; i < numberOfOptions; i++) {
+            if (i < optionTitles.size()) {
+                scale.put(i, optionTitles.get(i));
+            }
+        }
+
     }
 
     public List<ScaleAnswer> getAnswers() {

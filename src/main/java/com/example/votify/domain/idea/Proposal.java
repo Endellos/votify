@@ -1,10 +1,18 @@
 package com.example.votify.domain.idea;
 
-import java.time.LocalDateTime;
+import com.example.votify.domain.project.Subtheme;
+import jakarta.persistence.*;
 
+import java.time.LocalDateTime;
+import java.util.List;
+
+@Entity
 public class Proposal {
 
+    @Id
     private Long id;
+    @OneToOne
+    private ContactInfo contactInfo;
     private String description;
 
     private ProposalStatus proposalStatus;
@@ -14,4 +22,15 @@ public class Proposal {
     private String image;
 
     private String video;
+
+    @ManyToOne
+    private Subtheme subtheme;
+
+    private int likeNumber;
+
+    @OneToMany
+    private List<Comment> comments;
+
+    public Proposal() {
+    }
 }

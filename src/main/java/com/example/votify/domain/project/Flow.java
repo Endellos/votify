@@ -1,4 +1,5 @@
 package com.example.votify.domain.project;
+
 import com.example.votify.domain.question.Question;
 import jakarta.persistence.*;
 
@@ -16,4 +17,9 @@ public class Flow {
 
     @OneToMany
     private List<Question> questionList;
+    @OneToOne
+    private Statement statement;
+
+    @OneToMany
+    private List<Notes> notes;
 }

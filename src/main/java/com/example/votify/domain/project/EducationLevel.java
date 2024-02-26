@@ -1,4 +1,4 @@
-package com.example.votify.domain.user;
+package com.example.votify.domain.project;
 public enum EducationLevel {
     PRIMARY,
     SECONDARY,

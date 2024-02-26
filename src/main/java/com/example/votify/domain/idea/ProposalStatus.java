@@ -1,4 +1,7 @@
 package com.example.votify.domain.idea;
 
-public class ProposalStatus {
+public enum ProposalStatus {
+    ACCEPTED,
+    PENDING,
+    DECLINED
 }

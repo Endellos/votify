@@ -1,6 +1,9 @@
 package com.example.votify.domain.project;
 
+import com.example.votify.domain.idea.Proposal;
 import jakarta.persistence.*;
+
+import java.util.List;
 
 @Entity
 public class Subtheme {
@@ -14,20 +17,55 @@ public class Subtheme {
     private String description;
 
 //    Does statement go here?
-    @OneToOne
-    private Statement statement;
+
 
 
 //    Can a subtheme have more than one flow??
-    @OneToOne
-    @JoinColumn(name = "flow_id")
-    private Flow flow;
+    @OneToMany
+    private List<Flow> flow;
 
-    public Flow getFlow() {
+    @OneToMany(mappedBy = "subtheme")
+    private List<Proposal> proposals;
+
+    public Long getId() {
+        return id;
+    }
+
+    public void setId(Long id) {
+        this.id = id;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    public String getDescription() {
+        return description;
+    }
+
+    public void setDescription(String description) {
+        this.description = description;
+    }
+
+
+
+    public List<Flow> getFlow() {
         return flow;
     }
 
-    public void setFlow(Flow flow) {
+    public void setFlow(List<Flow> flow) {
         this.flow = flow;
+    }
+
+    public List<Proposal> getProposals() {
+        return proposals;
+    }
+
+    public void setProposals(List<Proposal> proposals) {
+        this.proposals = proposals;
     }
 }

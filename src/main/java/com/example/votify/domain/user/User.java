@@ -3,7 +3,10 @@ package com.example.votify.domain.user;
 import jakarta.persistence.*;
 import java.time.LocalDateTime;
 
+@Entity
 public class User {
+
+    @Id
     private Long id;
     private String firstName;
     private String lastName;
@@ -14,6 +17,8 @@ public class User {
     private String password;
 
     private Boolean isBlocked;
+
+//    TODO:add role for
 public User() {}
 
     public User(String firstName, String lastName, LocalDateTime dob, String emailAsUsername, String password,

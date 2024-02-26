@@ -6,13 +6,14 @@ import jakarta.persistence.*;
 import java.util.List;
 import java.util.Objects;
 @Entity
-@Inheritance(strategy = InheritanceType.TABLE_PER_CLASS)
+@Inheritance(strategy = InheritanceType.SINGLE_TABLE)
 public class Question {
     @Id
     @GeneratedValue(strategy = GenerationType.AUTO)
     private Long id;
     private String questionContent;
 
+//    TODO: add notes
 
     public Question() {
     }

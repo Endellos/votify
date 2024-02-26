@@ -1,4 +1,8 @@
 package com.example.votify.domain.idea;
 
-public class Report extends Feedback{
+public class Report {
+
+    private Proposal proposal;
+    private ReportReason reportReason;
+
 }
