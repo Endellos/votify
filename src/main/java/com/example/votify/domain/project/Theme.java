@@ -49,4 +49,12 @@ public class Theme {
     public void setSubthemes(List<Subtheme> subthemes) {
         this.subthemes = subthemes;
     }
+
+    public String getName() {
+        return name;
+    }
+
+    public void setName(String name) {
+        this.name = name;
+    }
 }
