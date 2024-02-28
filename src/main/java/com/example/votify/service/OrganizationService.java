@@ -1,4 +1,4 @@
 package com.example.votify.service;
 
-public interface organizationService {
+public interface OrganizationService {
 }
