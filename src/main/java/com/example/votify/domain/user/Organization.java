@@ -15,8 +15,11 @@ public class Organization {
     private String name;
     private String description;
 
-    @OneToMany
+//    cascade all. when an org is deleted all its projects are deleted too
+    @OneToMany(cascade = CascadeType.ALL)
     private List<Project> projects;
+
+    private OrganizationType organizationType;
 
     public Organization() {
     }
