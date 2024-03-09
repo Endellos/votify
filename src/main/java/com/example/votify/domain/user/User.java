@@ -13,12 +13,14 @@ public class User {
 
 //    dateOfBirth
     private LocalDateTime dob;
-    private String emailAsUsername;
+    private String username;
     private String password;
 
     private Boolean isBlocked;
 
+
 //    TODO:add role for
+  private UserRole role;
 public User() {}
 
     public User(String firstName, String lastName, LocalDateTime dob, String emailAsUsername, String password,
@@ -27,7 +29,7 @@ Boolean isBlocked) {
         this.firstName = firstName;
         this.lastName = lastName;
         this.dob = dob;
-        this.emailAsUsername = emailAsUsername;
+        this.username = emailAsUsername;
         this.password = password;
 
         this.isBlocked = isBlocked;
@@ -44,8 +46,8 @@ Boolean isBlocked) {
     public LocalDateTime getDob() {
         return dob;
     }
-    public String getEmailAsUsername() {
-        return emailAsUsername;
+    public String getUsername() {
+        return username;
     }
     public String getPassword() {
         return password;
@@ -61,8 +63,8 @@ Boolean isBlocked) {
         this.password = password;
     }
 
-    public void setEmailAsUsername(String emailAsUsername) {
-        this.emailAsUsername = emailAsUsername;
+    public void setUsername(String username) {
+        this.username = username;
     }
     public void setDob(LocalDateTime dob) {
         this.dob = dob;
@@ -76,6 +78,13 @@ Boolean isBlocked) {
     public void setId(Long id) {
         this.id = id;
     }
+
+    public UserRole getRole() {
+        return UserRole.USER;
+    }
+
+
+
     @Override
     public String toString() {
         return "User{" +
@@ -83,7 +92,7 @@ Boolean isBlocked) {
                 ", firstName='" + firstName + '\'' +
                 ", lastName='" + lastName + '\'' +
                 ", dob=" + dob +
-                ", emailAsUsername='" + emailAsUsername + '\'' +
+                ", emailAsUsername='" + username + '\'' +
                 ", password='" + password + '\'' +
 //                ", address=" + address +
                 ", isBlocked=" + isBlocked +

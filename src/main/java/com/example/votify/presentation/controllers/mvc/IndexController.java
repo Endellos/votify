@@ -1,4 +1,4 @@
-package com.example.votify.presentation.controllers;
+package com.example.votify.presentation.controllers.mvc;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.RequestMapping;
 
