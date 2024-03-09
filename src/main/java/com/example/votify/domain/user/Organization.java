@@ -14,8 +14,9 @@ public class Organization {
     private Long id;
     private String name;
     private String description;
+    private OrganizationType organizationType;
 
-    @OneToMany
+    @OneToMany(cascade = CascadeType.PERSIST, mappedBy = "organization")
     private List<Project> projects;
 
     public Organization() {
