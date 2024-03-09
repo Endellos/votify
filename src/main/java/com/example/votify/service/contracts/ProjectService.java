@@ -6,7 +6,7 @@ import java.util.List;
 
 @Service
 public interface ProjectService {
-    Project addNewProject();
+    Project createNewProject(Project project);
     void deleteProjectById(Long id);
     Project updateProject(Project project);
     Project getProjectById(Long id);

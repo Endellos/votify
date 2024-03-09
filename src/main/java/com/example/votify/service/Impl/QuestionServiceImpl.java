@@ -1,5 +1,6 @@
 package com.example.votify.service.Impl;
 import com.example.votify.domain.answer.Answer;
+import com.example.votify.domain.question.MultipleChoiceQuestion;
 import com.example.votify.domain.question.Question;
 import com.example.votify.persistance.QuestionRepository;
 import com.example.votify.service.contracts.QuestionService;
@@ -19,11 +20,10 @@ public class QuestionServiceImpl implements QuestionService {
         this.questionRepository = questionRepository;
     }
 
+
     @Override
-    public Question makeNewQuestion() {
-        final Question question = new Question();
-        //TODO set question Content based on the flow later
-        return null;
+    public Question createQuestion(Question question) {
+        return questionRepository.save(question);
     }
 
     @Override
