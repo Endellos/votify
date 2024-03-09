@@ -4,6 +4,7 @@ import com.example.votify.persistance.ProjectRepository;
 import com.example.votify.service.contracts.ProjectService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import java.util.List;
 
 @Service
 public class ProjectServiceImpl implements ProjectService {
@@ -16,16 +17,27 @@ public class ProjectServiceImpl implements ProjectService {
 
     @Override
     public Project addNewProject() {
+        final Project project = new Project();
         return null;
     }
 
     @Override
-    public Void deleteProjectById(Long id) {
-        return null;
+    public void deleteProjectById(Long id) {
+        projectRepository.deleteById(id);
     }
 
     @Override
     public Project updateProject(Project project) {
-        return null;
+        return projectRepository.save(project);
+    }
+
+    @Override
+    public Project getProjectById(Long id) {
+        return projectRepository.findById(id).orElse(null);
+    }
+
+    @Override
+    public List<Project> getAllProjects() {
+        return projectRepository.findAll();
     }
 }
