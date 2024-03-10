@@ -31,6 +31,8 @@ public class WebSecurityConfig {
                             antMatcher("/css/**"),
                             antMatcher("/js/**"),
                             antMatcher("/webjars/**")
+//                            for now, we are allowing all requests to the api
+//                            antMatcher("/api/**")
                     ).permitAll()
                     .anyRequest().authenticated();
         });
@@ -42,7 +44,7 @@ public class WebSecurityConfig {
                 @Override
                 public void commence(HttpServletRequest request, HttpServletResponse response, AuthenticationException authException) throws IOException {
                     if (request.getRequestURI().startsWith("/api")) {
-                        response.setStatus(HttpStatus.FORBIDDEN.value());
+                        response.setStatus(HttpStatus.UNAUTHORIZED.value());
                     } else {
                         response.sendRedirect("/login");
                     }

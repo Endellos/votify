@@ -1,8 +1,8 @@
-package com.example.votify.presentation.DTOs.AnswerDTOs;
+package com.example.votify.presentation.dtos.answerDTOs;
 import com.example.votify.domain.answer.Choice;
 import java.util.List;
 
-public class NewAnsweDTO {
+public class NewAnswerDTO {
 
     private String answer;
 

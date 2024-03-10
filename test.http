@@ -7,3 +7,14 @@ Accept: application/json
   "question": "What is the best way to gain muscle?",
   "questionType" : "MULTIPLE_CHOICE"
 }
+###
+POST http://localhost:8080/api/projects/create
+Content-Type: application/json
+Accept: application/json
+Authorization: Basic b3JnQWRtaW46cGFzc3dvcmQ=
+
+{
+  "name": "Example Project",
+  "description": "This is a sample project description.",
+  "deadline": "2024-03-09T12:00:00"
+}

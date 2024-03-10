@@ -1,6 +1,7 @@
 package com.example.votify.presentation.controllers.rest;
 import com.example.votify.domain.question.Question;
-import com.example.votify.presentation.DTOs.QuestionDTOs.NewQuestionDTO;
+
+import com.example.votify.presentation.dtos.questionDTOs.NewQuestionDTO;
 import com.example.votify.service.contracts.QuestionService;
 import jakarta.validation.Valid;
 import org.modelmapper.ModelMapper;

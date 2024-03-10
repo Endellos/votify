@@ -2,11 +2,14 @@ package com.example.votify.presentation.controllers.rest;
 
 import com.example.votify.domain.project.Project;
 import com.example.votify.domain.project.ProjectStatus;
-import com.example.votify.presentation.dtos.NewProjectDTO;
-import com.example.votify.presentation.dtos.ProjectDTO;
+
+import com.example.votify.presentation.dtos.projectDTOs.NewProjectDTO;
+
+import com.example.votify.presentation.dtos.projectDTOs.ProjectDTO;
 import com.example.votify.security.CustomUserDetails;
-import com.example.votify.service.ProjectService;
+
 import com.example.votify.service.UserService;
+import com.example.votify.service.contracts.ProjectService;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
@@ -35,9 +38,9 @@ public class ProjectRestController {
 
 
 //        find the user by the username
-       var orgAdmin = userService.getOrganisationAdministratorByUserName(userDetails.getUsername());
+        var orgAdmin = userService.getOrganisationAdministratorByUserName(userDetails.getUsername());
 
-       if (orgAdmin != null) {
+        if (orgAdmin != null) {
 
             Project newProject = new Project(
                     newProjectDTO.name(),
@@ -48,7 +51,7 @@ public class ProjectRestController {
                     orgAdmin.getOrganization()
             );
 
-            Project createdProject = projectService.createProject(newProject);
+            Project createdProject = projectService.createNewProject(newProject);
 
             // Convert the createdProject to a ProjectDTO (you need to implement this conversion)
 

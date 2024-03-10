@@ -1,21 +1,23 @@
-package com.example.votify.presentation.DTOs.QuestionDTOs;
+package com.example.votify.presentation.dtos.questionDTOs;
 
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
 
-public class OpenQuestionDTO {
+public class ScaleQuestionDTO {
     private Long id;
 
     @NotNull
     @Size(min = 1, max = 255)
     private String questionContent;
 
-    public OpenQuestionDTO(Long id, String questionContent) {
+    public ScaleQuestionDTO() {
+    }
+
+    public ScaleQuestionDTO(Long id, String questionContent) {
         this.id = id;
         this.questionContent = questionContent;
     }
 
-    
     public Long getId() {
         return id;
     }
@@ -32,10 +34,9 @@ public class OpenQuestionDTO {
         this.questionContent = questionContent;
     }
 
-
     @Override
     public String toString() {
-        return "OpenQuestionDTO{" +
+        return "ScaleQuestionDTO{" +
                 "id=" + id +
                 ", questionContent='" + questionContent + '\'' +
                 '}';
