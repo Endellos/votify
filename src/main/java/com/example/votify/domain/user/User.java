@@ -1,5 +1,5 @@
 package com.example.votify.domain.user;
-//import com.example.votify.domain.ValueObjects.Address;
+
 import jakarta.persistence.*;
 import java.time.LocalDateTime;
 

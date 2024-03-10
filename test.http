@@ -1,0 +1,9 @@
+POST http://localhost:8080/api/questions/createQuestion
+Content-Type: application/json
+Accept: application/json
+
+{
+  "id": 2,
+  "question": "What is the best way to gain muscle?",
+  "questionType" : "MULTIPLE_CHOICE"
+}

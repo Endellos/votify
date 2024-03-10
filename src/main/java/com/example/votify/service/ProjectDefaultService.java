@@ -3,16 +3,18 @@ package com.example.votify.service;
 import com.example.votify.domain.project.Project;
 import com.example.votify.domain.project.ProjectStatus;
 import com.example.votify.persistance.ProjectRepository;
-import com.example.votify.presentation.dtos.NewProjectDTO;
+
+import com.example.votify.service.contracts.ProjectService;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.security.access.method.P;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
+import java.util.List;
 
 @Service
-public class ProjectDefaultService implements ProjectService{
+public class ProjectDefaultService implements ProjectService {
 
     private final ProjectRepository projectRepository;
     private Logger logger = LoggerFactory.getLogger(this.getClass());
@@ -21,8 +23,28 @@ public class ProjectDefaultService implements ProjectService{
         this.projectRepository = projectRepository;
     }
 
-    @Override
-    public Project createProject(Project project) {
+    public Project createNewProject(Project project) {
        return projectRepository.save( project);
+    }
+
+
+    @Override
+    public void deleteProjectById(Long id) {
+
+    }
+
+    @Override
+    public Project updateProject(Project project) {
+        return null;
+    }
+
+    @Override
+    public Project getProjectById(Long id) {
+        return null;
+    }
+
+    @Override
+    public List<Project> getAllProjects() {
+        return null;
     }
 }

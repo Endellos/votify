@@ -1,4 +1,4 @@
-package com.example.votify.presentation.dtos;
+package com.example.votify.presentation.DTOs.ProjectDTOs;
 
 import com.example.votify.domain.project.ProjectStatus;
 
