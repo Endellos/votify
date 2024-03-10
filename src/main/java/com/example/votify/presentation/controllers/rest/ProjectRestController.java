@@ -2,14 +2,14 @@ package com.example.votify.presentation.controllers.rest;
 
 import com.example.votify.domain.project.Project;
 import com.example.votify.domain.project.ProjectStatus;
-import com.example.votify.domain.user.OrganisationAdministrator;
 import com.example.votify.presentation.dtos.NewProjectDTO;
 import com.example.votify.presentation.dtos.ProjectDTO;
+import com.example.votify.security.CustomUserDetails;
 import com.example.votify.service.ProjectService;
+import com.example.votify.service.UserService;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.security.core.context.SecurityContextHolder;
-import org.springframework.security.core.userdetails.UserDetails;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -23,15 +23,21 @@ public class ProjectRestController {
 
     private final ProjectService projectService;
 
-    public ProjectRestController(ProjectService projectService) {
+    private final UserService userService;
+
+    public ProjectRestController(ProjectService projectService, UserService userService) {
         this.projectService = projectService;
+        this.userService = userService;
     }
 
-    @PostMapping("/createProject")
-    public ResponseEntity<ProjectDTO> createProject(@RequestBody NewProjectDTO newProjectDTO) {
-    var userDetails = (UserDetails) SecurityContextHolder.getContext().getAuthentication().getPrincipal();
-        if (userDetails instanceof OrganisationAdministrator) {
-            OrganisationAdministrator organisationAdministrator = (OrganisationAdministrator) userDetails;
+    @PostMapping("/create")
+    public ResponseEntity<ProjectDTO> createProject(@RequestBody NewProjectDTO newProjectDTO, @AuthenticationPrincipal CustomUserDetails userDetails) {
+
+
+//        find the user by the username
+       var orgAdmin = userService.getOrganisationAdministratorByUserName(userDetails.getUsername());
+
+       if (orgAdmin != null) {
 
             Project newProject = new Project(
                     newProjectDTO.name(),
@@ -39,7 +45,7 @@ public class ProjectRestController {
                     LocalDateTime.now(),
                     newProjectDTO.deadline(),
                     ProjectStatus.ONGOING,
-                    organisationAdministrator.getOrganization()
+                    orgAdmin.getOrganization()
             );
 
             Project createdProject = projectService.createProject(newProject);

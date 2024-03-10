@@ -8,8 +8,8 @@ public record NewProjectDTO(
 
         String name,
         String description,
-        LocalDateTime deadline,
-        ProjectStatus projectStatus
+        LocalDateTime deadline
+
 ) {
 
 }

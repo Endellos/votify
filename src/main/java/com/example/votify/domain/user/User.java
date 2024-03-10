@@ -4,9 +4,11 @@ import jakarta.persistence.*;
 import java.time.LocalDateTime;
 
 @Entity
+@Table(name = "users")
 public class User {
 
     @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
     private String firstName;
     private String lastName;
@@ -23,13 +25,13 @@ public class User {
   private UserRole role;
 public User() {}
 
-    public User(String firstName, String lastName, LocalDateTime dob, String emailAsUsername, String password,
+    public User(String firstName, String lastName, LocalDateTime dob, String username, String password,
 
 Boolean isBlocked) {
         this.firstName = firstName;
         this.lastName = lastName;
         this.dob = dob;
-        this.username = emailAsUsername;
+        this.username = username;
         this.password = password;
 
         this.isBlocked = isBlocked;
