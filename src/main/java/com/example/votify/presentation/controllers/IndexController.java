@@ -19,4 +19,10 @@ public class IndexController {
         model.addAttribute("project", projectViewModel);
         return "create-project";
     }
+    @GetMapping("/new-subtheme")
+    public String createSubtheme(Model model){
+        ProjectViewModel projectViewModel = new ProjectViewModel();
+        model.addAttribute("subtheme", projectViewModel);
+        return "create-subtheme";
+    }
 }
