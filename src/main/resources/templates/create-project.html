@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" th:href="@{/css/create-project.css}">
+    <script th:src="@{/js/create-project.js}" defer></script>
+    <title>Create Project</title>
+</head>
+<body>
+<!--navigation part of the project creation-->
+
+<header>
+    <div class="right-corner-container">
+        <ul class="new-project-nav">
+            <li class="element">
+                <a href="" class="link" id="projects-link">projects</a>
+            </li>
+            <li class="element">
+                <a href="" class="link" id="account-link">account</a>
+            </li>
+        </ul>
+    </div>
+</header>
+
+<!--creation of the project part-->
+
+<section class="create-new-project">
+    <h2 class="title">New Project</h2>
+    <form
+            class="input-section"
+            method="POST"
+            action="#"
+            th:object="${project}">
+        <input th:field="*{title}" type="text" class="project-title" placeholder="Title">
+        <input th:field="*{deadline}" type="date" class="deadline" placeholder="Deadline">
+        <textarea th:field="*{description}" id="project-description" cols="30" rows="8"
+                  class="description" placeholder="Description"></textarea>
+        <img th:src="@{/assets/projectBackground.png}" class="backgroundImage"/>
+        <div class="project-actions">
+            <button type="submit" class="create-project-button">Create</button>
+        </div>
+    </form>
+
+</section>
+</body>
+</html>
