@@ -2,7 +2,7 @@ package com.example.votify.domain.project;
 
 import jakarta.persistence.*;
 
-import java.time.LocalDateTime;
+import java.time.LocalDate;
 import java.util.List;
 
 @Entity
@@ -14,9 +14,9 @@ public class Project {
 
     private String name;
     private String description;
-    private LocalDateTime startData;
+    private LocalDate startData;
 
-    private LocalDateTime deadline;
+    private LocalDate deadline;
 
     @Enumerated
     private ProjectStatus projectStatus;
@@ -29,7 +29,7 @@ public class Project {
     public Project() {
     }
 
-    public Project(Long id, String name, String description, LocalDateTime startData, LocalDateTime deadline, ProjectStatus projectStatus, List<Theme> themes) {
+    public Project(Long id, String name, String description, LocalDate startData, LocalDate deadline, ProjectStatus projectStatus, List<Theme> themes) {
         this.id = id;
         this.name = name;
         this.description = description;
@@ -63,19 +63,19 @@ public class Project {
         this.description = description;
     }
 
-    public LocalDateTime getStartData() {
+    public LocalDate getStartData() {
         return startData;
     }
 
-    public void setStartData(LocalDateTime startData) {
+    public void setStartData(LocalDate startData) {
         this.startData = startData;
     }
 
-    public LocalDateTime getDeadline() {
+    public LocalDate getDeadline() {
         return deadline;
     }
 
-    public void setDeadline(LocalDateTime deadline) {
+    public void setDeadline(LocalDate deadline) {
         this.deadline = deadline;
     }
 

@@ -1,0 +1,127 @@
+body{
+    background-image: url('/static/assets/new-project-background.png');
+    background-size: cover;
+    background-repeat: no-repeat;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+header{
+    width: 100%;
+    background-color: aqua;
+
+    .right-corner-container{
+        width: 100%;
+        display: flex;
+        justify-content: flex-end;
+
+        .new-project-nav{
+            display: flex;
+            flex-direction: row;
+            justify-content: space-around;
+            width: 15%;
+            margin: 0;
+            .element{
+                list-style: none;
+
+                .link{
+                    text-decoration: none;
+                    font-size: 1.8em;
+                }
+
+                #projects-link{
+                    margin-right: 20%;
+                }
+
+                #account-link{
+                    margin-right: 20%;
+                }
+            }
+        }
+    }
+}
+
+
+.create-new-project{
+    width: 80%;
+    margin-top: 5%;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 16px;
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+
+    .title{
+        font-size: 4.5em;
+        margin-top: -3%;
+        margin-left: 5%;
+    }
+
+    .input-section{
+        display: flex;
+        flex-direction: column;
+        width: 90%;
+        margin-left: 10%;
+
+        .project-title{
+            width: 10%;
+            border-radius: 8px;
+            border: 2px solid #a7a7a7;
+            box-shadow: 0 3px rgba(0, 0, 0, 0.2);
+            padding: 8px;
+            background-color: #d9d9d9;
+            margin-bottom: 2%;
+        }
+
+        .deadline{
+            width: 20%;
+            border-radius: 8px;
+            border: 2px solid #a7a7a7;
+            box-shadow: 0 3px rgba(0, 0, 0, 0.2);
+            padding: 8px;
+            background-color: #d9d9d9;
+            margin-bottom: 2%;
+        }
+
+        .description{
+            width: 30%;
+            border-radius: 8px;
+            border: 2px solid #a7a7a7;
+            box-shadow: 0 3px rgba(0, 0, 0, 0.2);
+            padding: 8px;
+            background-color: #d9d9d9;
+            margin-bottom: 2%;
+        }
+
+        .backgroundImage{
+            background-color: transparent;
+            border: none;
+            width: 10%;
+            height: 10%;
+            box-shadow: none;
+        }
+
+        .project-actions{
+            width: 100%;
+            display: flex;
+            justify-content: flex-end;
+
+
+            .create-project-button{
+                padding: 20px 48px;
+                border: none;
+                border-radius: 10px;
+                cursor: pointer;
+                font-size: 1.4rem;
+                background-color: #857f7f;
+                color: #e0e0e0;
+                text-decoration: none;
+                margin-bottom: 2%;
+                margin-right: 2%;
+            }
+        }
+    }
+}
