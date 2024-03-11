@@ -31,13 +31,19 @@
             method="POST"
             action="#"
             th:object="${project}">
-        <input th:field="*{title}" type="text" class="project-title" placeholder="Title">
-        <input th:field="*{deadline}" type="date" class="deadline" placeholder="Deadline">
-        <textarea th:field="*{description}" id="project-description" cols="30" rows="8"
-                  class="description" placeholder="Description"></textarea>
-        <img th:src="@{/assets/projectBackground.png}" class="backgroundImage"/>
+        <input th:field="*{title}" type="text" class="project-title" placeholder="Title"/>
+        <div class="deadline-part">
+            <label class="label">Deadline:</label>
+            <input th:field="*{deadline}" type="date" class="deadline" placeholder="Deadline"/>
+        </div>
+        <div class="text-image">
+            <textarea th:field="*{description}" id="project-description" cols="30" rows="8"
+                      class="description" placeholder="Description"></textarea>
+            <img th:src="@{/assets/projectBackground.png}" class="backgroundImage"/>
+        </div>
         <div class="project-actions">
-            <button type="submit" class="create-project-button">Create</button>
+            <button type="submit" class="project-button" id="cancel-button">Cancel</button>
+            <button type="button" class="project-button" id="create-button">Create</button>
         </div>
     </form>
 

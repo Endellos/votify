@@ -1,5 +1,5 @@
 body{
-    background-image: url('/static/assets/new-project-background.png');
+    background-image: url('../assets/new-project-background.png');
     background-size: cover;
     background-repeat: no-repeat;
     display: flex;
@@ -10,10 +10,8 @@ body{
 
 header{
     width: 100%;
-    background-color: aqua;
-
     .right-corner-container{
-        width: 100%;
+        width: 98%;
         display: flex;
         justify-content: flex-end;
 
@@ -21,22 +19,19 @@ header{
             display: flex;
             flex-direction: row;
             justify-content: space-around;
-            width: 15%;
+            width: 20%;
             margin: 0;
             .element{
                 list-style: none;
 
                 .link{
                     text-decoration: none;
-                    font-size: 1.8em;
+                    font-size: 2em;
+                    color: white;
                 }
 
                 #projects-link{
-                    margin-right: 20%;
-                }
-
-                #account-link{
-                    margin-right: 20%;
+                    margin-right: 1rem;
                 }
             }
         }
@@ -45,7 +40,7 @@ header{
 
 
 .create-new-project{
-    width: 80%;
+    width: 70%;
     margin-top: 5%;
     background: rgba(255, 255, 255, 0.2);
     border-radius: 16px;
@@ -56,8 +51,9 @@ header{
 
     .title{
         font-size: 4.5em;
-        margin-top: -3%;
+        margin-top: -5%;
         margin-left: 5%;
+        color: white;
     }
 
     .input-section{
@@ -67,60 +63,96 @@ header{
         margin-left: 10%;
 
         .project-title{
-            width: 10%;
+            width: 25%;
             border-radius: 8px;
-            border: 2px solid #a7a7a7;
-            box-shadow: 0 3px rgba(0, 0, 0, 0.2);
-            padding: 8px;
-            background-color: #d9d9d9;
-            margin-bottom: 2%;
-        }
-
-        .deadline{
-            width: 20%;
-            border-radius: 8px;
-            border: 2px solid #a7a7a7;
-            box-shadow: 0 3px rgba(0, 0, 0, 0.2);
-            padding: 8px;
-            background-color: #d9d9d9;
-            margin-bottom: 2%;
-        }
-
-        .description{
-            width: 30%;
-            border-radius: 8px;
-            border: 2px solid #a7a7a7;
-            box-shadow: 0 3px rgba(0, 0, 0, 0.2);
-            padding: 8px;
-            background-color: #d9d9d9;
-            margin-bottom: 2%;
-        }
-
-        .backgroundImage{
-            background-color: transparent;
             border: none;
-            width: 10%;
-            height: 10%;
-            box-shadow: none;
+            box-shadow: 0 3px rgba(0, 0, 0, 0.2);
+            padding: 8px;
+            background-color: #fff;
+            margin-bottom: 2%;
+            opacity: 0.8;
+            color: white;
+        }
+
+        .deadline-part{
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            justify-content: space-between;
+            width: 27%;
+            margin-bottom: 2%;
+
+            .label {
+                font-size: 1.2rem;
+                color: white;
+            }
+
+            .deadline{
+                width: 60%;
+                border-radius: 8px;
+                border: none;
+                box-shadow: 0 3px rgba(0, 0, 0, 0.2);
+                padding: 8px;
+                background-color: #fff;
+                margin-left: 2%;
+                opacity: 0.8;
+            }
+        }
+
+
+
+        .text-image{
+            display: flex;
+            flex-direction: row;
+            align-items: flex-end;
+
+            .description{
+                width: 30%;
+                border-radius: 8px;
+                border: none;
+                padding: 8px;
+                background-color: #fff;
+                margin-bottom: 2%;
+                display: block;
+                opacity: 0.8;
+                color: white;
+            }
+
+            .backgroundImage{
+                background-color: transparent;
+                border: none;
+                width: 12%;
+                height: 12%;
+                box-shadow: none;
+                display: block;
+                margin-left: 3%;
+            }
         }
 
         .project-actions{
             width: 100%;
             display: flex;
-            justify-content: flex-end;
+            justify-content: space-between;
+            margin-top: 5%;
 
 
-            .create-project-button{
-                padding: 20px 48px;
+            .project-button {
+                padding: 20px 64px; /* Increased left and right padding */
                 border: none;
                 border-radius: 10px;
                 cursor: pointer;
                 font-size: 1.4rem;
-                background-color: #857f7f;
-                color: #e0e0e0;
+                color: white;
                 text-decoration: none;
                 margin-bottom: 2%;
                 margin-right: 2%;
+                background: linear-gradient(107.93deg, rgba(255, 147, 15, 0.48) 2.63%, rgba(255, 249, 91, 0.55) 101.05%);
+                box-shadow: 0px 20px 40px rgba(0, 0, 0, 0.1);
+                backdrop-filter: blur(25px);
+            }
+
+            #cancel-button{
+                margin-left: -9%;
             }
         }
     }
