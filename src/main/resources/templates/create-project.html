@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <link rel="stylesheet" th:href="@{/css/create-project.css}">
+    <link rel="stylesheet" th:href="@{/css/fonts.css}">
     <script th:src="@{/js/create-project.js}" defer></script>
     <title>Create Project</title>
 </head>
@@ -37,7 +38,7 @@
             <input th:field="*{deadline}" type="date" class="deadline" placeholder="Deadline"/>
         </div>
         <div class="text-image">
-            <textarea th:field="*{description}" id="project-description" cols="30" rows="8"
+            <textarea th:field="*{description}" id="project-description" cols="30" rows="4"
                       class="description" placeholder="Description"></textarea>
             <img th:src="@{/assets/projectBackground.png}" class="backgroundImage"/>
         </div>
