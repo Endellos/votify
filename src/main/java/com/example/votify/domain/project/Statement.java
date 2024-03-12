@@ -18,4 +18,36 @@ public class Statement {
 
     private String dynamicVisual;
 
+
+    public Long getId() {
+        return id;
+    }
+
+    public void setId(Long id) {
+        this.id = id;
+    }
+
+    public String getStatement() {
+        return statement;
+    }
+
+    public void setStatement(String statement) {
+        this.statement = statement;
+    }
+
+    public String getStaticVisual() {
+        return staticVisual;
+    }
+
+    public void setStaticVisual(String staticVisual) {
+        this.staticVisual = staticVisual;
+    }
+
+    public String getDynamicVisual() {
+        return dynamicVisual;
+    }
+
+    public void setDynamicVisual(String dynamicVisual) {
+        this.dynamicVisual = dynamicVisual;
+    }
 }
