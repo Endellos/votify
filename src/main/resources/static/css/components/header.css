@@ -1,0 +1,30 @@
+header{
+    width: 100%;
+    .right-corner-container{
+        width: 98%;
+        display: flex;
+        justify-content: flex-end;
+
+        .new-project-nav{
+            display: flex;
+            flex-direction: row;
+            justify-content: space-around;
+            width: 20%;
+            margin: 0;
+            .element{
+                list-style: none;
+
+                .link{
+                    text-decoration: none;
+                    font-size: 2em;
+                    color: white;
+                    font-family: var(--base-font);
+                }
+
+                #projects-link{
+                    margin-right: 1rem;
+                }
+            }
+        }
+    }
+}
