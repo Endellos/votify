@@ -1,5 +1,6 @@
 package com.example.votify.domain.project;
 
+import com.example.votify.domain.user.Organization;
 import jakarta.persistence.*;
 
 import java.time.LocalDate;
@@ -21,10 +22,20 @@ public class Project {
     @Enumerated
     private ProjectStatus projectStatus;
 
-
+    @ManyToOne
+    @JoinColumn(name = "organization_id")
+    private Organization organization;
 
     @OneToMany
     private List<Theme> themes;
+
+    public Organization getOrganization() {
+        return organization;
+    }
+
+    public void setOrganization(Organization organization) {
+        this.organization = organization;
+    }
 
     public Project() {
     }
@@ -37,6 +48,15 @@ public class Project {
         this.deadline = deadline;
         this.projectStatus = projectStatus;
         this.themes = themes;
+    }
+
+    public Project(String name, String description, LocalDateTime startData, LocalDateTime deadline, ProjectStatus projectStatus, Organization organization) {
+        this.name = name;
+        this.description = description;
+        this.startData = startData;
+        this.deadline = deadline;
+        this.projectStatus = projectStatus;
+        this.organization = organization;
     }
 
     public Long getId() {

@@ -5,13 +5,13 @@ import jakarta.persistence.Entity;
 @Entity
 public class YesNoAnswer extends Answer{
 
-    private boolean selectedChoice;
+    private Boolean selectedChoice;
 
-    public boolean isSelectedChoice() {
+    public Boolean isSelectedChoice() {
         return selectedChoice;
     }
 
-    public void setSelectedChoice(boolean selectedChoice) {
+    public void setSelectedChoice(Boolean selectedChoice) {
         this.selectedChoice = selectedChoice;
     }
 }

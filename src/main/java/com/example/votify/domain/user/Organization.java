@@ -14,21 +14,19 @@ public class Organization {
     private Long id;
     private String name;
     private String description;
-
-//    cascade all. when an org is deleted all its projects are deleted too
-    @OneToMany(cascade = CascadeType.ALL)
-    private List<Project> projects;
-
     private OrganizationType organizationType;
+
+    @OneToMany(cascade = CascadeType.PERSIST, mappedBy = "organization")
+    private List<Project> projects;
 
     public Organization() {
     }
 
-    public Organization(Long id, String name, String description, List<Project> projects) {
+    public Organization(Long id, String name, String description ) {
         this.id = id;
         this.name = name;
         this.description = description;
-        this.projects = projects;
+
     }
 
     public Long getId() {

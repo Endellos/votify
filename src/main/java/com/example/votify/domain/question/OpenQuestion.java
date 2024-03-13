@@ -1,6 +1,4 @@
 package com.example.votify.domain.question;
-
-import com.example.votify.domain.answer.MultipleChoiceAnswer;
 import com.example.votify.domain.answer.OpenAnswer;
 import jakarta.persistence.Entity;
 import jakarta.persistence.OneToMany;

@@ -1,3 +1,3 @@
-package com.example.votify.service;
+package com.example.votify.service.contracts;
 public interface OrganizationAdminService {
 }
