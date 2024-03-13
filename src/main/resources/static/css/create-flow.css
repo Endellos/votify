@@ -28,6 +28,27 @@ body{
     width: 70%;
     height: 31em;
 
+    .create-flow-actions{
+        width: 95%;
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+
+        .create{
+            background: linear-gradient(107.93deg, rgba(92, 255, 119, 0.48) 2.63%, rgba(76, 122, 242, 0.55) 101.05%);
+            box-shadow: 0px 20px 40px rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(25px);
+            border-radius: 10px;
+            padding: 12px 0;
+            width: 15%;
+            font-size: var(--base-font-size);
+            font-family: var(--base-font);
+            color: white;
+            border: none;
+            margin-top: 1rem;
+        }
+    }
+
 
 
     .title-button{
@@ -60,7 +81,7 @@ body{
 
     .flows-container{
         margin-top: 3%;
-        height: calc(100% - 120px);
+        height: calc(100% - 180px);
         display: flex;
         flex-direction: column;
         justify-content: flex-start;
@@ -70,19 +91,19 @@ body{
         .flow-item{
             width: 90%;
             background: linear-gradient(107.93deg, rgba(207, 207, 207, 0.22) 1.83%, rgba(255, 255, 255, 0.4) 100.26%);
-            box-shadow: 0px 20px 40px rgba(0, 0, 0, 0.1);
+            box-shadow: var(--shadow);
             backdrop-filter: blur(25px);
             border-radius: 1em;
             display: flex;
             flex-direction: row;
             justify-content: space-evenly;
             align-items: center;
-            height: 30%;
+            height: 35%;
             margin: 0.5rem 0.5rem;
 
             .flow-name{
-                background: linear-gradient(107.93deg, rgba(255, 255, 255, 0.48) 2.63%, rgba(255, 255, 255, 0.55) 101.05%);
-                box-shadow: 0px 20px 40px rgba(0, 0, 0, 0.1);
+                background: var(--input-gradient);
+                box-shadow: var(--shadow);
                 backdrop-filter: blur(25px);
                 border-radius: 1em;
                 color: white;
@@ -101,8 +122,8 @@ body{
 
 
                 .subthemes-options{
-                    background: linear-gradient(107.93deg, rgba(255, 255, 255, 0.48) 2.63%, rgba(255, 255, 255, 0.55) 101.05%);
-                    box-shadow: 0px 20px 40px rgba(0, 0, 0, 0.1);
+                    background: var(--input-gradient);
+                    box-shadow: var(--shadow);
                     backdrop-filter: blur(25px);
                     border-radius: 1em;
                     color: white;
@@ -124,8 +145,8 @@ body{
                     margin-top: 1rem;
 
                     .flow-type{
-                        background: linear-gradient(107.93deg, rgba(255, 255, 255, 0.48) 2.63%, rgba(255, 255, 255, 0.55) 101.05%);
-                        box-shadow: 0px 20px 40px rgba(0, 0, 0, 0.1);
+                        background: var(--input-gradient);
+                        box-shadow: var(--shadow);
                         backdrop-filter: blur(25px);
                         border-radius: 1em;
                         color: white;
@@ -140,8 +161,8 @@ body{
                     }
 
                     .edit{
-                        background: linear-gradient(107.93deg, rgba(255, 255, 255, 0.48) 2.63%, rgba(255, 255, 255, 0.55) 101.05%);
-                        box-shadow: 0px 20px 40px rgba(0, 0, 0, 0.1);
+                        background: var(--input-gradient);
+                        box-shadow: var(--shadow);
                         backdrop-filter: blur(25px);
                         border-radius: 0.5em;
                         padding: 0.5rem 3rem;

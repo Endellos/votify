@@ -31,10 +31,9 @@ const flowContainer = document.querySelector(".flows-container");
 let flowCount = 0; // To keep track of the number of flows
 
 newFlowButton.addEventListener("click", () => {
-    // Increment the flowCount
+
     flowCount++;
 
-    // Generate HTML for the flow
     let html =
         "<div class='flow-item'>" +
             `<span class='flow-name'>flow ${flowCount}</span>` +
@@ -56,6 +55,40 @@ newFlowButton.addEventListener("click", () => {
             "</div>" +
         "</div>";
 
-    // Append the HTML content to the flowContainer
+
     flowContainer.innerHTML += html;
+});
+
+const createButton = document.querySelector(".create");
+
+createButton.addEventListener("click", () => {
+    const flows = document.querySelectorAll(".flow-item");
+
+    flows.forEach(async (flow) => {
+        const selectedSubtheme = flow.querySelector(".subthemes-options").value;
+        const selectedFlowType = flow.querySelector(".flow-type").value;
+
+        try {
+            const response = await fetch("/api/flows", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                    "Accept": "application/json"
+                },
+                body: JSON.stringify({
+                    subtheme: selectedSubtheme,
+                    flowType: selectedFlowType
+                })
+            });
+
+            if (response.status === 201) {
+                console.log("Flow created successfully");
+            } else {
+                throw new Error("Failed to create flow");
+            }
+        } catch (error) {
+            console.error("Error creating flow:", error.message);
+
+        }
+    });
 });
