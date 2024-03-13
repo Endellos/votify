@@ -25,7 +25,7 @@ public class CustomUserDetailsService implements UserDetailsService {
             var authorities = new ArrayList<SimpleGrantedAuthority>();
             authorities.add(new SimpleGrantedAuthority(user.getRole().getCode()));
             return new CustomUserDetails(user.getUsername(), user.getPassword(),
-                    authorities, user.getId(),user.getOrganization());
+                    authorities, user.getId(),user.getOrganization().getId());
         }
         throw new UsernameNotFoundException("User '" + username + "' doesn't exist");
     }

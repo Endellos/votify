@@ -9,15 +9,15 @@ import java.util.Collection;
 public class CustomUserDetails extends User {
     private final Long userId;
 
-    private final Organization organization;
+    private final Long organizationId;
 
     public CustomUserDetails(String username, String password,
                              Collection<? extends GrantedAuthority> authorities,
-                             Long userId, Organization organization) {
+                             Long userId, Long organizationId) {
         super(username, password, authorities);
         this.userId = userId;
 
-        this.organization = organization;
+        this.organizationId = organizationId;
     }
 
     public Long getUserId() {
