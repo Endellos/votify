@@ -17,14 +17,14 @@ import java.util.List;
 public class ProjectDefaultService implements ProjectService {
 
     private final ProjectRepository projectRepository;
-    private Logger logger = LoggerFactory.getLogger(this.getClass());
+
 
     public ProjectDefaultService(ProjectRepository projectRepository) {
         this.projectRepository = projectRepository;
     }
 
     public Project createNewProject(Project project) {
-       return projectRepository.save( project);
+       return projectRepository.save(project);
     }
 
 

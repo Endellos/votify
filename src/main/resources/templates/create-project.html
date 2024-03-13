@@ -33,7 +33,7 @@
             method="POST"
             action="#"
             th:object="${project}">
-        <input th:field="*{title}" type="text" class="project-title" placeholder="Title"/>
+        <input th:field="*{name}" type="text" class="project-title" placeholder="Title"/>
         <div class="deadline-part">
             <label class="label">Deadline:</label>
             <input th:field="*{deadline}" type="date" class="deadline" placeholder="Deadline"/>
@@ -44,8 +44,8 @@
             <img th:src="@{/assets/projectBackground.png}" class="backgroundImage"/>
         </div>
         <div class="project-actions">
-            <button type="submit" class="project-button" id="cancel-button">Cancel</button>
-            <button type="button" class="project-button" id="create-button">Create</button>
+            <button type="button" class="project-button" id="cancel-button">Cancel</button>
+            <button type="submit" class="project-button" id="create-button">Create</button>
         </div>
     </form>
 

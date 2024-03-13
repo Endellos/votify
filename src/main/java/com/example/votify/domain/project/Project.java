@@ -50,7 +50,7 @@ public class Project {
         this.themes = themes;
     }
 
-    public Project(String name, String description, LocalDateTime startData, LocalDateTime deadline, ProjectStatus projectStatus, Organization organization) {
+    public Project(String name, String description, LocalDate startData, LocalDate deadline, ProjectStatus projectStatus, Organization organization) {
         this.name = name;
         this.description = description;
         this.startData = startData;

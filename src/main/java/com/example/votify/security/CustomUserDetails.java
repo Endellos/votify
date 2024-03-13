@@ -24,5 +24,9 @@ public class CustomUserDetails extends User {
         return userId;
     }
 
+    public Long getOrganizationId() {
+        return organizationId;
+    }
+
 
 }

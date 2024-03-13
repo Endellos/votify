@@ -17,12 +17,12 @@ public class IndexController {
         return "index";
     }
 
-    @GetMapping("/new-project")
-    public String newProject(Model model){
-        ProjectViewModel projectViewModel = new ProjectViewModel();
-        model.addAttribute("project", projectViewModel);
-        return "create-project";
-    }
+//    @GetMapping("/new-project")
+//    public String newProject(Model model){
+//        ProjectViewModel projectViewModel = new ProjectViewModel();
+//        model.addAttribute("project", projectViewModel);
+//        return "create-project";
+//    }
     @GetMapping("/new-subtheme")
     public String createSubtheme(Model model){
         ProjectViewModel projectViewModel = new ProjectViewModel();
