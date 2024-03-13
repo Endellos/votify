@@ -8,7 +8,7 @@ Accept: application/json
   "questionType" : "MULTIPLE_CHOICE"
 }
 ###
-POST http://localhost:8080/api/projects/create
+POST http://localhost:8080/api/projects
 Content-Type: application/json
 Accept: application/json
 Authorization: Basic b3JnQWRtaW46cGFzc3dvcmQ=

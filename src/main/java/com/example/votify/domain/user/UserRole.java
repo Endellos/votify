@@ -1,7 +1,7 @@
 package com.example.votify.domain.user;
 
 public enum UserRole {
-    ORG_ADMIN("ROLE_ORG_ADMIN"), USER("ROLE_USER");
+    ORG_ADMIN("ROLE_ORG_ADMIN"), FACILITATOR("ROLE_FACILITATOR"), PLATFORM_ADMIN("ROLE_PLATFORM_ADMIN");
 
     private final String code;
 

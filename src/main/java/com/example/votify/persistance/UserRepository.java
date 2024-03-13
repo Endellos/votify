@@ -1,6 +1,5 @@
 package com.example.votify.persistance;
 
-import com.example.votify.domain.user.OrganisationAdministrator;
 import com.example.votify.domain.user.User;
 import com.example.votify.domain.user.UserRole;
 import org.springframework.data.jpa.repository.JpaRepository;
@@ -12,7 +11,7 @@ import java.util.Optional;
 public interface UserRepository extends JpaRepository<User, Long>{
     Optional<User> findByUsername(String username);
 
-    OrganisationAdministrator findByUsernameAndRole(String username, UserRole role);
+
 
 
 

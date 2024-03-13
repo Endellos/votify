@@ -1,6 +1,5 @@
-package com.example.votify.service.Impl;
+package com.example.votify.service.impl;
 import com.example.votify.domain.answer.Answer;
-import com.example.votify.domain.question.MultipleChoiceQuestion;
 import com.example.votify.domain.question.Question;
 import com.example.votify.persistance.QuestionRepository;
 import com.example.votify.service.contracts.QuestionService;
@@ -8,7 +7,6 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
-import java.util.function.ToDoubleBiFunction;
 
 @Service
 public class QuestionServiceImpl implements QuestionService {
@@ -43,7 +41,7 @@ public class QuestionServiceImpl implements QuestionService {
         questionRepository.deleteById(id);
     }
 
-    
+
     @Override
     public Answer getAnswerForThisQuestion(Question question) {
         return null;

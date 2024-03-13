@@ -1,6 +1,5 @@
 package com.example.votify.service;
 
-import com.example.votify.domain.user.OrganisationAdministrator;
 import com.example.votify.domain.user.User;
 import com.example.votify.domain.user.UserRole;
 import com.example.votify.persistance.UserRepository;
@@ -20,8 +19,5 @@ public class UserDefaultService implements UserService{
         return userRepository.findByUsername(username).orElse(null);
     }
 
-    @Override
-    public OrganisationAdministrator getOrganisationAdministratorByUserName(String username) {
-        return userRepository.findByUsernameAndRole(username, UserRole.ORG_ADMIN);
-    }
+
 }
