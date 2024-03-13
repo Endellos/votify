@@ -1,12 +1,12 @@
-package com.example.votify.service;
+package com.example.votify.service.impl;
 
 import com.example.votify.domain.user.User;
-import com.example.votify.domain.user.UserRole;
 import com.example.votify.persistance.UserRepository;
+import com.example.votify.service.contracts.UserService;
 import org.springframework.stereotype.Service;
 
 @Service
-public class UserDefaultService implements UserService{
+public class UserDefaultService implements UserService {
 
     private UserRepository userRepository;
 

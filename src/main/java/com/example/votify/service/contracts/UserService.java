@@ -1,4 +1,4 @@
-package com.example.votify.service;
+package com.example.votify.service.contracts;
 
 import com.example.votify.domain.user.User;
 

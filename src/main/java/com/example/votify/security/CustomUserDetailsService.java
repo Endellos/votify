@@ -1,7 +1,7 @@
 package com.example.votify.security;
 
 
-import com.example.votify.service.UserService;
+import com.example.votify.service.contracts.UserService;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;
@@ -25,7 +25,7 @@ public class CustomUserDetailsService implements UserDetailsService {
             var authorities = new ArrayList<SimpleGrantedAuthority>();
             authorities.add(new SimpleGrantedAuthority(user.getRole().getCode()));
             return new CustomUserDetails(user.getUsername(), user.getPassword(),
-                    authorities, user.getId(),user.getOrganization().getId());
+                    authorities, user.getId(),user.getOrganization());
         }
         throw new UsernameNotFoundException("User '" + username + "' doesn't exist");
     }
