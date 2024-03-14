@@ -22,7 +22,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import java.time.LocalDate;
 
 @Controller
-@RequestMapping("/project")
+@RequestMapping("/projects")
 public class ProjectController {
 
     private Logger logger = LoggerFactory.getLogger(this.getClass());
@@ -44,7 +44,7 @@ public class ProjectController {
 
     @PostMapping("/create")
     public String createProject(@ModelAttribute("project") @Valid ProjectViewModel projectViewModel, BindingResult bindingResult, @AuthenticationPrincipal CustomUserDetails userDetails ) {
-        logger.info("test");
+
 
         if (bindingResult.hasErrors()) {
             // If validation errors exist, return to the form with the error details

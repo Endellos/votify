@@ -47,4 +47,9 @@ public class ProjectDefaultService implements ProjectService {
     public List<Project> getAllProjects() {
         return null;
     }
+
+    @Override
+    public Project getProjectByName(String title) {
+        return projectRepository.findByName(title).orElse(null);
+    }
 }

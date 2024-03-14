@@ -114,4 +114,18 @@ public class Project {
     public void setThemes(List<Theme> themes) {
         this.themes = themes;
     }
+
+    @Override
+    public String toString() {
+        return "Project{" +
+                "id=" + id +
+                ", name='" + name + '\'' +
+                ", description='" + description + '\'' +
+                ", startData=" + startData +
+                ", deadline=" + deadline +
+                ", projectStatus=" + projectStatus +
+                ", organization=" + organization +
+                ", themes=" + themes +
+                '}';
+    }
 }
