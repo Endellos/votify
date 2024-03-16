@@ -1,6 +1,8 @@
 package com.example.votify.presentation.controllers.rest;
 import com.example.votify.domain.question.Question;
 
+
+import com.example.votify.presentation.dtos.answerDTOs.NewAnswerDTO;
 import com.example.votify.presentation.dtos.questionDTOs.NewQuestionDTO;
 import com.example.votify.service.contracts.QuestionService;
 import jakarta.validation.Valid;
@@ -27,9 +29,9 @@ public class QuestionRestController {
 
 
     @PostMapping("/createQuestion")
-    public ResponseEntity<NewQuestionDTO> createQuestion(@RequestBody @Valid NewQuestionDTO newQuestionDTO) {
+    public ResponseEntity<NewAnswerDTO> createQuestion(@RequestBody @Valid NewQuestionDTO newQuestionDTO) {
         Question questionEntity = modelMapper.map(newQuestionDTO, Question.class);
         questionService.createQuestion(questionEntity);
-        return new ResponseEntity<>(newQuestionDTO, HttpStatus.CREATED);
+        return new ResponseEntity<>(HttpStatus.CREATED);
     }
 }

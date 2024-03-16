@@ -1,7 +1,5 @@
 package com.example.votify.domain.answer;
-
 import jakarta.persistence.Entity;
-
 @Entity
 public class YesNoAnswer extends Answer{
 

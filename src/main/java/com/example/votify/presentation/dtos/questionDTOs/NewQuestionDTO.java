@@ -1,15 +1,14 @@
 package com.example.votify.presentation.dtos.questionDTOs;
 import com.example.votify.domain.answer.Choice;
-import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
 import java.util.List;
 
 public class NewQuestionDTO {
     private Long id;
-
+//    @NotNull
     @Size(min = 1, max = 255)
     private String questionContent;
-
+//    @NotNull
     @Size(min = 1, max = 25)
     private String questionType;
     private List<Choice> possibleAnswerChoices;

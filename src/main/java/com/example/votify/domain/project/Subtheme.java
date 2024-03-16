@@ -1,9 +1,8 @@
 package com.example.votify.domain.project;
-
 import com.example.votify.domain.idea.Proposal;
 import jakarta.persistence.*;
-
 import java.util.List;
+
 
 @Entity
 public class Subtheme {
@@ -17,9 +16,6 @@ public class Subtheme {
     private String description;
 
 //    Does statement go here?
-
-
-
 //    Can a subtheme have more than one flow??
     @OneToMany
     private List<Flow> flow;
