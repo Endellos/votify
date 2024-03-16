@@ -11,6 +11,7 @@ public class NewQuestionDTO {
 //    @NotNull
     @Size(min = 1, max = 25)
     private String questionType;
+
     private List<Choice> possibleAnswerChoices;
 
 
