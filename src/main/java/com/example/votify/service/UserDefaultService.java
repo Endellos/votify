@@ -1,5 +1,6 @@
 package com.example.votify.service;
 
+import com.example.votify.domain.user.Facilitator;
 import com.example.votify.domain.user.OrganisationAdministrator;
 import com.example.votify.domain.user.User;
 import com.example.votify.domain.user.UserRole;
@@ -23,5 +24,10 @@ public class UserDefaultService implements UserService{
     @Override
     public OrganisationAdministrator getOrganisationAdministratorByUserName(String username) {
         return userRepository.findByUsernameAndRole(username, UserRole.ORG_ADMIN);
+    }
+
+    @Override
+    public Facilitator getFacilitatorByUserName(String username) {
+        return null;
     }
 }
