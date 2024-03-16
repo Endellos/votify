@@ -107,4 +107,18 @@ public class FlowRestController {
         return ResponseEntity.ok(responseDTO);
 
     }
+
+
+    @PostMapping("/create")
+    public ResponseEntity<FlowResponseDTO> createNewFlow(@RequestBody FlowResponseDTO flowResponseDTO,
+                                                         @AuthenticationPrincipal CustomUserDetails userDetails) {
+//        Facilitator facilitator = userService.getFacilitatorByUserName(userDetails.getUsername());
+//        if (facilitator == null) {
+//
+//            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(null);
+//        }
+        Flow flow = flowService.createNewFlow(flowResponseDTO);
+        FlowResponseDTO responseDTO = modelMapper.map(flow, FlowResponseDTO.class);
+        return ResponseEntity.ok(responseDTO);
+    }
 }

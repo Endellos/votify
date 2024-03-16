@@ -1,33 +1,39 @@
 package com.example.votify.service.Impl;
-
 import com.example.votify.domain.project.Flow;
+import com.example.votify.domain.project.Notes;
 import com.example.votify.domain.project.Statement;
 import com.example.votify.domain.question.Question;
 import com.example.votify.persistance.FlowRepository;
+import com.example.votify.persistance.QuestionRepository;
 import com.example.votify.persistance.StatementRepository;
+import com.example.votify.presentation.dtos.flowDTOs.FlowResponseDTO;
 import com.example.votify.service.contracts.FlowService;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
-
 import java.util.List;
 
 @Service
 public class FlowServiceImpl implements FlowService {
 
-
     private final FlowRepository flowRepository;
-
     private final StatementRepository statementRepository;
+    private final QuestionRepository questionRepository;
 
-
-    public FlowServiceImpl(FlowRepository repository, StatementRepository statementRepository) {
+    @Autowired
+    public FlowServiceImpl(FlowRepository repository, StatementRepository statementRepository, QuestionRepository questionRepository) {
         this.flowRepository = repository;
         this.statementRepository = statementRepository;
+        this.questionRepository = questionRepository;
     }
 
     @Override
-    public Flow createNewFlow() {
-        return null;
+    public Flow createNewFlow(FlowResponseDTO flowResponseDTO) {
+        final Flow flow = new Flow();
+        flow.setFlowType(flowResponseDTO.getFlowType());
+        flowRepository.save(flow);
+        return flow;
     }
+
 
     @Override
     public boolean pauseOrResumeFlow(Long id, boolean isActive) {
@@ -46,15 +52,14 @@ public class FlowServiceImpl implements FlowService {
         return flowRepository.getFlowById(id).orElse(null);
     }
 
-    @Override
-    public List<Flow> getAllFlows() {
-        return null;
-    }
+
 
     @Override
-    public Flow addQuestionToTheFlow(Question question) {
-        return null;
+    public List<Flow> getAllFlows() {
+        return flowRepository.findAll();
     }
+
+
 
     @Override
     public Statement addNewStatement(Long id, String statement, String staticVisual, String dynamicVisual) {
@@ -75,5 +80,32 @@ public class FlowServiceImpl implements FlowService {
 
     }
 
+    @Override
+    public Flow addNoteToTheFlow(Flow flow, Notes notes) {
+        List<Notes> notesList = flow.getNotes();
+        notesList.add(notes);
+        flow.setNotes(notesList);
+        flowRepository.save(flow);
+        return flow;
+    }
 
+
+
+    @Override
+    public Flow addStatementToTheFlow(Flow flow,Statement statement) {
+        flow.setStatement(statement);
+        flowRepository.save(flow);
+        return flow;
+    }
+
+
+
+    @Override
+    public Flow addQuestionToTheFlow(Flow flow,Question questionList) {
+        List<Question> questions = flow.getQuestionList();
+        questions.add(questionList);
+        flow.setQuestionList(questions);
+        flowRepository.save(flow);
+        return flow;
+    }
 }

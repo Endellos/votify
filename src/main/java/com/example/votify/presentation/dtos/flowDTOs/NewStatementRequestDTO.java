@@ -1,7 +1,4 @@
 package com.example.votify.presentation.dtos.flowDTOs;
-
-import jakarta.persistence.Id;
-
 public class NewStatementRequestDTO {
 
     private String statement;
