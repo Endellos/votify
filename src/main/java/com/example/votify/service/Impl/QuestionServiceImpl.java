@@ -1,18 +1,17 @@
 package com.example.votify.service.Impl;
 import com.example.votify.domain.answer.Answer;
-import com.example.votify.domain.question.MultipleChoiceQuestion;
 import com.example.votify.domain.question.Question;
 import com.example.votify.persistance.QuestionRepository;
 import com.example.votify.service.contracts.QuestionService;
+import org.hibernate.annotations.DialectOverride;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import javax.swing.plaf.PanelUI;
 import java.util.List;
-import java.util.function.ToDoubleBiFunction;
 
 @Service
 public class QuestionServiceImpl implements QuestionService {
-
     private final QuestionRepository questionRepository;
 
     @Autowired
@@ -47,5 +46,11 @@ public class QuestionServiceImpl implements QuestionService {
     @Override
     public Answer getAnswerForThisQuestion(Question question) {
         return null;
+    }
+
+    //edit question in case of a mistake in the content of the question
+    @Override
+    public Question editQuestion(Question question){
+        return questionRepository.save(question);
     }
 }

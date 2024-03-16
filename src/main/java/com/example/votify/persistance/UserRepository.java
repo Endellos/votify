@@ -1,5 +1,4 @@
 package com.example.votify.persistance;
-
 import com.example.votify.domain.user.OrganisationAdministrator;
 import com.example.votify.domain.user.User;
 import com.example.votify.domain.user.UserRole;

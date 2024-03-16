@@ -1,16 +1,10 @@
 package com.example.votify.service;
-
 import com.example.votify.domain.project.Project;
-import com.example.votify.domain.project.ProjectStatus;
 import com.example.votify.persistance.ProjectRepository;
-
 import com.example.votify.service.contracts.ProjectService;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import org.springframework.security.access.method.P;
 import org.springframework.stereotype.Service;
-
-import java.time.LocalDateTime;
 import java.util.List;
 
 @Service

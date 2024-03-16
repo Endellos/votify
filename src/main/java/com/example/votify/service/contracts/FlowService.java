@@ -1,13 +1,13 @@
 package com.example.votify.service.contracts;
-
 import com.example.votify.domain.project.Flow;
+import com.example.votify.domain.project.Notes;
 import com.example.votify.domain.project.Statement;
 import com.example.votify.domain.question.Question;
-
+import com.example.votify.presentation.dtos.flowDTOs.FlowResponseDTO;
 import java.util.List;
 
 public interface FlowService {
-    Flow createNewFlow();
+    Flow createNewFlow(FlowResponseDTO flowDTO);
 
     boolean pauseOrResumeFlow(Long id, boolean isActive);
 
@@ -15,9 +15,13 @@ public interface FlowService {
 
     List<Flow> getAllFlows();
 
-    Flow addQuestionToTheFlow(Question question);
 
     Statement addNewStatement(Long id, String statement, String staticVisual, String dynamicVisual);
 
+    Flow addNoteToTheFlow(Flow flow, Notes notes);
 
+    Flow addStatementToTheFlow(Flow flow,Statement statement);
+
+    Flow addQuestionToTheFlow(Flow flow, Question questionList);
+    void deleteFlow(Long id);
 }

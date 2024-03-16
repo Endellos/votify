@@ -1,9 +1,8 @@
 package com.example.votify.domain.project;
-
 import com.example.votify.domain.question.Question;
 import jakarta.persistence.*;
-
 import java.util.List;
+import java.util.Objects;
 
 @Entity
 public class Flow {
@@ -72,6 +71,35 @@ public class Flow {
         isActive = active;
     }
 
+    public void addQuestion(Question question) {
+        this.questionList.add(question);
+    }
 
+    public void addStatement(Statement statement) {
+        this.statement = statement;
+    }
 
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (!(o instanceof Flow flow)) return false;
+        return Objects.equals(getId(), flow.getId());
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(getId());
+    }
+
+    @Override
+    public String toString() {
+        return "Flow{" +
+                "id=" + id +
+                ", flowType=" + flowType +
+                ", questionList=" + questionList +
+                ", statement=" + statement +
+                ", notes=" + notes +
+                ", isActive=" + isActive +
+                '}';
+    }
 }

@@ -10,5 +10,6 @@ public interface QuestionService {
     List<Question> getAllQuestions();
     void delateQuestionById(Long id);
     Answer getAnswerForThisQuestion(Question question);
+    Question editQuestion(Question question);
 
 }

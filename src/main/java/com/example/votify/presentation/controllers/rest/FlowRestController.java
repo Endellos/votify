@@ -16,10 +16,11 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
+
 @RestController
 @RequestMapping("/api/flows")
 public class FlowRestController {
-
 
     private final UserService userService;
     private final FlowServiceImpl flowService;
@@ -53,6 +54,7 @@ public class FlowRestController {
         return ResponseEntity.ok(responseDTO);
 
     }
+
 
     @PatchMapping("/{id}")
     public ResponseEntity<Void> toggleFlowState(@RequestParam(name = "active", defaultValue = "true") boolean active,
@@ -107,6 +109,49 @@ public class FlowRestController {
         // Here  I return a response ok with a body of new statement data.
         return ResponseEntity.ok(responseDTO);
 
+    }
+
+
+    @PostMapping("/create")
+    public ResponseEntity<FlowResponseDTO> createNewFlow(@RequestBody FlowResponseDTO flowResponseDTO,
+                                                         @AuthenticationPrincipal CustomUserDetails userDetails) {
+        Facilitator facilitator = userService.getFacilitatorByUserName(userDetails.getUsername());
+        if (facilitator == null) {
+
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(null);
+        }
+        Flow flow = flowService.createNewFlow(flowResponseDTO);
+        FlowResponseDTO responseDTO = modelMapper.map(flow, FlowResponseDTO.class);
+        return ResponseEntity.ok(responseDTO);
+    }
+
+
+    // get a list of all flows from the database
+    @GetMapping("/all")
+    public ResponseEntity<List<FlowResponseDTO>> getAllFlows(@AuthenticationPrincipal CustomUserDetails userDetails) {
+        Facilitator facilitator = userService.getFacilitatorByUserName(userDetails.getUsername());
+        if (facilitator == null) {
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(null);
+        } else {
+            List<Flow> flows = flowService.getAllFlows();
+            List<FlowResponseDTO> responseDTO = flows.stream().map(flow -> modelMapper.map(flow, FlowResponseDTO.class)).toList();
+            return ResponseEntity.ok(responseDTO);
+        }
+    }
+
+    //delete a flow from the database
+    @DeleteMapping("/delete/{id}")
+    public ResponseEntity<Void> deleteFlowById(@AuthenticationPrincipal CustomUserDetails userDetails, @PathVariable("id") Long flowId) {
+        Facilitator facilitator = userService.getFacilitatorByUserName(userDetails.getUsername());
+        if (facilitator == null) {
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(null);
+        }
+        Flow flow = flowService.getFlowById(flowId);
+        if (flow == null) {
+            return ResponseEntity.notFound().build();
+        }
+        flowService.deleteFlow(flowId);
+        return ResponseEntity.noContent().build();
     }
 
 

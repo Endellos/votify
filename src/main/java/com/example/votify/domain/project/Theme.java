@@ -1,7 +1,5 @@
 package com.example.votify.domain.project;
-
 import jakarta.persistence.*;
-
 import java.util.List;
 
 @Entity

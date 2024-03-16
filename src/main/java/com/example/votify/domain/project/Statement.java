@@ -9,7 +9,6 @@ import jakarta.persistence.Id;
 public class Statement {
     @Id
     private Long id;
-
     private String statement;
 
     //url

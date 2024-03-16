@@ -1,9 +1,6 @@
 package com.example.votify.security;
-
-import com.example.votify.domain.user.Organization;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.userdetails.User;
-
 import java.util.Collection;
 
 public class CustomUserDetails extends User {
@@ -19,6 +16,4 @@ public class CustomUserDetails extends User {
     public Long getUserId() {
         return userId;
     }
-
-
 }

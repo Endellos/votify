@@ -1,13 +1,10 @@
 package com.example.votify.presentation.controllers.rest;
 
 import com.example.votify.domain.question.*;
-
-import com.example.votify.domain.user.OrganisationAdministrator;
 import com.example.votify.presentation.dtos.questionDTOs.*;
 import com.example.votify.service.UserService;
 import com.example.votify.service.contracts.QuestionService;
 import jakarta.validation.Valid;
-import jakarta.validation.constraints.NotNull;
 import org.modelmapper.ModelMapper;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
@@ -40,7 +37,6 @@ public class QuestionRestController {
         if (isOrgAdmin(userDetails)) {
             return ResponseEntity.status(HttpStatus.UNAUTHORIZED).build();
         }
-
         Question question = modelMapper.map(singleChoiceQuestionDTO, SingleChoiceQuestion.class);
         SingleChoiceQuestionDTO responseDTO = modelMapper.map(questionService.createQuestion(question), SingleChoiceQuestionDTO.class);
         return new ResponseEntity<>(responseDTO, HttpStatus.CREATED);
