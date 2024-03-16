@@ -79,10 +79,10 @@ function sendQuestion(questionItem) {
         const flowId = getFlowIdFromUrl();
 
         let responseBody = {
-            flowId: flowId,
-            type: questionType,
-            content: questionContent,
-            options: options
+            flowId,
+            questionType,
+            questionContent,
+            possibleAnswerChoices: options
         }
 
         saveButton.disabled = true;
