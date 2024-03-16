@@ -40,6 +40,12 @@ public class Question {
     }
 
 
+    public Flow getFlow() {
+        return flow;
+    }
 
+    public void setFlow(Flow flow) {
+        this.flow = flow;
+    }
 }
 

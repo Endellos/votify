@@ -1,28 +1,30 @@
 package com.example.votify.service.Impl;
 
 import com.example.votify.domain.answer.Answer;
+import com.example.votify.domain.project.Flow;
 import com.example.votify.domain.question.*;
+import com.example.votify.persistance.FlowRepository;
 import com.example.votify.persistance.QuestionRepository;
 import com.example.votify.presentation.dtos.questionDTOs.NewQuestionDTO;
+import com.example.votify.presentation.dtos.questionDTOs.UpdateQuestionDTO;
 import com.example.votify.service.contracts.QuestionService;
-import org.hibernate.annotations.DialectOverride;
 import org.modelmapper.ModelMapper;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
-import javax.swing.plaf.PanelUI;
-import java.sql.SQLException;
 import java.util.List;
 
 @Service
 public class QuestionServiceImpl implements QuestionService {
     private final QuestionRepository questionRepository;
+    private final FlowRepository flowRepository;
     private final ModelMapper modelMapper;
 
 
     @Autowired
-    public QuestionServiceImpl(QuestionRepository questionRepository, ModelMapper modelMapper) {
+    public QuestionServiceImpl(QuestionRepository questionRepository, FlowRepository flowRepository, ModelMapper modelMapper) {
         this.questionRepository = questionRepository;
+        this.flowRepository = flowRepository;
         this.modelMapper = modelMapper;
     }
 
@@ -42,6 +44,8 @@ public class QuestionServiceImpl implements QuestionService {
             question = modelMapper.map(questionDTO, OpenQuestion.class);
         }
         try {
+            Flow flow = flowRepository.getFlowById(questionDTO.getFlowId()).orElse(null);
+            question.setFlow(flow);
             return questionRepository.save(question);
         } catch (Exception e) {
             return null;
@@ -62,8 +66,31 @@ public class QuestionServiceImpl implements QuestionService {
 
 
     @Override
-    public void delateQuestionById(Long id) {
+    public void deleteQuestionById(Long id) {
         questionRepository.deleteById(id);
+    }
+
+    @Override
+    public void updateQuestion(UpdateQuestionDTO questionDTO) {
+        Question question;
+        if (questionDTO.getQuestionType().equals("SingleChoice")) {
+            question = modelMapper.map(questionDTO, SingleChoiceQuestion.class);
+        } else if (questionDTO.getQuestionType().equals("MultipleChoice")) {
+            question = modelMapper.map(questionDTO, MultipleChoiceQuestion.class);
+        } else if (questionDTO.getQuestionType().equals("Scale")) {
+            question = modelMapper.map(questionDTO, ScaleQuestion.class);
+        } else if (questionDTO.getQuestionType().equals("Yes/No")) {
+            question = modelMapper.map(questionDTO, ScaleQuestion.class);
+        } else {
+            question = modelMapper.map(questionDTO, OpenQuestion.class);
+        }
+        try {
+            Flow flow = flowRepository.getFlowById(questionDTO.getFlowId()).orElse(null);
+            question.setFlow(flow);
+            question.setId(question.getId());
+            questionRepository.save(question);
+        } catch (Exception ignored) {
+        }
     }
 
 
