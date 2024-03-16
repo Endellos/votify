@@ -1,5 +1,6 @@
 package com.example.votify.presentation.controllers.rest;
 
+import com.example.votify.domain.question.Question;
 import com.example.votify.presentation.dtos.questionDTOs.NewQuestionDTO;
 import com.example.votify.presentation.dtos.questionDTOs.SingleChoiceQuestionDTO;
 import com.example.votify.service.UserService;
@@ -34,9 +35,13 @@ public class QuestionRestController {
         if (isOrgAdmin(userDetails)) {
             return ResponseEntity.status(HttpStatus.UNAUTHORIZED).build();
         }
-        if (questionService.addNewQuestion(newQuestionDTO) == null) {
+
+        Question question = questionService.addNewQuestion(newQuestionDTO);
+
+        if ( question == null) {
             return ResponseEntity.internalServerError().build();
         }
+
         return ResponseEntity.status(HttpStatus.CREATED).build();
     }
 
