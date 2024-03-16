@@ -12,6 +12,7 @@ public class NewQuestionDTO {
 
     @Size(min = 1, max = 25)
     private String questionType;
+
     private List<Choice> possibleAnswerChoices;
     // question can have a list of choices if it is going
     // to be a multiple choice question
