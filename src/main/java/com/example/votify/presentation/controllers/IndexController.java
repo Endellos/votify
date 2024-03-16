@@ -4,6 +4,7 @@ import com.example.votify.viewmodel.ProjectViewModel;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 
 import java.util.ArrayList;
@@ -32,8 +33,14 @@ public class IndexController {
 
     @GetMapping("/create-flows")
     public String createFlows(Model model){
-        FlowViewModel flowViewModel = new FlowViewModel();
-        model.addAttribute("flow", flowViewModel);
         return "create-flows";
+    }
+
+    @GetMapping("/{id}/add-questions")
+    public String addQuestions(@PathVariable int id, Model model){
+        FlowViewModel flowViewModel = new FlowViewModel();
+        model.addAttribute("id", id);
+        model.addAttribute("flow", flowViewModel);
+        return "add-questions";
     }
 }

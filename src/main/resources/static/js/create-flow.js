@@ -45,12 +45,12 @@ newFlowButton.addEventListener("click", () => {
                     }).join('') +
                 "</select>"+
                 "<div class='flow-settings-bottom'>" +
-                    "<select class='flow-type'>" +
+                    "<select name='type' class='flow-type'>" +
                        "<option class='flow-option' value=\"\" disabled selected>Select your option</option>" +
-                        "<option class='flow-option' value='Linear'>Linear</option>" +
-                        "<option class='flow-option' value='Circular'>Circular</option>" +
+                        "<option class='flow-option' value='LINEAR'>Linear</option>" +
+                        "<option class='flow-option' value='CIRCULAR'>Circular</option>" +
                     "</select>" +
-                    "<button class='edit'>Add questions</button>" +
+                    `<a href='/${flowCount}/add-questions' class='edit'>Add questions</a>` +
                 "</div>" +
             "</div>" +
         "</div>";
