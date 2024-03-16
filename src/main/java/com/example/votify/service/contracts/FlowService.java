@@ -23,4 +23,5 @@ public interface FlowService {
     Flow addStatementToTheFlow(Flow flow,Statement statement);
 
     Flow addQuestionToTheFlow(Flow flow, Question questionList);
+    void deleteFlow(Long id);
 }

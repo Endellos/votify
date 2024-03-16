@@ -108,4 +108,10 @@ public class FlowServiceImpl implements FlowService {
         flowRepository.save(flow);
         return flow;
     }
+
+
+    @Override
+    public void deleteFlow(Long id) {
+        flowRepository.deleteById(id);
+    }
 }
