@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" th:href="@{/css/create-question.css}">
+    <link rel="stylesheet" th:href="@{/css/fonts.css}">
+    <link rel="stylesheet" th:href="@{/css/components/header.css}">
+    <link rel="stylesheet" th:href="@{/css/components/scroll-bar.css}">
+    <script th:src="@{/js/add-questions.js}" defer></script>
+    <title>Add questions</title>
+</head>
+<body>
+<header>
+    <div class="right-corner-container">
+        <ul class="new-project-nav">
+            <li class="element">
+                <a href="" class="link" id="projects-link">projects</a>
+            </li>
+            <li class="element">
+                <a href="" class="link" id="account-link">account</a>
+            </li>
+        </ul>
+    </div>
+</header>
+<section class="create-questions">
+    <div class="title-button">
+        <h2 class="title" th:text="'Flow' + ' ' + ${id}"></h2>
+        <button class="new-question">New question</button>
+    </div>
+
+    <main class="questions-container">
+
+    </main>
+    <div class="create-question-actions">
+        <button class="create">Back to Flows</button>
+    </div>
+</section>
+</body>
+</html>
