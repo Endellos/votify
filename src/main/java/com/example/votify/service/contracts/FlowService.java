@@ -20,8 +20,8 @@ public interface FlowService {
 
     Flow addNoteToTheFlow(Flow flow, Notes notes);
 
-    Flow addStatementToTheFlow(Flow flow,Statement statement);
+    Flow addStatementToTheFlow(Long flowId,Statement statement);
 
-    Flow addQuestionToTheFlow(Flow flow, Question questionList);
+    Flow addQuestionToTheFlow(Long flowId, Question questionList);
     void deleteFlow(Long id);
 }

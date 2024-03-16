@@ -92,7 +92,8 @@ public class FlowServiceImpl implements FlowService {
 
 
     @Override
-    public Flow addStatementToTheFlow(Flow flow,Statement statement) {
+    public Flow addStatementToTheFlow(Long flowId,Statement statement) {
+        Flow flow = flowRepository.getFlowById(flowId).orElse(null);
         flow.setStatement(statement);
         flowRepository.save(flow);
         return flow;
@@ -100,14 +101,17 @@ public class FlowServiceImpl implements FlowService {
 
 
 
+
     @Override
-    public Flow addQuestionToTheFlow(Flow flow,Question questionList) {
+    public Flow addQuestionToTheFlow(Long flowId,Question questionList) {
+        Flow flow = flowRepository.getFlowById(flowId).orElse(null);
         List<Question> questions = flow.getQuestionList();
         questions.add(questionList);
         flow.setQuestionList(questions);
         flowRepository.save(flow);
         return flow;
     }
+
 
 
     @Override
