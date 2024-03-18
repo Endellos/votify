@@ -5,6 +5,7 @@ package com.example.votify.domain.user;
 import com.example.votify.domain.project.Project;
 import jakarta.persistence.*;
 
+import java.time.LocalDateTime;
 import java.util.List;
 
 @Entity
@@ -16,8 +17,16 @@ public class Organization {
     private String description;
     private OrganizationType organizationType;
 
+    private Boolean isBlocked;
+    private LocalDateTime blockExpirationTime;
     @OneToMany(cascade = CascadeType.PERSIST, mappedBy = "organization")
     private List<Project> projects;
+
+    @OneToOne(mappedBy = "organization")
+    private OrganisationAdministrator organisationAdministrator;
+
+    @OneToMany(mappedBy = "organization")
+    private List<Facilitator> facilitators;
 
     public Organization() {
     }
@@ -59,5 +68,41 @@ public class Organization {
 
     public void setProjects(List<Project> projects) {
         this.projects = projects;
+    }
+
+    public Boolean getBlocked() {
+        return isBlocked;
+    }
+
+    public void setBlocked(Boolean blocked) {
+        isBlocked = blocked;
+    }
+
+    public OrganisationAdministrator getOrganisationAdministrator() {
+        return organisationAdministrator;
+    }
+
+    public void setOrganisationAdministrator(OrganisationAdministrator organisationAdministrator) {
+        this.organisationAdministrator = organisationAdministrator;
+    }
+
+    public OrganizationType getOrganizationType() {
+        return organizationType;
+    }
+
+    public LocalDateTime getBlockExpirationTime() {
+        return blockExpirationTime;
+    }
+
+    public List<Facilitator> getFacilitators() {
+        return facilitators;
+    }
+
+    public void setOrganizationType(OrganizationType organizationType) {
+        this.organizationType = organizationType;
+    }
+
+    public void setBlockExpirationTime(LocalDateTime blockExpirationTime) {
+        this.blockExpirationTime = blockExpirationTime;
     }
 }

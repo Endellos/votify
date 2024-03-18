@@ -27,7 +27,9 @@ public class Project {
     private Organization organization;
 
     @OneToMany
-    private List<Theme> themes;
+    private List<Subtheme> subthemes;
+
+    private String imageUrl;
 
     public Organization getOrganization() {
         return organization;
@@ -40,14 +42,14 @@ public class Project {
     public Project() {
     }
 
-    public Project(Long id, String name, String description, LocalDate startData, LocalDate deadline, ProjectStatus projectStatus, List<Theme> themes) {
+    public Project(Long id, String name, String description, LocalDate startData, LocalDate deadline, ProjectStatus projectStatus, List<Subtheme> subthemes) {
         this.id = id;
         this.name = name;
         this.description = description;
         this.startData = startData;
         this.deadline = deadline;
         this.projectStatus = projectStatus;
-        this.themes = themes;
+        this.subthemes = subthemes;
     }
 
     public Project(String name, String description, LocalDate startData, LocalDate deadline, ProjectStatus projectStatus, Organization organization) {
@@ -107,12 +109,20 @@ public class Project {
         this.projectStatus = projectStatus;
     }
 
-    public List<Theme> getThemes() {
-        return themes;
+    public List<Subtheme> getSubthemes() {
+        return subthemes;
     }
 
-    public void setThemes(List<Theme> themes) {
-        this.themes = themes;
+    public void setSubthemes(List<Subtheme> subthemes) {
+        this.subthemes = subthemes;
+    }
+
+    public String getImageUrl() {
+        return imageUrl;
+    }
+
+    public void setImageUrl(String imageUrl) {
+        this.imageUrl = imageUrl;
     }
 
     @Override
@@ -125,7 +135,7 @@ public class Project {
                 ", deadline=" + deadline +
                 ", projectStatus=" + projectStatus +
                 ", organization=" + organization +
-                ", themes=" + themes +
+                ", themes=" + subthemes +
                 '}';
     }
 }

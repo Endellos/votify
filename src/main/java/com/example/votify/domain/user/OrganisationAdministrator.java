@@ -7,6 +7,8 @@ import java.time.LocalDateTime;
 
 @Entity
 public class OrganisationAdministrator extends User{
+    @OneToOne
+    private Organization organization;
 
     public OrganisationAdministrator() {
     }
@@ -20,8 +22,7 @@ public class OrganisationAdministrator extends User{
         return this.organization;
     }
 
-    @OneToOne
-    private Organization organization;
+
 
 
 
