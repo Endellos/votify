@@ -1,7 +1,9 @@
-
-@font-face {
-    font-family: neue_medium;
-    src: url("../fonts/NeueHaasDisplayMediu.ttf");
+:root{
+    --base-font: 'NeueHaasMedium', sans-serif;
+    --input-gradient: linear-gradient(107.93deg, rgba(255, 255, 255, 0.30) 2.63%, rgba(255, 255, 255, 0.40) 101.05%);
+    --shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+    --button-gradient: linear-gradient(107.93deg, rgba(255, 93, 93, 0.70) 2.63%, rgba(209, 92, 242, 0.80) 101.05%);
+    --base-font-size: 1.2rem;
 }
 *{
     margin: 0;
@@ -12,41 +14,170 @@ body{
     background-repeat: no-repeat;
     background-size: cover;
 }
-
-
-
-header{
-    width: 100%;
-
-    .right-corner-container{
-        width: 100%;
-        display: flex;
-        justify-content: flex-end;
-
-        .new-project-nav{
+.subtheme-section{
+    display: flex;
+    flex-direction: row;
+    width: 70%;
+    height: 31rem;
+    margin: 5% auto;
+    background:var(--input-gradient);
+    box-shadow:var(--shadow);
+    backdrop-filter: blur(25px);
+    border-radius: 1em;
+    .title-subtheme-container{
+        height: 100%;
+        width: 70%;
+        .title-container{
             display: flex;
-            flex-direction: row;
-            justify-content: space-around;
-            width: 15%;
-            margin: 0;
-            .element{
-                list-style: none;
-
-                .link{
+            width: 100%;
+            margin-top: -5%;
+            flex-direction: column;
+            .subtheme-name{
+                font-family:var(--base-font);
+                font-size: 4rem;
+                color: white;
+                padding: 0;
+                margin-top: -3%;
+                width: 100%;
+                margin-bottom: 1rem;
+            }
+            .subtheme-actions{
+                display: flex;
+                flex-direction:column;
+                justify-content: flex-start;
+                .add-subtheme-button{
+                    border: none;
+                    border-radius: 10px;
+                    cursor: pointer;
+                    font-size: 1.2rem;
+                    color: #ffffff;
                     text-decoration: none;
-                    font-size: 1.8em;
-                    font-family: neue_medium;
+                    background: var(--button-gradient);
+                    box-shadow:var(--shadow);
+                    backdrop-filter: blur(25px);
+                    width: 15rem;
+                    height: 3rem;
+                    margin-left: 4rem;
+                }
+            }
+        }
+        .subthemes-container{
+            display: flex;
+            justify-content: flex-start;
+            flex-direction: column;
+            margin-top: 3%;
+            width: 70%;
+            height: calc(100% - 180px);
+            align-items: center;
+            overflow-y : scroll;
+            margin-left: 2rem;
+            .subtheme-item{
+                width: 80%;
+                background: var(--input-gradient);
+                box-shadow: var(--shadow);
+                backdrop-filter: blur(25px);
+                border-radius: 1em;
+                display: flex;
+                flex-direction: row;
+                justify-content: space-evenly;
+                align-items: center;
+                height: 35%;
+                margin: 0.5rem 0.5rem;
+                .subtheme-item-name {
+                    background: var(--input-gradient);
+                    box-shadow: var(--shadow);
+                    backdrop-filter: blur(25px);
+                    border-radius: 1em;
                     color: white;
-                }
-
-                #projects-link{
-                    margin-right: 20%;
-                }
-
-                #account-link{
-                    margin-right: 20%;
+                    font-size: var(--base-font-size);
+                    font-family: var(--base-font);
+                    padding: 2rem 4rem;
+                    margin: 0.5rem 0;
                 }
             }
         }
     }
+    .subtheme-form{
+        display: flex;
+        width: 100%;
+        align-items: flex-start;
+        justify-content: flex-start;
+        flex-direction: column;
+        height: 100%;
+        margin-top: 5rem;
+        .votes-time-container{
+            display: flex;
+            flex-direction: row;
+            height: 2.5rem;
+            .subtheme-votes, .subtheme-time{
+                margin-right: 0.5rem;
+                height: 2.5rem;
+                border-radius: 8px;
+                border: none;
+                box-shadow: var(--shadow);
+                background: var(--input-gradient);
+                font-size: calc(var(--base-font-size)/1.2);
+                font-family: var(--base-font);
+            }
+        }
+        .pictures-container{
+            display: flex;
+            flex-direction: row;
+            margin-top:0.5rem ;
+            .musicImage{
+                width: 7rem;
+                height:7rem;
+            }
+            .modelImage{
+                width: 7rem;
+                height: 7rem;
+            }
+        }
+        .subtheme-title {
+            margin-bottom: 1rem;
+            border-radius: 8px;
+            border: none;
+            height: 2.5rem;
+            box-shadow: var(--shadow);
+            background: var(--input-gradient);
+            font-size: calc(var(--base-font-size)/1.2);
+            font-family: var(--base-font);
+        }
+        ::placeholder{
+            color: white;
+        }
+        .subtheme-description{
+            border-radius: 8px;
+            border: none;
+            box-shadow: var(--shadow);
+            padding: 16px;
+            background: var(--input-gradient);
+            font-size: var(--base-font-size);
+            font-family: var(--base-font);
+            resize: none;
+            margin-bottom: 1rem;
+        }
+        .project-actions{
+            display: flex;
+            margin-bottom: 2.5rem;
+            flex-direction: column;
+            align-self: flex-end;
+            justify-self:flex-end;
+            margin-right: 1rem;
+            .add-flow-button{
+                border: none;
+                border-radius: 10px;
+                cursor: pointer;
+                font-size: 1.4rem;
+                color: #ffffff;
+                text-decoration: none;
+                background: var(--button-gradient);
+                box-shadow:var(--shadow);
+                backdrop-filter: blur(25px);
+                width: 11rem;
+                height: 3rem;
+            }
+        }
+    }
 }
+    
