@@ -1,5 +1,4 @@
 package com.example.votify.presentation.controllers.rest;
-
 import com.example.votify.domain.project.Flow;
 import com.example.votify.domain.project.Statement;
 import com.example.votify.domain.user.Facilitator;
@@ -15,7 +14,6 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
-
 import java.util.List;
 
 @RestController
@@ -34,7 +32,8 @@ public class FlowRestController {
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<FlowResponseDTO> getAFlow(@AuthenticationPrincipal CustomUserDetails userDetails, @PathVariable("id") Long flowId) {
+    public ResponseEntity<FlowResponseDTO> getAFlow(@AuthenticationPrincipal CustomUserDetails userDetails,
+                                                    @PathVariable("id") Long flowId) {
 
         //Here I check if the facilitator is authorized to get a flow, if not authed i return a response of UNAUTHORIZED
         Facilitator facilitator = userService.getFacilitatorByUserName(userDetails.getUsername());

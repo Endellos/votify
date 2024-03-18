@@ -2,6 +2,7 @@ package com.example.votify.service.Impl;
 import com.example.votify.domain.project.Flow;
 import com.example.votify.domain.project.Notes;
 import com.example.votify.domain.project.Statement;
+import com.example.votify.domain.project.Subtheme;
 import com.example.votify.domain.question.Question;
 import com.example.votify.persistance.FlowRepository;
 import com.example.votify.persistance.QuestionRepository;
@@ -114,12 +115,12 @@ public class FlowServiceImpl implements FlowService {
         flowRepository.deleteById(id);
     }
 
-
     @Override
     public Flow addSubthemeToTheFlow(Long flowId, Subtheme subTheme) {
         Flow flow = flowRepository.getFlowById(flowId).orElse(null);
         flow.setSubtheme(subTheme);
         flowRepository.save(flow);
         return flow;
+
     }
 }
