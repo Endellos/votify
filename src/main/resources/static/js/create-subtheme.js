@@ -13,3 +13,4 @@ newSubthemeButton.addEventListener("click", () => {
 
     subthemeContainer.innerHTML += html;
 });
+

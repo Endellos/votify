@@ -26,7 +26,7 @@ import java.time.LocalDate;
 public class ProjectController {
 
     private Logger logger = LoggerFactory.getLogger(this.getClass());
-  private ProjectService projectService;
+    private ProjectService projectService;
 
    private OrganizationService organizationService;
 
@@ -46,19 +46,19 @@ public class ProjectController {
     public String createProject(@ModelAttribute("project") @Valid ProjectViewModel projectViewModel, BindingResult bindingResult, @AuthenticationPrincipal CustomUserDetails userDetails ) {
 
         if (bindingResult.hasErrors()) {
-            // If validation errors exist, return to the form with the error details
             logger.error(bindingResult.toString());
             return "create-project";
         }
 
-        // Convert the view model to your entity and save it using your ProjectService
         Project project =  projectService.createNewProject(new Project(projectViewModel.getName(),
                 projectViewModel.getDescription(), LocalDate.now(),projectViewModel.getDeadline(),
                 ProjectStatus.ONGOING,organizationService.getOrganizationById(userDetails.getOrganizationId())));
 
         logger.info(project.toString());
 
-        // Redirect to a success page or another appropriate view
-        return "redirect:/projects";
+        return "redirect:/" + project.getId() + "/create-subtheme";
     }
+
+
+
 }
