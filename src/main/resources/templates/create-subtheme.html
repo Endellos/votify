@@ -4,6 +4,10 @@
     <meta charset="UTF-8">
     <title>Subtheme</title>
     <link rel="stylesheet" th:href="@{/css/create-subtheme.css}">
+    <link rel="stylesheet" th:href="@{/css/fonts.css}">
+    <link rel="stylesheet" th:href="@{/css/components/header.css}">
+    <link rel="stylesheet" th:href="@{/css/components/scroll-bar.css}">
+    <script th:src="@{/js/create-subtheme.js}" defer></script>
 </head>
 <body>
 <header>
@@ -20,10 +24,36 @@
 </header>
 
 <section class="subtheme-section">
-    <h2 class="subtheme-header"></h2>
+    <div class="title-subtheme-container">
+        <div class="title-container">
+            <h2 class="subtheme-name">New Subtheme</h2>
+            <div class="subtheme-actions">
+                <button type="submit" class="add-subtheme-button">Create a subtheme</button>
+            </div>
+        </div>
+        <main class="subthemes-container">
+        </main>
+    </div>
+    <form class="subtheme-form">
+        <input type="text" class="subtheme-title" placeholder="Title"/>
+        <div class="votes-time-container">
+            <input type="text" class="subtheme-votes" placeholder="Amount of votes"/>
+            <input type="text" class="subtheme-time" placeholder="End time"/>
+        </div>
+        <div class="pictures-container">
+            <img th:src="@{/assets/music.svg}" class="musicImage"/>
+            <img th:src="@{/assets/3d.svg}" class="modelImage"/>
+        </div>
+
+        <textarea id="subtheme-description" cols="30" rows="4"
+                  class="subtheme-description" placeholder="Description"></textarea>
+
+        <div class="project-actions">
+            <button type="submit" class="add-flow-button">Add a flow</button>
+        </div>
+    </form>
 
 </section>
-
 
 </body>
 </html>
