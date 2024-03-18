@@ -29,11 +29,7 @@ public class QuestionRestController {
     }
 
     @PostMapping("/")
-    public ResponseEntity<Void> createSingleQuestion(@RequestBody @Valid NewQuestionDTO newQuestionDTO,
-                                                     @AuthenticationPrincipal UserDetails userDetails) {
-//        if (!isOrgAdmin(userDetails)) {
-//            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).build();
-//        }
+    public ResponseEntity<Void> createSingleQuestion(@RequestBody @Valid NewQuestionDTO newQuestionDTO) {
 
         Question question = questionService.addNewQuestion(newQuestionDTO);
 
@@ -46,11 +42,7 @@ public class QuestionRestController {
 
 
     @DeleteMapping("/{id}")
-    public ResponseEntity<Void> deleteQuestion(@PathVariable Long id, @AuthenticationPrincipal UserDetails userDetails) {
-
-//        if (!isOrgAdmin(userDetails)) {
-//            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).build();
-//        }
+    public ResponseEntity<Void> deleteQuestion(@PathVariable Long id) {
 
         questionService.deleteQuestionById(id);
 
@@ -59,11 +51,7 @@ public class QuestionRestController {
 
 
     @PutMapping("/{id}")
-    public ResponseEntity<Void> updateQuestion(@RequestBody @Valid UpdateQuestionDTO updateQuestionDTO, @PathVariable Long id, @AuthenticationPrincipal UserDetails userDetails) {
-
-//        if (!isOrgAdmin(userDetails)) {
-//            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).build();
-//        }
+    public ResponseEntity<Void> updateQuestion(@RequestBody @Valid UpdateQuestionDTO updateQuestionDTO, @PathVariable Long id) {
 
         if (!updateQuestionDTO.getId().equals(id)) {
             return ResponseEntity.status(HttpStatus.CONFLICT).build();
@@ -78,13 +66,5 @@ public class QuestionRestController {
         return ResponseEntity.noContent().build();
 
     }
-
-//
-//    private boolean isOrgAdmin(UserDetails userDetails) {
-//
-////        OrganisationAdministrator orgAdmin = userService.getOrganisationAdministratorByUserName(userDetails.getUsername());
-////        return orgAdmin != null && orgAdmin.getRole().equals(UserRole.ORG_ADMIN);
-//        return true;
-//    }
 
 }

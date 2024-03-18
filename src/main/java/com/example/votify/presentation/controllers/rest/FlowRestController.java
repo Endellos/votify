@@ -36,14 +36,7 @@ public class FlowRestController {
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<FlowResponseDTO> getAFlow(@AuthenticationPrincipal CustomUserDetails userDetails,
-                                                    @PathVariable("id") Long flowId) {
-
-        //Here I check if the facilitator is authorized to get a flow, if not authed i return a response of UNAUTHORIZED
-        User facilitator = userService.getFacilitatorByUserName(userDetails.getUsername());
-        if (facilitator == null) {
-            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(null);
-        }
+    public ResponseEntity<FlowResponseDTO> getAFlow(@PathVariable("id") Long flowId) {
 
         // I return the flow by id
         Flow flow = flowService.getFlowById(flowId);
@@ -61,12 +54,8 @@ public class FlowRestController {
 
     @PatchMapping("/{id}")
     public ResponseEntity<Void> toggleFlowState(@RequestParam(name = "active", defaultValue = "true") boolean active,
-                                                @AuthenticationPrincipal CustomUserDetails userDetails, @PathVariable("id") Long flowId) {
-        //Here I check if the facilitator is authorized to get a flow, if not authed i return a response of UNAUTHORIZED
-        User facilitator = userService.getFacilitatorByUserName(userDetails.getUsername());
-        if (userDetails.getUsername() == null) {
-            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(null);
-        }
+                                                @PathVariable("id") Long flowId) {
+
 
         // I return the flow by id
         Flow flow = flowService.getFlowById(flowId);
@@ -88,13 +77,8 @@ public class FlowRestController {
 
     @PostMapping("/{id}/statement")
     public ResponseEntity<StatementResponseDTO> addFlowStatement(@RequestBody NewStatementRequestDTO requestDTO,
-                                                                 @AuthenticationPrincipal CustomUserDetails userDetails, @PathVariable("id") Long flowId) {
+                                                                 @PathVariable("id") Long flowId) {
 
-        //Here I check if the facilitator is authorized to get a flow, if not authed I return a response of UNAUTHORIZED
-//        OrganisationAdministrator orgAdmin = userService.getOrganisationAdministratorByUserName(userDetails.getUsername());
-//        if (orgAdmin == null) {
-//            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(null);
-//        }
 
         // I check if the flow is already exists in the system, if not I return "NOT FOUND" response
         Flow flow = flowService.getFlowById(flowId);
@@ -117,7 +101,7 @@ public class FlowRestController {
 
     @PostMapping("/create")
     public ResponseEntity<FlowResponseDTO> createNewFlow(@RequestBody FlowResponseDTO flowResponseDTO
-                                                         ) {
+    ) {
 
 
         Flow flow = flowService.createNewFlow(flowResponseDTO);
@@ -128,20 +112,16 @@ public class FlowRestController {
 
     // get a list of all flows from the database
     @GetMapping("/all")
-    public ResponseEntity<List<FlowResponseDTO>> getAllFlows(@AuthenticationPrincipal CustomUserDetails userDetails) {
-//        Facilitator facilitator = userService.getFacilitatorByUserName(userDetails.getUsername());
-//        if (facilitator == null) {
-//            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(null);
-//        } else {
+    public ResponseEntity<List<FlowResponseDTO>> getAllFlows() {
+
         List<Flow> flows = flowService.getAllFlows();
         List<FlowResponseDTO> responseDTO = flows.stream().map(flow -> modelMapper.map(flow, FlowResponseDTO.class)).toList();
         return ResponseEntity.ok(responseDTO);
-//        }
     }
 
     //delete a flow from the database
     @DeleteMapping("/delete/{id}")
-    public ResponseEntity<Void> deleteFlowById(@AuthenticationPrincipal CustomUserDetails userDetails, @PathVariable("id") Long flowId) {
+    public ResponseEntity<Void> deleteFlowById(@PathVariable("id") Long flowId) {
 
         Flow flow = flowService.getFlowById(flowId);
         if (flow == null) {
