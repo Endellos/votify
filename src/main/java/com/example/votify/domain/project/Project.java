@@ -51,7 +51,7 @@ public class Project {
         this.themes = themes;
     }
 
-    public Project(String name, String description, LocalDateTime startData, LocalDateTime deadline, ProjectStatus projectStatus, Organization organization) {
+    public Project(String name, String description, LocalDate startData, LocalDate deadline, ProjectStatus projectStatus, Organization organization) {
         this.name = name;
         this.description = description;
         this.startData = startData;
@@ -114,5 +114,19 @@ public class Project {
 
     public void setThemes(List<Theme> themes) {
         this.themes = themes;
+    }
+
+    @Override
+    public String toString() {
+        return "Project{" +
+                "id=" + id +
+                ", name='" + name + '\'' +
+                ", description='" + description + '\'' +
+                ", startData=" + startData +
+                ", deadline=" + deadline +
+                ", projectStatus=" + projectStatus +
+                ", organization=" + organization +
+                ", themes=" + themes +
+                '}';
     }
 }

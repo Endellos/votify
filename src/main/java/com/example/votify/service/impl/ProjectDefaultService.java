@@ -1,4 +1,9 @@
+<<<<<<< HEAD:src/main/java/com/example/votify/service/ProjectDefaultService.java
 package com.example.votify.service;
+=======
+package com.example.votify.service.impl;
+
+>>>>>>> origin/createProject:src/main/java/com/example/votify/service/impl/ProjectDefaultService.java
 import com.example.votify.domain.project.Project;
 import com.example.votify.persistance.ProjectRepository;
 import com.example.votify.service.contracts.ProjectService;
@@ -11,14 +16,14 @@ import java.util.List;
 public class ProjectDefaultService implements ProjectService {
 
     private final ProjectRepository projectRepository;
-    private Logger logger = LoggerFactory.getLogger(this.getClass());
+
 
     public ProjectDefaultService(ProjectRepository projectRepository) {
         this.projectRepository = projectRepository;
     }
 
     public Project createNewProject(Project project) {
-       return projectRepository.save( project);
+       return projectRepository.save(project);
     }
 
 
@@ -40,5 +45,10 @@ public class ProjectDefaultService implements ProjectService {
     @Override
     public List<Project> getAllProjects() {
         return null;
+    }
+
+    @Override
+    public Project getProjectByName(String title) {
+        return projectRepository.findByName(title).orElse(null);
     }
 }

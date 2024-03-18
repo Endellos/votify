@@ -1,4 +1,9 @@
+<<<<<<< HEAD:src/main/java/com/example/votify/service/Impl/FlowServiceImpl.java
 package com.example.votify.service.Impl;
+=======
+package com.example.votify.service.impl;
+
+>>>>>>> origin/createProject:src/main/java/com/example/votify/service/impl/FlowServiceImpl.java
 import com.example.votify.domain.project.Flow;
 import com.example.votify.domain.project.Notes;
 import com.example.votify.domain.project.Statement;

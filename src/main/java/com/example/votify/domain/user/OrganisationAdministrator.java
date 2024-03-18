@@ -15,18 +15,18 @@ public class OrganisationAdministrator extends User{
         return UserRole.ORG_ADMIN;
     }
 
+    @Override
+    public Organization getOrganization() {
+        return this.organization;
+    }
+
     @OneToOne
     private Organization organization;
 
 
-    public OrganisationAdministrator(String firstName, String lastName, LocalDateTime dob, String username, String password, Boolean isBlocked, Organization organization) {
-        super(firstName, lastName, dob, username, password, isBlocked);
-        this.organization = organization;
-    }
 
-    public Organization getOrganization() {
-        return organization;
-    }
+
+
 
     public void setOrganization(Organization organization) {
         this.organization = organization;

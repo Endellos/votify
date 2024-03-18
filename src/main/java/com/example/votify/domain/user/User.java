@@ -1,11 +1,13 @@
 package com.example.votify.domain.user;
 
 import jakarta.persistence.*;
+
 import java.time.LocalDateTime;
 
-@Entity
+@Entity()
 @Table(name = "users")
-public class User {
+//make it abstract
+public abstract class User {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -13,7 +15,7 @@ public class User {
     private String firstName;
     private String lastName;
 
-//    dateOfBirth
+    //    dateOfBirth
     private LocalDateTime dob;
     private String username;
     private String password;
@@ -21,36 +23,44 @@ public class User {
     private Boolean isBlocked;
 
 
-//    TODO:add role for
-  private UserRole role;
-public User() {}
 
-    public User(String firstName, String lastName, LocalDateTime dob, String username, String password,
+    private UserRole role;
 
-Boolean isBlocked) {
+
+
+    public User() {
+    }
+
+    public User( String firstName, String lastName, LocalDateTime dob, String username, String password, UserRole role) {
+
         this.firstName = firstName;
         this.lastName = lastName;
         this.dob = dob;
         this.username = username;
         this.password = password;
-
-        this.isBlocked = isBlocked;
+        this.role = role;
     }
+
     public Long getId() {
         return id;
     }
+
     public String getFirstName() {
         return firstName;
     }
+
     public String getLastName() {
         return lastName;
     }
+
     public LocalDateTime getDob() {
         return dob;
     }
+
     public String getUsername() {
         return username;
     }
+
     public String getPassword() {
         return password;
     }
@@ -58,9 +68,11 @@ Boolean isBlocked) {
     public Boolean getIsBlocked() {
         return isBlocked;
     }
+
     public void setIsBlocked(Boolean isBlocked) {
         this.isBlocked = isBlocked;
     }
+
     public void setPassword(String password) {
         this.password = password;
     }
@@ -68,24 +80,30 @@ Boolean isBlocked) {
     public void setUsername(String username) {
         this.username = username;
     }
+
     public void setDob(LocalDateTime dob) {
         this.dob = dob;
     }
+
     public void setLastName(String lastName) {
         this.lastName = lastName;
     }
+
     public void setFirstName(String firstName) {
         this.firstName = firstName;
     }
+
     public void setId(Long id) {
         this.id = id;
     }
 
-    public UserRole getRole() {
-        return UserRole.USER;
+    public abstract UserRole getRole();
+
+    public abstract Organization getOrganization();
+
+    public void setRole(UserRole role) {
+        this.role = role;
     }
-
-
 
     @Override
     public String toString() {

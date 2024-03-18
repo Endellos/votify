@@ -7,8 +7,6 @@ import com.example.votify.presentation.dtos.flowDTOs.FlowResponseDTO;
 import com.example.votify.presentation.dtos.flowDTOs.NewStatementRequestDTO;
 import com.example.votify.presentation.dtos.flowDTOs.StatementResponseDTO;
 import com.example.votify.security.CustomUserDetails;
-import com.example.votify.service.Impl.FlowServiceImpl;
-import com.example.votify.service.UserService;
 import org.modelmapper.ModelMapper;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -19,7 +17,6 @@ import java.util.List;
 @RestController
 @RequestMapping("/api/flows")
 public class FlowRestController {
-
     private final UserService userService;
     private final FlowServiceImpl flowService;
 

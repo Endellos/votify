@@ -1,9 +1,15 @@
+<<<<<<< HEAD:src/main/java/com/example/votify/service/Impl/QuestionServiceImpl.java
 package com.example.votify.service.Impl;
 
 import com.example.votify.domain.answer.Answer;
 import com.example.votify.domain.project.Flow;
 import com.example.votify.domain.question.*;
 import com.example.votify.persistance.FlowRepository;
+=======
+package com.example.votify.service.impl;
+import com.example.votify.domain.answer.Answer;
+import com.example.votify.domain.question.Question;
+>>>>>>> origin/createProject:src/main/java/com/example/votify/service/impl/QuestionServiceImpl.java
 import com.example.votify.persistance.QuestionRepository;
 import com.example.votify.presentation.dtos.questionDTOs.NewQuestionDTO;
 import com.example.votify.presentation.dtos.questionDTOs.UpdateQuestionDTO;
@@ -70,6 +76,7 @@ public class QuestionServiceImpl implements QuestionService {
         questionRepository.deleteById(id);
     }
 
+<<<<<<< HEAD:src/main/java/com/example/votify/service/Impl/QuestionServiceImpl.java
     @Override
     public void updateQuestion(UpdateQuestionDTO questionDTO) {
         Question question;
@@ -93,6 +100,8 @@ public class QuestionServiceImpl implements QuestionService {
         }
     }
 
+=======
+>>>>>>> origin/createProject:src/main/java/com/example/votify/service/impl/QuestionServiceImpl.java
 
     @Override
     public Answer getAnswerForThisQuestion(Question question) {

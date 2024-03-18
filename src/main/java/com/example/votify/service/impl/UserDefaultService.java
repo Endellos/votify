@@ -1,14 +1,17 @@
-package com.example.votify.service;
+package com.example.votify.service.impl;
 
+<<<<<<< HEAD:src/main/java/com/example/votify/service/UserDefaultService.java
 import com.example.votify.domain.user.Facilitator;
 import com.example.votify.domain.user.OrganisationAdministrator;
+=======
+>>>>>>> origin/createProject:src/main/java/com/example/votify/service/impl/UserDefaultService.java
 import com.example.votify.domain.user.User;
-import com.example.votify.domain.user.UserRole;
 import com.example.votify.persistance.UserRepository;
+import com.example.votify.service.contracts.UserService;
 import org.springframework.stereotype.Service;
 
 @Service
-public class UserDefaultService implements UserService{
+public class UserDefaultService implements UserService {
 
     private UserRepository userRepository;
 
@@ -21,6 +24,7 @@ public class UserDefaultService implements UserService{
         return userRepository.findByUsername(username).orElse(null);
     }
 
+<<<<<<< HEAD:src/main/java/com/example/votify/service/UserDefaultService.java
     @Override
     public OrganisationAdministrator getOrganisationAdministratorByUserName(String username) {
         return userRepository.findByUsernameAndRole(username, UserRole.ORG_ADMIN);
@@ -30,4 +34,7 @@ public class UserDefaultService implements UserService{
     public Facilitator getFacilitatorByUserName(String username) {
         return null;
     }
+=======
+
+>>>>>>> origin/createProject:src/main/java/com/example/votify/service/impl/UserDefaultService.java
 }
