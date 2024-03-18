@@ -28,7 +28,8 @@
 const newFlowButton = document.querySelector(".new-flow");
 const subthemes = ["First", "Second", "Third", "Fourth", "Fifth", "Sixth"];
 const flowContainer = document.querySelector(".flows-container");
-let flowCount = 0; // To keep track of the number of flows
+let flowCount = 0;
+let flowId;
 
 newFlowButton.addEventListener("click", () => {
 
@@ -45,12 +46,12 @@ newFlowButton.addEventListener("click", () => {
                     }).join('') +
                 "</select>"+
                 "<div class='flow-settings-bottom'>" +
-                    "<select class='flow-type'>" +
+                    "<select name='type' class='flow-type'>" +
                        "<option class='flow-option' value=\"\" disabled selected>Select your option</option>" +
-                        "<option class='flow-option' value='Linear'>Linear</option>" +
-                        "<option class='flow-option' value='Circular'>Circular</option>" +
+                        "<option class='flow-option' value='LINEAR'>Linear</option>" +
+                        "<option class='flow-option' value='CIRCULAR'>Circular</option>" +
                     "</select>" +
-                    "<button class='edit'>Add questions</button>" +
+                    `<a class='edit'>Add questions</a>` +
                 "</div>" +
             "</div>" +
         "</div>";
@@ -59,14 +60,16 @@ newFlowButton.addEventListener("click", () => {
     flowContainer.innerHTML += html;
 });
 
-const createButton = document.querySelector(".create");
-
-createButton.addEventListener("click", () => {
-    const flows = document.querySelectorAll(".flow-item");
-
-    flows.forEach(async (flow) => {
+async function createFlow(flow){
         const selectedSubtheme = flow.querySelector(".subthemes-options").value;
         const selectedFlowType = flow.querySelector(".flow-type").value;
+
+        const responseBody = {
+            subtheme: selectedSubtheme,
+            flowType: selectedFlowType
+        }
+
+        console.log(responseBody)
 
         try {
             const response = await fetch("/api/flows", {
@@ -75,14 +78,13 @@ createButton.addEventListener("click", () => {
                     "Content-Type": "application/json",
                     "Accept": "application/json"
                 },
-                body: JSON.stringify({
-                    subtheme: selectedSubtheme,
-                    flowType: selectedFlowType
-                })
+                body: JSON.stringify(responseBody)
             });
 
             if (response.status === 201) {
                 console.log("Flow created successfully");
+                const responseData = await response.json();
+                flowId = responseData.flowId;
             } else {
                 throw new Error("Failed to create flow");
             }
@@ -90,5 +92,22 @@ createButton.addEventListener("click", () => {
             console.error("Error creating flow:", error.message);
 
         }
+}
+
+
+const createButton = document.querySelector(".create");
+createButton.addEventListener("click", () => {
+    const flows = document.querySelectorAll(".flow-item");
+    flows.forEach(flow => {
+        createFlow(flow); // Call createFlow function for each flow
     });
+});
+
+document.addEventListener("click", event => {
+    if (event.target.classList.contains("edit")) {
+        const flowItem = event.target.closest(".flow-item");
+        createFlow(flowItem); // Call createFlow function when "Add questions" button is clicked
+
+        window.location.href = `http://localhost:8080/${flowId}/add-questions`;
+    }
 });

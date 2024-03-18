@@ -1,4 +1,4 @@
-package com.example.votify.service.impl;
+package com.example.votify.service.Impl;
 
 import com.example.votify.domain.answer.Answer;
 import com.example.votify.domain.question.Question;

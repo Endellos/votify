@@ -1,10 +1,12 @@
 package com.example.votify.domain.question;
+
 import com.example.votify.domain.answer.Answer;
 import com.example.votify.domain.project.Flow;
 import jakarta.persistence.*;
 
 import java.util.List;
 import java.util.Objects;
+
 @Entity
 @Inheritance(strategy = InheritanceType.SINGLE_TABLE)
 public class Question {
@@ -12,6 +14,8 @@ public class Question {
     @GeneratedValue(strategy = GenerationType.AUTO)
     private Long id;
     private String questionContent;
+    @ManyToOne
+    private Flow flow;
 
 //    TODO: add notes
 
@@ -33,6 +37,15 @@ public class Question {
 
     public void setId(Long id) {
         this.id = id;
+    }
+
+
+    public Flow getFlow() {
+        return flow;
+    }
+
+    public void setFlow(Flow flow) {
+        this.flow = flow;
     }
 }
 

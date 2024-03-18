@@ -1,14 +1,27 @@
 package com.example.votify.service.contracts;
+
 import com.example.votify.domain.answer.Answer;
 import com.example.votify.domain.question.Question;
+import com.example.votify.presentation.dtos.questionDTOs.NewQuestionDTO;
+import com.example.votify.presentation.dtos.questionDTOs.UpdateQuestionDTO;
 
 import java.util.List;
+
 public interface QuestionService {
 
-    Question createQuestion(Question question);
+    Question addNewQuestion(NewQuestionDTO questionDTO);
+
     Question getQuestionById(Long id);
+
     List<Question> getAllQuestions();
-    void delateQuestionById(Long id);
+
+    void deleteQuestionById(Long id);
+
+
+    void updateQuestion(UpdateQuestionDTO questionDTO);
+
     Answer getAnswerForThisQuestion(Question question);
+
+    Question editQuestion(Question question);
 
 }

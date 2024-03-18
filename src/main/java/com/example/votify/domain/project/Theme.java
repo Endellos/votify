@@ -1,7 +1,5 @@
 package com.example.votify.domain.project;
-
 import jakarta.persistence.*;
-
 import java.util.List;
 
 @Entity
@@ -14,13 +12,13 @@ public class Theme {
     private String name;
     private String description;
     @OneToMany
-    private List<Subtheme> subthemes;
+    private List<Subtheme> subTheme;
 
-    public Theme(Long id, String name, String description, List<Subtheme> subthemes) {
+    public Theme(Long id, String name, String description, List<Subtheme> subTheme) {
         this.id = id;
         this.name = name;
         this.description = description;
-        this.subthemes = subthemes;
+        this.subTheme = subTheme;
     }
 
     public Theme() {
@@ -42,12 +40,12 @@ public class Theme {
         this.description = description;
     }
 
-    public List<Subtheme> getSubthemes() {
-        return subthemes;
+    public List<Subtheme> getSubTheme() {
+        return subTheme;
     }
 
-    public void setSubthemes(List<Subtheme> subthemes) {
-        this.subthemes = subthemes;
+    public void setSubTheme(List<Subtheme> subthemes) {
+        this.subTheme = subthemes;
     }
 
     public String getName() {

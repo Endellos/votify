@@ -7,6 +7,12 @@ public class YesNoAnswerDTO {
     @NotNull
     private Boolean answer;
 
+    public YesNoAnswerDTO() {
+    }
+
+    public YesNoAnswerDTO(Boolean answer) {
+        this.answer = answer;
+    }
 
     public Boolean getAnswer() {
         return answer;

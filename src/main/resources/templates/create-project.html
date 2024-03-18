@@ -33,10 +33,19 @@
             method="POST"
             action="#"
             th:object="${project}">
+        <div th:if="${#fields.hasErrors('name')}" class="error-container">
+            <p class="error-message">Title cannot be empty!</p>
+        </div>
         <input th:field="*{name}" type="text" class="project-title" placeholder="Title"/>
+        <div th:if="${#fields.hasErrors('deadline')}" class="error-container">
+            <p class="error-message">You have to set a deadline date!</p>
+        </div>
         <div class="deadline-part">
             <label class="label">Deadline:</label>
             <input th:field="*{deadline}" type="date" class="deadline" placeholder="Deadline"/>
+        </div>
+        <div th:if="${#fields.hasErrors('description')}" class="error-container">
+            <p class="error-message">Please provide description for your project</p>
         </div>
         <div class="text-image">
             <textarea th:field="*{description}" id="project-description" cols="30" rows="4"
