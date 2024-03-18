@@ -12,6 +12,7 @@ public class FlowResponseDTO {
     private FlowType flowType;
     private Statement statement;
     private List<Notes> notes;
+    private String subtheme;
 
     public FlowResponseDTO() {
     }

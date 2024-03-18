@@ -29,7 +29,7 @@ public class ProjectRestController {
     }
 
     @PostMapping("/create")
-    public ResponseEntity<com.example.votify.presentation.dtos.ProjectDTOs.ProjectDTO>
+    public ResponseEntity<com.example.votify.presentation.dtos.projectDTOs.ProjectDTO>
     createProject(@RequestBody NewProjectDTO newProjectDTO,
                   @AuthenticationPrincipal CustomUserDetails userDetails) {
 
@@ -52,8 +52,7 @@ public class ProjectRestController {
 
             // Convert the createdProject to a ProjectDTO (you need to implement this conversion)
 
-
-            return ResponseEntity.status(HttpStatus.CREATED).body(new com.example.votify.presentation.dtos.ProjectDTOs.ProjectDTO(createdProject.getName(), createdProject.getDescription(), createdProject.getStartData(), createdProject.getDeadline(), createdProject.getProjectStatus()));
+            return ResponseEntity.status(HttpStatus.CREATED).body(new com.example.votify.presentation.dtos.projectDTOs.ProjectDTO(createdProject.getName(), createdProject.getDescription(), createdProject.getStartData(), createdProject.getDeadline(), createdProject.getProjectStatus()));
         } else {
             // Handle the case where the user is not an OrganisationAdministrator
             return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(null);

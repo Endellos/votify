@@ -60,7 +60,6 @@ public class FlowServiceImpl implements FlowService {
     }
 
 
-
     @Override
     public Statement addNewStatement(Long id, String statement, String staticVisual, String dynamicVisual) {
         Flow flow = flowRepository.getFlowById(id).orElse(null);
@@ -90,9 +89,8 @@ public class FlowServiceImpl implements FlowService {
     }
 
 
-
     @Override
-    public Flow addStatementToTheFlow(Long flowId,Statement statement) {
+    public Flow addStatementToTheFlow(Long flowId, Statement statement) {
         Flow flow = flowRepository.getFlowById(flowId).orElse(null);
         flow.setStatement(statement);
         flowRepository.save(flow);
@@ -100,10 +98,8 @@ public class FlowServiceImpl implements FlowService {
     }
 
 
-
-
     @Override
-    public Flow addQuestionToTheFlow(Long flowId,Question questionList) {
+    public Flow addQuestionToTheFlow(Long flowId, Question questionList) {
         Flow flow = flowRepository.getFlowById(flowId).orElse(null);
         List<Question> questions = flow.getQuestionList();
         questions.add(questionList);
@@ -113,9 +109,17 @@ public class FlowServiceImpl implements FlowService {
     }
 
 
-
     @Override
     public void deleteFlow(Long id) {
         flowRepository.deleteById(id);
+    }
+
+
+    @Override
+    public Flow addSubthemeToTheFlow(Long flowId, Subtheme subTheme) {
+        Flow flow = flowRepository.getFlowById(flowId).orElse(null);
+        flow.setSubtheme(subTheme);
+        flowRepository.save(flow);
+        return flow;
     }
 }

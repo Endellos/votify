@@ -17,6 +17,8 @@ public class Flow {
     private Statement statement;
     @OneToMany
     private List<Notes> notes;
+    @OneToOne
+    private Subtheme subtheme;
 
     private boolean isActive;
 
@@ -77,6 +79,14 @@ public class Flow {
 
     public void addStatement(Statement statement) {
         this.statement = statement;
+    }
+
+    public Subtheme getSubtheme() {
+        return subtheme;
+    }
+
+    public void setSubtheme(Subtheme subtheme) {
+        this.subtheme = subtheme;
     }
 
     @Override

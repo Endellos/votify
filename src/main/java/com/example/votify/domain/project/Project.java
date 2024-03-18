@@ -4,7 +4,9 @@ import com.example.votify.domain.user.Organization;
 import jakarta.persistence.*;
 
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.util.List;
+import java.util.Objects;
 
 @Entity
 public class Project {
@@ -15,9 +17,9 @@ public class Project {
 
     private String name;
     private String description;
-    private LocalDate startData;
+    private LocalDateTime startData;
 
-    private LocalDate deadline;
+    private LocalDateTime deadline;
 
     @Enumerated
     private ProjectStatus projectStatus;
@@ -40,17 +42,23 @@ public class Project {
     public Project() {
     }
 
-    public Project(Long id, String name, String description, LocalDate startData, LocalDate deadline, ProjectStatus projectStatus, List<Theme> themes) {
+
+    public Project(Long id, String name, String description,
+                   LocalDateTime startData, LocalDateTime deadline,
+                   ProjectStatus projectStatus, Organization organization, List<Theme> themes) {
         this.id = id;
         this.name = name;
         this.description = description;
         this.startData = startData;
         this.deadline = deadline;
         this.projectStatus = projectStatus;
+        this.organization = organization;
         this.themes = themes;
     }
 
-    public Project(String name, String description, LocalDateTime startData, LocalDateTime deadline, ProjectStatus projectStatus, Organization organization) {
+    public Project(String name, String description, LocalDateTime startData,
+                   LocalDateTime deadline, ProjectStatus projectStatus,
+                   Organization organization) {
         this.name = name;
         this.description = description;
         this.startData = startData;
@@ -83,19 +91,19 @@ public class Project {
         this.description = description;
     }
 
-    public LocalDate getStartData() {
+    public LocalDateTime getStartData() {
         return startData;
     }
 
-    public void setStartData(LocalDate startData) {
+    public void setStartData(LocalDateTime startData) {
         this.startData = startData;
     }
 
-    public LocalDate getDeadline() {
+    public LocalDateTime getDeadline() {
         return deadline;
     }
 
-    public void setDeadline(LocalDate deadline) {
+    public void setDeadline(LocalDateTime deadline) {
         this.deadline = deadline;
     }
 
@@ -114,4 +122,41 @@ public class Project {
     public void setThemes(List<Theme> themes) {
         this.themes = themes;
     }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (!(o instanceof Project project)) return false;
+        return Objects.equals(getId(), project.getId());
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(getId());
+    }
+
+    @Override
+    public String toString() {
+        return "Project{" +
+                "id=" + id +
+                ", name='" + name + '\'' +
+                ", description='" + description + '\'' +
+                ", startData=" + startData +
+                ", deadline=" + deadline +
+                ", projectStatus=" + projectStatus +
+                ", organization=" + organization +
+                ", themes=" + themes +
+                '}';
+    }
+
+    public void addTheme(Theme theme) {
+        themes.add(theme);
+    }
+
+    public void removeTheme(Theme theme) {
+        themes.remove(theme);
+    }
+
+
 }
+
