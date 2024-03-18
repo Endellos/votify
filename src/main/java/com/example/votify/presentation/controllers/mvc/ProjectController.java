@@ -52,7 +52,9 @@ public class ProjectController {
         }
 
         // Convert the view model to your entity and save it using your ProjectService
-        Project project=  projectService.createNewProject(new Project(projectViewModel.getName(), projectViewModel.getDescription(), LocalDate.now(),projectViewModel.getDeadline(), ProjectStatus.ONGOING,organizationService.getOrganizationById(userDetails.getOrganizationId())));
+        Project project =  projectService.createNewProject(new Project(projectViewModel.getName(),
+                projectViewModel.getDescription(), LocalDate.now(),projectViewModel.getDeadline(),
+                ProjectStatus.ONGOING,organizationService.getOrganizationById(userDetails.getOrganizationId())));
 
         logger.info(project.toString());
 

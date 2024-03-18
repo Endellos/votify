@@ -1,9 +1,6 @@
-<<<<<<< HEAD:src/main/java/com/example/votify/service/ProjectDefaultService.java
-package com.example.votify.service;
-=======
-package com.example.votify.service.impl;
+package com.example.votify.service.Impl;
 
->>>>>>> origin/createProject:src/main/java/com/example/votify/service/impl/ProjectDefaultService.java
+
 import com.example.votify.domain.project.Project;
 import com.example.votify.persistance.ProjectRepository;
 import com.example.votify.service.contracts.ProjectService;

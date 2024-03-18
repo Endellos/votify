@@ -1,28 +1,35 @@
 package com.example.votify.presentation.controllers.rest;
+
 import com.example.votify.domain.project.Flow;
 import com.example.votify.domain.project.Statement;
 import com.example.votify.domain.user.Facilitator;
 import com.example.votify.domain.user.OrganisationAdministrator;
+import com.example.votify.domain.user.User;
 import com.example.votify.presentation.dtos.flowDTOs.FlowResponseDTO;
 import com.example.votify.presentation.dtos.flowDTOs.NewStatementRequestDTO;
 import com.example.votify.presentation.dtos.flowDTOs.StatementResponseDTO;
 import com.example.votify.security.CustomUserDetails;
+import com.example.votify.service.contracts.FlowService;
+import com.example.votify.service.contracts.UserService;
 import org.modelmapper.ModelMapper;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
+
 import java.util.List;
 
 @RestController
 @RequestMapping("/api/flows")
 public class FlowRestController {
     private final UserService userService;
-    private final FlowServiceImpl flowService;
+    private final FlowService flowService;
 
     private final ModelMapper modelMapper;
 
-    public FlowRestController(UserService userService, FlowServiceImpl flowService, ModelMapper modelMapper) {
+    @Autowired
+    public FlowRestController(UserService userService, FlowService flowService, ModelMapper modelMapper) {
         this.userService = userService;
         this.flowService = flowService;
         this.modelMapper = modelMapper;
@@ -33,7 +40,7 @@ public class FlowRestController {
                                                     @PathVariable("id") Long flowId) {
 
         //Here I check if the facilitator is authorized to get a flow, if not authed i return a response of UNAUTHORIZED
-        Facilitator facilitator = userService.getFacilitatorByUserName(userDetails.getUsername());
+        User facilitator = userService.getFacilitatorByUserName(userDetails.getUsername());
         if (facilitator == null) {
             return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(null);
         }
@@ -56,8 +63,8 @@ public class FlowRestController {
     public ResponseEntity<Void> toggleFlowState(@RequestParam(name = "active", defaultValue = "true") boolean active,
                                                 @AuthenticationPrincipal CustomUserDetails userDetails, @PathVariable("id") Long flowId) {
         //Here I check if the facilitator is authorized to get a flow, if not authed i return a response of UNAUTHORIZED
-        Facilitator facilitator = userService.getFacilitatorByUserName(userDetails.getUsername());
-        if (facilitator == null) {
+        User facilitator = userService.getFacilitatorByUserName(userDetails.getUsername());
+        if (userDetails.getUsername() == null) {
             return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(null);
         }
 
@@ -84,10 +91,10 @@ public class FlowRestController {
                                                                  @AuthenticationPrincipal CustomUserDetails userDetails, @PathVariable("id") Long flowId) {
 
         //Here I check if the facilitator is authorized to get a flow, if not authed I return a response of UNAUTHORIZED
-        OrganisationAdministrator orgAdmin = userService.getOrganisationAdministratorByUserName(userDetails.getUsername());
-        if (orgAdmin == null) {
-            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(null);
-        }
+//        OrganisationAdministrator orgAdmin = userService.getOrganisationAdministratorByUserName(userDetails.getUsername());
+//        if (orgAdmin == null) {
+//            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(null);
+//        }
 
         // I check if the flow is already exists in the system, if not I return "NOT FOUND" response
         Flow flow = flowService.getFlowById(flowId);
@@ -109,13 +116,10 @@ public class FlowRestController {
 
 
     @PostMapping("/create")
-    public ResponseEntity<FlowResponseDTO> createNewFlow(@RequestBody FlowResponseDTO flowResponseDTO,
-                                                         @AuthenticationPrincipal CustomUserDetails userDetails) {
-        Facilitator facilitator = userService.getFacilitatorByUserName(userDetails.getUsername());
-        if (facilitator == null) {
+    public ResponseEntity<FlowResponseDTO> createNewFlow(@RequestBody FlowResponseDTO flowResponseDTO
+                                                         ) {
 
-            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(null);
-        }
+
         Flow flow = flowService.createNewFlow(flowResponseDTO);
         FlowResponseDTO responseDTO = modelMapper.map(flow, FlowResponseDTO.class);
         return ResponseEntity.ok(responseDTO);
@@ -125,23 +129,20 @@ public class FlowRestController {
     // get a list of all flows from the database
     @GetMapping("/all")
     public ResponseEntity<List<FlowResponseDTO>> getAllFlows(@AuthenticationPrincipal CustomUserDetails userDetails) {
-        Facilitator facilitator = userService.getFacilitatorByUserName(userDetails.getUsername());
-        if (facilitator == null) {
-            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(null);
-        } else {
-            List<Flow> flows = flowService.getAllFlows();
-            List<FlowResponseDTO> responseDTO = flows.stream().map(flow -> modelMapper.map(flow, FlowResponseDTO.class)).toList();
-            return ResponseEntity.ok(responseDTO);
-        }
+//        Facilitator facilitator = userService.getFacilitatorByUserName(userDetails.getUsername());
+//        if (facilitator == null) {
+//            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(null);
+//        } else {
+        List<Flow> flows = flowService.getAllFlows();
+        List<FlowResponseDTO> responseDTO = flows.stream().map(flow -> modelMapper.map(flow, FlowResponseDTO.class)).toList();
+        return ResponseEntity.ok(responseDTO);
+//        }
     }
 
     //delete a flow from the database
     @DeleteMapping("/delete/{id}")
     public ResponseEntity<Void> deleteFlowById(@AuthenticationPrincipal CustomUserDetails userDetails, @PathVariable("id") Long flowId) {
-        Facilitator facilitator = userService.getFacilitatorByUserName(userDetails.getUsername());
-        if (facilitator == null) {
-            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(null);
-        }
+
         Flow flow = flowService.getFlowById(flowId);
         if (flow == null) {
             return ResponseEntity.notFound().build();
@@ -149,6 +150,4 @@ public class FlowRestController {
         flowService.deleteFlow(flowId);
         return ResponseEntity.noContent().build();
     }
-
-
 }
