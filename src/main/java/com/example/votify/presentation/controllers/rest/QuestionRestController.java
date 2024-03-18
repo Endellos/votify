@@ -1,8 +1,10 @@
 package com.example.votify.presentation.controllers.rest;
 
 import com.example.votify.domain.question.Question;
+import com.example.votify.domain.user.OrganisationAdministrator;
+import com.example.votify.domain.user.UserRole;
 import com.example.votify.presentation.dtos.questionDTOs.NewQuestionDTO;
-import com.example.votify.presentation.dtos.questionDTOs.SingleChoiceQuestionDTO;
+import com.example.votify.presentation.dtos.questionDTOs.UpdateQuestionDTO;
 import com.example.votify.service.UserService;
 import com.example.votify.service.contracts.QuestionService;
 import jakarta.validation.Valid;
@@ -11,10 +13,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.security.core.userdetails.UserDetails;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("/api/questions")
@@ -30,15 +29,15 @@ public class QuestionRestController {
     }
 
     @PostMapping("/")
-    public ResponseEntity<SingleChoiceQuestionDTO> createSingleQuestion(@RequestBody @Valid NewQuestionDTO newQuestionDTO,
-                                                                        @AuthenticationPrincipal UserDetails userDetails) {
-        if (isOrgAdmin(userDetails)) {
+    public ResponseEntity<Void> createSingleQuestion(@RequestBody @Valid NewQuestionDTO newQuestionDTO,
+                                                     @AuthenticationPrincipal UserDetails userDetails) {
+        if (!isOrgAdmin(userDetails)) {
             return ResponseEntity.status(HttpStatus.UNAUTHORIZED).build();
         }
 
         Question question = questionService.addNewQuestion(newQuestionDTO);
 
-        if ( question == null) {
+        if (question == null) {
             return ResponseEntity.internalServerError().build();
         }
 
@@ -46,8 +45,45 @@ public class QuestionRestController {
     }
 
 
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> deleteQuestion(@PathVariable Long id, @AuthenticationPrincipal UserDetails userDetails) {
+
+        if (!isOrgAdmin(userDetails)) {
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).build();
+        }
+
+        questionService.deleteQuestionById(id);
+
+        return ResponseEntity.noContent().build();
+    }
+
+
+    @PutMapping("/{id}")
+    public ResponseEntity<Void> updateQuestion(@RequestBody @Valid UpdateQuestionDTO updateQuestionDTO, @PathVariable Long id, @AuthenticationPrincipal UserDetails userDetails) {
+
+        if (!isOrgAdmin(userDetails)) {
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).build();
+        }
+
+        if (!updateQuestionDTO.getId().equals(id)) {
+            return ResponseEntity.status(HttpStatus.CONFLICT).build();
+        }
+
+        Question question = questionService.getQuestionById(id);
+        if (question == null) {
+            return ResponseEntity.notFound().build();
+        }
+
+        questionService.updateQuestion(updateQuestionDTO);
+        return ResponseEntity.noContent().build();
+
+    }
+
+
     private boolean isOrgAdmin(UserDetails userDetails) {
 
-        return userService.getOrganisationAdministratorByUserName(userDetails.getUsername()) != null;
+        OrganisationAdministrator orgAdmin = userService.getOrganisationAdministratorByUserName(userDetails.getUsername());
+        return orgAdmin != null && orgAdmin.getRole().equals(UserRole.ORG_ADMIN);
     }
+
 }

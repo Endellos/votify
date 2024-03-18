@@ -1,6 +1,8 @@
 package com.example.votify.domain.project;
+
 import com.example.votify.domain.question.Question;
 import jakarta.persistence.*;
+
 import java.util.List;
 import java.util.Objects;
 
@@ -11,8 +13,9 @@ public class Flow {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
     private FlowType flowType;
-    @OneToMany
+    @OneToMany(fetch = FetchType.EAGER)
     private List<Question> questionList;
+
     @OneToOne
     private Statement statement;
     @OneToMany

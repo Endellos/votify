@@ -6,7 +6,6 @@ import jakarta.persistence.*;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.List;
-import java.util.Objects;
 
 @Entity
 public class Project {
@@ -42,23 +41,17 @@ public class Project {
     public Project() {
     }
 
-
-    public Project(Long id, String name, String description,
-                   LocalDateTime startData, LocalDateTime deadline,
-                   ProjectStatus projectStatus, Organization organization, List<Theme> themes) {
+    public Project(Long id, String name, String description, LocalDateTime startData, LocalDateTime deadline, ProjectStatus projectStatus, List<Theme> themes) {
         this.id = id;
         this.name = name;
         this.description = description;
         this.startData = startData;
         this.deadline = deadline;
         this.projectStatus = projectStatus;
-        this.organization = organization;
         this.themes = themes;
     }
 
-    public Project(String name, String description, LocalDateTime startData,
-                   LocalDateTime deadline, ProjectStatus projectStatus,
-                   Organization organization) {
+    public Project(String name, String description, LocalDateTime startData, LocalDateTime deadline, ProjectStatus projectStatus, Organization organization) {
         this.name = name;
         this.description = description;
         this.startData = startData;
@@ -122,41 +115,4 @@ public class Project {
     public void setThemes(List<Theme> themes) {
         this.themes = themes;
     }
-
-    @Override
-    public boolean equals(Object o) {
-        if (this == o) return true;
-        if (!(o instanceof Project project)) return false;
-        return Objects.equals(getId(), project.getId());
-    }
-
-    @Override
-    public int hashCode() {
-        return Objects.hash(getId());
-    }
-
-    @Override
-    public String toString() {
-        return "Project{" +
-                "id=" + id +
-                ", name='" + name + '\'' +
-                ", description='" + description + '\'' +
-                ", startData=" + startData +
-                ", deadline=" + deadline +
-                ", projectStatus=" + projectStatus +
-                ", organization=" + organization +
-                ", themes=" + themes +
-                '}';
-    }
-
-    public void addTheme(Theme theme) {
-        themes.add(theme);
-    }
-
-    public void removeTheme(Theme theme) {
-        themes.remove(theme);
-    }
-
-
 }
-
