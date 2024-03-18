@@ -1,7 +1,5 @@
 package com.example.votify.service.Impl;
 
-import com.example.votify.domain.user.Facilitator;
-import com.example.votify.domain.user.OrganisationAdministrator;
 import com.example.votify.domain.user.User;
 import com.example.votify.domain.user.UserRole;
 import com.example.votify.persistance.UserRepository;

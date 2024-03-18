@@ -2,20 +2,14 @@ package com.example.votify.presentation.controllers.rest;
 
 import com.example.votify.domain.project.Flow;
 import com.example.votify.domain.project.Statement;
-import com.example.votify.domain.user.Facilitator;
-import com.example.votify.domain.user.OrganisationAdministrator;
-import com.example.votify.domain.user.User;
 import com.example.votify.presentation.dtos.flowDTOs.FlowResponseDTO;
 import com.example.votify.presentation.dtos.flowDTOs.NewStatementRequestDTO;
 import com.example.votify.presentation.dtos.flowDTOs.StatementResponseDTO;
-import com.example.votify.security.CustomUserDetails;
 import com.example.votify.service.contracts.FlowService;
 import com.example.votify.service.contracts.UserService;
 import org.modelmapper.ModelMapper;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;

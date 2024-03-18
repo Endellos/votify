@@ -3,14 +3,12 @@ package com.example.votify.domain.user;
 import jakarta.persistence.Entity;
 import jakarta.persistence.OneToOne;
 
-import java.time.LocalDateTime;
-
 @Entity
-public class OrganisationAdministrator extends User{
+public class OrganizationAdministrator extends User{
     @OneToOne
     private Organization organization;
 
-    public OrganisationAdministrator() {
+    public OrganizationAdministrator() {
     }
     @Override
     public UserRole getRole() {
