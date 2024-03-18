@@ -43,6 +43,19 @@ body{
         width: 90%;
         margin-left: 10%;
 
+        .error-container{
+            background-color: rgba(223,86,0,0.78);
+            padding: 0.1rem;
+            border-radius: 6px;
+            width: 25%;
+
+            .error-message{
+                font-size: 0.8rem;
+                font-family: var(--base-font);
+                color: white;
+            }
+        }
+
         .project-title{
             width: 25%;
             border-radius: 8px;

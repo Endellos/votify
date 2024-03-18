@@ -45,7 +45,6 @@ public class ProjectController {
     @PostMapping("/create")
     public String createProject(@ModelAttribute("project") @Valid ProjectViewModel projectViewModel, BindingResult bindingResult, @AuthenticationPrincipal CustomUserDetails userDetails ) {
 
-
         if (bindingResult.hasErrors()) {
             // If validation errors exist, return to the form with the error details
             logger.error(bindingResult.toString());
@@ -53,7 +52,7 @@ public class ProjectController {
         }
 
         // Convert the view model to your entity and save it using your ProjectService
-      Project project=  projectService.createNewProject(new Project(projectViewModel.getName(), projectViewModel.getDescription(), LocalDate.now(),projectViewModel.getDeadline(), ProjectStatus.ONGOING,organizationService.getOrganizationById(userDetails.getOrganizationId())));
+        Project project=  projectService.createNewProject(new Project(projectViewModel.getName(), projectViewModel.getDescription(), LocalDate.now(),projectViewModel.getDeadline(), ProjectStatus.ONGOING,organizationService.getOrganizationById(userDetails.getOrganizationId())));
 
         logger.info(project.toString());
 
