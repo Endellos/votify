@@ -23,14 +23,12 @@ import java.util.List;
 @RestController
 @RequestMapping("/api/flows")
 public class FlowRestController {
-    private final UserService userService;
     private final FlowService flowService;
 
     private final ModelMapper modelMapper;
 
     @Autowired
-    public FlowRestController(UserService userService, FlowService flowService, ModelMapper modelMapper) {
-        this.userService = userService;
+    public FlowRestController(FlowService flowService, ModelMapper modelMapper) {
         this.flowService = flowService;
         this.modelMapper = modelMapper;
     }

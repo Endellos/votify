@@ -1,5 +1,7 @@
 package com.example.votify.security;
 
+import com.example.votify.Exceptions.LoginUrlAuthenticationFailureHandler;
+import com.example.votify.Exceptions.UserBlockedException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import org.springframework.context.annotation.Bean;
@@ -36,20 +38,23 @@ public class WebSecurityConfig {
                     ).permitAll()
                     .anyRequest().authenticated();
         });
-        http.formLogin(formLogin -> formLogin.loginPage("/login").permitAll());
+        http
+                .formLogin(formLogin ->
+                        formLogin
+                                .loginPage("/login")
+                                .failureHandler(new LoginUrlAuthenticationFailureHandler())
+                                .permitAll()
+                );
         http.csrf(csrf -> csrf.disable());
         http.exceptionHandling(handling -> {
-            handling.authenticationEntryPoint(new AuthenticationEntryPoint() {
-
-                @Override
-                public void commence(HttpServletRequest request, HttpServletResponse response, AuthenticationException authException) throws IOException {
-                    if (request.getRequestURI().startsWith("/api")) {
-                        response.setStatus(HttpStatus.UNAUTHORIZED.value());
-                    } else {
-                        response.sendRedirect("/login");
-                    }
+            handling.authenticationEntryPoint((request, response, authException) -> {
+                if (request.getRequestURI().startsWith("/api")) {
+                    response.setStatus(HttpStatus.UNAUTHORIZED.value());
+                } else {
+                    response.sendRedirect("/login");
                 }
             });
+
         });
         return http.build();
     }
@@ -70,7 +75,6 @@ public class WebSecurityConfig {
 //                        .allowedOrigins("http://localhost:9000");
 //            }
 //        };
-
 
 
 }

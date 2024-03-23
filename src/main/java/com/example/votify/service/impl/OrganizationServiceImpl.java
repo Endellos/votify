@@ -5,6 +5,8 @@ import com.example.votify.persistance.OrganizationRepository;
 import com.example.votify.service.contracts.OrganizationService;
 import org.springframework.stereotype.Service;
 
+import java.time.LocalDateTime;
+
 @Service
 public class OrganizationServiceImpl implements OrganizationService {
 
@@ -18,5 +20,15 @@ public class OrganizationServiceImpl implements OrganizationService {
     @Override
     public Organization getOrganizationById(Long id) {
         return organizationRepository.findById(id).orElse(null);
+    }
+
+    @Override
+    public void blockOrganization(Long id, Boolean block, long blockExpirationTime) {
+        Organization organization = organizationRepository.findById(id).orElse(null);
+        assert organization != null;
+        organization.setBlocked(block);
+        organization.setBlockExpirationTime(LocalDateTime.now().plusDays(blockExpirationTime));
+        organizationRepository.save(organization);
+
     }
 }
