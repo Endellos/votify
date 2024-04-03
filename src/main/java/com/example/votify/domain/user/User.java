@@ -1,9 +1,11 @@
 package com.example.votify.domain.user;
-
 import jakarta.persistence.*;
 
-@Entity()
+@Entity
 @Table(name = "users")
+@Inheritance(strategy = InheritanceType.SINGLE_TABLE)
+@DiscriminatorColumn(name = "dtype", discriminatorType = DiscriminatorType.STRING)
+
 //make it abstract
 public abstract class User {
 
@@ -21,19 +23,21 @@ public abstract class User {
     @Column(name = "is_blocked")
     private Boolean isBlocked;
     @Column(name = "role")
+    @Enumerated(EnumType.STRING)
     private UserRole role;
 
     public User() {
     }
 
 
-    public User(Long id, String firstName, String lastName, String username, String password, Boolean isBlocked) {
-        this.id = id;
+    public User(String firstName, String lastName, String username,
+                String password, Boolean isBlocked, UserRole role) {
         this.firstName = firstName;
         this.lastName = lastName;
         this.username = username;
         this.password = password;
         this.isBlocked = isBlocked;
+        this.role = role;
     }
 
     public Long getId() {

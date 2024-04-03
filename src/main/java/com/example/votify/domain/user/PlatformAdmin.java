@@ -1,9 +1,12 @@
 package com.example.votify.domain.user;
 
+import jakarta.persistence.DiscriminatorValue;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Transient;
 
 @Entity
+@DiscriminatorValue("ROLE_PLATFORM_ADMIN")
+
 public class PlatformAdmin extends User{
 
 

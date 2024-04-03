@@ -1,9 +1,11 @@
 package com.example.votify.domain.user;
-
+import jakarta.persistence.DiscriminatorValue;
 import jakarta.persistence.Entity;
 import jakarta.persistence.OneToOne;
 
 @Entity
+@DiscriminatorValue("DISC_ORG_ADMIN")
+
 public class OrganizationAdministrator extends User{
     @OneToOne
     private Organization organization;
@@ -19,13 +21,6 @@ public class OrganizationAdministrator extends User{
     public Organization getOrganization() {
         return this.organization;
     }
-
-
-
-
-
-
-
 
     public void setOrganization(Organization organization) {
         this.organization = organization;

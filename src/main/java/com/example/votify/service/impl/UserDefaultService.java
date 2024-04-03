@@ -1,4 +1,4 @@
-package com.example.votify.service.Impl;
+package com.example.votify.service.impl;
 
 import com.example.votify.domain.user.User;
 import com.example.votify.domain.user.UserRole;
@@ -17,7 +17,7 @@ public class UserDefaultService implements UserService {
 
     @Override
     public User getUserByUserName(String username) {
-        return userRepository.findByUsername(username).orElse(null);
+        return userRepository.findByUsername(username).orElseThrow();
     }
 
 

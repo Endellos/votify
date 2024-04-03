@@ -9,9 +9,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 public class LoginController {
     @GetMapping
     public String showLogin(){
-        return "login";
+        return "organisation-login";
     }
-
-
 }
 

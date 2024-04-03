@@ -1,16 +1,18 @@
 package com.example.votify.domain.user;
 
 public enum UserRole {
-    ORG_ADMIN("ROLE_ORG_ADMIN"), FACILITATOR("ROLE_FACILITATOR"), PLATFORM_ADMIN("ROLE_PLATFORM_ADMIN");
+    ORG_ADMIN("ROLE_ORG_ADMIN"),
+    FACILITATOR("ROLE_FACILITATOR"),
+    PLATFORM_ADMIN("ROLE_PLATFORM_ADMIN");
 
-    private final String code;
+    private final String roleCodeAsString;
 
-    UserRole(String code) {
-        this.code = code;
+    UserRole(String roleCodeAsString) {
+        this.roleCodeAsString = roleCodeAsString;
     }
 
-    public String getCode() {
-        return code;
+    public String getRoleCodeAsString() {
+        return roleCodeAsString;
     }
 
 }
