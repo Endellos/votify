@@ -34,9 +34,9 @@ public class CustomUserDetailsService implements UserDetailsService {
         var user = userService.getUserByUserName(username);
         if (user != null) {
             // Checking first the user if he is an ORG_ADMIN
-            if (user.getRole().getCode().equals("ROLE_ORG_ADMIN")) {
+            if (user.getRole().getRoleCodeAsString().equals("ROLE_ORG_ADMIN")) {
                 //Checking if the Admin's Organisation is blocked or not
-                if (user.getOrganization().getBlocked()) {
+                if (user.getOrganization().getBlockStatus()) {
                     // Checking if the Organization blockExpirationTime is passed or not
                     if (user.getOrganization().getBlockExpirationTime().isAfter(LocalDateTime.now())) {
                         // Here if in case block is not expired, yet then I'll throw an exception with a msg showing to the user he is blocked
@@ -45,15 +45,15 @@ public class CustomUserDetailsService implements UserDetailsService {
                         throw new UserBlockedException(String.format("You are Blocked until %s", expirationTime.format(DateTimeFormatter.ofPattern("yyyy/MM/dd hh:mm a"))));
                     } else {
                         // Here if in case block is expired then I'll unblock the user and the organization then he can sign In again normally
-                        user.setIsBlocked(false);
-                        user.getOrganization().setBlocked(false);
+                        user.setBlockStatus(false);
+                        user.getOrganization().setBlockStatus(false);
                         userRepository.save(user);
                     }
                 }
             }
             var authorities = new ArrayList<SimpleGrantedAuthority>();
-            authorities.add(new SimpleGrantedAuthority(user.getRole().getCode()));
-            return new CustomUserDetails(user.getUsername(), user.getPassword(),
+            authorities.add(new SimpleGrantedAuthority(user.getRole().getRoleCodeAsString()));
+            return new CustomUser(user.getUsername(), user.getPassword(),
                     authorities, user.getId(), user.getOrganization().getId());
         }
         throw new UsernameNotFoundException("User '" + username + "' doesn't exist");

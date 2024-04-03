@@ -6,11 +6,8 @@ import com.example.votify.presentation.dtos.organizationsDTOs.BlockOrganizationR
 import com.example.votify.service.contracts.OrganizationService;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-
-import java.util.HashMap;
 
 
 @RestController
@@ -18,11 +15,11 @@ import java.util.HashMap;
 public class OrganizationRestController {
 
 
-    private final OrganizationService service;
+    private final OrganizationService organizationService;
     private final Logger logger;
 
-    public OrganizationRestController(OrganizationService service) {
-        this.service = service;
+    public OrganizationRestController(OrganizationService organizationService) {
+        this.organizationService = organizationService;
         this.logger = LoggerFactory.getLogger(OrganizationRestController.class);
 
     }
@@ -31,13 +28,13 @@ public class OrganizationRestController {
     @PatchMapping("/{id}/block")
     public ResponseEntity<Void> blockOrganization(@PathVariable Long id, @RequestBody BlockOrganizationRequestDTO requestDTO) {
 
-        Organization organization = service.getOrganizationById(id);
+        Organization organization = organizationService.getOrganizationById(id);
         if (organization == null) {
             return ResponseEntity.notFound().build();
         }
 
 
-        service.blockOrganization(id, requestDTO.getBlocked(), requestDTO.getDaysBlocked());
+        organizationService.blockOrganization(id, requestDTO.getBlocked(), requestDTO.getDaysBlocked());
         return ResponseEntity.noContent().build();
 
 

@@ -8,4 +8,5 @@ public interface OrganizationService {
 
     Organization getOrganizationById(Long id);
 
+    void blockOrganization(Long id, Boolean blocked, long daysBlocked);
 }

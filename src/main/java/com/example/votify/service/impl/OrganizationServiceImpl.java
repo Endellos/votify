@@ -9,15 +9,17 @@ import com.example.votify.service.contracts.OrganizationService;
 import com.example.votify.viewmodel.OrganizationRegisterViewModel;
 import org.springframework.stereotype.Service;
 
+import java.time.LocalDateTime;
+
 
 @Service
 public class OrganizationServiceImpl implements OrganizationService {
 
-    private final OrganizationRepository orgRepository;
+    private final OrganizationRepository organizationRepository;
     private final UserRepository userRepository;
 
-    public OrganizationServiceImpl(OrganizationRepository orgRepository, UserRepository userRepository) {
-        this.orgRepository = orgRepository;
+    public OrganizationServiceImpl(OrganizationRepository organizationRepository, UserRepository userRepository) {
+        this.organizationRepository = organizationRepository;
         this.userRepository = userRepository;
     }
 
@@ -38,7 +40,7 @@ public class OrganizationServiceImpl implements OrganizationService {
         organization.setOrganisationAdministrator(organizationAdministrator);
         organization.setBlockStatus(Boolean.FALSE);
 
-        orgRepository.save(organization);
+        organizationRepository.save(organization);
         userRepository.save(organizationAdministrator);
 
     }
@@ -46,6 +48,16 @@ public class OrganizationServiceImpl implements OrganizationService {
 
     @Override
     public Organization getOrganizationById(Long id) {
-        return orgRepository.findById(id).orElse(null);
+        return organizationRepository.findById(id).orElse(null);
+    }
+
+    @Override
+    public void blockOrganization(Long id, Boolean blocked, long blockExpirationTime) {
+        Organization organization = organizationRepository.findById(id).orElse(null);
+        assert organization != null;
+        organization.setBlockStatus(blocked);
+        organization.setBlockExpirationTime(LocalDateTime.now().plusDays(blockExpirationTime));
+        organizationRepository.save(organization);
+
     }
 }
