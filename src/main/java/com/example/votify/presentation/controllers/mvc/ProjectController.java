@@ -3,10 +3,9 @@ package com.example.votify.presentation.controllers.mvc;
 import com.example.votify.domain.project.Project;
 import com.example.votify.domain.project.ProjectStatus;
 import com.example.votify.presentation.viewModels.ProjectViewModel;
-import com.example.votify.security.CustomUserDetails;
+import com.example.votify.security.CustomUser;
 import com.example.votify.service.contracts.OrganizationService;
 import com.example.votify.service.contracts.ProjectService;
-import com.example.votify.service.contracts.UserService;
 import jakarta.validation.Valid;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -25,10 +24,10 @@ import java.time.LocalDate;
 @RequestMapping("/projects")
 public class ProjectController {
 
-    private Logger logger = LoggerFactory.getLogger(this.getClass());
-  private ProjectService projectService;
+    private final Logger logger = LoggerFactory.getLogger(this.getClass());
+    private final ProjectService projectService;
 
-   private OrganizationService organizationService;
+    private final OrganizationService organizationService;
 
     public ProjectController(ProjectService projectService, OrganizationService organizationService) {
         this.projectService = projectService;
@@ -43,7 +42,7 @@ public class ProjectController {
 
 
     @PostMapping("/create")
-    public String createProject(@ModelAttribute("project") @Valid ProjectViewModel projectViewModel, BindingResult bindingResult, @AuthenticationPrincipal CustomUserDetails userDetails ) {
+    public String createProject(@ModelAttribute("project") @Valid ProjectViewModel projectViewModel, BindingResult bindingResult, @AuthenticationPrincipal CustomUser userDetails) {
 
         if (bindingResult.hasErrors()) {
             // If validation errors exist, return to the form with the error details
@@ -52,9 +51,9 @@ public class ProjectController {
         }
 
         // Convert the view model to your entity and save it using your ProjectService
-        Project project =  projectService.createNewProject(new Project(projectViewModel.getName(),
-                projectViewModel.getDescription(), LocalDate.now(),projectViewModel.getDeadline(),
-                ProjectStatus.ONGOING,organizationService.getOrganizationById(userDetails.getOrganizationId())));
+        Project project = projectService.createNewProject(new Project(projectViewModel.getName(),
+                projectViewModel.getDescription(), LocalDate.now(), projectViewModel.getDeadline(),
+                ProjectStatus.ONGOING, organizationService.getOrganizationById(userDetails.getOrganizationId())));
 
         logger.info(project.toString());
 

@@ -15,6 +15,9 @@ public class Organization {
     private Long id;
     private String name;
     private String description;
+
+    @Column(name = "organization_type")
+    @Enumerated(EnumType.STRING)
     private OrganizationType organizationType;
 
     private Boolean isBlocked;
@@ -23,7 +26,7 @@ public class Organization {
     private List<Project> projects;
 
     @OneToOne(mappedBy = "organization")
-    private OrganisationAdministrator organisationAdministrator;
+    private OrganizationAdministrator organizationAdministrator;
 
     @OneToMany(mappedBy = "organization")
     private List<Facilitator> facilitators;
@@ -70,20 +73,20 @@ public class Organization {
         this.projects = projects;
     }
 
-    public Boolean getBlocked() {
+    public Boolean getBlockStatus() {
         return isBlocked;
     }
 
-    public void setBlocked(Boolean blocked) {
+    public void setBlockStatus(Boolean blocked) {
         isBlocked = blocked;
     }
 
-    public OrganisationAdministrator getOrganisationAdministrator() {
-        return organisationAdministrator;
+    public OrganizationAdministrator getOrganisationAdministrator() {
+        return organizationAdministrator;
     }
 
-    public void setOrganisationAdministrator(OrganisationAdministrator organisationAdministrator) {
-        this.organisationAdministrator = organisationAdministrator;
+    public void setOrganisationAdministrator(OrganizationAdministrator organizationAdministrator) {
+        this.organizationAdministrator = organizationAdministrator;
     }
 
     public OrganizationType getOrganizationType() {

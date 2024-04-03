@@ -1,43 +1,42 @@
 package com.example.votify.domain.user;
-
 import jakarta.persistence.*;
 
-import java.time.LocalDateTime;
-
-@Entity()
+@Entity
 @Table(name = "users")
+@Inheritance(strategy = InheritanceType.SINGLE_TABLE)
+@DiscriminatorColumn(name = "dtype", discriminatorType = DiscriminatorType.STRING)
+
 //make it abstract
 public abstract class User {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
+    @Column(name = "first_name")
     private String firstName;
+    @Column(name = "last_name")
     private String lastName;
-
-    //    dateOfBirth
-    private LocalDateTime dob;
+    @Column(name = "username")
     private String username;
+    @Column(name = "password")
     private String password;
-
+    @Column(name = "is_blocked")
     private Boolean isBlocked;
-
-
-
+    @Column(name = "role")
+    @Enumerated(EnumType.STRING)
     private UserRole role;
-
-
 
     public User() {
     }
 
-    public User( String firstName, String lastName, LocalDateTime dob, String username, String password, UserRole role) {
 
+    public User(String firstName, String lastName, String username,
+                String password, Boolean isBlocked, UserRole role) {
         this.firstName = firstName;
         this.lastName = lastName;
-        this.dob = dob;
         this.username = username;
         this.password = password;
+        this.isBlocked = isBlocked;
         this.role = role;
     }
 
@@ -53,10 +52,6 @@ public abstract class User {
         return lastName;
     }
 
-    public LocalDateTime getDob() {
-        return dob;
-    }
-
     public String getUsername() {
         return username;
     }
@@ -65,11 +60,11 @@ public abstract class User {
         return password;
     }
 
-    public Boolean getIsBlocked() {
+    public Boolean getBlockStatus() {
         return isBlocked;
     }
 
-    public void setIsBlocked(Boolean isBlocked) {
+    public void setBlockStatus(Boolean isBlocked) {
         this.isBlocked = isBlocked;
     }
 
@@ -81,9 +76,6 @@ public abstract class User {
         this.username = username;
     }
 
-    public void setDob(LocalDateTime dob) {
-        this.dob = dob;
-    }
 
     public void setLastName(String lastName) {
         this.lastName = lastName;
@@ -105,13 +97,20 @@ public abstract class User {
         this.role = role;
     }
 
+    public Boolean getBlocked() {
+        return isBlocked;
+    }
+
+    public void setBlocked(Boolean blocked) {
+        isBlocked = blocked;
+    }
+
     @Override
     public String toString() {
         return "User{" +
                 "id=" + id +
                 ", firstName='" + firstName + '\'' +
                 ", lastName='" + lastName + '\'' +
-                ", dob=" + dob +
                 ", emailAsUsername='" + username + '\'' +
                 ", password='" + password + '\'' +
 //                ", address=" + address +

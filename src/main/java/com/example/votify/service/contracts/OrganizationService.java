@@ -1,12 +1,11 @@
 package com.example.votify.service.contracts;
-
 import com.example.votify.domain.user.Organization;
-
-import java.time.LocalDateTime;
+import com.example.votify.viewmodel.OrganizationRegisterViewModel;
 
 public interface OrganizationService {
 
+    void registerOrganizationWithAdministrator(OrganizationRegisterViewModel organizationRegisterViewModel);
+
     Organization getOrganizationById(Long id);
 
-    void blockOrganization(Long id, Boolean block, long blockExpirationTime);
 }

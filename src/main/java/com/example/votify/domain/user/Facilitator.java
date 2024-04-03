@@ -1,9 +1,12 @@
 package com.example.votify.domain.user;
 
+import jakarta.persistence.DiscriminatorValue;
 import jakarta.persistence.Entity;
 import jakarta.persistence.ManyToOne;
 
 @Entity
+@DiscriminatorValue("ROLE_ORG_FACILITATOR")
+
 public class Facilitator extends User{
 
     @ManyToOne

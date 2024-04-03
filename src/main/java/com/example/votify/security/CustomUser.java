@@ -1,22 +1,18 @@
 package com.example.votify.security;
-
-import com.example.votify.domain.user.Organization;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.userdetails.User;
-
 import java.util.Collection;
 
-public class CustomUserDetails extends User {
+public class CustomUser extends User {
     private final Long userId;
 
     private final Long organizationId;
 
-    public CustomUserDetails(String username, String password,
-                             Collection<? extends GrantedAuthority> authorities,
-                             Long userId, Long organizationId) {
+    public CustomUser(String username, String password,
+                      Collection<? extends GrantedAuthority> authorities,
+                      Long userId, Long organizationId) {
         super(username, password, authorities);
         this.userId = userId;
-
         this.organizationId = organizationId;
     }
 

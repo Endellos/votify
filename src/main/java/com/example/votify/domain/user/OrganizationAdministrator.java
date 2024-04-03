@@ -1,16 +1,16 @@
 package com.example.votify.domain.user;
-
+import jakarta.persistence.DiscriminatorValue;
 import jakarta.persistence.Entity;
 import jakarta.persistence.OneToOne;
 
-import java.time.LocalDateTime;
-
 @Entity
-public class OrganisationAdministrator extends User{
+@DiscriminatorValue("DISC_ORG_ADMIN")
+
+public class OrganizationAdministrator extends User{
     @OneToOne
     private Organization organization;
 
-    public OrganisationAdministrator() {
+    public OrganizationAdministrator() {
     }
     @Override
     public UserRole getRole() {
@@ -21,13 +21,6 @@ public class OrganisationAdministrator extends User{
     public Organization getOrganization() {
         return this.organization;
     }
-
-
-
-
-
-
-
 
     public void setOrganization(Organization organization) {
         this.organization = organization;
