@@ -37,6 +37,19 @@ public class OrganizationRegisterViewModel {
     public OrganizationRegisterViewModel() {
     }
 
+    public OrganizationRegisterViewModel(String firstName,
+                                         String lastName, String email,
+                                         String password, String confirmPassword,
+                                         String organizationName, String organizationType) {
+        this.firstName = firstName;
+        this.lastName = lastName;
+        this.email = email;
+        this.password = password;
+        this.confirmPassword = confirmPassword;
+        this.organizationName = organizationName;
+        this.organizationType = organizationType;
+    }
+
     public String getFirstName() {
         return firstName;
     }
