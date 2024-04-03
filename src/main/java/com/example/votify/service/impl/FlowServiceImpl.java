@@ -1,15 +1,13 @@
-package com.example.votify.service.Impl;
+package com.example.votify.service.impl;
 
-import com.example.votify.domain.project.Flow;
-import com.example.votify.domain.project.Notes;
-import com.example.votify.domain.project.Statement;
-import com.example.votify.domain.project.Subtheme;
+import com.example.votify.domain.project.*;
 import com.example.votify.domain.question.Question;
 import com.example.votify.persistance.FlowRepository;
 import com.example.votify.persistance.QuestionRepository;
 import com.example.votify.persistance.StatementRepository;
-import com.example.votify.presentation.dtos.flowDTOs.FlowResponseDTO;
+import com.example.votify.presentation.dtos.flowDTOs.NewFlowDTO;
 import com.example.votify.service.contracts.FlowService;
+import com.example.votify.service.contracts.SubthemeService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import java.util.List;
@@ -20,18 +18,22 @@ public class FlowServiceImpl implements FlowService {
     private final FlowRepository flowRepository;
     private final StatementRepository statementRepository;
     private final QuestionRepository questionRepository;
+    private final SubthemeService subthemeService;
 
     @Autowired
-    public FlowServiceImpl(FlowRepository repository, StatementRepository statementRepository, QuestionRepository questionRepository) {
+    public FlowServiceImpl(FlowRepository repository, StatementRepository statementRepository, QuestionRepository questionRepository, SubthemeService subthemeService) {
         this.flowRepository = repository;
         this.statementRepository = statementRepository;
         this.questionRepository = questionRepository;
+        this.subthemeService = subthemeService;
     }
 
     @Override
-    public Flow createNewFlow(FlowResponseDTO flowResponseDTO) {
+    public Flow createNewFlow(NewFlowDTO newFlowDTO) {
         final Flow flow = new Flow();
-        flow.setFlowType(flowResponseDTO.getFlowType());
+        Subtheme subtheme = subthemeService.getByName(newFlowDTO.subtheme());
+        flow.setSubtheme(subtheme);
+        flow.setFlowType(FlowType.valueOf(newFlowDTO.flowType()));
         flowRepository.save(flow);
         return flow;
     }

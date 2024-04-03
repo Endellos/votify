@@ -6,6 +6,7 @@ import com.example.votify.domain.user.Facilitator;
 import com.example.votify.domain.user.OrganisationAdministrator;
 import com.example.votify.domain.user.User;
 import com.example.votify.presentation.dtos.flowDTOs.FlowResponseDTO;
+import com.example.votify.presentation.dtos.flowDTOs.NewFlowDTO;
 import com.example.votify.presentation.dtos.flowDTOs.NewStatementRequestDTO;
 import com.example.votify.presentation.dtos.flowDTOs.StatementResponseDTO;
 import com.example.votify.security.CustomUserDetails;
@@ -99,12 +100,10 @@ public class FlowRestController {
     }
 
 
-    @PostMapping("/create")
-    public ResponseEntity<FlowResponseDTO> createNewFlow(@RequestBody FlowResponseDTO flowResponseDTO
+    @PostMapping
+    public ResponseEntity<FlowResponseDTO> createNewFlow(@RequestBody NewFlowDTO newFlowDTO
     ) {
-
-
-        Flow flow = flowService.createNewFlow(flowResponseDTO);
+        Flow flow = flowService.createNewFlow(newFlowDTO);
         FlowResponseDTO responseDTO = modelMapper.map(flow, FlowResponseDTO.class);
         return ResponseEntity.ok(responseDTO);
     }

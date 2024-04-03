@@ -17,12 +17,21 @@ public class Subtheme {
 
 //    Does statement go here?
 //    Can a subtheme have more than one flow??
+    @ManyToOne
+    private Project project;
     @OneToMany
     private List<Flow> flow;
 
+    public Project getProject() {
+        return project;
+    }
+
+    public void setProject(Project project) {
+        this.project = project;
+    }
+
     @OneToMany(mappedBy = "subtheme")
     private List<Proposal> proposals;
-
     public Long getId() {
         return id;
     }
@@ -46,8 +55,6 @@ public class Subtheme {
     public void setDescription(String description) {
         this.description = description;
     }
-
-
 
     public List<Flow> getFlow() {
         return flow;

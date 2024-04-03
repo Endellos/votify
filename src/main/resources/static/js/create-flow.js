@@ -1,32 +1,30 @@
+const projectId = window.location.href.split('/')[3];
+console.log(projectId)
+const getSubthemes = async () => {
+    try {
+        const response = await fetch(`/api/${projectId}/subtheme`, {
+            headers: {
+                "Content-Type": "application/json",
+                "Accept": "application/json"
+            }
+        });
 
-// const getSubthemes = async () => {
-//     try {
-//         const response = await fetch("/api/subthemes", {
-//             headers: {
-//                 "Content-Type": "application/json",
-//                 "Accept": "application/json"
-//             }
-//         });
-//
-//         if (response.status === 200) {
-//             const subthemes = await response.json();
-//             console.log("Subthemes were successfully retrieved");
-//
-//             const titles = subthemes.map(subtheme => subtheme.title);
-//
-//             return titles;
-//         } else {
-//             throw new Error("Failed to retrieve subthemes");
-//         }
-//     } catch (e) {
-//         console.error(e.message);
-//         return [];
-//     }
-// };
-// const subthemes = getSubthemes();
+        if (response.status === 200) {
+            const subthemes = await response.json();
+            console.log("Subthemes were successfully retrieved");
+
+            return subthemes.map(subtheme => subtheme.title);
+        } else {
+            throw new Error("Failed to retrieve subthemes");
+        }
+    } catch (e) {
+        console.error(e.message);
+        return [];
+    }
+};
+const subthemes = getSubthemes();
 
 const newFlowButton = document.querySelector(".new-flow");
-const subthemes = ["First", "Second", "Third", "Fourth", "Fifth", "Sixth"];
 const flowContainer = document.querySelector(".flows-container");
 let flowCount = 0;
 let flowId;

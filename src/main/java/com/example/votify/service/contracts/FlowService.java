@@ -5,10 +5,12 @@ import com.example.votify.domain.project.Statement;
 import com.example.votify.domain.project.Subtheme;
 import com.example.votify.domain.question.Question;
 import com.example.votify.presentation.dtos.flowDTOs.FlowResponseDTO;
+import com.example.votify.presentation.dtos.flowDTOs.NewFlowDTO;
+
 import java.util.List;
 
 public interface FlowService {
-    Flow createNewFlow(FlowResponseDTO flowDTO);
+    Flow createNewFlow(NewFlowDTO flowDTO);
 
     boolean pauseOrResumeFlow(Long id, boolean isActive);
 
