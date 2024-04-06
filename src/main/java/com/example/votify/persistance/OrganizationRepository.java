@@ -11,4 +11,5 @@ public interface OrganizationRepository extends JpaRepository<Organization, Long
 
     @Override
     Optional<Organization> findById(Long aLong);
+
 }

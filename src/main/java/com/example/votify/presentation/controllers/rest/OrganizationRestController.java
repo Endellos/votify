@@ -1,11 +1,11 @@
 package com.example.votify.presentation.controllers.rest;
-
-
 import com.example.votify.domain.user.Organization;
 import com.example.votify.presentation.dtos.organizationsDTOs.BlockOrganizationRequestDTO;
+import com.example.votify.presentation.dtos.organizationsDTOs.ChangePasswordRequestDTO;
 import com.example.votify.service.contracts.OrganizationService;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -36,9 +36,22 @@ public class OrganizationRestController {
 
         organizationService.blockOrganization(id, requestDTO.getBlocked(), requestDTO.getDaysBlocked());
         return ResponseEntity.noContent().build();
-
-
     }
 
 
+    @PatchMapping("/{id}/change-password")
+    public ResponseEntity<Void> changePassword(@PathVariable Long id,
+                                               @RequestBody ChangePasswordRequestDTO requestDTO) {
+
+        Organization organization = organizationService.getOrganizationById(id);
+        if (organization == null) {
+            return new ResponseEntity<>(HttpStatus.NOT_FOUND);
+        }
+
+        if (!requestDTO.getNewPassword().equals(requestDTO.getConfirmNewPassword())) {
+            return new ResponseEntity<>(HttpStatus.BAD_REQUEST);
+        }
+        organizationService.changePassword(id, requestDTO.getNewPassword());
+        return new ResponseEntity<>(HttpStatus.NO_CONTENT);
+    }
 }
