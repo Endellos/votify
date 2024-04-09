@@ -15,6 +15,6 @@ public interface UserRepository extends JpaRepository<User, Long>{
     User findByUsernameAndRole(String username, UserRole userRole);
 
 //    find by organization ID
-    Optional<User> findByOrganizationId(Long organizationId);
+//    Optional<User> findByOrganizationId(Long organizationId);
 
 }

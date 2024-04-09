@@ -72,24 +72,24 @@ public class OrganizationServiceImpl implements OrganizationService {
      *                                  same as the user's first name or last name, or does not meet
      *                                  the password complexity requirements
      */
-    @Override
-    public void changePassword(Long id, String newPassword) {
-        OrganizationAdministrator organizationAdministrator = (OrganizationAdministrator) userRepository.findByOrganizationId(id).orElse(null);
-        if (newPassword == null || newPassword.isEmpty()) {
-            throw new IllegalArgumentException("Password cannot be empty");
-        }
-
-        if (newPassword.length() < 8 ||
-                newPassword.equals(organizationAdministrator.getPassword()) ||
-                newPassword.equals(organizationAdministrator.getFirstName()) ||
-                newPassword.equals(organizationAdministrator.getLastName()) ||
-                !isPasswordValid(newPassword)) {
-            throw new IllegalArgumentException("Invalid new password");
-        }
-
-        organizationAdministrator.setPassword(newPassword);
-        userRepository.save(organizationAdministrator);
-    }
+//    @Override
+//    public void changePassword(Long id, String newPassword) {
+//        OrganizationAdministrator organizationAdministrator = (OrganizationAdministrator) userRepository.findByOrganizationId(id).orElse(null);
+//        if (newPassword == null || newPassword.isEmpty()) {
+//            throw new IllegalArgumentException("Password cannot be empty");
+//        }
+//
+//        if (newPassword.length() < 8 ||
+//                newPassword.equals(organizationAdministrator.getPassword()) ||
+//                newPassword.equals(organizationAdministrator.getFirstName()) ||
+//                newPassword.equals(organizationAdministrator.getLastName()) ||
+//                !isPasswordValid(newPassword)) {
+//            throw new IllegalArgumentException("Invalid new password");
+//        }
+//
+//        organizationAdministrator.setPassword(newPassword);
+//        userRepository.save(organizationAdministrator);
+//    }
 
     /**
      * Checks if the provided password meets the password complexity requirements.

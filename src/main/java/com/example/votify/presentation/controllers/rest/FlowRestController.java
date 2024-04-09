@@ -3,6 +3,7 @@ package com.example.votify.presentation.controllers.rest;
 import com.example.votify.domain.project.Flow;
 import com.example.votify.domain.project.Statement;
 import com.example.votify.presentation.dtos.flowDTOs.FlowResponseDTO;
+
 import com.example.votify.presentation.dtos.flowDTOs.NewStatementRequestDTO;
 import com.example.votify.presentation.dtos.flowDTOs.StatementResponseDTO;
 import com.example.votify.service.contracts.FlowService;
@@ -91,15 +92,16 @@ public class FlowRestController {
     }
 
 
-    @PostMapping("/create")
-    public ResponseEntity<FlowResponseDTO> createNewFlow(@RequestBody FlowResponseDTO flowResponseDTO
-    ) {
-
-
-        Flow flow = flowService.createNewFlow(flowResponseDTO);
-        FlowResponseDTO responseDTO = modelMapper.map(flow, FlowResponseDTO.class);
-        return ResponseEntity.ok(responseDTO);
-    }
+//    TODO:UNCOMMENT THIS CODE
+//    @PostMapping("/create")
+//    public ResponseEntity<FlowResponseDTO> createNewFlow(@RequestBody NewFlowDTO flowResponseDTO
+//    ) {
+//
+//
+//        Flow flow = flowService.createNewFlow(flowResponseDTO);
+//        FlowResponseDTO responseDTO = modelMapper.map(flow, FlowResponseDTO.class);
+//        return ResponseEntity.ok(responseDTO);
+//    }
 
 
     // get a list of all flows from the database
