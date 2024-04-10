@@ -1,29 +1,17 @@
 const newSubthemeButton = document.querySelector(".add-subtheme-button");
 const subthemeContainer = document.querySelector(".subthemes-container");
-newSubthemeButton.addEventListener("click", () => {
-    let subthemeTitle = document.querySelector(".subtheme-title").value;
-    let subthemeDescription = document.querySelector(".subtheme-description").value;
-    let subthemeBody = {
-        title: subthemeTitle,
-        description: subthemeDescription
-    }
-    postSubtheme(subthemeBody)
-
-});
+const projectId = window.location.href.split('/')[3];
 
 function addItem(title){
     let html =
         "<div class='subtheme-item'>" +
-        `<span class='subtheme-item-name'>${title}</span>` +
+            `<span class='subtheme-item-name'>${title}</span>` +
         "</div>";
 
     subthemeContainer.innerHTML += html;
-    subthemeTitle.value = "";
-    subthemeDescription.value = "";
+
 }
 
-const projectId = window.location.href.split('/')[3];
-console.log(projectId)
 
 const postSubtheme = async (subthemeData) => {
     try{
@@ -38,7 +26,7 @@ const postSubtheme = async (subthemeData) => {
 
         if (response.status === 201){
             const responseBody = await response.json();
-            title = responseBody.name;
+            let title = responseBody.name;
             addItem(title);
         }
         else{
@@ -47,10 +35,23 @@ const postSubtheme = async (subthemeData) => {
     }
     catch (e){
         console.error(e.message);
-        return [];
     }
 }
 
+newSubthemeButton.addEventListener("click", () => {
+    let subthemeTitle = document.querySelector(".subtheme-title");
+    let subthemeDescription = document.querySelector(".subtheme-description");
+    let subthemeTitleValue = subthemeTitle.value;
+    let subthemeDescriptionValue = subthemeDescription.value;
+    let subthemeBody = {
+        title: subthemeTitleValue,
+        description: subthemeDescriptionValue
+    };
+
+    postSubtheme(subthemeBody);
+    subthemeTitle.value = "";
+    subthemeDescription.value = "";
+});
 const addFlowsButton = document.querySelector(".add-flow-button");
 
 addFlowsButton.addEventListener("click", () => {

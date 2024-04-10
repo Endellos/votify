@@ -151,8 +151,15 @@ body{
 
                             .option-input{
                                 height: 100%;
-                                border: 2px solid black;
-                                border-radius: 6px;
+                                background: var(--input-gradient);
+                                box-shadow: var(--shadow);
+                                backdrop-filter: blur(25px);
+                                border-radius: 1em;
+                                color: white;
+                                font-size: var(--base-font-size);
+                                font-family: var(--base-font);
+                                border: none;
+                                padding: 0.2rem 0.2rem;
                             }
                         }
                     }

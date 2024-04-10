@@ -20,7 +20,10 @@ public class Subtheme {
     @ManyToOne
     private Project project;
     @OneToMany
-    private List<Flow> flow;
+    private List<Flow> flows;
+    public void addFlow(Flow flow) {
+        flows.add(flow);
+    }
 
     public Project getProject() {
         return project;
@@ -56,12 +59,12 @@ public class Subtheme {
         this.description = description;
     }
 
-    public List<Flow> getFlow() {
-        return flow;
+    public List<Flow> getFlows() {
+        return flows;
     }
 
-    public void setFlow(List<Flow> flow) {
-        this.flow = flow;
+    public void setFlows(List<Flow> flows) {
+        this.flows = flows;
     }
 
     public List<Proposal> getProposals() {

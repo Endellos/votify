@@ -9,7 +9,7 @@ import java.util.List;
 
 public interface QuestionService {
 
-    Question addNewQuestion(NewQuestionDTO questionDTO);
+    Question addNewQuestion(NewQuestionDTO questionDTO, Long flowId);
 
     Question getQuestionById(Long id);
 

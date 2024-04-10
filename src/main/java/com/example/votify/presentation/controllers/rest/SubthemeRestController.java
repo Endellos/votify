@@ -33,22 +33,18 @@ public class SubthemeRestController {
                 projectId
         );
 
-        final SubthemeDTO subthemeDTO = modelMapper.map(
-                subtheme,
-                SubthemeDTO.class
-        );
+        final SubthemeDTO subthemeDTO = new SubthemeDTO();
+        subthemeDTO.setName(subtheme.getName());
         return ResponseEntity.status(HttpStatus.CREATED).body(subthemeDTO);
     }
 
     @GetMapping
     public ResponseEntity<List<SubthemeDTO>> getSubthemes(@PathVariable("id") Long projectId){
-        System.out.println("HERE");
         final List<Subtheme> subthemes = subthemeService.getSubtheme(projectId);
 
-        final List<SubthemeDTO> subthemesDTOs = Collections.singletonList(modelMapper.map(
-                subthemes,
-                SubthemeDTO.class
-        ));
+        final List<SubthemeDTO> subthemesDTOs = subthemes.stream()
+                .map(subtheme -> modelMapper.map(subtheme, SubthemeDTO.class))
+                .toList();
         return ResponseEntity.status(HttpStatus.OK).body(subthemesDTOs);
     }
 }

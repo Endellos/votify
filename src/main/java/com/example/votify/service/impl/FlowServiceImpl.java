@@ -8,6 +8,7 @@ import com.example.votify.persistance.StatementRepository;
 import com.example.votify.presentation.dtos.flowDTOs.NewFlowDTO;
 import com.example.votify.service.contracts.FlowService;
 import com.example.votify.service.contracts.SubthemeService;
+import jakarta.transaction.Transactional;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import java.util.List;
@@ -29,12 +30,15 @@ public class FlowServiceImpl implements FlowService {
     }
 
     @Override
-    public Flow createNewFlow(NewFlowDTO newFlowDTO) {
+    @Transactional
+    public Flow createNewFlow(NewFlowDTO newFlowDTO, int projectId) {
         final Flow flow = new Flow();
-        Subtheme subtheme = subthemeService.getByName(newFlowDTO.subtheme());
+        Subtheme subtheme = subthemeService.getByNameAndProjectId(newFlowDTO.subtheme(), projectId);
         flow.setSubtheme(subtheme);
         flow.setFlowType(FlowType.valueOf(newFlowDTO.flowType()));
+        subtheme.addFlow(flow);
         flowRepository.save(flow);
+        subthemeService.updateSubtheme(subtheme);
         return flow;
     }
 
@@ -61,6 +65,11 @@ public class FlowServiceImpl implements FlowService {
     @Override
     public List<Flow> getAllFlows() {
         return flowRepository.findAll();
+    }
+
+    @Override
+    public Flow saveFlow(Flow flow) {
+        return flowRepository.save(flow);
     }
 
 

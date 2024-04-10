@@ -1,6 +1,5 @@
 package com.example.votify.presentation.dtos.questionDTOs;
 
-import com.example.votify.domain.answer.Choice;
 import jakarta.validation.constraints.Size;
 
 import java.util.List;
@@ -13,9 +12,8 @@ public class NewQuestionDTO {
     @Size(min = 1, max = 25)
     private String questionType;
 
-    private List<Choice> possibleAnswerChoices;
+    private List<String> possibleAnswerChoices;
 
-    private Long flowId;
 
 
     // question can have a list of choices if it is going
@@ -28,11 +26,10 @@ public class NewQuestionDTO {
     public NewQuestionDTO() {
     }
 
-    public NewQuestionDTO(String questionContent, String questionType, List<Choice> possibleAnswerChoices, Long flowId) {
+    public NewQuestionDTO(String questionContent, String questionType, List<String> possibleAnswerChoices) {
         this.questionContent = questionContent;
         this.questionType = questionType;
         this.possibleAnswerChoices = possibleAnswerChoices;
-        this.flowId = flowId;
     }
 
     public String getQuestionContent() {
@@ -52,29 +49,11 @@ public class NewQuestionDTO {
         this.questionType = questionType;
     }
 
-    public List<Choice> getPossibleAnswerChoices() {
+    public List<String> getPossibleAnswerChoices() {
         return possibleAnswerChoices;
     }
 
-    public void setPossibleAnswerChoices(List<Choice> possibleAnswerChoices) {
+    public void setPossibleAnswerChoices(List<String> possibleAnswerChoices) {
         this.possibleAnswerChoices = possibleAnswerChoices;
-    }
-
-    public Long getFlowId() {
-        return flowId;
-    }
-
-    public void setFlowId(Long flowId) {
-        this.flowId = flowId;
-    }
-
-    @Override
-    public String toString() {
-        return "NewQuestionDTO{" +
-                "questionContent='" + questionContent + '\'' +
-                ", questionType='" + questionType + '\'' +
-                ", possibleAnswerChoices=" + possibleAnswerChoices +
-                ", flowId=" + flowId +
-                '}';
     }
 }
