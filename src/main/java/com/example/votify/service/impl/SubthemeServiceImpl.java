@@ -24,7 +24,7 @@ public class SubthemeServiceImpl implements SubthemeService {
     @Transactional
     public Subtheme add(String title, String description, int id) {
         Subtheme subtheme = new Subtheme();
-        Project project = projectService.getProjectById((long) id).orElse(null);
+        Project project = projectService.getProjectById((long) id);
         subtheme.setName(title);
         subtheme.setDescription(description);
         subtheme.setProject(project);
