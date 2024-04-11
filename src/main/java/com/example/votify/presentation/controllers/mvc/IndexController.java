@@ -1,6 +1,6 @@
-package com.example.votify.presentation.controllers;
-import com.example.votify.viewmodel.FlowViewModel;
-import com.example.votify.viewmodel.ProjectViewModel;
+package com.example.votify.presentation.controllers.mvc;
+
+import com.example.votify.presentation.viewModels.ProjectViewModel;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -30,10 +30,10 @@ public class IndexController {
         return "create-subtheme";
     }
 
-    @GetMapping("/create-flows")
-    public String createFlows(Model model){
-        FlowViewModel flowViewModel = new FlowViewModel();
-        model.addAttribute("flow", flowViewModel);
-        return "create-flows";
-    }
+//    @GetMapping("/create-flows")
+//    public String createFlows(Model model){
+//        FlowViewModel flowViewModel = new FlowViewModel();
+//        model.addAttribute("flow", flowViewModel);
+//        return "create-flows";
+//    }
 }

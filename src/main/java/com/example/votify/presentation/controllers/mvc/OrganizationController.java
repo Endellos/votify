@@ -1,0 +1,49 @@
+package com.example.votify.presentation.controllers.mvc;
+import com.example.votify.service.contracts.OrganizationService;
+import com.example.votify.viewmodel.OrganizationRegisterViewModel;
+import jakarta.validation.Valid;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
+import org.springframework.validation.BindingResult;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
+
+@Controller
+@RequestMapping("/organization")
+public class OrganizationController {
+    private final OrganizationService organizationService;
+    private final Logger logger = LoggerFactory.getLogger(this.getClass());
+    @Autowired
+    public OrganizationController(OrganizationService organizationService) {
+        this.organizationService = organizationService;
+    }
+
+
+    @GetMapping("/organization")
+    public String getOrganization(Model model ) {
+        model.addAttribute("orgRegVM", new OrganizationRegisterViewModel());
+        return "organization";
+    }
+
+
+
+
+    @PostMapping("/register")
+    public String registerOrganizationWithAdministrator(
+            @Valid OrganizationRegisterViewModel organizationRegisterViewModel, BindingResult errors) {
+
+        if (errors.hasErrors()) {
+            logger.error(errors.toString());
+            return "organization-register";
+        }
+
+        organizationService.registerOrganizationWithAdministrator(organizationRegisterViewModel);
+        return "organization-register";
+    }
+
+
+}

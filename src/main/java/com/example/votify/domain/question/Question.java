@@ -8,8 +8,8 @@ import java.util.List;
 import java.util.Objects;
 
 @Entity
-@Inheritance(strategy = InheritanceType.SINGLE_TABLE)
-public class Question {
+@Inheritance(strategy = InheritanceType.TABLE_PER_CLASS)
+public abstract class Question {
     @Id
     @GeneratedValue(strategy = GenerationType.AUTO)
     private Long id;

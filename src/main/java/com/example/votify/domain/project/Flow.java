@@ -13,6 +13,8 @@ public class Flow {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
     private FlowType flowType;
+
+
     @OneToMany(fetch = FetchType.EAGER)
     private List<Question> questionList;
 
@@ -22,6 +24,7 @@ public class Flow {
     private List<Notes> notes;
     @OneToOne
     private Subtheme subtheme;
+
 
     private boolean isActive;
 
@@ -91,8 +94,8 @@ public class Flow {
     public void setSubtheme(Subtheme subtheme) {
         this.subtheme = subtheme;
     }
-    
-    
+
+
 
     @Override
     public boolean equals(Object o) {

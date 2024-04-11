@@ -10,4 +10,21 @@ public enum OrganizationType {
     TECHNOLOGY,
     RND,
     OTHER;
+
+
+
+    public static OrganizationType stringToOrganizationType(String value) {
+        return switch (value.toUpperCase()) {
+            case "SCHOOL" -> SCHOOL;
+            case "COLLEGE" -> COLLEGE;
+            case "UNIVERSITY" -> UNIVERSITY;
+            case "COMPANY" -> COMPANY;
+            case "GOVERNMENT" -> GOVERNMENT;
+            case "NONPROFIT" -> NONPROFIT;
+            case "GOVERNMENT_AGENCY" -> GOVERNMENT_AGENCY;
+            case "TECHNOLOGY" -> TECHNOLOGY;
+            case "RND" -> RND;
+            default -> OTHER;
+        };
+    }
 }

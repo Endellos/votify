@@ -1,7 +1,20 @@
 INSERT INTO "organization" (name, description, organization_type)
-VALUES ('Example Organization', 'Description of the organization', 1);
+VALUES ('Karel De Grote', 'School', 'COLLEGE'),
+       ('City Of Antwerp', 'facilities and services', 'GOVERNMENT_AGENCY'),
+       ('Another Organization', 'Another Category', 'COLLEGE'),
+       ('Yet Another Organization', 'Yet Another Category', 'COLLEGE'),
+       ('Organization 5', 'Category 5', 'COLLEGE'),
+       ('Organization 6', 'Category 6', 'COLLEGE');
 
 
--- password = password
-INSERT INTO "users" (id, first_name, last_name, dob, username, password, is_blocked, role, organization_id, dtype)
-VALUES (2, 'Bob', 'Mob', '1990-01-01T00:00:00', 'orgAdmin', '$2a$12$.Ezsj7vfgmCpqA5Lq6CkBuHS0Q3qHrQY6rmu/P9m2VF0H2WerhPci', FALSE, 1, 1, 'OrganisationAdministrator');
+ALTER TABLE users DROP CONSTRAINT users_role_check;
+
+-- passwords are all = test
+INSERT INTO "users" (id, first_name, last_name, username,
+                     password, is_blocked, role, organization_id, dtype)
+VALUES (1, 'hamed', 'mahdavi', 'hamedAdmin', '$2a$10$znGn7kb5N/S4D2bc.veqEOFA5rfbZYNCeDT5CG5MCQ0Nh9hZHaiFa',FALSE, 'ORG_ADMIN', 1, 'DISC_ORG_ADMIN'),
+       (2, 'Margarita', 'Stoyanova', 'margaritaAdmin', '$2a$10$znGn7kb5N/S4D2bc.veqEOFA5rfbZYNCeDT5CG5MCQ0Nh9hZHaiFa',FALSE, 'ORG_ADMIN', 2, 'DISC_ORG_ADMIN'),
+       (3, 'omar', 'hammad', 'omarAdmin', '$2a$10$znGn7kb5N/S4D2bc.veqEOFA5rfbZYNCeDT5CG5MCQ0Nh9hZHaiFa',FALSE, 'ORG_ADMIN', 3, 'DISC_ORG_ADMIN'),
+       (4, 'josiane', 'popa', 'josiAdmin', '$2a$10$znGn7kb5N/S4D2bc.veqEOFA5rfbZYNCeDT5CG5MCQ0Nh9hZHaiFa',FALSE, 'ORG_ADMIN', 4, 'DISC_ORG_ADMIN'),
+       (5, 'Leonid', 'romaniukha', 'leoAdmin', '$2a$10$znGn7kb5N/S4D2bc.veqEOFA5rfbZYNCeDT5CG5MCQ0Nh9hZHaiFa', FALSE, 'ORG_ADMIN', 6, 'DISC_ORG_ADMIN'),
+       (6, 'artem', 'diakunchak', 'artemAdmin', '$2a$10$znGn7kb5N/S4D2bc.veqEOFA5rfbZYNCeDT5CG5MCQ0Nh9hZHaiFa',FALSE, 'ORG_ADMIN', 5, 'DISC_ORG_ADMIN');

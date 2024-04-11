@@ -1,3 +1,4 @@
 package com.example.votify.service.contracts;
-public interface OrganizationAdminService {
-}
+import org.springframework.stereotype.Service;
+@Service
+public interface OrganizationAdminService {}

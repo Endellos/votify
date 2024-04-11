@@ -2,20 +2,15 @@ package com.example.votify.presentation.controllers.rest;
 
 import com.example.votify.domain.project.Flow;
 import com.example.votify.domain.project.Statement;
-import com.example.votify.domain.user.Facilitator;
-import com.example.votify.domain.user.OrganisationAdministrator;
-import com.example.votify.domain.user.User;
 import com.example.votify.presentation.dtos.flowDTOs.FlowResponseDTO;
+
 import com.example.votify.presentation.dtos.flowDTOs.NewStatementRequestDTO;
 import com.example.votify.presentation.dtos.flowDTOs.StatementResponseDTO;
-import com.example.votify.security.CustomUserDetails;
 import com.example.votify.service.contracts.FlowService;
 import com.example.votify.service.contracts.UserService;
 import org.modelmapper.ModelMapper;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -23,14 +18,12 @@ import java.util.List;
 @RestController
 @RequestMapping("/api/flows")
 public class FlowRestController {
-    private final UserService userService;
     private final FlowService flowService;
 
     private final ModelMapper modelMapper;
 
     @Autowired
-    public FlowRestController(UserService userService, FlowService flowService, ModelMapper modelMapper) {
-        this.userService = userService;
+    public FlowRestController(FlowService flowService, ModelMapper modelMapper) {
         this.flowService = flowService;
         this.modelMapper = modelMapper;
     }
@@ -99,15 +92,16 @@ public class FlowRestController {
     }
 
 
-    @PostMapping("/create")
-    public ResponseEntity<FlowResponseDTO> createNewFlow(@RequestBody FlowResponseDTO flowResponseDTO
-    ) {
-
-
-        Flow flow = flowService.createNewFlow(flowResponseDTO);
-        FlowResponseDTO responseDTO = modelMapper.map(flow, FlowResponseDTO.class);
-        return ResponseEntity.ok(responseDTO);
-    }
+//    TODO:UNCOMMENT THIS CODE
+//    @PostMapping("/create")
+//    public ResponseEntity<FlowResponseDTO> createNewFlow(@RequestBody NewFlowDTO flowResponseDTO
+//    ) {
+//
+//
+//        Flow flow = flowService.createNewFlow(flowResponseDTO);
+//        FlowResponseDTO responseDTO = modelMapper.map(flow, FlowResponseDTO.class);
+//        return ResponseEntity.ok(responseDTO);
+//    }
 
 
     // get a list of all flows from the database
