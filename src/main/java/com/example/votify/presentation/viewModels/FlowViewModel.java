@@ -1,4 +1,4 @@
-package com.example.votify.viewmodel;
+package com.example.votify.presentation.viewModels;
 
 import com.example.votify.domain.project.FlowType;
 import com.example.votify.domain.question.Question;
