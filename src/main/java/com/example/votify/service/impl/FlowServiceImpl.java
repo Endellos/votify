@@ -2,6 +2,8 @@ package com.example.votify.service.impl;
 
 import com.example.votify.domain.project.*;
 import com.example.votify.domain.question.Question;
+import com.example.votify.exceptions.FlowNotFoundException;
+import com.example.votify.exceptions.SubthemeNotFoundException;
 import com.example.votify.persistance.FlowRepository;
 import com.example.votify.persistance.QuestionRepository;
 import com.example.votify.persistance.StatementRepository;
@@ -34,6 +36,11 @@ public class FlowServiceImpl implements FlowService {
     public Flow createNewFlow(NewFlowDTO newFlowDTO, int projectId) {
         final Flow flow = new Flow();
         Subtheme subtheme = subthemeService.getByNameAndProjectId(newFlowDTO.subtheme(), projectId);
+
+        if (subtheme == null) {
+            throw new SubthemeNotFoundException("Subtheme not found");
+        }
+
         flow.setSubtheme(subtheme);
         flow.setFlowType(FlowType.valueOf(newFlowDTO.flowType()));
         subtheme.addFlow(flow);
@@ -57,7 +64,8 @@ public class FlowServiceImpl implements FlowService {
 
     @Override
     public Flow getFlowById(Long id) {
-        return flowRepository.getFlowById(id).orElse(null);
+
+        return flowRepository.getFlowById(id).orElseThrow(() -> new FlowNotFoundException("Flow not found"));
     }
 
 

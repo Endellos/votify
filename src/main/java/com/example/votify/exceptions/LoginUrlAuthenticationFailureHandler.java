@@ -1,4 +1,4 @@
-package com.example.votify.Exceptions;
+package com.example.votify.exceptions;
 
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
