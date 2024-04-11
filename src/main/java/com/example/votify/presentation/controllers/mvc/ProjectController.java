@@ -58,6 +58,6 @@ public class ProjectController {
         logger.info(project.toString());
 
         // Redirect to a success page or another appropriate view
-        return "redirect:/projects";
+        return "redirect:/" + project.getId() + "/create-subtheme";
     }
 }

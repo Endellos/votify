@@ -4,18 +4,19 @@ import com.example.votify.domain.project.Notes;
 import com.example.votify.domain.project.Statement;
 import com.example.votify.domain.project.Subtheme;
 import com.example.votify.domain.question.Question;
-import com.example.votify.presentation.dtos.flowDTOs.FlowResponseDTO;
+import com.example.votify.presentation.dtos.flowDTOs.NewFlowDTO;
+
 import java.util.List;
 
 public interface FlowService {
-    Flow createNewFlow(FlowResponseDTO flowDTO);
+    Flow createNewFlow(NewFlowDTO flowDTO, int projectId);
 
     boolean pauseOrResumeFlow(Long id, boolean isActive);
 
     Flow getFlowById(Long id);
 
     List<Flow> getAllFlows();
-
+    Flow saveFlow(Flow flow);
 
     Statement addNewStatement(Long id, String statement, String staticVisual, String dynamicVisual);
 

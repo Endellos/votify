@@ -2,10 +2,13 @@ package com.example.votify.service.impl;
 
 
 import com.example.votify.domain.project.Project;
+import com.example.votify.domain.project.Subtheme;
+import com.example.votify.exceptions.ProjectNotFoundException;
 import com.example.votify.persistance.ProjectRepository;
 import com.example.votify.service.contracts.ProjectService;
 import org.springframework.stereotype.Service;
 import java.util.List;
+import java.util.Optional;
 
 @Service
 public class ProjectServiceImpl implements ProjectService {
@@ -29,13 +32,15 @@ public class ProjectServiceImpl implements ProjectService {
 
     @Override
     public Project updateProject(Project project) {
-        return null;
+        return projectRepository.save(project);
     }
 
     @Override
     public Project getProjectById(Long id) {
-        return null;
+        Optional<Project> projectOptional = projectRepository.findById(id);
+        return projectOptional.orElseThrow(() -> new ProjectNotFoundException("Project not found with id: " + id));
     }
+
 
     @Override
     public List<Project> getAllProjects() {
@@ -46,4 +51,11 @@ public class ProjectServiceImpl implements ProjectService {
     public Project getProjectByName(String title) {
         return projectRepository.findByName(title).orElse(null);
     }
+
+    @Override
+    public List<Subtheme> getSubthemesById(Long projectId) {
+        return projectRepository.getSubthemesByProjectId(projectId).orElse(null);
+    }
+
+
 }

@@ -1,4 +1,4 @@
-INSERT INTO "organization" (name, description, organization_type)
+INSERT INTO "organization" (name, description, organization_type,)
 VALUES ('Example Organization', 'Description of the organization', 1);
 
 

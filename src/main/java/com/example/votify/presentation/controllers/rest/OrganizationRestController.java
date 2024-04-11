@@ -39,19 +39,19 @@ public class OrganizationRestController {
     }
 
 
-    @PatchMapping("/{id}/change-password")
-    public ResponseEntity<Void> changePassword(@PathVariable Long id,
-                                               @RequestBody ChangePasswordRequestDTO requestDTO) {
-
-        Organization organization = organizationService.getOrganizationById(id);
-        if (organization == null) {
-            return new ResponseEntity<>(HttpStatus.NOT_FOUND);
-        }
-
-        if (!requestDTO.getNewPassword().equals(requestDTO.getConfirmNewPassword())) {
-            return new ResponseEntity<>(HttpStatus.BAD_REQUEST);
-        }
-        organizationService.changePassword(id, requestDTO.getNewPassword());
-        return new ResponseEntity<>(HttpStatus.NO_CONTENT);
-    }
+//    @PatchMapping("/{id}/change-password")
+//    public ResponseEntity<Void> changePassword(@PathVariable Long id,
+//                                               @RequestBody ChangePasswordRequestDTO requestDTO) {
+//
+//        Organization organization = organizationService.getOrganizationById(id);
+//        if (organization == null) {
+//            return new ResponseEntity<>(HttpStatus.NOT_FOUND);
+//        }
+//
+//        if (!requestDTO.getNewPassword().equals(requestDTO.getConfirmNewPassword())) {
+//            return new ResponseEntity<>(HttpStatus.BAD_REQUEST);
+//        }
+//        organizationService.changePassword(id, requestDTO.getNewPassword());
+//        return new ResponseEntity<>(HttpStatus.NO_CONTENT);
+//    }
 }
