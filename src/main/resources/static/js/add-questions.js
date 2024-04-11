@@ -2,8 +2,6 @@ const newQuestionButton = document.querySelector(".new-question");
 const questionContainer = document.querySelector(".questions-container");
 let questionCount = 0;
 let questionItems = [];
-
-
 function getFlowIdFromUrl() {
     const url = window.location.href;
     const parts = url.split("/");
@@ -37,7 +35,7 @@ newQuestionButton.addEventListener("click", () => {
             "</div>" +
         "</div>";
 
-    questionContainer.innerHTML += html;
+    questionContainer.insertAdjacentHTML("beforeend", html);
     questionItems.push(questionContainer.lastElementChild);
 
     addEventOnOption(questionItems[questionItems.length - 1]);
@@ -48,11 +46,21 @@ function addEventOnOption(questionItem) {
     let options = questionItem.querySelector(".options");
 
     addOptionButton.addEventListener("click", () => {
-        let html = "<div class='option-item'>" +
-            "<input class='option-input' placeholder='Add option'/>" +
+        let html =
+            "<div class='option-item'>" +
+                "<input " +
+                    "style='background: linear-gradient(107.93deg, rgba(255, 255, 255, 0.48) 2.63%, rgba(255, 255, 255, 0.55) 101.05%); " +
+                    "box-shadow: 0px 20px 40px rgba(0, 0, 0, 0.1); " +
+                    "backdrop-filter: blur(25px); " +
+                    "border-radius: 1em; " +
+                    "color: black; " +
+                    "font-size: 0.8em; " +
+                    "border: none; " +
+                    "padding: 0.2rem 0.2rem;' " +
+                    "class='option-input' placeholder='Add option'/>"
             "</div>";
 
-        options.innerHTML += html;
+        options.insertAdjacentHTML("beforeend", html)
     });
 
     sendQuestion(questionItem); // Call the function to attach event listener for the "Add question" button
@@ -79,7 +87,6 @@ function sendQuestion(questionItem) {
         const flowId = getFlowIdFromUrl();
 
         let responseBody = {
-            flowId,
             questionType,
             questionContent,
             possibleAnswerChoices: options
@@ -90,7 +97,7 @@ function sendQuestion(questionItem) {
 
         console.log(responseBody);
         try {
-            const response = await fetch("/api/questions", {
+            const response = await fetch(`/api/${flowId}/questions`, {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json",

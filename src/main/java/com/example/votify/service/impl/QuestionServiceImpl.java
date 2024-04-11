@@ -1,59 +1,81 @@
-package com.example.votify.service.Impl;
+package com.example.votify.service.impl;
 
 import com.example.votify.domain.answer.Answer;
+import com.example.votify.domain.answer.Choice;
 import com.example.votify.domain.project.Flow;
 import com.example.votify.domain.question.*;
-import com.example.votify.persistance.FlowRepository;
 
-import com.example.votify.domain.answer.Answer;
 import com.example.votify.domain.question.Question;
 import com.example.votify.persistance.QuestionRepository;
 import com.example.votify.presentation.dtos.questionDTOs.NewQuestionDTO;
 import com.example.votify.presentation.dtos.questionDTOs.UpdateQuestionDTO;
+import com.example.votify.service.contracts.ChoiceService;
+import com.example.votify.service.contracts.FlowService;
 import com.example.votify.service.contracts.QuestionService;
+import jakarta.transaction.Transactional;
 import org.modelmapper.ModelMapper;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.util.ArrayList;
 import java.util.List;
 
 @Service
 public class QuestionServiceImpl implements QuestionService {
     private final QuestionRepository questionRepository;
-    private final FlowRepository flowRepository;
+   private final FlowService flowService;
     private final ModelMapper modelMapper;
-
+    private final ChoiceService choiceService;
 
     @Autowired
-    public QuestionServiceImpl(QuestionRepository questionRepository, FlowRepository flowRepository, ModelMapper modelMapper) {
+    public QuestionServiceImpl(QuestionRepository questionRepository, FlowService flowService, ModelMapper modelMapper, ChoiceService choiceService) {
         this.questionRepository = questionRepository;
-        this.flowRepository = flowRepository;
+        this.flowService = flowService;
         this.modelMapper = modelMapper;
+        this.choiceService = choiceService;
     }
 
 
     @Override
-    public Question addNewQuestion(NewQuestionDTO questionDTO) {
-        Question question;
-        if (questionDTO.getQuestionType().equals("SingleChoice")) {
-            question = modelMapper.map(questionDTO, SingleChoiceQuestion.class);
-        } else if (questionDTO.getQuestionType().equals("MultipleChoice")) {
-            question = modelMapper.map(questionDTO, MultipleChoiceQuestion.class);
-        } else if (questionDTO.getQuestionType().equals("Scale")) {
-            question = modelMapper.map(questionDTO, ScaleQuestion.class);
-        } else if (questionDTO.getQuestionType().equals("Yes/No")) {
-            question = modelMapper.map(questionDTO, ScaleQuestion.class);
-        } else {
-            question = modelMapper.map(questionDTO, OpenQuestion.class);
-        }
+    @Transactional
+    public Question addNewQuestion(NewQuestionDTO questionDTO, Long flowId) {
+        Question question = switch (questionDTO.getQuestionType()) {
+            case "SINGLE_CHOICE" -> modelMapper.map(questionDTO, SingleChoiceQuestion.class);
+            case "MULTIPLE_CHOICE" -> modelMapper.map(questionDTO, MultipleChoiceQuestion.class);
+            case "SCALE" -> modelMapper.map(questionDTO, ScaleQuestion.class);
+            case "YES_NO" -> modelMapper.map(questionDTO, YesNoQuestion.class);
+            default -> modelMapper.map(questionDTO, OpenQuestion.class);
+        };
         try {
-            Flow flow = flowRepository.getFlowById(questionDTO.getFlowId()).orElse(null);
+            Flow flow = flowService.getFlowById(flowId);
             question.setFlow(flow);
+
+            if (question instanceof SingleChoiceQuestion){
+                List<Choice> choices = mapChoices(questionDTO.getPossibleAnswerChoices());
+                ((SingleChoiceQuestion) question).setPossibleChoices(choices);
+                choiceService.saveAll(choices);
+            }else if (question instanceof MultipleChoiceQuestion){
+                List<Choice> choices = mapChoices(questionDTO.getPossibleAnswerChoices());
+                ((MultipleChoiceQuestion) question).setPossibleChoices(choices);
+                choiceService.saveAll(choices);
+            }
+            flow.addQuestion(question);
             return questionRepository.save(question);
         } catch (Exception e) {
+            System.out.println(e.getMessage());
             return null;
         }
 
+    }
+
+    private List<Choice> mapChoices(List<String> choiceValues) {
+        List<Choice> choices = new ArrayList<>();
+        for(String value: choiceValues){
+            Choice choice = new Choice();
+            choice.setValue(value);
+            choices.add(choice);
+        }
+        return choices;
     }
 
     @Override
@@ -88,7 +110,7 @@ public class QuestionServiceImpl implements QuestionService {
             question = modelMapper.map(questionDTO, OpenQuestion.class);
         }
         try {
-            Flow flow = flowRepository.getFlowById(questionDTO.getFlowId()).orElse(null);
+            Flow flow = flowService.getFlowById(questionDTO.getFlowId());
             question.setFlow(flow);
             question.setId(question.getId());
             questionRepository.save(question);

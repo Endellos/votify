@@ -1,13 +1,13 @@
-package com.example.votify.service.Impl;
+package com.example.votify.service.impl;
 
 
 import com.example.votify.domain.project.Project;
+import com.example.votify.domain.project.Subtheme;
 import com.example.votify.persistance.ProjectRepository;
 import com.example.votify.service.contracts.ProjectService;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 import java.util.List;
+import java.util.Optional;
 
 @Service
 public class ProjectDefaultService implements ProjectService {
@@ -31,12 +31,12 @@ public class ProjectDefaultService implements ProjectService {
 
     @Override
     public Project updateProject(Project project) {
-        return null;
+        return projectRepository.save(project);
     }
 
     @Override
-    public Project getProjectById(Long id) {
-        return null;
+    public Optional<Project> getProjectById(Long id) {
+        return projectRepository.findById(id);
     }
 
     @Override
@@ -48,4 +48,11 @@ public class ProjectDefaultService implements ProjectService {
     public Project getProjectByName(String title) {
         return projectRepository.findByName(title).orElse(null);
     }
+
+    @Override
+    public List<Subtheme> getSubthemesById(Long projectId) {
+        return projectRepository.getSubthemesByProjectId(projectId).orElse(null);
+    }
+
+
 }

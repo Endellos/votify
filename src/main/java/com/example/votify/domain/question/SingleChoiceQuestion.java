@@ -25,4 +25,12 @@ public class SingleChoiceQuestion extends Question{
     public void setAnswers(List<SingleChoiceAnswer> answers) {
         this.answers = answers;
     }
+
+    public List<Choice> getPossibleChoices() {
+        return possibleChoices;
+    }
+
+    public void setPossibleChoices(List<Choice> possibleChoices) {
+        this.possibleChoices = possibleChoices;
+    }
 }

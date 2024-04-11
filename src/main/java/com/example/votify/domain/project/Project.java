@@ -30,6 +30,9 @@ public class Project {
     private List<Subtheme> subthemes;
 
     private String imageUrl;
+    public void addSubtheme(Subtheme subtheme) {
+        subthemes.add(subtheme);
+    }
 
     public Organization getOrganization() {
         return organization;
@@ -125,17 +128,4 @@ public class Project {
         this.imageUrl = imageUrl;
     }
 
-    @Override
-    public String toString() {
-        return "Project{" +
-                "id=" + id +
-                ", name='" + name + '\'' +
-                ", description='" + description + '\'' +
-                ", startData=" + startData +
-                ", deadline=" + deadline +
-                ", projectStatus=" + projectStatus +
-                ", organization=" + organization +
-                ", themes=" + subthemes +
-                '}';
-    }
 }

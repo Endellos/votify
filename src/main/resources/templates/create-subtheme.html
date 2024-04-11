@@ -28,7 +28,7 @@
         <div class="title-container">
             <h2 class="subtheme-name">New Subtheme</h2>
             <div class="subtheme-actions">
-                <button type="submit" class="add-subtheme-button">Create a subtheme</button>
+                <button class="add-subtheme-button">Create a subtheme</button>
             </div>
         </div>
         <main class="subthemes-container">
@@ -37,8 +37,8 @@
     <form class="subtheme-form">
         <input type="text" class="subtheme-title" placeholder="Title"/>
         <div class="votes-time-container">
-            <input type="text" class="subtheme-votes" placeholder="Amount of votes"/>
-            <input type="text" class="subtheme-time" placeholder="End time"/>
+            <input type="number" class="subtheme-votes" placeholder="Amount of votes"/>
+            <input type="date" class="subtheme-time" placeholder="End time"/>
         </div>
         <div class="pictures-container">
             <img th:src="@{/assets/music.svg}" class="musicImage"/>
@@ -49,7 +49,7 @@
                   class="subtheme-description" placeholder="Description"></textarea>
 
         <div class="project-actions">
-            <button type="submit" class="add-flow-button">Add a flow</button>
+            <button type="button" class="add-flow-button">Add a flow</button>
         </div>
     </form>
 

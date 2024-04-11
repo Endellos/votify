@@ -1,16 +1,60 @@
 const newSubthemeButton = document.querySelector(".add-subtheme-button");
 const subthemeContainer = document.querySelector(".subthemes-container");
-let subthemeCount = 0;
+const projectId = window.location.href.split('/')[3];
 
-newSubthemeButton.addEventListener("click", () => {
-
-    subthemeCount++;
-
+function addItem(title){
     let html =
         "<div class='subtheme-item'>" +
-        `<span class='subtheme-item-name'>subtheme ${subthemeCount}</span>` +
+            `<span class='subtheme-item-name'>${title}</span>` +
         "</div>";
 
     subthemeContainer.innerHTML += html;
+
+}
+
+
+const postSubtheme = async (subthemeData) => {
+    try{
+        const response = await fetch(`/api/${projectId}/subtheme`,{
+            headers:{
+                "Content-Type": "application/json",
+                "Accept": "application/json"
+            },
+            method: "POST",
+            body: JSON.stringify(subthemeData)
+        });
+
+        if (response.status === 201){
+            const responseBody = await response.json();
+            let title = responseBody.name;
+            addItem(title);
+        }
+        else{
+            throw new Error("Failed to retrieve subthemes");
+        }
+    }
+    catch (e){
+        console.error(e.message);
+    }
+}
+
+newSubthemeButton.addEventListener("click", () => {
+    let subthemeTitle = document.querySelector(".subtheme-title");
+    let subthemeDescription = document.querySelector(".subtheme-description");
+    let subthemeTitleValue = subthemeTitle.value;
+    let subthemeDescriptionValue = subthemeDescription.value;
+    let subthemeBody = {
+        title: subthemeTitleValue,
+        description: subthemeDescriptionValue
+    };
+
+    postSubtheme(subthemeBody);
+    subthemeTitle.value = "";
+    subthemeDescription.value = "";
 });
+const addFlowsButton = document.querySelector(".add-flow-button");
+
+addFlowsButton.addEventListener("click", () => {
+    window.location.href= `http://localhost:8080/${projectId}/create-flows`;
+})
 

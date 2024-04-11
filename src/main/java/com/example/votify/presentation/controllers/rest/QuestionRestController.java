@@ -11,7 +11,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
-@RequestMapping("/api/questions")
+@RequestMapping("/api/{flowId}/questions")
 public class QuestionRestController {
     private final QuestionService questionService;
 
@@ -21,10 +21,10 @@ public class QuestionRestController {
         this.questionService = questionService;
     }
 
-    @PostMapping("/")
-    public ResponseEntity<Void> createSingleQuestion(@RequestBody @Valid NewQuestionDTO newQuestionDTO) {
+    @PostMapping
+    public ResponseEntity<Void> createSingleQuestion(@RequestBody @Valid NewQuestionDTO newQuestionDTO, @PathVariable("flowId") Long flowId) {
 
-        Question question = questionService.addNewQuestion(newQuestionDTO);
+        Question question = questionService.addNewQuestion(newQuestionDTO, flowId);
 
         if (question == null) {
             return ResponseEntity.internalServerError().build();
