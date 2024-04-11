@@ -1,10 +1,10 @@
-INSERT INTO "organization" (name, description, organization_type)
-VALUES ('Karel De Grote', 'School', 'COLLEGE'),
-       ('City Of Antwerp', 'facilities and services', 'GOVERNMENT_AGENCY'),
-       ('Another Organization', 'Another Category', 'COLLEGE'),
-       ('Yet Another Organization', 'Yet Another Category', 'COLLEGE'),
-       ('Organization 5', 'Category 5', 'COLLEGE'),
-       ('Organization 6', 'Category 6', 'COLLEGE');
+INSERT INTO "organization" (name, description, organization_type, is_blocked)
+VALUES ('Karel De Grote', 'School', 'COLLEGE', FALSE),
+       ('City Of Antwerp', 'facilities and services', 'GOVERNMENT_AGENCY', FALSE),
+       ('Another Organization', 'Another Category', 'COLLEGE', FALSE),
+       ('Yet Another Organization', 'Yet Another Category', 'COLLEGE', FALSE),
+       ('Organization 5', 'Category 5', 'COLLEGE', FALSE),
+       ('Organization 6', 'Category 6', 'COLLEGE', FALSE);
 
 
 ALTER TABLE users DROP CONSTRAINT users_role_check;

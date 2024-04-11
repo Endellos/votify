@@ -72,7 +72,7 @@ async function createFlow(flow){
         }
 
         console.log(responseBody)
-
+        alert("Project"+  projectId)
         try {
             const response = await fetch(`/api/${projectId}/flows`, {
                 method: "POST",
@@ -87,6 +87,7 @@ async function createFlow(flow){
                 console.log("Flow created successfully");
                 const responseData = await response.json();
                 flowId = responseData.id;
+
             } else {
                 throw new Error("Failed to create flow");
             }
@@ -109,6 +110,7 @@ document.addEventListener("click", async (event) => {
     if (event.target.classList.contains("edit")) {
         const flowItem = event.target.closest(".flow-item");
         await createFlow(flowItem); // Call createFlow function when "Add questions" button is clicked
+        alert(flowId)
         window.location.href = `http://localhost:8080/${flowId}/add-questions`;
     }
 });

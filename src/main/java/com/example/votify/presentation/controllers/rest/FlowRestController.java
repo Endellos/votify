@@ -4,19 +4,21 @@ import com.example.votify.domain.project.Flow;
 import com.example.votify.domain.project.Statement;
 import com.example.votify.presentation.dtos.flowDTOs.FlowResponseDTO;
 
+import com.example.votify.presentation.dtos.flowDTOs.NewFlowDTO;
 import com.example.votify.presentation.dtos.flowDTOs.NewStatementRequestDTO;
 import com.example.votify.presentation.dtos.flowDTOs.StatementResponseDTO;
 import com.example.votify.service.contracts.FlowService;
 import com.example.votify.service.contracts.UserService;
 import org.modelmapper.ModelMapper;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
 @RestController
-@RequestMapping("/api/flows")
+@RequestMapping("/api/{projectId}/flows")
 public class FlowRestController {
     private final FlowService flowService;
 
@@ -28,8 +30,9 @@ public class FlowRestController {
         this.modelMapper = modelMapper;
     }
 
-    @GetMapping("/{id}")
-    public ResponseEntity<FlowResponseDTO> getAFlow(@PathVariable("id") Long flowId) {
+    @GetMapping("/{flowId}")
+    public ResponseEntity<FlowResponseDTO> getFlow(@PathVariable("flowId") Long flowId) {
+
 
         // I return the flow by id
         Flow flow = flowService.getFlowById(flowId);
@@ -45,9 +48,9 @@ public class FlowRestController {
     }
 
 
-    @PatchMapping("/{id}")
+    @PatchMapping("/{flowId}")
     public ResponseEntity<Void> toggleFlowState(@RequestParam(name = "active", defaultValue = "true") boolean active,
-                                                @PathVariable("id") Long flowId) {
+                                                @PathVariable("flowId") Long flowId) {
 
 
         // I return the flow by id
@@ -68,9 +71,9 @@ public class FlowRestController {
         }
     }
 
-    @PostMapping("/{id}/statement")
+    @PostMapping("/{flowId}/statement")
     public ResponseEntity<StatementResponseDTO> addFlowStatement(@RequestBody NewStatementRequestDTO requestDTO,
-                                                                 @PathVariable("id") Long flowId) {
+                                                                 @PathVariable("flowId") Long flowId) {
 
 
         // I check if the flow is already exists in the system, if not I return "NOT FOUND" response
@@ -91,17 +94,13 @@ public class FlowRestController {
 
     }
 
+    @PostMapping
+    public ResponseEntity<FlowResponseDTO> createNewFlow(@RequestBody NewFlowDTO newFlowDTO, @PathVariable("projectId") int projectId) {
+        Flow flow = flowService.createNewFlow(newFlowDTO, projectId);
+        FlowResponseDTO responseDTO = modelMapper.map(flow, FlowResponseDTO.class);
+        return ResponseEntity.status(HttpStatus.CREATED).body(responseDTO);
+    }
 
-//    TODO:UNCOMMENT THIS CODE
-//    @PostMapping("/create")
-//    public ResponseEntity<FlowResponseDTO> createNewFlow(@RequestBody NewFlowDTO flowResponseDTO
-//    ) {
-//
-//
-//        Flow flow = flowService.createNewFlow(flowResponseDTO);
-//        FlowResponseDTO responseDTO = modelMapper.map(flow, FlowResponseDTO.class);
-//        return ResponseEntity.ok(responseDTO);
-//    }
 
 
     // get a list of all flows from the database
@@ -114,8 +113,8 @@ public class FlowRestController {
     }
 
     //delete a flow from the database
-    @DeleteMapping("/delete/{id}")
-    public ResponseEntity<Void> deleteFlowById(@PathVariable("id") Long flowId) {
+    @DeleteMapping("/delete/{flowId}")
+    public ResponseEntity<Void> deleteFlowById(@PathVariable("flowId") Long flowId) {
 
         Flow flow = flowService.getFlowById(flowId);
         if (flow == null) {
