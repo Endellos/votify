@@ -1,13 +1,10 @@
 package com.example.votify.presentation.controllers.mvc;
-
-import com.example.votify.presentation.viewModels.ProjectViewModel;
+import com.example.votify.presentation.viewModels.FlowViewModel;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
-
-import java.util.ArrayList;
-import java.util.List;
 
 @Controller
 @RequestMapping("/")
@@ -17,23 +14,12 @@ public class IndexController {
         return "index";
     }
 
-//    @GetMapping("/new-project")
-//    public String newProject(Model model){
-//        ProjectViewModel projectViewModel = new ProjectViewModel();
-//        model.addAttribute("project", projectViewModel);
-//        return "create-project";
-//    }
-    @GetMapping("/new-subtheme")
-    public String createSubtheme(Model model){
-        ProjectViewModel projectViewModel = new ProjectViewModel();
-        model.addAttribute("subtheme", projectViewModel);
-        return "create-subtheme";
+    @GetMapping("/{id}/add-questions")
+    public String addQuestions(@PathVariable int id, Model model){
+        FlowViewModel flowViewModel = new FlowViewModel();
+        model.addAttribute("id", id);
+        model.addAttribute("flow", flowViewModel);
+        return "add-questions";
     }
 
-//    @GetMapping("/create-flows")
-//    public String createFlows(Model model){
-//        FlowViewModel flowViewModel = new FlowViewModel();
-//        model.addAttribute("flow", flowViewModel);
-//        return "create-flows";
-//    }
 }
