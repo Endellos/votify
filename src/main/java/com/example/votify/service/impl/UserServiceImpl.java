@@ -7,11 +7,11 @@ import com.example.votify.service.contracts.UserService;
 import org.springframework.stereotype.Service;
 
 @Service
-public class UserDefaultService implements UserService {
+public class UserServiceImpl implements UserService {
 
-    private UserRepository userRepository;
+    private final UserRepository userRepository;
 
-    public UserDefaultService(UserRepository userRepository) {
+    public UserServiceImpl(UserRepository userRepository) {
         this.userRepository = userRepository;
     }
 

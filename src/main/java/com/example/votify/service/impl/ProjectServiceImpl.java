@@ -1,21 +1,19 @@
-package com.example.votify.service.Impl;
+package com.example.votify.service.impl;
 
 
 import com.example.votify.domain.project.Project;
 import com.example.votify.persistance.ProjectRepository;
 import com.example.votify.service.contracts.ProjectService;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 import java.util.List;
 
 @Service
-public class ProjectDefaultService implements ProjectService {
+public class ProjectServiceImpl implements ProjectService {
 
     private final ProjectRepository projectRepository;
 
 
-    public ProjectDefaultService(ProjectRepository projectRepository) {
+    public ProjectServiceImpl(ProjectRepository projectRepository) {
         this.projectRepository = projectRepository;
     }
 
