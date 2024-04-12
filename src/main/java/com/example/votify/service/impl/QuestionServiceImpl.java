@@ -6,6 +6,7 @@ import com.example.votify.domain.project.Flow;
 import com.example.votify.domain.question.*;
 
 import com.example.votify.domain.question.Question;
+import com.example.votify.exceptions.QuestionCreationException;
 import com.example.votify.persistance.QuestionRepository;
 import com.example.votify.presentation.dtos.questionDTOs.NewQuestionDTO;
 import com.example.votify.presentation.dtos.questionDTOs.UpdateQuestionDTO;
@@ -44,7 +45,8 @@ public class QuestionServiceImpl implements QuestionService {
             case "MULTIPLE_CHOICE" -> modelMapper.map(questionDTO, MultipleChoiceQuestion.class);
             case "SCALE" -> modelMapper.map(questionDTO, ScaleQuestion.class);
             case "YES_NO" -> modelMapper.map(questionDTO, YesNoQuestion.class);
-            default -> modelMapper.map(questionDTO, OpenQuestion.class);
+            case "OPEN" -> modelMapper.map(questionDTO, OpenQuestion.class);
+            default -> throw new QuestionCreationException("Failed to create question: ");
         };
         try {
             Flow flow = flowService.getFlowById(flowId);
@@ -62,8 +64,7 @@ public class QuestionServiceImpl implements QuestionService {
             flow.addQuestion(question);
             return questionRepository.save(question);
         } catch (Exception e) {
-            System.out.println(e.getMessage());
-            return null;
+            throw new QuestionCreationException("Failed to create question: " + e.getMessage());
         }
 
     }

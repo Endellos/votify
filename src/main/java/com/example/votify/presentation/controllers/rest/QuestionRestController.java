@@ -1,10 +1,15 @@
 package com.example.votify.presentation.controllers.rest;
 
 import com.example.votify.domain.question.Question;
+import com.example.votify.exceptions.FlowNotFoundException;
+import com.example.votify.exceptions.QuestionCreationException;
 import com.example.votify.presentation.dtos.questionDTOs.NewQuestionDTO;
 import com.example.votify.presentation.dtos.questionDTOs.UpdateQuestionDTO;
+import com.example.votify.service.contracts.FlowService;
 import com.example.votify.service.contracts.QuestionService;
 import jakarta.validation.Valid;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -15,20 +20,37 @@ import org.springframework.web.bind.annotation.*;
 public class QuestionRestController {
     private final QuestionService questionService;
 
+    private final FlowService flowService;
+
+    Logger logger = LoggerFactory.getLogger(this.getClass());
+
 
     @Autowired
-    public QuestionRestController(QuestionService questionService) {
+    public QuestionRestController(QuestionService questionService, FlowService flowService) {
         this.questionService = questionService;
+        this.flowService = flowService;
     }
 
     @PostMapping
     public ResponseEntity<Void> createSingleQuestion(@RequestBody @Valid NewQuestionDTO newQuestionDTO, @PathVariable("flowId") Long flowId) {
 
-        Question question = questionService.addNewQuestion(newQuestionDTO, flowId);
-
-        if (question == null) {
-            return ResponseEntity.internalServerError().build();
+        // Check if the flow exists
+        try {
+            flowService.getFlowById(flowId);
+        } catch (FlowNotFoundException e) {
+            logger.error(e.getMessage());
+            return ResponseEntity.notFound().build();
         }
+
+        // Create the question
+        try {
+            questionService.addNewQuestion(newQuestionDTO, flowId);
+        }catch (QuestionCreationException e){
+            logger.error(e.getMessage());
+            return ResponseEntity.badRequest().build();}
+
+
+
 
         return ResponseEntity.status(HttpStatus.CREATED).build();
     }

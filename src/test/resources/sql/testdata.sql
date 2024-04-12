@@ -10,6 +10,8 @@ VALUES ('Bob', 'Mob', 'orgAdmin', '$2a$12$.Ezsj7vfgmCpqA5Lq6CkBuHS0Q3qHrQY6rmu/P
 INSERT INTO project (id,name, description, start_data, deadline, project_status, organization_id)
 VALUES (1,'Sample Project', 'Sample project description', CURRENT_DATE, '2025-01-01', 1, 1);
 
-INSERT INTO subtheme (name, description, project_id)
-VALUES ('Subtheme Name', 'Subtheme Description', 1);
+INSERT INTO subtheme (id,name, description, project_id)
+VALUES (1,'Subtheme Name', 'Subtheme Description', 1);
 
+INSERT INTO flow (id,flow_type, subtheme_id, is_active)
+VALUES (1, 0, 1, true);
