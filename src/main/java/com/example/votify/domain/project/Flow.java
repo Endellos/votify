@@ -12,6 +12,8 @@ public class Flow {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
+
+    @Enumerated
     private FlowType flowType;
 
 
@@ -22,7 +24,7 @@ public class Flow {
     private Statement statement;
     @OneToMany
     private List<Notes> notes;
-    @OneToOne
+    @ManyToOne
     private Subtheme subtheme;
 
 

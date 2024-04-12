@@ -3,6 +3,8 @@ package com.example.votify.presentation.controllers.rest;
 
 import com.example.votify.domain.project.Subtheme;
 
+
+import com.example.votify.exceptions.ProjectNotFoundException;
 import com.example.votify.presentation.dtos.subthemeDTOs.AddSubthemeDTO;
 import com.example.votify.presentation.dtos.subthemeDTOs.SubthemeDTO;
 import com.example.votify.service.contracts.SubthemeService;
@@ -45,10 +47,12 @@ public class SubthemeRestController {
             subthemeDTO.setName(subtheme.getName());
             return ResponseEntity.status(HttpStatus.CREATED).body(subthemeDTO);
 
+        } catch (ProjectNotFoundException e) {
+            logger.error("Project not found: {}", e.getMessage());
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).body(null);
         } catch (Exception e) {
-            logger.error(e.getMessage());
+            logger.error("Error creating subtheme: {}", e.getMessage());
             return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(null);}
-
 
         }
 

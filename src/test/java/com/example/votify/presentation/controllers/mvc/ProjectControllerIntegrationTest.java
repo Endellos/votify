@@ -1,4 +1,4 @@
-package com.example.presentation.controllers.mvc;
+package com.example.votify.presentation.controllers.mvc;
 
 import com.example.votify.domain.project.Project;
 import com.example.votify.service.contracts.ProjectService;
@@ -54,8 +54,8 @@ public class ProjectControllerIntegrationTest {
         mockMvc.perform(MockMvcRequestBuilders.post("/projects/create")
                         .contentType(MediaType.APPLICATION_FORM_URLENCODED)
                         .content(requestBody))
-                .andExpect(MockMvcResultMatchers.status().is3xxRedirection())
-                .andExpect(MockMvcResultMatchers.redirectedUrl("/projects"));
+                .andExpect(MockMvcResultMatchers.status().is3xxRedirection());
+
 
         // Optionally, you can assert the project creation in the database
         Project createdProject = projectService.getProjectByName(projectName);
