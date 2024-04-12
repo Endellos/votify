@@ -1,4 +1,4 @@
-package com.example.presentation.controllers.mvc;
+package com.example.votify.presentation.controllers.mvc;
 
 import com.example.votify.domain.project.Project;
 import com.example.votify.service.contracts.ProjectService;

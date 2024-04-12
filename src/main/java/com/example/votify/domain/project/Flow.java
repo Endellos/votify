@@ -12,6 +12,8 @@ public class Flow {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
+
+    @Enumerated
     private FlowType flowType;
 
 

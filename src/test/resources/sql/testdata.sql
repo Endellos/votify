@@ -9,3 +9,7 @@ VALUES ('Bob', 'Mob', 'orgAdmin', '$2a$12$.Ezsj7vfgmCpqA5Lq6CkBuHS0Q3qHrQY6rmu/P
 -- insert with id 1 so i can use it in tests
 INSERT INTO project (id,name, description, start_data, deadline, project_status, organization_id)
 VALUES (1,'Sample Project', 'Sample project description', CURRENT_DATE, '2025-01-01', 1, 1);
+
+INSERT INTO subtheme (name, description, project_id)
+VALUES ('Subtheme Name', 'Subtheme Description', 1);
+

@@ -1,4 +1,4 @@
-package com.example.presentation.controllers.rest;
+package com.example.votify.presentation.controllers.rest;
 
 
 import com.example.votify.domain.project.Subtheme;
