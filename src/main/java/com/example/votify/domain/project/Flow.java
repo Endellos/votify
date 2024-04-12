@@ -24,7 +24,7 @@ public class Flow {
     private Statement statement;
     @OneToMany
     private List<Notes> notes;
-    @OneToOne
+    @ManyToOne
     private Subtheme subtheme;
 
 
