@@ -22,4 +22,9 @@ public class IndexController {
         return "add-questions";
     }
 
+    @GetMapping("/register")
+    public String registerOrganization(){
+        return "organization-register";
+    }
+
 }
