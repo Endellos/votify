@@ -2,9 +2,57 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Title</title>
+    <title>Projects</title>
+    <link rel="stylesheet" th:href="@{../css/projects.css}">
+    <link rel="stylesheet" th:href="@{/css/fonts.css}">
+    <link rel="stylesheet" th:href="@{/css/components/header.css}">
+    <link rel="stylesheet" th:href="@{/css/components/scroll-bar.css}">
 </head>
 <body>
+<header>
+    <div class="right-corner-container">
+        <ul class="new-project-nav">
+            <li class="element">
+                <a href="" class="link" id="projects-link">projects</a>
+            </li>
+            <li class="element">
+                <a href="" class="link" id="account-link">account</a>
+            </li>
+        </ul>
+    </div>
+</header>
 
+<section class="projects-section">
+    <div class="title-actions-container">
+        <div class="projects-title-container">
+            <h2 class="projects-title">Projects</h2>
+        </div>
+        <div class="projects-actions">
+            <button type="submit" class="add-projects-button">New Project</button>
+        </div>
+    </div>
+    <div class="single-project-container">
+        <div class="single-project-back">
+            <button class="single-project-delete-button">
+                delete
+            </button>
+            <img th:src="@{/assets/education.png}" alt="education image" class="single-project-image">
+            <div class="info-start-container">
+                <button class="single-project-info-button">
+                    info
+                </button>
+                <button class="single-project-start-button">
+                    start
+                </button>
+            </div>
+        </div>
+        <div class="single-projects-name">
+            <p>
+                Education
+            </p>
+        </div>
+    </div>
+</section>
+<script src="../js/create-project.js"></script>
 </body>
 </html>

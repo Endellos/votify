@@ -1,37 +1,72 @@
 <!DOCTYPE html>
-<html lang="en"
-      xmlns="http://www.w3.org/1999/xhtml"
-      xmlns:th="http://www.thymeleaf.org">
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
+    <title>Login</title>
+    <!-- Add links to CSS files -->
+    <link rel="stylesheet" th:href="@{/css/fonts.css}">
+    <link rel="stylesheet" th:href="@{/css/components/header.css}">
+    <link rel="stylesheet" th:href="@{/css/components/scroll-bar.css}">
+    <link rel="stylesheet" th:href="@{/css/login.css}">
+    <style>
+        video {
+            width: 100vw;
+            height: 100vh;
+            object-fit: cover;
+            position: fixed;
+            left: 0;
+            right: 0;
+            top: 0;
+            bottom: 0;
+        }
+    </style>
 </head>
 <body>
-
-
-<main class="container">
-    <h1>Login</h1>
-
-    <form th:action="@{/login}" method="POST">
-        <div th:if="${blockedMsg} != null" th:text="${blockedMsg}" style="color: red"></div>
-        <div class="pb-3">
-            <label for="username" class="form-label">Username</label>
-            <input id="username" name="username" class="form-control" type="text">
+<header>
+    <div class="right-corner-container">
+        <ul class="new-project-nav">
+            <li class="element">
+                <a href="" class="link" id="projects-link">home</a>
+            </li>
+            <li class="element">
+                <a href="" class="link" id="account-link">login</a>
+            </li>
+        </ul>
+    </div>
+</header>
+<video autoplay muted loop>
+    <source th:src="@{/assets/bg_video.mp4}" type="video/mp4">
+</video>
+<section class="loginContainer">
+    <form th:action="@{/login}" class="loginForm" method="post">
+        <h2 class="loginLabel">Login</h2>
+        <label class="emailLabel">
+            <input
+                    class="inputEmail"
+                    type="text"
+                    placeholder="Type your email"
+                    autoComplete="off"
+                    name="username">
+        </label>
+        <label class="passwordLabel">
+            <input
+                    class="inputPassword"
+                    type="password"
+                    placeholder="Type your password"
+                    name="password">
+        </label>
+        <div class="checkbox-container">
+            <input type="checkbox" id="checkbox1" name="checkbox1">
+            <label for="checkbox1">Remember me</label><br>
         </div>
-        <div class="pb-3">
-            <label for="password" class="form-label">Password</label>
-            <input id="password" name="password" class="form-control" type="password">
-        </div>
-        <button type="submit" class="btn btn-primary">Log in</button>
+        <p class="register-text">Don't have an account yet, <a href="" class="register-link">register</a></p>
+        <button type="submit" class="submitButton">
+            Login
+        </button>
     </form>
-
-    <p class="mt-5">
-        Users:
-    </p>
-    <ul class="mt-1">
-        <li>orgAdmin / password (ROLE_ORG_ADMIN)</li>
-
-    </ul>
-</main>
-
+</section>
+<div class="title-container">
+    <h2 class="login-title">votify</h2>
+</div>
 </body>
 </html>

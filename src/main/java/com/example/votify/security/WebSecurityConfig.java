@@ -27,9 +27,10 @@ public class WebSecurityConfig {
             auth.requestMatchers("/").permitAll()
                     .requestMatchers("/issues").permitAll()
                     .requestMatchers(
-                            antMatcher("/css/**"),
+                            antMatcher("/css/**/**"),
                             antMatcher("/js/**"),
-                            antMatcher("/webjars/**")
+                            antMatcher("/webjars/**"),
+                            antMatcher("/assets/*.mp4")
 //                            for now, we are allowing all requests to the api
 //                            antMatcher("/api/**")
                     ).permitAll()

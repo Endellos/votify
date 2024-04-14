@@ -13,7 +13,10 @@ body{
     background-image: url("../assets/subthemeBackground.png");
     background-repeat: no-repeat;
     background-size: cover;
+
 }
+
+
 .subtheme-section{
     display: flex;
     flex-direction: row;
@@ -31,6 +34,7 @@ body{
             display: flex;
             width: 100%;
             margin-top: -5%;
+            margin-left: 3%;
             flex-direction: column;
             .subtheme-name{
                 font-family:var(--base-font);
@@ -120,19 +124,54 @@ body{
                 font-family: var(--base-font);
             }
         }
-        .pictures-container{
+        .pictures-container {
             display: flex;
             flex-direction: row;
-            margin-top:0.5rem ;
-            .musicImage{
-                width: 7rem;
-                height:7rem;
+            margin-left: -0.5rem;
+            margin-top: 0.4rem;
+
+            .musicImage {
+                display: flex;
+                width: 8rem;
+                height: 8rem;
+                transition: transform 1s ease, opacity 1s ease;
+
+                #front,
+                #middle,
+                #back {
+                    transition: transform 0.5s ease, opacity 0.5s ease;
+                }
+
+                :hover {
+                    #front {
+                        transform: scale(0.9) translateX(-0.5rem);
+                        opacity: 0.95;
+                    }
+                    #middle {
+                        transform: scale(0.7) translateX(8rem) translateY(5rem);
+                        opacity: 0.85;
+                    }
+                    #back {
+                        transform: scale(0.9) translateX(2rem) translateY(1.2rem);
+                        opacity: 0.7;
+                    }
+                }
             }
-            .modelImage{
+
+            .modelImage {
                 width: 7rem;
                 height: 7rem;
+                transition: transform 0.5s ease;
+                :hover {
+                    transition: transform 0.5s ease;
+                    #music #note {
+                        transition: transform 0.5s ease;
+                        transform: scale(0.8) translateX(2.5rem) translateY(1.5rem);
+                    }
+                }
             }
         }
+
         .subtheme-title {
             margin-bottom: 1rem;
             border-radius: 8px;
@@ -159,11 +198,11 @@ body{
         }
         .project-actions{
             display: flex;
-            margin-bottom: 2.5rem;
             flex-direction: column;
             align-self: flex-end;
             justify-self:flex-end;
             margin-right: 1rem;
+            margin-top: -1rem;
             .add-flow-button{
                 border: none;
                 border-radius: 10px;
