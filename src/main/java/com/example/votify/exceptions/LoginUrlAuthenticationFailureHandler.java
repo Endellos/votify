@@ -1,5 +1,6 @@
 package com.example.votify.Exceptions;
 
+import com.example.votify.exceptions.UserBlockedException;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;

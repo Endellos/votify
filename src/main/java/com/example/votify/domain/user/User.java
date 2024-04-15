@@ -1,5 +1,8 @@
 package com.example.votify.domain.user;
+
 import jakarta.persistence.*;
+
+import java.time.LocalDateTime;
 
 @Entity
 @Table(name = "users")
@@ -22,21 +25,27 @@ public abstract class User {
     private String password;
     @Column(name = "is_blocked")
     private Boolean isBlocked;
+
+    @Column(name = "block_expiration_time")
+    private LocalDateTime blockExpirationTime;
+
     @Column(name = "role")
     @Enumerated(EnumType.STRING)
     private UserRole role;
+
 
     public User() {
     }
 
 
     public User(String firstName, String lastName, String username,
-                String password, Boolean isBlocked, UserRole role) {
+                String password, LocalDateTime blockExpirationTime, Boolean isBlocked, UserRole role) {
         this.firstName = firstName;
         this.lastName = lastName;
         this.username = username;
         this.password = password;
         this.isBlocked = isBlocked;
+        this.blockExpirationTime = blockExpirationTime;
         this.role = role;
     }
 
@@ -105,6 +114,15 @@ public abstract class User {
         isBlocked = blocked;
     }
 
+
+    public LocalDateTime getBlockExpirationTime() {
+        return blockExpirationTime;
+    }
+
+    public void setBlockExpirationTime(LocalDateTime blockExpirationTime) {
+        this.blockExpirationTime = blockExpirationTime;
+    }
+
     @Override
     public String toString() {
         return "User{" +
@@ -117,5 +135,6 @@ public abstract class User {
                 ", isBlocked=" + isBlocked +
                 '}';
     }
+
 
 }
