@@ -14,5 +14,7 @@ public interface ProjectRepository extends JpaRepository<Project, Long> {
     Optional<Project> findByName(String name);
     @Query("SELECT s FROM Subtheme s WHERE s.project.id = :projectId")
     Optional<List<Subtheme>> getSubthemesByProjectId(Long projectId);
-    Optional<List<Project>> getProjectsByOrganizationId(Long id);
+//    @Query("SELECT p FROM Project p WHERE p.organization.id = :organizationId")
+//    Optional<List<Project>> getProjectsByOrganizationId(Long id);
+    Optional<List<Project>> findAllByOrganizationId(Long organizationId);
 }

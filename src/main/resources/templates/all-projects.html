@@ -27,12 +27,12 @@
         <div class="projects-title-container">
             <h2 class="projects-title">Projects</h2>
         </div>
-        <div class="projects-actions">
-            <button type="submit" class="add-projects-button">New Project</button>
-        </div>
+        <form class="projects-actions" th:action="@{/projects/create}" method="get">
+            <button th:href="@{/projects/create}" class="add-projects-button">New Project</button>
+        </form>
     </div>
     <div id="projects-container" class="single-project-container">
-        <div class="single-project-container" th:each="project : ${allProjects}">
+        <div class="single-project-container" th:each="project : ${projects}">
             <div class="single-project-back">
                 <button class="single-project-delete-button">
                     delete

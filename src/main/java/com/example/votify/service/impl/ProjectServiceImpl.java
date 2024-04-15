@@ -45,7 +45,7 @@ public class ProjectServiceImpl implements ProjectService {
 
     @Override
     public List<Project> getAllProjects(Organization organizationById) {
-        return projectRepository.getProjectsByOrganizationId(organizationById.getId()).orElse(null);
+        return projectRepository.findAllByOrganizationId(organizationById.getId()).orElse(null);
     }
 
     @Override

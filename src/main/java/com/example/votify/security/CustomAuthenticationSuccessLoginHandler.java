@@ -21,7 +21,8 @@ public class CustomAuthenticationSuccessLoginHandler implements AuthenticationSu
                         organizationId = String.valueOf(((CustomUser) authentication.getPrincipal()).
                                 getOrganizationId());
                     }
-                    response.sendRedirect("/organizations/org/" + organizationId);
+                    // TODO: We should change this part when we have organization page present
+                    response.sendRedirect("/projects");
                     return;
                 }
                 case "ROLE_PLATFORM_ADMIN" -> {
