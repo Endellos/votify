@@ -1,5 +1,6 @@
 package com.example.votify.domain.project;
 import com.example.votify.domain.idea.Proposal;
+import com.example.votify.presentation.viewModels.SubthemeViewModel;
 import jakarta.persistence.*;
 import java.util.List;
 
@@ -73,5 +74,8 @@ public class Subtheme {
 
     public void setProposals(List<Proposal> proposals) {
         this.proposals = proposals;
+    }
+    public SubthemeViewModel fromDomain(Subtheme subthemes){
+        return new SubthemeViewModel(subthemes.id, subthemes.getName());
     }
 }

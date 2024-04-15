@@ -6,8 +6,25 @@ import com.example.votify.domain.question.Question;
 import java.util.List;
 
 public class FlowViewModel {
+    private Long id;
     private FlowType flowType;
     private List<Question> questions;
+
+    public FlowViewModel() {
+    }
+
+    public FlowViewModel(Long id, FlowType flowType) {
+        this.id = id;
+        this.flowType = flowType;
+    }
+
+    public Long getId() {
+        return id;
+    }
+
+    public void setId(Long id) {
+        this.id = id;
+    }
 
     public FlowType getFlowType() {
         return flowType;

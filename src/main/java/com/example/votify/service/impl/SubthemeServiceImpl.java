@@ -2,35 +2,35 @@ package com.example.votify.service.impl;
 
 import com.example.votify.domain.project.Project;
 import com.example.votify.domain.project.Subtheme;
+import com.example.votify.exceptions.ProjectNotFoundException;
+import com.example.votify.persistance.ProjectRepository;
 import com.example.votify.persistance.SubthemeRepository;
-import com.example.votify.service.contracts.ProjectService;
 import com.example.votify.service.contracts.SubthemeService;
 import jakarta.transaction.Transactional;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
 import java.util.Objects;
+import java.util.Optional;
 
 @Service
 public class SubthemeServiceImpl implements SubthemeService {
     private final SubthemeRepository subthemeRepository;
-    private final ProjectService projectService;
+   private final ProjectRepository projectRepository;
 
-    public SubthemeServiceImpl(SubthemeRepository subthemeRepository, ProjectService projectService) {
+    public SubthemeServiceImpl(SubthemeRepository subthemeRepository, ProjectRepository projectRepository) {
         this.subthemeRepository = subthemeRepository;
-        this.projectService = projectService;
+        this.projectRepository = projectRepository;
     }
     @Override
     @Transactional
-    public Subtheme add(String title, String description, int id) {
+    public Subtheme add(String title, String description, Long id) {
         Subtheme subtheme = new Subtheme();
-        Project project = projectService.getProjectById((long) id);
+        Project project = projectRepository.findById(id).orElseThrow(() -> new ProjectNotFoundException("Project not found with id: " + id));
         subtheme.setName(title);
         subtheme.setDescription(description);
         subtheme.setProject(project);
-        Objects.requireNonNull(project).addSubtheme(subtheme);
-        subthemeRepository.save(subtheme);
-        projectService.updateProject(project);
+        project.addSubtheme(subtheme);
         return subtheme;
     }
 
@@ -43,7 +43,7 @@ public class SubthemeServiceImpl implements SubthemeService {
 
     @Override
     public List<Subtheme> getSubtheme(Long projectId) {
-        return projectService.getSubthemesById(projectId);
+        return projectRepository.getSubthemesByProjectId(projectId).orElse(null);
     }
 
     @Override
@@ -53,6 +53,6 @@ public class SubthemeServiceImpl implements SubthemeService {
 
     @Override
     public List<Subtheme> getSubthemeAndFlows(Long projectId) {
-        return null;
+        return subthemeRepository.findByProjectIdWithFlows(projectId);
     }
 }

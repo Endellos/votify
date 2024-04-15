@@ -20,41 +20,14 @@ public class ProjectServiceImpl implements ProjectService {
         this.projectRepository = projectRepository;
     }
 
+    @Override
     public Project createNewProject(Project project) {
-       return projectRepository.save(project);
-    }
-
-
-    @Override
-    public void deleteProjectById(Long id) {
-
-    }
-
-    @Override
-    public Project updateProject(Project project) {
         return projectRepository.save(project);
-    }
-
-    @Override
-    public Project getProjectById(Long id) {
-        Optional<Project> projectOptional = projectRepository.findById(id);
-        return projectOptional.orElseThrow(() -> new ProjectNotFoundException("Project not found with id: " + id));
-    }
-
-
-    @Override
-    public List<Project> getAllProjects() {
-        return null;
     }
 
     @Override
     public Project getProjectByName(String title) {
         return projectRepository.findByName(title).orElse(null);
-    }
-
-    @Override
-    public List<Subtheme> getSubthemesById(Long projectId) {
-        return projectRepository.getSubthemesByProjectId(projectId).orElse(null);
     }
 
 

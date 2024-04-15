@@ -6,7 +6,7 @@ import java.util.List;
 
 public interface SubthemeService {
 
-    Subtheme add(String title, String description, int id);
+    Subtheme add(String title, String description, Long id);
 
     Subtheme getByNameAndProjectId(String subtheme, int projectId);
 
