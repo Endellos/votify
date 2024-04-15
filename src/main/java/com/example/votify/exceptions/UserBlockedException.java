@@ -1,4 +1,4 @@
-package com.example.votify.exceptions;
+package com.example.votify.Exceptions;
 
 
 import org.springframework.security.core.AuthenticationException;
