@@ -43,14 +43,16 @@ public class SubthemeServiceImpl implements SubthemeService {
 
     @Override
     public List<Subtheme> getSubtheme(Long projectId) {
-
-        List<Subtheme> subthemeList = projectService.getSubthemesById(projectId);
-
-        return subthemeList;
+        return projectService.getSubthemesById(projectId);
     }
 
     @Override
     public Subtheme updateSubtheme(Subtheme subtheme) {
         return subthemeRepository.save(subtheme);
+    }
+
+    @Override
+    public List<Subtheme> getSubthemeAndFlows(Long projectId) {
+        return null;
     }
 }

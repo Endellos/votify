@@ -13,4 +13,6 @@ public interface SubthemeService {
     List<Subtheme> getSubtheme(Long projectId);
 
     Subtheme updateSubtheme(Subtheme subtheme);
+
+    List<Subtheme> getSubthemeAndFlows(Long projectId);
 }
