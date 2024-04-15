@@ -1,5 +1,5 @@
 package com.example.votify.security;
-import com.example.votify.exceptions.LoginUrlAuthenticationFailureHandler;
+
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import org.springframework.context.annotation.Bean;
@@ -51,7 +51,7 @@ public class WebSecurityConfig {
         http.formLogin(formLogin -> formLogin
                 .loginPage("/login")
                 .successHandler(new CustomAuthenticationSuccessLoginHandler())
-                .failureHandler(new LoginUrlAuthenticationFailureHandler())
+                .failureHandler(new com.example.votify.exceptions.LoginUrlAuthenticationFailureHandler())
                 .permitAll());
 
 

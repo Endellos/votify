@@ -27,5 +27,26 @@ VALUES (1, 'hamed', 'mahdavi', 'hamedAdmin', '$2a$10$znGn7kb5N/S4D2bc.veqEOFA5rf
        (6, 'artem', 'diakunchak', 'artemAdmin', '$2a$10$znGn7kb5N/S4D2bc.veqEOFA5rfbZYNCeDT5CG5MCQ0Nh9hZHaiFa', FALSE,
         null, 'ORG_ADMIN', 5, 'DISC_ORG_ADMIN');
 
+INSERT INTO project (deadline, project_status, start_data, organization_id, description, image_url, name)
+VALUES ('2024-06-30', 1, '2024-04-15', 1, 'Project 1 description', 'https://example.com/image1.jpg', 'Project 1'),
+       ('2024-07-31', 2, '2024-05-01', 2, 'Project 2 description', 'https://example.com/image2.jpg', 'Project 2'),
+       ('2024-08-15', 0, '2024-06-01', 3, 'Project 3 description', 'https://example.com/image3.jpg', 'Project 3');
 
+INSERT INTO subtheme (project_id, description, name)
+VALUES (1, 'Description 1', 'Subtheme 1'),
+       (1, 'Description 2', 'Subtheme 2'),
+       (1, 'Description 3', 'Subtheme 3');
+
+INSERT INTO installation (location, city, country)
+VALUES (1, 'City 1', 'Country 1'),
+       (2, 'City 2', 'Country 2'),
+       (3, 'City 3', 'Country 3');
+INSERT INTO notes (age, education_level, martial_status, text)
+VALUES (25, 1, 0, 'Text 1'),
+       (30, 2, 1, 'Text 2'),
+       (35, 3, 2, 'Text 3');
+INSERT INTO interaction_session (end_time, installation_id, notes_id, start_time)
+VALUES ('2024-01-01 12:00:00', 1, 1, '2024-01-01 10:00:00'),
+       ('2024-01-02 15:00:00', 2, 2, '2024-01-02 13:00:00'),
+       ('2024-01-03 18:00:00', 3, 3, '2024-01-03 16:00:00');
 
