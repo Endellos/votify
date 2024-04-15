@@ -100,14 +100,16 @@ public class FlowServiceImpl implements FlowService {
 
     }
 
-    @Override
-    public Flow addNoteToTheFlow(Flow flow, Notes notes) {
-        List<Notes> notesList = flow.getNotes();
-        notesList.add(notes);
-        flow.setNotes(notesList);
-        flowRepository.save(flow);
-        return flow;
-    }
+
+//    TODO: FIX THIS
+//    @Override
+//    public Flow addNoteToTheFlow(Flow flow, Notes notes) {
+//        List<Notes> notesList = flow.getNotes();
+//        notesList.add(notes);
+//        flow.setNotes(notesList);
+//        flowRepository.save(flow);
+//        return flow;
+//    }
 
 
     @Override
