@@ -25,7 +25,7 @@ public class WebSecurityConfig {
     SecurityFilterChain filterChain(final HttpSecurity http) throws Exception {
         http.authorizeHttpRequests(auth -> {
             auth.requestMatchers("/").permitAll()
-                    .requestMatchers("/issues").permitAll()
+                    .requestMatchers("/register").permitAll()
                     .requestMatchers(
                             antMatcher("/css/**/**"),
                             antMatcher("/js/**"),
