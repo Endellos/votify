@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
     <title>Projects</title>
@@ -31,25 +31,26 @@
             <button type="submit" class="add-projects-button">New Project</button>
         </div>
     </div>
-    <div class="single-project-container">
-        <div class="single-project-back">
-            <button class="single-project-delete-button">
-                delete
-            </button>
-            <img th:src="@{/assets/education.png}" alt="education image" class="single-project-image">
-            <div class="info-start-container">
-                <button class="single-project-info-button">
-                    info
+    <div id="projects-container" class="single-project-container">
+        <div class="single-project-container" th:each="project : ${allProjects}">
+            <div class="single-project-back">
+                <button class="single-project-delete-button">
+                    delete
                 </button>
-                <button class="single-project-start-button">
-                    start
-                </button>
+                <img th:src="@{/assets/education.png}" alt="education image" class="single-project-image">
+                <div class="info-start-container">
+                    <button class="single-project-info-button">
+                        info
+                    </button>
+                    <button class="single-project-start-button">
+                        start
+                    </button>
+                </div>
             </div>
-        </div>
-        <div class="single-projects-name">
-            <p>
-                Education
-            </p>
+            <div class="single-projects-name">
+                <p th:text="${project.name}">
+                </p>
+            </div>
         </div>
     </div>
 </section>
