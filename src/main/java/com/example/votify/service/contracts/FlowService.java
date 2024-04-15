@@ -20,7 +20,7 @@ public interface FlowService {
 
     Statement addNewStatement(Long id, String statement, String staticVisual, String dynamicVisual);
 
-    Flow addNoteToTheFlow(Flow flow, Notes notes);
+
 
     Flow addStatementToTheFlow(Long flowId,Statement statement);
 

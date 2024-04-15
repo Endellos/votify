@@ -22,8 +22,7 @@ public class Flow {
 
     @OneToOne
     private Statement statement;
-    @OneToMany
-    private List<Notes> notes;
+
     @ManyToOne
     private Subtheme subtheme;
 
@@ -65,13 +64,7 @@ public class Flow {
         this.statement = statement;
     }
 
-    public List<Notes> getNotes() {
-        return notes;
-    }
 
-    public void setNotes(List<Notes> notes) {
-        this.notes = notes;
-    }
 
     public boolean isActive() {
         return isActive;
@@ -118,7 +111,7 @@ public class Flow {
                 ", flowType=" + flowType +
                 ", questionList=" + questionList +
                 ", statement=" + statement +
-                ", notes=" + notes +
+                ", notes=" +
                 ", isActive=" + isActive +
                 '}';
     }

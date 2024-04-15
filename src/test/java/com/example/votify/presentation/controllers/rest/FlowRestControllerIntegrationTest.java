@@ -31,7 +31,6 @@ public class FlowRestControllerIntegrationTest {
 
 
     @Test
-    @Transactional
     @WithUserDetails("orgAdmin")
     public void testCreateNewFlow_Success() throws Exception {
         // Prepare input data
