@@ -25,11 +25,12 @@ public class WebSecurityConfig {
     SecurityFilterChain filterChain(final HttpSecurity http) throws Exception {
         http.authorizeHttpRequests(auth -> {
             auth.requestMatchers("/").permitAll()
-                    .requestMatchers("/issues").permitAll()
+                    .requestMatchers("/register").permitAll()
                     .requestMatchers(
                             antMatcher("/css/**"),
                             antMatcher("/js/**"),
-                            antMatcher("/webjars/**")
+                            antMatcher("/webjars/**"),
+                            antMatcher("/assets/**")
 //                            for now, we are allowing all requests to the api
 //                            antMatcher("/api/**")
                     ).permitAll()
