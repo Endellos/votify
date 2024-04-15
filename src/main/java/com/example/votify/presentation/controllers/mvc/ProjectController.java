@@ -19,6 +19,8 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 
 import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.List;
 
 @Controller
 @RequestMapping("/projects")
@@ -39,6 +41,25 @@ public class ProjectController {
         model.addAttribute("project", new ProjectViewModel());
         return "create-project";
     }
+
+    @GetMapping
+    public String allProjects(Model model, @AuthenticationPrincipal CustomUser userDetails) {
+        List<Project> projects = projectService.getAllProjects(organizationService.getOrganizationById(userDetails.getOrganizationId()));
+
+        List<ProjectViewModel> projectViewModels = new ArrayList<>();
+        for (Project project : projects) {
+            ProjectViewModel projectViewModel = new ProjectViewModel();
+            projectViewModel.setName(project.getName());
+            projectViewModel.setDescription(project.getDescription());
+            projectViewModel.setDeadline(project.getDeadline());
+            projectViewModels.add(projectViewModel);
+        }
+
+        model.addAttribute("projects", projectViewModels);
+
+        return "all-projects";
+    }
+
 
 
     @PostMapping("/create")
