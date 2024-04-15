@@ -30,7 +30,7 @@ public class QuestionRestControllerIntegrationTest {
 
 
     @Test
-    @Transactional
+
     @WithUserDetails("orgAdmin")
     public void testCreateSingleQuestion_Success() throws Exception {
 
@@ -56,7 +56,7 @@ public class QuestionRestControllerIntegrationTest {
     }
 
     @Test
-    @Transactional
+
     @WithUserDetails("orgAdmin")
     public void testCreateSingleQuestion_NonExistentFlow() throws Exception {
 
@@ -83,7 +83,7 @@ public class QuestionRestControllerIntegrationTest {
 
 
     @Test
-    @Transactional
+
     @WithUserDetails("orgAdmin")
     public void testCreateSingleQuestion_WrongRequest() throws Exception {
         int flowId = 1;

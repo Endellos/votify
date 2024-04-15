@@ -30,7 +30,6 @@ public class SubthemeRestControllerIntegrationTest {
     private SubthemeService subthemeService;
 
     @Test
-    @Transactional
     @WithUserDetails("orgAdmin")
     public void testCreateSubtheme_Success() throws Exception {
         // Prepare input data
@@ -59,7 +58,6 @@ public class SubthemeRestControllerIntegrationTest {
 
 
     @Test
-    @Transactional
     @WithUserDetails("orgAdmin")
     public void testCreateSubtheme_404() throws Exception {
         // Prepare input data

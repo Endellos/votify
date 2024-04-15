@@ -1,7 +1,7 @@
 //package com.example.votify.security;
 //
 //
-//import com.example.votify.Exceptions.UserBlockedException;
+//import com.example.votify.exceptions.UserBlockedException;
 //import com.example.votify.persistance.UserRepository;
 //import com.example.votify.service.contracts.UserService;
 //import org.springframework.boot.autoconfigure.web.format.DateTimeFormatters;
