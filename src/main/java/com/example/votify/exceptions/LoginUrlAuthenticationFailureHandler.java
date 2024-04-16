@@ -1,4 +1,4 @@
-package com.example.votify.Exceptions;
+package com.example.votify.exceptions;
 
 import com.example.votify.exceptions.UserBlockedException;
 import jakarta.servlet.ServletException;
