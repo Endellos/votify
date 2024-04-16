@@ -22,7 +22,15 @@ dependencies {
     implementation 'org.thymeleaf.extras:thymeleaf-extras-springsecurity6'
 
     implementation 'org.springframework.boot:spring-boot-starter-web'
-    testImplementation 'junit:junit:4.13.1'
+    testImplementation 'org.junit.jupiter:junit-jupiter-api:5.9.2'
+    testRuntimeOnly 'org.junit.jupiter:junit-jupiter-engine:5.9.2'
+
+    testImplementation "org.testcontainers:testcontainers:1.19.7"
+    testImplementation "org.testcontainers:junit-jupiter:1.19.7"
+    testImplementation 'org.springframework.boot:spring-boot-testcontainers:3.2.4'
+    testImplementation "org.testcontainers:postgresql:1.19.7"
+
+
     runtimeOnly 'org.postgresql:postgresql'
     implementation 'com.h2database:h2:2.1.214'
     implementation 'com.fasterxml.jackson.datatype:jackson-datatype-jsr310:2.13.0'

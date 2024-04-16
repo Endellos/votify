@@ -16,6 +16,7 @@ import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.request.MockMvcRequestBuilders;
 import org.springframework.transaction.annotation.Transactional;
 
+
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
@@ -59,7 +60,6 @@ public class FlowRestControllerIntegrationTest {
     }
 
     @Test
-    @Transactional
     @WithUserDetails("orgAdmin")
     public void testCreateNewFlow_404NonExistentProjectId() throws Exception {
         // Prepare input data
