@@ -10,4 +10,5 @@ import java.util.Optional;
 public interface ProjectService {
     Project createNewProject(Project project);
     Project getProjectByName(String title);
+    Project findById(Long id);
 }

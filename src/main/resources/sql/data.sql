@@ -18,3 +18,17 @@ VALUES ('hamed', 'mahdavi', 'hamedAdmin', '$2a$10$znGn7kb5N/S4D2bc.veqEOFA5rfbZY
        ('josiane', 'popa', 'josiAdmin', '$2a$10$znGn7kb5N/S4D2bc.veqEOFA5rfbZYNCeDT5CG5MCQ0Nh9hZHaiFa',FALSE, 'ORG_ADMIN', 4, 'DISC_ORG_ADMIN'),
        ('Leonid', 'romaniukha', 'leoAdmin', '$2a$10$znGn7kb5N/S4D2bc.veqEOFA5rfbZYNCeDT5CG5MCQ0Nh9hZHaiFa', FALSE, 'ORG_ADMIN', 6, 'DISC_ORG_ADMIN'),
        ('artem', 'diakunchak', 'artemAdmin', '$2a$10$znGn7kb5N/S4D2bc.veqEOFA5rfbZYNCeDT5CG5MCQ0Nh9hZHaiFa',FALSE, 'ORG_ADMIN', 5, 'DISC_ORG_ADMIN');
+
+
+INSERT INTO project (organization_id, name)
+VALUES (6, 'test_project');
+
+INSERT INTO subtheme (project_id, name)
+values (1, 'test'),
+        (1, 'test2'),
+        (1, 'test3');
+
+INSERT INTO flow (flow_type, subtheme_id, is_active)
+VALUES (0, 1, TRUE),
+        (1, 2, TRUE),
+        (1, 3, TRUE);

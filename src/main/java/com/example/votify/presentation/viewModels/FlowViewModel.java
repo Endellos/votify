@@ -41,4 +41,13 @@ public class FlowViewModel {
     public void setQuestions(List<Question> questions) {
         this.questions = questions;
     }
+
+    @Override
+    public String toString() {
+        return "FlowViewModel{" +
+                "id=" + id +
+                ", flowType=" + flowType +
+                ", questions=" + questions +
+                '}';
+    }
 }

@@ -2,9 +2,9 @@
     --base-font: 'NeueHaasMedium', sans-serif;
     --input-gradient: linear-gradient(107.93deg, rgba(255, 255, 255, 0.48) 2.63%, rgba(255, 255, 255, 0.55) 101.05%);
     --shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
-    --button-gradient: linear-gradient(107.93deg, rgba(255, 147, 15, 0.48) 2.63%, rgba(255, 249, 91, 0.55) 101.05%);
+    --container-gradient: linear-gradient(107.93deg, rgba(255, 147, 15, 0.48) 2.63%, rgba(255, 249, 91, 0.55) 101.05%);
     --base-font-size: 1.2rem;
-    --background: url('../assets/all-subthemes-back.png');
+    --background: url('../assets/projectsBackground.png');
 }
 
 body{
@@ -18,9 +18,64 @@ body{
 }
 
 .subthemes-section{
+    width: 70%;
+    margin-top: 5%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    border-radius: 16px;
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+    backdrop-filter: blur(5px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    background: linear-gradient(109.51deg, rgba(255, 255, 255, 0.22) 4.84%, rgba(255, 255, 255, 0.4) 101.03%);
 
-    .svg-background{
-        position: fixed;
-        z-index: -1;
+    .title{
+        font-size: 4rem;
+        color: white;
+        font-family: var(--base-font);
+        margin-top: -3rem;
+        align-self: flex-start;
+    }
+
+    .subthemes-container{
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        background: linear-gradient(107.93deg, rgba(255, 255, 255, 0.48) 2.63%, rgba(255, 255, 255, 0.55) 101.05%);
+        box-shadow: 0px 20px 40px rgba(0, 0, 0, 0.1);
+        backdrop-filter: blur(25px);
+        width: 85%;
+
+
+    }
+
+    .subthemes-actions{
+        width: 90%;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 1rem;
+
+        #start-button{
+            background: linear-gradient(107.81deg, rgba(255, 228, 92, 0.32) -34.82%, rgba(255, 167, 65, 0.59) 11.92%, rgba(255, 77, 77, 0.44) 49.96%, rgba(54, 131, 255, 0.67) 99.55%);
+        }
+
+        #back-button{
+            background: linear-gradient(109.51deg, rgba(255, 255, 255, 0.22) 4.84%, rgba(255, 255, 255, 0.4) 101.03%);
+
+        }
+
+        .subtheme-button{
+            box-shadow: 0px 20px 40px rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(25px);
+            border-radius: 0.8rem;
+            font-family: var(--base-font);
+            font-size: var(--base-font-size);
+            width: 20%;
+            color: white;
+            border: none;
+        }
     }
 }

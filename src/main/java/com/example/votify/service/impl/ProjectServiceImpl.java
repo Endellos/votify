@@ -30,5 +30,10 @@ public class ProjectServiceImpl implements ProjectService {
         return projectRepository.findByName(title).orElse(null);
     }
 
+    @Override
+    public Project findById(Long id) {
+        return projectRepository.findById(id).orElse(null);
+    }
+
 
 }

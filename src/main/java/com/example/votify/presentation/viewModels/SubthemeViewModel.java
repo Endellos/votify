@@ -38,4 +38,13 @@ public class SubthemeViewModel {
     public void setFlows(List<FlowViewModel> flows) {
         this.flows = flows;
     }
+
+    @Override
+    public String toString() {
+        return "SubthemeViewModel{" +
+                "id=" + id +
+                ", name='" + name + '\'' +
+                ", flows=" + flows +
+                '}';
+    }
 }
