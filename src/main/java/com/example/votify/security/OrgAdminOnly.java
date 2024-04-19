@@ -9,6 +9,6 @@ import java.lang.annotation.Target;
 
 @Target(ElementType.METHOD)
 @Retention(RetentionPolicy.RUNTIME)
-@PreAuthorize("hasRole('ROLE_ADMIN')")
-public @interface AdminOnly {
+@PreAuthorize("hasRole('ROLE_ORG_ADMIN')")
+public @interface OrgAdminOnly {
 }

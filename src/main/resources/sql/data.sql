@@ -12,19 +12,19 @@ ALTER TABLE users
     DROP CONSTRAINT users_role_check;
 
 -- passwords are all = test
-INSERT INTO "users" (id, first_name, last_name, username,
+INSERT INTO "users" ( first_name, last_name, username,
                      password, is_blocked, block_expiration_time, role, organization_id, dtype)
-VALUES (1, 'hamed', 'mahdavi', 'hamedAdmin', '$2a$10$znGn7kb5N/S4D2bc.veqEOFA5rfbZYNCeDT5CG5MCQ0Nh9hZHaiFa', FALSE,
+VALUES ('hamed', 'mahdavi', 'hamedAdmin', '$2a$10$znGn7kb5N/S4D2bc.veqEOFA5rfbZYNCeDT5CG5MCQ0Nh9hZHaiFa', FALSE,
         null, 'ORG_ADMIN', 1, 'DISC_ORG_ADMIN'),
-       (2, 'Margarita', 'Stoyanova', 'margaritaAdmin', '$2a$10$znGn7kb5N/S4D2bc.veqEOFA5rfbZYNCeDT5CG5MCQ0Nh9hZHaiFa',
+       ( 'Margarita', 'Stoyanova', 'margaritaAdmin', '$2a$10$znGn7kb5N/S4D2bc.veqEOFA5rfbZYNCeDT5CG5MCQ0Nh9hZHaiFa',
         FALSE, null, 'ORG_ADMIN', 2, 'DISC_ORG_ADMIN'),
-       (3, 'omar', 'hammad', 'omarAdmin', '$2a$10$znGn7kb5N/S4D2bc.veqEOFA5rfbZYNCeDT5CG5MCQ0Nh9hZHaiFa', TRUE,
+       ( 'omar', 'hammad', 'omarAdmin', '$2a$10$znGn7kb5N/S4D2bc.veqEOFA5rfbZYNCeDT5CG5MCQ0Nh9hZHaiFa', TRUE,
         '2024/04/15 3:45 PM', 'ORG_ADMIN', 3, 'DISC_ORG_ADMIN'),
-       (4, 'josiane', 'popa', 'josiAdmin', '$2a$10$znGn7kb5N/S4D2bc.veqEOFA5rfbZYNCeDT5CG5MCQ0Nh9hZHaiFa', FALSE,
+       ( 'josiane', 'popa', 'josiAdmin', '$2a$10$znGn7kb5N/S4D2bc.veqEOFA5rfbZYNCeDT5CG5MCQ0Nh9hZHaiFa', FALSE,
         null, 'ORG_ADMIN', 4, 'DISC_ORG_ADMIN'),
-       (5, 'Leonid', 'romaniukha', 'leoAdmin', '$2a$10$znGn7kb5N/S4D2bc.veqEOFA5rfbZYNCeDT5CG5MCQ0Nh9hZHaiFa', FALSE,
+       ( 'Leonid', 'romaniukha', 'leoAdmin', '$2a$10$znGn7kb5N/S4D2bc.veqEOFA5rfbZYNCeDT5CG5MCQ0Nh9hZHaiFa', FALSE,
         null, 'ORG_ADMIN', 6, 'DISC_ORG_ADMIN'),
-       (6, 'artem', 'diakunchak', 'artemAdmin', '$2a$10$znGn7kb5N/S4D2bc.veqEOFA5rfbZYNCeDT5CG5MCQ0Nh9hZHaiFa', FALSE,
+       ( 'artem', 'diakunchak', 'artemAdmin', '$2a$10$znGn7kb5N/S4D2bc.veqEOFA5rfbZYNCeDT5CG5MCQ0Nh9hZHaiFa', FALSE,
         null, 'ORG_ADMIN', 5, 'DISC_ORG_ADMIN');
 
 INSERT INTO project (deadline, project_status, start_data, organization_id, description, image_url, name)

@@ -4,7 +4,7 @@ package com.example.votify.presentation.controllers.rest;
 import com.example.votify.domain.project.Subtheme;
 
 
-import com.example.votify.exceptions.ProjectNotFoundException;
+import com.example.votify.exceptions.EntityNotFoundException;
 import com.example.votify.presentation.dtos.subthemeDTOs.AddSubthemeDTO;
 import com.example.votify.presentation.dtos.subthemeDTOs.SubthemeDTO;
 import com.example.votify.service.contracts.SubthemeService;
@@ -16,7 +16,6 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
-import java.util.Collections;
 import java.util.List;
 
 @RestController
@@ -47,7 +46,7 @@ public class SubthemeRestController {
             subthemeDTO.setName(subtheme.getName());
             return ResponseEntity.status(HttpStatus.CREATED).body(subthemeDTO);
 
-        } catch (ProjectNotFoundException e) {
+        } catch (EntityNotFoundException e) {
             logger.error("Project not found: {}", e.getMessage());
             return ResponseEntity.status(HttpStatus.NOT_FOUND).body(null);
         } catch (Exception e) {

@@ -3,7 +3,8 @@ package com.example.votify.service.impl;
 
 import com.example.votify.domain.project.Project;
 import com.example.votify.domain.project.Subtheme;
-import com.example.votify.exceptions.ProjectNotFoundException;
+
+import com.example.votify.exceptions.EntityNotFoundException;
 import com.example.votify.persistance.ProjectRepository;
 import com.example.votify.service.contracts.ProjectService;
 import org.springframework.stereotype.Service;
@@ -38,7 +39,7 @@ public class ProjectServiceImpl implements ProjectService {
     @Override
     public Project getProjectById(Long id) {
         Optional<Project> projectOptional = projectRepository.findById(id);
-        return projectOptional.orElseThrow(() -> new ProjectNotFoundException("Project not found with id: " + id));
+        return projectOptional.orElseThrow(() -> new EntityNotFoundException("Project not found with id: " + id));
     }
 
 
