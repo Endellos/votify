@@ -5,4 +5,6 @@ public interface UserService {
     User getUserByUserName(String username);
 
     User getFacilitatorByUserName(String username);
+
+    void setPassword(Long userId, String password);
 }

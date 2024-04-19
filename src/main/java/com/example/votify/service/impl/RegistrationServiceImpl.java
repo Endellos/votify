@@ -82,7 +82,7 @@ public class RegistrationServiceImpl implements RegistrationService {
      var token= tokenService.saveToken( user.getId());
 
 //      Send email to user
-        emailService.sendEmail(email, "Votify Account Activation", "Hello "+fName+",\n Click on the link to activate your account: http://localhost:8080/activate-account?token=" + token.getToken() + "&facilitatorId=" + user.getId());
+        emailService.sendEmail(email, "Votify Account Activation", "Hello "+fName+",\n Click on the link to activate your account: http://localhost:8080/set-password?token=" + token.getToken() + "&facilitatorId=" + user.getId());
 
     }
 

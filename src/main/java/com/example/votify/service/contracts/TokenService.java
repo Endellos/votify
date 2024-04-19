@@ -6,7 +6,7 @@ public interface TokenService {
 
     String generateToken();
 
-    boolean isTokenValid(String token);
+    boolean isTokenValid(String token, Long facilitatorId);
 
     Token saveToken(Long facilitatorId);
 }

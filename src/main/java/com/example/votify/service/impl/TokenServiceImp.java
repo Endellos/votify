@@ -1,6 +1,7 @@
 package com.example.votify.service.impl;
 
 import com.example.votify.domain.user.Token;
+import com.example.votify.exceptions.EntityNotFoundException;
 import com.example.votify.persistance.TokenRepository;
 import com.example.votify.service.contracts.TokenService;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -20,9 +21,9 @@ public class TokenServiceImp implements TokenService {
         return UUID.randomUUID().toString();
     }
 
-    public boolean isTokenValid(String token) {
-        Token tokenEntity = tokenRepository.findByToken(token).orElseThrow();
-        if ( tokenEntity.getExpirationTimestamp().isBefore(LocalDateTime.now())) {
+    public boolean isTokenValid(String token, Long facilitatorId) {
+        Token tokenEntity = tokenRepository.findByToken(token).orElse(null);
+        if (tokenEntity ==null || tokenEntity.getExpirationTimestamp().isBefore(LocalDateTime.now()) || tokenEntity.getFacilitatorId() != facilitatorId) {
             return false; // Token not found or expired
         }
         return true;

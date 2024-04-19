@@ -13,8 +13,10 @@ import org.springframework.security.web.AuthenticationEntryPoint;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.csrf.*;
 import org.springframework.util.StringUtils;
+
 import java.io.IOException;
 import java.util.function.Supplier;
+
 import static org.springframework.security.web.util.matcher.AntPathRequestMatcher.antMatcher;
 
 @Configuration
@@ -26,7 +28,10 @@ public class WebSecurityConfig {
     SecurityFilterChain filterChain(final HttpSecurity http) throws Exception {
         http.authorizeHttpRequests(auth -> {
             auth.requestMatchers("/").permitAll()
-                    .requestMatchers("/register").permitAll()
+                    .requestMatchers(
+                            antMatcher("/register"),
+                            antMatcher("/set-password")
+                    ).permitAll()
                     .requestMatchers(
                             antMatcher("/css/**/**"),
                             antMatcher("/js/**"),
@@ -37,7 +42,6 @@ public class WebSecurityConfig {
                     ).permitAll()
                     .anyRequest().authenticated();
         });
-
 
 
 //        http.csrf((csrf) -> csrf
@@ -53,7 +57,6 @@ public class WebSecurityConfig {
                 .successHandler(new CustomAuthenticationSuccessLoginHandler())
                 .failureHandler(new com.example.votify.exceptions.LoginUrlAuthenticationFailureHandler())
                 .permitAll());
-
 
 
         http.formLogin(formLogin -> formLogin.loginPage("/organisation-login").permitAll());
@@ -91,12 +94,6 @@ public class WebSecurityConfig {
 //                        .allowedOrigins("http://localhost:9000");
 //            }
 //        };
-
-
-
-
-
-
 
 
     final class SpaCsrfTokenRequestHandler extends CsrfTokenRequestAttributeHandler {
