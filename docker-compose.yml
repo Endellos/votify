@@ -1,13 +1,19 @@
 version: '3.8'
-
 services:
-  db:
-    image: postgres:16.1-alpine
-    restart: always
-    environment:
-       POSTGRES_DB: 'votify_db'
-       POSTGRES_USER: 'spring'
-       POSTGRES_PASSWORD: 'spring'
-
+  web:
+    image: votify:v5
     ports:
-      - '5435:5432'
+      - "8080:8080"
+    depends_on:
+      - db
+    environment:
+      - SPRING_DATASOURCE_URL=jdbc:postgresql://db:5432/votify_db
+      - SPRING_DATASOURCE_USERNAME=spring
+      - SPRING_DATASOURCE_PASSWORD=spring
+      - SPRING_PROFILES_ACTIVE = production
+  db:
+    image: postgres:16
+    environment:
+      - POSTGRES_DB=votify_db
+      - POSTGRES_USER=spring
+      - POSTGRES_PASSWORD=spring
