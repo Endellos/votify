@@ -54,6 +54,8 @@
                 class="registration-input"
         />
 
+        <div th:if="${error}" class="error" th:text="${error}"></div>
+
         <button class="register-button">Register</button>
 
     </form>

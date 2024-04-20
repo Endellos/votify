@@ -1,6 +1,7 @@
 package com.example.votify.presentation.controllers.mvc;
 
 
+
 import com.example.PostgresqlContainer;
 import com.example.votify.domain.project.Project;
 import com.example.votify.service.contracts.ProjectService;
@@ -8,6 +9,7 @@ import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
+
 import org.springframework.boot.testcontainers.service.connection.ServiceConnection;
 import org.springframework.http.MediaType;
 import org.springframework.security.test.context.support.WithUserDetails;
@@ -17,7 +19,6 @@ import org.springframework.test.web.servlet.result.MockMvcResultMatchers;
 import org.testcontainers.containers.PostgreSQLContainer;
 import org.testcontainers.junit.jupiter.Container;
 import org.testcontainers.junit.jupiter.Testcontainers;
-import org.testcontainers.utility.DockerImageName;
 
 import java.time.LocalDate;
 
@@ -30,6 +31,9 @@ import static org.junit.jupiter.api.Assertions.assertNotNull;
 public class ProjectControllerIntegrationTest {
 
 
+    @Container
+    @ServiceConnection
+    public static PostgreSQLContainer<PostgresqlContainer> postgres = PostgresqlContainer.getInstance();
 
 
 //    private static final Logger logger = LoggerFactory.getLogger(ProjectControllerIntegrationTest.class);

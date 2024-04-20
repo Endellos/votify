@@ -4,12 +4,13 @@ import com.example.votify.exceptions.EntityNotFoundException;
 import com.example.votify.presentation.viewModels.SetPasswordViewModel;
 import com.example.votify.service.contracts.TokenService;
 import com.example.votify.service.contracts.UserService;
+import jakarta.validation.Valid;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.validation.BindingResult;
+import org.springframework.validation.FieldError;
+import org.springframework.validation.ObjectError;
+import org.springframework.web.bind.annotation.*;
 
 @Controller
 @RequestMapping
@@ -28,29 +29,30 @@ public class UserController {
     public String setPassword(@RequestParam("token") String token,
                               @RequestParam("facilitatorId") long facilitatorId,
                               Model model) {
-
-
-
         if (tokenService.isTokenValid(token, facilitatorId)) {
             model.addAttribute("setPassword", new SetPasswordViewModel());
             return "set-password";
-        }
-        else {
+        } else {
+            model.addAttribute("error", "Invalid token");
             return "error";
         }
-
-
     }
 
     @PostMapping("/set-password")
     public String setPassword(@RequestParam("token") String token,
                               @RequestParam("facilitatorId") long facilitatorId,
-                              SetPasswordViewModel setPasswordViewModel, Model model) {
+                              @ModelAttribute("setPassword") @Valid SetPasswordViewModel setPasswordViewModel, BindingResult bindingResult, Model model) {
 
-        // Check if password and confirm password match
         if (!setPasswordViewModel.getPassword().equals(setPasswordViewModel.getConfirmPassword())) {
-            model.addAttribute("passwordMismatchError", "Passwords do not match");
-            return "set-password"; // Reload the page with error message
+            bindingResult.rejectValue("confirmPassword", "passwordMismatch", "Passwords do not match");
+            model.addAttribute("error", "Passwords do not match");
+            // Return the same view without redirection
+            return "set-password";
+        }
+
+        if (bindingResult.hasErrors()) {
+            model.addAttribute("error",  bindingResult.getFieldError().getDefaultMessage());
+            return "set-password";
         }
 
         try {
@@ -58,6 +60,7 @@ public class UserController {
             return "redirect:/login";
         } catch (EntityNotFoundException e) {
             model.addAttribute("error", e.getMessage());
+            // Return the same view without redirection
             return "set-password";
         }
 

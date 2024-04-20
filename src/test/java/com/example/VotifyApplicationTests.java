@@ -22,7 +22,6 @@ class VotifyApplicationTests {
 
     @Container
     @ServiceConnection
-
     public static PostgreSQLContainer<PostgresqlContainer> postgres = PostgresqlContainer.getInstance();
 
     @Test

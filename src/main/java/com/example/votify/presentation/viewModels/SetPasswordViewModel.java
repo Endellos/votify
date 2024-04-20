@@ -1,12 +1,14 @@
 package com.example.votify.presentation.viewModels;
 
+import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
+
 
 public class SetPasswordViewModel {
 
-    @NotNull(message = "Password is required")
+    @NotBlank(message = "Password is required")
     private String password;
-    @NotNull(message = "Confirm Password is required")
+    @NotBlank(message = "Confirm Password is required")
     private String confirmPassword;
 
     public String getPassword() {
