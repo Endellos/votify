@@ -1,0 +1,14 @@
+version: '3.8'
+
+services:
+  db:
+    image: postgres:16.1-alpine
+    restart: always
+    environment:
+      POSTGRES_DB: 'votify_db'
+      POSTGRES_USER: 'spring'
+      POSTGRES_PASSWORD: 'spring'
+
+    ports:
+      - '5435:5432'
+

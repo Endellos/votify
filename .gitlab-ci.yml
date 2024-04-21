@@ -2,12 +2,13 @@ image: gradle:alpine
 stages:
   - build   # Compile the application
   - test    # Run tests to ensure code quality
+  - deploy    # deploy stage
 
 services:
   - name: postgres:16.1-alpine
     alias: db
-    entrypoint: ["docker-entrypoint.sh"]
-    command: ["postgres"]
+    entrypoint: [ "docker-entrypoint.sh" ]
+    command: [ "postgres" ]
     variables:
       POSTGRES_DB: 'votify_db'
       POSTGRES_USER: 'spring'
@@ -44,3 +45,10 @@ test:
   script:
     - ./gradlew $GRADLE_ARGS_CI -g $GRADLE_USER_HOME test --info  # Run tests with specified Gradle arguments
   when: manual  # This job requires manual trigger to run
+
+
+deploy:
+   stage: deploy
+   script:
+      - echo "Deploying application"
+      - ls -l build/libs/

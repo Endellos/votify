@@ -55,6 +55,6 @@ newSubthemeButton.addEventListener("click", () => {
 const addFlowsButton = document.querySelector(".add-flow-button");
 
 addFlowsButton.addEventListener("click", () => {
-    window.location.href= `http://localhost:8080/${projectId}/create-flows`;
+    window.location.href= `/${projectId}/create-flows`;
 })
 
