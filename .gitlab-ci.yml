@@ -37,6 +37,7 @@ build:
   artifacts:
     paths:
       - build/libs/*.jar  # Store the JAR files as artifacts
+      - build/resources/  # Store the JAR files as artifacts
 
 test:
   stage: test
@@ -47,8 +48,37 @@ test:
   when: manual  # This job requires manual trigger to run
 
 
+
 deploy:
-   stage: deploy
-   script:
-      - echo "Deploying application"
-      - ls -l build/libs/
+  stage: deploy
+  script:
+    # Authenticate with GCLOUD
+    - echo "Deploying application resources"
+    - echo $GCLOUD_SERVICE_KEY > gcloud-service-key.json
+    - gcloud auth activate-service-account --key-file gcloud-service-key.json
+    - gcloud config set project valid-gragon-388714
+
+    # Deploying application resources to the storage bucket
+    - echo "Deploying application resources"
+    - gcloud compute scp --recurse build/resources/* votify_bucket:/resources/
+
+    # Authenticate with Docker Hub
+    - echo "Logging into Docker Hub"
+    - echo $DOCKER_HUB_ACCESS_TOKEN | docker login --username $DOCKER_HUB_USERNAME --password-stdin
+
+    # Build the Docker image
+    - echo "Building Docker image"
+    - docker build -t $DOCKER_HUB_USERNAME/votify:$CI_COMMIT_REF_NAME .
+    - docker tag $DOCKER_HUB_USERNAME/votify:$CI_COMMIT_REF_NAME  $DOCKER_HUB_USERNAME/votify:latest
+
+    # Push the image to Docker Hub
+    - echo "Pushing image to Docker Hub"
+    - docker push $DOCKER_HUB_USERNAME/my-app:$CI_COMMIT_REF_NAME
+    - docker push $DOCKER_HUB_USERNAME/my-app:latest
+
+    # Access the VM instance and make the docker-compose up again
+    - gcloud compute ssh web-vm --command="cd votify_app/ && docker-compose up -d --force-recreate"
+
+    # Clean up the key file
+    - rm gcloud-service-key.json
+
