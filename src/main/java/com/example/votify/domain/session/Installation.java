@@ -70,4 +70,16 @@ public class Installation {
     public List<Flow> getFlows() {
         return flows;
     }
+
+    @Override
+    public String toString() {
+        return "Installation{" +
+                "id=" + id +
+                ", organization=" + organization +
+                ", city='" + city + '\'' +
+                ", country='" + country + '\'' +
+                ", location=" + location +
+                ", flows=" + flows +
+                '}';
+    }
 }

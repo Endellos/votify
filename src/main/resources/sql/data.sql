@@ -53,10 +53,16 @@ VALUES ('2024-01-01 12:00:00', 1, 1, '2024-01-01 10:00:00'),
 INSERT Into "token" (token, facilitator_id, expiration_timestamp)
 VALUES ('5249e9f5-de84-4356-b931-333da8831a01', 1, '2025-01-01 12:00:00');
 
-INSERT INTO Flow (flowType, subtheme_id, isActive)
-VALUES (1, 1, true),
-       (1, 1, true),
-       (1, 1, true);
+INSERT INTO Flow (name, flow_type, subtheme_id, is_active)
+VALUES ('name1', 1, 1, true),
+       ('name2', 1, 1, true),
+       ('name3', 1, 1, true);
+
+
+INSERT INTO installation_flows (installation_id, flows_id)
+VALUES (1, 1),
+       (1, 2),
+       (1, 3);
 
 
 

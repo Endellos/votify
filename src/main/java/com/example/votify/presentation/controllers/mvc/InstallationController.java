@@ -3,6 +3,8 @@ package com.example.votify.presentation.controllers.mvc;
 
 import com.example.votify.security.CustomUser;
 import com.example.votify.service.contracts.InstallationService;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -16,6 +18,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 public class InstallationController {
 
     private final InstallationService installationService;
+    private Logger logger= LoggerFactory.getLogger(InstallationController.class);
 
     public InstallationController(InstallationService installationService) {
         this.installationService = installationService;
@@ -31,7 +34,10 @@ public class InstallationController {
 
     @GetMapping("/{installationId}")
     public String installationDetails(@PathVariable("installationId") long installationId, Model model) {
-        model.addAttribute("flows", installationService.getFlowsForInstallation(installationId));
+        var flows = installationService.getInstallationWithFlows(installationId).getFlows();
+        model.addAttribute("flows", flows);
+        model.addAttribute("installationId", installationId);
+        logger.info(flows.toString());
         return "select-start-flow";
     }
 }

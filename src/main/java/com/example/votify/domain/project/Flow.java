@@ -18,10 +18,10 @@ public class Flow {
     private FlowType flowType;
 
 
-    @OneToMany(fetch = FetchType.EAGER)
+    @OneToMany(fetch = FetchType.LAZY)
     private List<Question> questionList;
 
-    @OneToOne
+    @OneToOne(fetch = FetchType.LAZY)
     private Statement statement;
 
     @ManyToOne
@@ -65,7 +65,13 @@ public class Flow {
         this.statement = statement;
     }
 
+    public String getName() {
+        return name;
+    }
 
+    public void setName(String name) {
+        this.name = name;
+    }
 
     public boolean isActive() {
         return isActive;
@@ -110,7 +116,6 @@ public class Flow {
         return "Flow{" +
                 "id=" + id +
                 ", flowType=" + flowType +
-                ", questionList=" + questionList +
                 ", statement=" + statement +
                 ", notes=" +
                 ", isActive=" + isActive +

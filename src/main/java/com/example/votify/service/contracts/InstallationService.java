@@ -9,7 +9,7 @@ public interface InstallationService {
 
     List<Installation> getAllInstallationsForOrg(Long orgId);
 
-    List<Flow> getFlowsForInstallation(Long installationId);
+    Installation getInstallationWithFlows(Long installationId);
 
 
 }
