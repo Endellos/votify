@@ -83,7 +83,5 @@ deploy:
 
 
     # Access the VM instance and make the docker-compose up again
-    - gcloud compute ssh web-vm --zone=europe-west1-b --command="mkdir -p $HOME/votify_app/resources"
-    - gcloud compute ssh web-vm --zone=europe-west1-b --command="ls $HOME"
-    - gcloud compute ssh web-vm --zone=europe-west1-b --command="gsutil -m rsync -r gs://votify_resources_bucket/resources/ $HOME/votify_app/resources"
+    - gcloud compute ssh web-vm --zone=europe-west1-b --command="gcloud compute ssh web-vm --zone=europe-west1-b --command="gsutil -m rsync -r gs://votify_resources_bucket/resources $HOME/votify_app"
     - gcloud compute ssh web-vm --zone=europe-west1-b --command="cd $HOME/votify_app/ && docker-compose up -d --force-recreate"
