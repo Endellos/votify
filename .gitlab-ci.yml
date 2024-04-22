@@ -15,12 +15,7 @@ services:
       POSTGRES_PASSWORD: 'spring'
 
 variables:
-  SPRING_PROFILES_ACTIVE: test                     # Set the Spring profile to 'test'
-  GOOGLE_COMPUTE_ZONE: europe-west1-b              # Define the Google Cloud compute zone for deployment
-  APP_SERVER_ZONE: europe-west1                    # Define the Google Cloud region for the application server
-  DB_INSTANCE_NAME: votify_instance
-  DB_NAME: votify_db
-  DB_USER: spring
+  VM_USER: omarhammad                     # Set the Spring profile to 'test'
   APP_URL: "https://www.votify.be"
   GRADLE_USER_HOME: "cache/.gradle"
   GRADLE_ARGS_CI: "--no-daemon --stacktrace"
@@ -82,6 +77,8 @@ deploy:
     - docker push $DOCKER_HUB_USERNAME/votify:latest
 
 
-    # Access the VM instance and make the docker-compose up again
-    - gcloud compute ssh web-vm --zone=europe-west1-b --command="gsutil -m rsync -r gs://votify_resources_bucket/resources \$HOME/votify_app"
-    - gcloud compute ssh web-vm --zone=europe-west1-b --command="cd $HOME/votify_app/ && docker-compose up -d --force-recreate"
+    # Access the VM instance then copy all resources from the bucket to the VM and make the docker-compose up again
+    - gcloud compute ssh $VM_USER@web-vm --zone=europe-west1-b --command="mkdir -p \$HOME/votify_app/resources"
+    - gcloud compute ssh $VM_USER@web-vm --zone=europe-west1-b --command="gsutil -m rsync -r gs://votify_resources_bucket/resources/ \$HOME/votify_app/resources/"
+    - gcloud compute ssh $VM_USER@web-vm --zone=europe-west1-b --command="cd \$HOME/votify_app/ && docker-compose up -d --force-recreate"
+
