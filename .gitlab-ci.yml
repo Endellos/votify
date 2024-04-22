@@ -15,12 +15,7 @@ services:
       POSTGRES_PASSWORD: 'spring'
 
 variables:
-  SPRING_PROFILES_ACTIVE: test                     # Set the Spring profile to 'test'
-  GOOGLE_COMPUTE_ZONE: europe-west1-b              # Define the Google Cloud compute zone for deployment
-  APP_SERVER_ZONE: europe-west1                    # Define the Google Cloud region for the application server
-  DB_INSTANCE_NAME: votify_instance
-  DB_NAME: votify_db
-  DB_USER: spring
+  VM_USER: omarhammad                     # Set the Spring profile to 'test'
   APP_URL: "https://www.votify.be"
   GRADLE_USER_HOME: "cache/.gradle"
   GRADLE_ARGS_CI: "--no-daemon --stacktrace"
@@ -37,32 +32,35 @@ build:
   artifacts:
     paths:
       - build/libs/*.jar  # Store the JAR files as artifacts
-      - build/resources/  # Store the JAR files as artifacts
+      - build/resources/  # Store the RESOURCES files as artifacts
 
 test:
   stage: test
   before_script:
     - echo "Running tests"
+  variables:
+    SPRING_DATASOURCE_URL: "jdbc:postgresql://db:5432/votify_db"
   script:
     - ./gradlew $GRADLE_ARGS_CI -g $GRADLE_USER_HOME test --info  # Run tests with specified Gradle arguments
-  when: manual  # This job requires manual trigger to run
-
 
 
 deploy:
   stage: deploy
-  image : google/cloud-sdk:alpine
+  image: google/cloud-sdk:alpine
+  services:
+    - docker:19.03.12-dind
+  variables:
+    DOCKER_HOST: tcp://docker:2375/
+    DOCKER_TLS_CERTDIR: ""
   script:
     # Authenticate with GCLOUD
     - echo "Deploying application resources"
-    - echo "GCLOUD_SERVICE_KEY:$GCLOUD_SERVICE_KEY"
-    - ls -l "$GCLOUD_SERVICE_KEY"  # Check if the file exists
     - gcloud auth activate-service-account --key-file="$GCLOUD_SERVICE_KEY"
-    - gcloud config set project valid-gragon-388714
+    - gcloud config set project valid-dragon-388714
 
     # Deploying application resources to the storage bucket
     - echo "Deploying application resources"
-    - gcloud compute scp --recurse build/resources/* votify_bucket:/resources/
+    - gsutil -m rsync -r src/main/resources/ gs://votify_resources_bucket/resources/
 
     # Authenticate with Docker Hub
     - echo "Logging into Docker Hub"
@@ -70,13 +68,17 @@ deploy:
 
     # Build the Docker image
     - echo "Building Docker image"
-    - docker build -t $DOCKER_HUB_USERNAME/votify:$CI_COMMIT_REF_NAME .
-    - docker tag $DOCKER_HUB_USERNAME/votify:$CI_COMMIT_REF_NAME  $DOCKER_HUB_USERNAME/votify:latest
+    - docker build -t $DOCKER_HUB_USERNAME/votify:$CI_COMMIT_SHORT_SHA .
+    - docker tag $DOCKER_HUB_USERNAME/votify:$CI_COMMIT_SHORT_SHA  $DOCKER_HUB_USERNAME/votify:latest
 
     # Push the image to Docker Hub
     - echo "Pushing image to Docker Hub"
-    - docker push $DOCKER_HUB_USERNAME/my-app:$CI_COMMIT_REF_NAME
-    - docker push $DOCKER_HUB_USERNAME/my-app:latest
+    - docker push $DOCKER_HUB_USERNAME/votify:$CI_COMMIT_SHORT_SHA
+    - docker push $DOCKER_HUB_USERNAME/votify:latest
 
-    # Access the VM instance and make the docker-compose up again
-    - gcloud compute ssh web-vm --command="cd votify_app/ && docker-compose up -d --force-recreate"
+
+    # Access the VM instance then copy all resources from the bucket to the VM and make the docker-compose up again
+    - gcloud compute ssh $VM_USER@web-vm --zone=europe-west1-b --command="mkdir -p \$HOME/votify_app/resources"
+    - gcloud compute ssh $VM_USER@web-vm --zone=europe-west1-b --command="gsutil -m rsync -r gs://votify_resources_bucket/resources/ \$HOME/votify_app/resources/"
+    - gcloud compute ssh $VM_USER@web-vm --zone=europe-west1-b --command="cd \$HOME/votify_app/ && docker-compose up -d --force-recreate"
+

@@ -5,6 +5,7 @@ services:
     ports:
       - "80:8080"
       - "443:443"
+    pull_policy: always
     depends_on:
       - db_proxy
     environment:
@@ -12,6 +13,9 @@ services:
       - SPRING_DATASOURCE_USERNAME=spring
       - SPRING_DATASOURCE_PASSWORD=spring
       - SPRING_PROFILES_ACTIVE=production
+      - EXTERNAL_RESOURCE_PATH=file:///resources
+    volumes:
+      - $HOME/votify_app/resources:/resources
 
   db_proxy:
     image: gcr.io/cloudsql-docker/gce-proxy:1.17
