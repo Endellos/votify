@@ -32,7 +32,7 @@ build:
   artifacts:
     paths:
       - build/libs/*.jar  # Store the JAR files as artifacts
-      - build/resources/  # Store the JAR files as artifacts
+      - build/resources/  # Store the RESOURCES files as artifacts
 
 test:
   stage: test
