@@ -55,8 +55,7 @@ deploy:
   script:
     # Authenticate with GCLOUD
     - echo "Deploying application resources"
-    - echo $GCLOUD_SERVICE_KEY > gcloud-service-key.json
-    - gcloud auth activate-service-account --key-file gcloud-service-key.json
+    - gcloud auth activate-service-account --key-file $GCLOUD_SERVICE_KEY
     - gcloud config set project valid-gragon-388714
 
     # Deploying application resources to the storage bucket
@@ -79,7 +78,3 @@ deploy:
 
     # Access the VM instance and make the docker-compose up again
     - gcloud compute ssh web-vm --command="cd votify_app/ && docker-compose up -d --force-recreate"
-
-    # Clean up the key file
-    - rm gcloud-service-key.json
-
