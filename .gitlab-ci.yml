@@ -55,8 +55,8 @@ deploy:
   script:
     # Authenticate with GCLOUD
     - echo "Deploying application resources"
-    - echo "GCLOUD_SERVICE_KEY:$GCLOUD_SERVICE_KEY"
-    - ls -l "$GCLOUD_SERVICE_KEY"  # Check if the file exists
+    - echo "$GCLOUD_SERVICE_KEY"
+    - ls -l $GCLOUD_SERVICE_KEY  # Check if the file exists
     - gcloud auth activate-service-account --key-file="$GCLOUD_SERVICE_KEY"
     - gcloud config set project valid-gragon-388714
 
