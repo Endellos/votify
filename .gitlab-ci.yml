@@ -71,6 +71,8 @@ deploy:
 
     # Build the Docker image
     - echo "Building Docker image"
+    - sudo systemctl start docker
+    - sudo usermod -aG docker $USER
     - docker build -t $DOCKER_HUB_USERNAME/votify:$CI_COMMIT_REF_NAME .
     - docker tag $DOCKER_HUB_USERNAME/votify:$CI_COMMIT_REF_NAME  $DOCKER_HUB_USERNAME/votify:latest
 
@@ -81,5 +83,5 @@ deploy:
 
 
     # Access the VM instance and make the docker-compose up again
-    - gcloud compute ssh web-vm --command="cd votify_app/ && docker-compose up -d --force-recreate"
     - gcloud compute ssh web-vm --command="gsutil -m rsync -r gs://votify_resources_bucket/resources/ votify_app/resources/"
+    - gcloud compute ssh web-vm --command="cd votify_app/ && docker-compose up -d --force-recreate"
