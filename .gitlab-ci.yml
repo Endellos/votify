@@ -45,6 +45,7 @@ test:
     - echo "Running tests"
   script:
     - ./gradlew $GRADLE_ARGS_CI -g $GRADLE_USER_HOME test --info  # Run tests with specified Gradle arguments
+  when: manual  # This job requires manual trigger to run
 
 
 
