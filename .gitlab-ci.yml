@@ -52,6 +52,8 @@ test:
 deploy:
   stage: deploy
   image: google/cloud-sdk:alpine
+  services:
+    - docker:dind
   script:
     # Authenticate with GCLOUD
     - echo "Deploying application resources"
@@ -71,8 +73,6 @@ deploy:
 
     # Build the Docker image
     - echo "Building Docker image"
-    - sudo systemctl start docker
-    - sudo usermod -aG docker $USER
     - docker build -t $DOCKER_HUB_USERNAME/votify:$CI_COMMIT_REF_NAME .
     - docker tag $DOCKER_HUB_USERNAME/votify:$CI_COMMIT_REF_NAME  $DOCKER_HUB_USERNAME/votify:latest
 
