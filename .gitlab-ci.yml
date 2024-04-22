@@ -51,18 +51,16 @@ test:
 
 deploy:
   stage: deploy
-  image : google/cloud-sdk:alpine
+  image: google/cloud-sdk:alpine
   script:
     # Authenticate with GCLOUD
     - echo "Deploying application resources"
-    - echo "GCLOUD_SERVICE_KEY:$GCLOUD_SERVICE_KEY"
-    - ls -l "$GCLOUD_SERVICE_KEY"  # Check if the file exists
     - gcloud auth activate-service-account --key-file="$GCLOUD_SERVICE_KEY"
-    - gcloud config set project valid-gragon-388714
+    - gcloud config set project valid-dragon-388714
 
     # Deploying application resources to the storage bucket
     - echo "Deploying application resources"
-    - gcloud compute scp --recurse build/resources/* votify_bucket:/resources/
+    - gsutil -m cp -r build/resources/* gs://votify_bucket/resources/
 
     # Authenticate with Docker Hub
     - echo "Logging into Docker Hub"
