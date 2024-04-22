@@ -2,12 +2,13 @@ image: gradle:alpine
 stages:
   - build   # Compile the application
   - test    # Run tests to ensure code quality
+  - deploy    # deploy stage
 
 services:
   - name: postgres:16.1-alpine
     alias: db
-    entrypoint: ["docker-entrypoint.sh"]
-    command: ["postgres"]
+    entrypoint: [ "docker-entrypoint.sh" ]
+    command: [ "postgres" ]
     variables:
       POSTGRES_DB: 'votify_db'
       POSTGRES_USER: 'spring'
@@ -36,6 +37,7 @@ build:
   artifacts:
     paths:
       - build/libs/*.jar  # Store the JAR files as artifacts
+      - build/resources/  # Store the JAR files as artifacts
 
 test:
   stage: test
@@ -44,3 +46,40 @@ test:
   script:
     - ./gradlew $GRADLE_ARGS_CI -g $GRADLE_USER_HOME test --info  # Run tests with specified Gradle arguments
   when: manual  # This job requires manual trigger to run
+
+
+
+deploy:
+  stage: deploy
+  image : google/cloud-sdk:alpine
+  script:
+    # Authenticate with GCLOUD
+    - echo "Deploying application resources"
+    - echo $GCLOUD_SERVICE_KEY > gcloud-service-key.json
+    - gcloud auth activate-service-account --key-file gcloud-service-key.json
+    - gcloud config set project valid-gragon-388714
+
+    # Deploying application resources to the storage bucket
+    - echo "Deploying application resources"
+    - gcloud compute scp --recurse build/resources/* votify_bucket:/resources/
+
+    # Authenticate with Docker Hub
+    - echo "Logging into Docker Hub"
+    - echo $DOCKER_HUB_ACCESS_TOKEN | docker login --username $DOCKER_HUB_USERNAME --password-stdin
+
+    # Build the Docker image
+    - echo "Building Docker image"
+    - docker build -t $DOCKER_HUB_USERNAME/votify:$CI_COMMIT_REF_NAME .
+    - docker tag $DOCKER_HUB_USERNAME/votify:$CI_COMMIT_REF_NAME  $DOCKER_HUB_USERNAME/votify:latest
+
+    # Push the image to Docker Hub
+    - echo "Pushing image to Docker Hub"
+    - docker push $DOCKER_HUB_USERNAME/my-app:$CI_COMMIT_REF_NAME
+    - docker push $DOCKER_HUB_USERNAME/my-app:latest
+
+    # Access the VM instance and make the docker-compose up again
+    - gcloud compute ssh web-vm --command="cd votify_app/ && docker-compose up -d --force-recreate"
+
+    # Clean up the key file
+    - rm gcloud-service-key.json
+
