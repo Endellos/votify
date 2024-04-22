@@ -60,7 +60,10 @@ deploy:
 
     # Deploying application resources to the storage bucket
     - echo "Deploying application resources"
-    - gsutil -m cp -r build/resources/* gs://votify_bucket/resources/
+    - gsutil -m rsync -r src/main/resources/ gs://votify_resources_bucket/resources/
+
+
+
 
     # Authenticate with Docker Hub
     - echo "Logging into Docker Hub"
@@ -73,8 +76,10 @@ deploy:
 
     # Push the image to Docker Hub
     - echo "Pushing image to Docker Hub"
-    - docker push $DOCKER_HUB_USERNAME/my-app:$CI_COMMIT_REF_NAME
-    - docker push $DOCKER_HUB_USERNAME/my-app:latest
+    - docker push $DOCKER_HUB_USERNAME/votify:$CI_COMMIT_REF_NAME
+    - docker push $DOCKER_HUB_USERNAME/votify:latest
+
 
     # Access the VM instance and make the docker-compose up again
     - gcloud compute ssh web-vm --command="cd votify_app/ && docker-compose up -d --force-recreate"
+    - gcloud compute ssh web-vm --command="gsutil -m rsync -r gs://votify_resources_bucket/resources/ votify_app/resources/"
