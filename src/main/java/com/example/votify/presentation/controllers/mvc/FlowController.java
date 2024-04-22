@@ -8,10 +8,10 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 
 @Controller
-@RequestMapping("{id}")
+@RequestMapping()
 public class FlowController {
 
-    @GetMapping("/create-flows")
+    @GetMapping("{id}/create-flows")
     public String createFlows(@PathVariable("id") int projectId, Model model){
         FlowViewModel flowViewModel = new FlowViewModel();
         model.addAttribute("flow", flowViewModel);

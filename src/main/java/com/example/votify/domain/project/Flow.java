@@ -13,6 +13,7 @@ public class Flow {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    private String name;
     @Enumerated
     private FlowType flowType;
 
