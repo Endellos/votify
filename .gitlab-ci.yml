@@ -68,12 +68,12 @@ deploy:
 
     # Build the Docker image
     - echo "Building Docker image"
-    - docker build -t $DOCKER_HUB_USERNAME/votify:$CI_COMMIT_REF_NAME .
-    - docker tag $DOCKER_HUB_USERNAME/votify:$CI_COMMIT_REF_NAME  $DOCKER_HUB_USERNAME/votify:latest
+    - docker build -t $DOCKER_HUB_USERNAME/votify:$CI_COMMIT_SHORT_SHA .
+    - docker tag $DOCKER_HUB_USERNAME/votify:$CI_COMMIT_SHORT_SHA  $DOCKER_HUB_USERNAME/votify:latest
 
     # Push the image to Docker Hub
     - echo "Pushing image to Docker Hub"
-    - docker push $DOCKER_HUB_USERNAME/votify:$CI_COMMIT_REF_NAME
+    - docker push $DOCKER_HUB_USERNAME/votify:$CI_COMMIT_SHORT_SHA
     - docker push $DOCKER_HUB_USERNAME/votify:latest
 
 
