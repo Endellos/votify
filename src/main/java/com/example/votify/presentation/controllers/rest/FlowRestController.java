@@ -147,7 +147,7 @@ public class FlowRestController {
     }
 
     //delete a flow from the database
-    @DeleteMapping("/delete/{flowId}")
+    @DeleteMapping("/{flowId}")
     public ResponseEntity<Void> deleteFlowById(@PathVariable("flowId") Long flowId) {
 
         try {

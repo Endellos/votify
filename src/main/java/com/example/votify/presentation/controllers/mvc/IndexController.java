@@ -14,10 +14,10 @@ public class IndexController {
         return "index";
     }
 
-    @GetMapping("/{id}/add-questions")
-    public String addQuestions(@PathVariable int id, Model model){
+    @GetMapping("/{projectId}/{flowId}/add-questions")
+    public String addQuestions(@PathVariable int projectId, @PathVariable int flowId, Model model){
         FlowViewModel flowViewModel = new FlowViewModel();
-        model.addAttribute("id", id);
+        model.addAttribute("flowId", flowId);
         model.addAttribute("flow", flowViewModel);
         return "add-questions";
     }

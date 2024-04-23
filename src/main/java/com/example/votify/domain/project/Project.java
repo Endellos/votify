@@ -26,7 +26,7 @@ public class Project {
     @JoinColumn(name = "organization_id")
     private Organization organization;
 
-    @OneToMany
+    @OneToMany(mappedBy = "project", orphanRemoval = true)
     private List<Subtheme> subthemes;
 
     private String imageUrl;

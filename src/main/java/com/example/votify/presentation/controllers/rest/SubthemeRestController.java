@@ -32,7 +32,7 @@ public class SubthemeRestController {
     }
 
     @PostMapping
-    public ResponseEntity<SubthemeDTO> createSubtheme(@PathVariable("id") int projectId,
+    public ResponseEntity<SubthemeDTO> createSubtheme(@PathVariable("id") Long projectId,
                                                       @RequestBody @Valid AddSubthemeDTO addSubthemeDTO) {
 
 
