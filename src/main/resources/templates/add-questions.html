@@ -24,7 +24,7 @@
 </header>
 <section class="create-questions">
     <div class="title-button">
-        <h2 class="title" th:text="'Flow' + ' ' + ${id}"></h2>
+        <h2 class="title" th:text="'Flow' + ' ' + ${flowId}"></h2>
         <button class="new-question">New question</button>
     </div>
 
@@ -32,7 +32,9 @@
 
     </main>
     <div class="create-question-actions">
-        <button class="create">Back to Flows</button>
+        <button
+                th:onclick="|window.location.href='/' + ${projectId} + '/create-flows'|"
+                class="create">Back to Flows</button>
     </div>
 </section>
 </body>

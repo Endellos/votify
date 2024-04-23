@@ -1,11 +1,78 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
     <title>Title</title>
+    <link rel="stylesheet" th:href="@{/css/components/header.css}">
+    <link rel="stylesheet" th:href="@{/css/fonts.css}">
+    <link rel="stylesheet" th:href="@{/css/organization-register.css}">
+    <script th:src="@{/js/organization-register.js}" defer></script>
 </head>
 <body>
-<h1>Organization Register</h1>
+<header>
+    <div class="right-corner-container">
+        <ul class="new-project-nav">
+            <li class="element">
+                <a href="" class="link" id="home-link">home</a>
+            </li>
+            <li class="element">
+                <a href="" class="link" id="login-link">login</a>
+            </li>
+        </ul>
+    </div>
+</header>
 
+<video loop muted autoplay>
+    <source th:src="@{/assets/video-background.mp4}" type="video/mp4">
+</video>
+<div class="registration-container">
+    <h2 class="votify-title">votify</h2>
+    <form action="" class="registration-form" method="post" th:object="${organization}" th:action="@{/register}">
+        <span class="register_title">Register</span>
+        <div class="name-section">
+            <input
+                    th:field="*{firstName}"
+                    type="text"
+                    id="first-name"
+                    placeholder="First name"
+                    class="name-registration-input"
+            />
+            <input
+                    th:field="*{lastName}"
+                    type="text"
+                    id="last-name"
+                    placeholder="Last name"
+                    class="name-registration-input"
+            />
+        </div>
+        <input
+                th:field="*{username}"
+                type="text"
+                id="username"
+                placeholder="Pick a username"
+                class="registration-input"
+        />
+        <input
+                th:field="*{password}"
+                type="password"
+                id="password"
+                placeholder="Pick a password"
+                class="registration-input"
+        />
+        <input type="password" id="password-repeat" placeholder="Repeat a password" class="registration-input"/>
+        <div class="repeat-password-notification"></div>
+        <input
+                th:field="*{orgName}"
+                type="text"
+                id="organization-name"
+                placeholder="Organization name"
+                class="registration-input"
+        />
+        <span class="login-text">Already have an account, <a class="login-link" th:href="@{/login}">login</a></span>
+        <button class="register-button">Register</button>
+    </form>
+
+</div>
 </body>
 </html>

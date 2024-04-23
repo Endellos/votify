@@ -15,6 +15,7 @@ public class FlowController {
     public String createFlows(@PathVariable("id") int projectId, Model model){
         FlowViewModel flowViewModel = new FlowViewModel();
         model.addAttribute("flow", flowViewModel);
+        model.addAttribute("projectId", projectId);
         return "create-flows";
     }
 }

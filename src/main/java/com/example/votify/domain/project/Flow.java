@@ -1,6 +1,7 @@
 package com.example.votify.domain.project;
 
 import com.example.votify.domain.question.Question;
+import com.example.votify.presentation.viewModels.FlowViewModel;
 import jakarta.persistence.*;
 
 import java.util.List;
@@ -106,6 +107,9 @@ public class Flow {
     @Override
     public int hashCode() {
         return Objects.hash(getId());
+    }
+    public FlowViewModel fromDomain(){
+        return new FlowViewModel(this.id, this.flowType);
     }
 
 }
