@@ -111,8 +111,8 @@ public class Flow {
     public int hashCode() {
         return Objects.hash(getId());
     }
-    public FlowViewModel fromDomain(Flow flow){
-        return new FlowViewModel(flow.getId(), flow.getFlowType());
+    public FlowViewModel fromDomain(){
+        return new FlowViewModel(this.id, this.flowType);
     }
 
     @Override

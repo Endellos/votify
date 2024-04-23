@@ -5,6 +5,7 @@
     <title>Subthemes</title>
     <link rel="stylesheet" th:href="@{/css/all-subthemes.css}">
     <link rel="stylesheet" th:href="@{/css/fonts.css}">
+    <link rel="stylesheet" th:href="@{/css/components/scroll-bar.css}">
     <link rel="stylesheet" th:href="@{/css/components/header.css}">
 </head>
 <body>
@@ -23,12 +24,14 @@
 
 <section class="subthemes-section">
     <h2 class="title" th:text="${projectName}"></h2>
-    <div class="subthemes-container" th:each="subtheme : ${subthemes}">
-        <div class="subtheme-item">
+    <div class="subthemes-container" >
+        <div class="subtheme-item" th:each="subtheme : ${subthemes}">
             <span class="subtheme-name" th:text="${subtheme.name}"></span>
-            <div class="flow-list" th:each="flow, flowStat : ${subtheme.flows}">
-                <span class="flow-item" th:text="'flow ' + ${flowStat.index + 1}"></span>
-                <img th:src="@{/assets/Glyph.svg}" alt="delete bucket" class="delete-flow-item">
+            <div class="flow-list">
+                <div class="flow-item" th:each="flow : ${subtheme.flows}">
+                    <span class="flow-number" th:text="'flow ' + ${flowStat.index + 1}"></span>
+                    <img th:src="@{/assets/Glyph.svg}" alt="delete bucket" class="delete-flow-item">
+                </div>
             </div>
             <div class="subtheme-item-actions">
                 <button id="add-flow" class="subtheme-item-action">add a flow</button>

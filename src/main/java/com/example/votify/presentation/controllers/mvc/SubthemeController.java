@@ -1,5 +1,6 @@
 package com.example.votify.presentation.controllers.mvc;
 
+import com.example.votify.domain.project.Flow;
 import com.example.votify.domain.project.Project;
 import com.example.votify.domain.project.Subtheme;
 import com.example.votify.presentation.viewModels.FlowViewModel;
@@ -34,22 +35,23 @@ public class SubthemeController {
     public String getSubthemes(@PathVariable("projectId") Long projectId, Model model){
         Project project = projectService.findById(projectId);
         List<Subtheme> subthemes = subthemeService.getSubthemeAndFlows(project.getId());
-        System.out.println(subthemes);
+        System.out.println("Subthemes: " + subthemes); // Debugging
         List<SubthemeViewModel> subthemeViewModels = subthemes
+                .stream()
+                .map(subtheme -> {
+                    List<FlowViewModel> flowViewModels = subtheme.getFlows()
                             .stream()
-                            .map(subtheme -> {
-                                SubthemeViewModel subthemeViewModel = subtheme.fromDomain(subtheme);
-
-                                List<FlowViewModel> flowViewModels = subtheme.getFlows()
-                                        .stream()
-                                        .map(flow -> flow.fromDomain(flow))
-                                        .toList();
-
-                                subthemeViewModel.setFlows(flowViewModels);
-                                return subthemeViewModel;
-                            })
+                            .map(Flow::fromDomain)
                             .toList();
-        System.out.println(subthemeViewModels);
+
+                    SubthemeViewModel subthemeViewModel = subtheme.fromDomain();
+                    subthemeViewModel.setFlows(flowViewModels);
+                    return subthemeViewModel;
+                })
+                .toList();
+
+        System.out.println("Subtheme View Models: " + subthemeViewModels); // Debugging
+
         model.addAttribute("subthemes", subthemeViewModels);
         model.addAttribute("projectName", project.getName());
         return "subthemesForProject";
