@@ -7,6 +7,7 @@
     <link rel="stylesheet" th:href="@{/css/fonts.css}">
     <link rel="stylesheet" th:href="@{/css/components/header.css}">
     <link rel="stylesheet" th:href="@{/css/components/scroll-bar.css}">
+    <script th:src="@{/js/delete-project.js}" defer></script>
 </head>
 <body>
 <header>
@@ -34,7 +35,7 @@
     <div id="projects-container" class="single-project-container">
         <div class="single-project-container" th:each="project : ${projects}">
             <div class="single-project-back">
-                <button class="single-project-delete-button">
+                <button th:attr="project-id=${project.getId()}" class="single-project-delete-button">
                     delete
                 </button>
                 <img th:src="@{/assets/education.png}" alt="education image" class="single-project-image">

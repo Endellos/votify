@@ -19,7 +19,7 @@ public class Subtheme {
 //    Can a subtheme have more than one flow??
     @ManyToOne
     private Project project;
-    @OneToMany
+    @OneToMany(mappedBy = "subtheme", orphanRemoval = true)
     private List<Flow> flows;
     public void addFlow(Flow flow) {
         flows.add(flow);

@@ -11,7 +11,7 @@ public interface ProjectService {
     Project createNewProject(Project project);
     void deleteProjectById(Long id);
     Project updateProject(Project project);
-   Project getProjectById(Long id);
+    Project getProjectById(Long id);
     List<Project> getAllProjects(Organization organizationById);
 
     Project getProjectByName(String title);

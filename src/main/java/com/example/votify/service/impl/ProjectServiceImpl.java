@@ -28,7 +28,8 @@ public class ProjectServiceImpl implements ProjectService {
 
     @Override
     public void deleteProjectById(Long id) {
-
+        final Project project = projectRepository.findById(id).orElseThrow(() -> new ProjectNotFoundException("Project not found"));
+        projectRepository.deleteById(project.getId());
     }
 
     @Override

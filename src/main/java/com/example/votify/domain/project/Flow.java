@@ -15,11 +15,8 @@ public class Flow {
 
     @Enumerated
     private FlowType flowType;
-
-
-    @OneToMany(fetch = FetchType.EAGER)
+    @OneToMany(mappedBy = "flow", orphanRemoval = true)
     private List<Question> questionList;
-
     @OneToOne
     private Statement statement;
     @OneToMany
@@ -111,15 +108,4 @@ public class Flow {
         return Objects.hash(getId());
     }
 
-    @Override
-    public String toString() {
-        return "Flow{" +
-                "id=" + id +
-                ", flowType=" + flowType +
-                ", questionList=" + questionList +
-                ", statement=" + statement +
-                ", notes=" + notes +
-                ", isActive=" + isActive +
-                '}';
-    }
 }
