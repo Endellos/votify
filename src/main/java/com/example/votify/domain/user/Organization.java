@@ -42,6 +42,11 @@ public class Organization {
 
     }
 
+    public Organization(String name, OrganizationType organizationType) {
+        this.name = name;
+        this.organizationType = organizationType;
+    }
+
     public Long getId() {
         return id;
     }
