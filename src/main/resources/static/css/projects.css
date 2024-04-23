@@ -23,7 +23,6 @@ body{
     margin-left: 2.5%;
     margin-top: 3rem;
     border-radius: 30px;
-    height: auto;
     backdrop-filter: blur(20px);
 
     .title-actions-container{
@@ -79,8 +78,7 @@ body{
         align-items: center;
         justify-content: center;
         flex-direction: column;
-        width: 20%; /* Adjusted width to fit multiple projects in a row */
-        min-width: 200px; /* Added min-width to ensure consistent size for each project */
+        width: 20%;
         height: 10rem;
         margin-top: 3rem;
         padding-bottom: 2rem;

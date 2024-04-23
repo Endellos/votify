@@ -97,6 +97,7 @@ function sendQuestion(questionItem) {
 
         console.log(responseBody);
         try {
+            //add https to the link(make it as a variable)
             const response = await fetch(`/api/${flowId}/questions`, {
                 method: "POST",
                 headers: {

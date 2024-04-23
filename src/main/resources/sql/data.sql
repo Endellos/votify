@@ -18,3 +18,14 @@ VALUES (1, 'hamed', 'mahdavi', 'hamedAdmin', '$2a$10$znGn7kb5N/S4D2bc.veqEOFA5rf
        (4, 'josiane', 'popa', 'josiAdmin', '$2a$10$znGn7kb5N/S4D2bc.veqEOFA5rfbZYNCeDT5CG5MCQ0Nh9hZHaiFa',FALSE, 'ORG_ADMIN', 4, 'DISC_ORG_ADMIN'),
        (5, 'Leonid', 'romaniukha', 'leoAdmin', '$2a$10$znGn7kb5N/S4D2bc.veqEOFA5rfbZYNCeDT5CG5MCQ0Nh9hZHaiFa', FALSE, 'ORG_ADMIN', 6, 'DISC_ORG_ADMIN'),
        (6, 'artem', 'diakunchak', 'artemAdmin', '$2a$10$znGn7kb5N/S4D2bc.veqEOFA5rfbZYNCeDT5CG5MCQ0Nh9hZHaiFa',FALSE, 'ORG_ADMIN', 5, 'DISC_ORG_ADMIN');
+
+insert into "project" (deadline, project_status,
+                       start_data, organization_id, description, image_url, name)
+values (null, 1 , null ,5, 'asfaaefaefaf', null, 'meow' ),
+       (null, 1 , null ,5, 'asfaaefaefaf', null, 'uydufodfdwf' ),
+       (null, 1 , null ,5, 'asfaaefaefaf', null, 'kjebrkejrb'),
+       (null, 1 , null ,5, 'asfaaefaefaf', null, 'kjebrkejrb'),
+       (null, 1 , null ,5, 'asfaaefaefaf', null, 'kjebrkejrb'),
+       (null, 1 , null ,5, 'asfaaefaefaf', null, 'kjebrkejrb'),
+       (null, 1 , null ,5, 'asfaaefaefaf', null, 'kjebrkejrb');
+

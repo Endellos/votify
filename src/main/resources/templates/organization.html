@@ -1,10 +1,82 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
+    <meta charset="UTF-8" xmlns:th="http://www.thymeleaf.org">
     <title>Title</title>
+    <link rel="stylesheet" th:href="@{/css/fonts.css}">
+    <link rel="stylesheet" th:href="@{/css/components/header.css}">
+    <link rel="stylesheet" th:href="@{/css/components/scroll-bar.css}">
+    <link rel="stylesheet" th:href="@{/css/organization.css}">
 </head>
 <body>
-<h1>Organization home page</h1>
+<header>
+    <div class="right-corner-container">
+        <ul class="new-project-nav">
+            <li class="element">
+                <a href="" class="link" id="projects-link">projects</a>
+            </li>
+            <li class="element">
+                <a href="" class="link" id="account-link">account</a>
+            </li>
+        </ul>
+    </div>
+</header>
+
+<div class="main-section">
+
+    <div class="navigation-container">
+        <img src="../assets/user.svg" alt="user image" class="user-image">
+        <div class="top-container">
+            <div class="top-text-container">
+                <p>Settings</p>
+                <p>Statistics</p>
+                <p>Organization users</p>
+            </div>
+        </div>
+        <div class="bottom-container">
+            <button class="logout-button">
+                Log out
+            </button>
+        </div>
+    </div>
+    <div class="main-info-container">
+        <h1 class="organization-name">
+            Organization name
+        </h1>
+        <div class="left-and-right">
+            <div class="left-side-container">
+                <label for="description-text-area" class="description-label">Description</label>
+                <textarea name="description-text-area" class="description-text-area" id="description-text-area"></textarea>
+                <label for="organization-text-area" class="organization-label">Organization type</label>
+                <select class="organization-text-area" id="organization-text-area">
+                    <option value="non-profit">Non-profit</option>
+                    <option value="school">School</option>
+                    <option value="council">Council</option>
+                </select>
+            </div>
+            <div class="right-side-container">
+                <label class="new-password-label">New password</label>
+                <input
+                        class="new-password"
+                        type="password"
+                        name="new-password">
+                <label class="repeat-password-label">Repeat password</label>
+                <input
+                        class="repeat-password"
+                        type="password"
+                        name="repeat-password">
+            </div>
+        </div>
+        <div class="buttons-container">
+            <button class="back-button">
+                Back
+            </button>
+            <button class="change-button">
+                Change
+            </button>
+        </div>
+    </div>
+</div>
+
 </body>
 </html>
