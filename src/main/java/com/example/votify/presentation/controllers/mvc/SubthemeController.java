@@ -33,7 +33,7 @@ public class SubthemeController {
 
     @GetMapping("/subthemes")
     public String getSubthemes(@PathVariable("projectId") Long projectId, Model model){
-        Project project = projectService.findById(projectId);
+        Project project = projectService.getProjectById(projectId);
         List<Subtheme> subthemes = subthemeService.getSubthemeAndFlows(project.getId());
         System.out.println("Subthemes: " + subthemes); // Debugging
         List<SubthemeViewModel> subthemeViewModels = subthemes
