@@ -13,6 +13,6 @@ public interface SubthemeRepository extends JpaRepository<Subtheme, Integer> {
     @Query("SELECT s FROM Subtheme s WHERE s.project.id = :projectId AND s.name = :subthemeName")
     Subtheme findByProjectIdAndName(int projectId, String subthemeName);
 
-    @Query("SELECT s FROM Subtheme s JOIN FETCH s.flows WHERE s.project.id = :projectId")
+    @Query("SELECT s FROM Subtheme s LEFT JOIN FETCH s.flows WHERE s.project.id = :projectId")
     List<Subtheme> findByProjectIdWithFlows(Long projectId);
 }

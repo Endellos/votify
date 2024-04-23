@@ -23,6 +23,7 @@ public class Flow {
     @OneToMany
     private List<Notes> notes;
     @ManyToOne
+//    @JoinColumn(name = "subtheme_id")
     private Subtheme subtheme;
 
 

@@ -37,6 +37,15 @@ VALUES (1, 'Description 1', 'Subtheme 1'),
        (1, 'Description 2', 'Subtheme 2'),
        (1, 'Description 3', 'Subtheme 3');
 
+INSERT INTO flow (flow_type, is_active, subtheme_id)
+VALUES (1, TRUE, 1),
+       (0, TRUE, 1),
+       (1, TRUE, 2),
+       (0, TRUE, 2),
+       (1, TRUE, 2),
+       (0, TRUE, 3),
+       (1, TRUE, 3);
+
 INSERT INTO installation (location, city, country)
 VALUES (1, 'City 1', 'Country 1'),
        (2, 'City 2', 'Country 2'),
