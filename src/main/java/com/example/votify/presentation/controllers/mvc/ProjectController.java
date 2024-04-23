@@ -2,6 +2,7 @@ package com.example.votify.presentation.controllers.mvc;
 
 import com.example.votify.domain.project.Project;
 import com.example.votify.domain.project.ProjectStatus;
+import com.example.votify.presentation.viewModels.AllProjectsViewModel;
 import com.example.votify.presentation.viewModels.ProjectViewModel;
 import com.example.votify.security.CustomUser;
 import com.example.votify.service.contracts.OrganizationService;
@@ -46,12 +47,9 @@ public class ProjectController {
     public String allProjects(Model model, @AuthenticationPrincipal CustomUser userDetails) {
         List<Project> projects = projectService.getAllProjects(organizationService.getOrganizationById(userDetails.getOrganizationId()));
 
-        List<ProjectViewModel> projectViewModels = new ArrayList<>();
+        List<AllProjectsViewModel> projectViewModels = new ArrayList<>();
         for (Project project : projects) {
-            ProjectViewModel projectViewModel = new ProjectViewModel();
-            projectViewModel.setName(project.getName());
-            projectViewModel.setDescription(project.getDescription());
-            projectViewModel.setDeadline(project.getDeadline());
+            AllProjectsViewModel projectViewModel = new AllProjectsViewModel(project.getId(), project.getName());
             projectViewModels.add(projectViewModel);
         }
 

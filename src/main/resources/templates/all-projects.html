@@ -39,7 +39,7 @@
                 </button>
                 <img th:src="@{/assets/education.png}" alt="education image" class="single-project-image">
                 <div class="info-start-container">
-                    <button class="single-project-info-button">
+                    <button th:onclick="|window.location.href='/' + ${project.getId()} + '/subthemes'|" class="single-project-info-button">
                         info
                     </button>
                     <button class="single-project-start-button">
