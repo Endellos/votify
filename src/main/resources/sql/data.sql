@@ -31,5 +31,6 @@ values (1, 'test'),
 INSERT INTO flow (flow_type, subtheme_id, is_active)
 VALUES (0, 1, TRUE),
        (1, 1, TRUE),
+       (1, 1, TRUE),
         (1, 2, TRUE),
         (1, 3, TRUE);
