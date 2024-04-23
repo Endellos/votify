@@ -33,7 +33,9 @@
 
     </main>
     <div class="create-flow-actions">
-        <button class="create">Create</button>
+        <button
+                class="create"
+                th:onclick="|window.location.href='/' + ${projectId} + '/subthemes'|">Create</button>
     </div>
 </section>
 </body>

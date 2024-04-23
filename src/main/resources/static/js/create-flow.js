@@ -110,7 +110,6 @@ document.addEventListener("click", async (event) => {
     if (event.target.classList.contains("edit")) {
         const flowItem = event.target.closest(".flow-item");
         await createFlow(flowItem); // Call createFlow function when "Add questions" button is clicked
-        alert(flowId)
         window.location.href = `http://localhost:8080/${flowId}/add-questions`;
     }
 });
