@@ -10,5 +10,7 @@ public interface OrganizationService {
 
     void blockOrganization(Long id, Boolean blocked, long daysBlocked);
 
+    void updateOrganization(Organization organization, String description, String orgType);
+
 //    void changePassword(Long id, String newPassword);
 }

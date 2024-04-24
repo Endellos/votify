@@ -3,6 +3,7 @@ import com.example.votify.domain.user.OrganizationAdministrator;
 import com.example.votify.domain.user.Organization;
 import com.example.votify.domain.user.OrganizationType;
 import com.example.votify.domain.user.UserRole;
+import com.example.votify.exceptions.OrganizationNotFoundException;
 import com.example.votify.persistance.OrganizationRepository;
 import com.example.votify.persistance.UserRepository;
 import com.example.votify.service.contracts.OrganizationService;
@@ -50,7 +51,7 @@ public class OrganizationServiceImpl implements OrganizationService {
 
     @Override
     public Organization getOrganizationById(Long id) {
-        return organizationRepository.findById(id).orElse(null);
+        return organizationRepository.findById(id).orElseThrow(() -> new OrganizationNotFoundException("Organization is not found"));
     }
 
     @Override
@@ -62,6 +63,16 @@ public class OrganizationServiceImpl implements OrganizationService {
         organizationRepository.save(organization);
 
     }
+
+    @Override
+    public void updateOrganization(Organization organization, String description, String orgType) {
+        organization.setDescription(description);
+        organization.setOrganizationType(OrganizationType.stringToOrganizationType(orgType));
+        organizationRepository.save(organization);
+    }
+
+
+
     /**
      * Changes the password for the specified user.
      *

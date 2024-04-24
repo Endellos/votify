@@ -7,4 +7,8 @@ public interface UserService {
     User getFacilitatorByUserName(String username);
 
     void setPassword(Long userId, String password);
+
+    User getUserByID(Long userId);
+
+    void updatePassword(User user, String password);
 }

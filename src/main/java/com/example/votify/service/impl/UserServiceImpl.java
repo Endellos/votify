@@ -3,6 +3,7 @@ package com.example.votify.service.impl;
 import com.example.votify.domain.user.User;
 import com.example.votify.domain.user.UserRole;
 import com.example.votify.exceptions.EntityNotFoundException;
+import com.example.votify.exceptions.UserNotFoundException;
 import com.example.votify.persistance.UserRepository;
 import com.example.votify.service.contracts.UserService;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
@@ -40,6 +41,17 @@ public class UserServiceImpl implements UserService {
 
         userRepository.updatePasswordById(bCryptPasswordEncoder.encode(password), userId);
 
+    }
+
+    @Override
+    public User getUserByID(Long userId) {
+        return userRepository.findById(userId).orElseThrow( () -> new UserNotFoundException("User not found"));
+    }
+
+    @Override
+    public void updatePassword(User user, String password) {
+        user.setPassword(bCryptPasswordEncoder.encode(password));
+        userRepository.save(user);
     }
 
 }

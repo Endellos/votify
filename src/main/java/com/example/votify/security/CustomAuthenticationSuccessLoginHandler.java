@@ -22,7 +22,7 @@ public class CustomAuthenticationSuccessLoginHandler implements AuthenticationSu
                                 getOrganizationId());
                     }
                     // TODO: We should change this part when we have organization page present
-                    response.sendRedirect("/projects");
+                    response.sendRedirect("/organization");
                     return;
                 }
                 case "ROLE_PLATFORM_ADMIN" -> {

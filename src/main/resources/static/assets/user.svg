@@ -1,0 +1,27 @@
+<svg width="91" height="91" viewBox="0 0 91 91" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <g clip-path="url(#clip0_422_59)">
+        <g filter="url(#filter0_b_422_59)">
+            <path d="M45.5 0C20.3684 0 0 20.3684 0 45.5C0 70.6316 20.3684 91 45.5 91C70.6316 91 91 70.6316 91 45.5C91 20.3684 70.6316 0 45.5 0ZM45.5 22.75C52.5685 22.75 58.2969 28.4802 58.2969 35.5469C58.2969 42.6136 52.5738 48.3438 45.5 48.3438C38.4333 48.3438 32.7031 42.6136 32.7031 35.5469C32.7031 28.4802 38.4262 22.75 45.5 22.75ZM45.5 79.625C37.2618 79.625 29.6996 76.6905 23.7934 71.8122C22.2657 70.5503 21.7957 68.3966 22.7989 66.6879C26.2378 60.8303 32.5291 56.875 39.8125 56.875H51.1875C58.4788 56.875 64.7722 60.8296 68.2061 66.6911C69.2064 68.3985 68.7365 70.5489 67.2112 71.8097C61.3033 76.693 53.7358 79.625 45.5 79.625Z" fill="url(#paint0_linear_422_59)"/>
+            <path d="M0.5 45.5C0.5 20.6445 20.6445 0.5 45.5 0.5C70.3555 0.5 90.5 20.6445 90.5 45.5C90.5 70.3555 70.3555 90.5 45.5 90.5C20.6445 90.5 0.5 70.3555 0.5 45.5ZM58.7969 35.5469C58.7969 28.2041 52.8447 22.25 45.5 22.25C38.1498 22.25 32.2031 28.2042 32.2031 35.5469C32.2031 42.8897 38.1571 48.8438 45.5 48.8438C52.8502 48.8438 58.7969 42.8896 58.7969 35.5469ZM23.475 72.1977C29.4671 77.1469 37.1409 80.125 45.5 80.125C53.8566 80.125 61.5358 77.1495 67.5297 72.1951C69.2278 70.7915 69.7722 68.3751 68.6375 66.4383C65.1191 60.4325 58.6663 56.375 51.1875 56.375H39.8125C32.3414 56.375 25.891 60.4334 22.3677 66.4347C21.2298 68.3729 21.7743 70.7929 23.475 72.1977Z" stroke="url(#paint1_linear_422_59)"/>
+        </g>
+    </g>
+    <defs>
+        <filter id="filter0_b_422_59" x="-50" y="-50" width="191" height="191" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+            <feFlood flood-opacity="0" result="BackgroundImageFix"/>
+            <feGaussianBlur in="BackgroundImageFix" stdDeviation="25"/>
+            <feComposite in2="SourceAlpha" operator="in" result="effect1_backgroundBlur_422_59"/>
+            <feBlend mode="normal" in="SourceGraphic" in2="effect1_backgroundBlur_422_59" result="shape"/>
+        </filter>
+        <linearGradient id="paint0_linear_422_59" x1="1.69688" y1="4.53604" x2="109.007" y2="39.2612" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#CFCFCF" stop-opacity="0.22"/>
+            <stop offset="1" stop-color="white" stop-opacity="0.4"/>
+        </linearGradient>
+        <linearGradient id="paint1_linear_422_59" x1="1.07569e-06" y1="1.88492" x2="109.735" y2="35.4891" gradientUnits="userSpaceOnUse">
+            <stop stop-color="white" stop-opacity="0.5"/>
+            <stop offset="1" stop-color="white" stop-opacity="0"/>
+        </linearGradient>
+        <clipPath id="clip0_422_59">
+            <rect width="91" height="91" fill="white"/>
+        </clipPath>
+    </defs>
+</svg>

@@ -1,12 +1,19 @@
 package com.example.votify.presentation.controllers.rest;
 import com.example.votify.domain.user.Organization;
+import com.example.votify.domain.user.User;
+import com.example.votify.exceptions.OrganizationNotFoundException;
+import com.example.votify.exceptions.UserNotFoundException;
 import com.example.votify.presentation.dtos.organizationsDTOs.BlockOrganizationRequestDTO;
 import com.example.votify.presentation.dtos.organizationsDTOs.ChangePasswordRequestDTO;
+import com.example.votify.presentation.dtos.organizationsDTOs.UpdateOrganizationDTO;
+import com.example.votify.security.CustomUser;
 import com.example.votify.service.contracts.OrganizationService;
+import com.example.votify.service.contracts.UserService;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
 
 
@@ -16,10 +23,12 @@ public class OrganizationRestController {
 
 
     private final OrganizationService organizationService;
+    private final UserService userService;
     private final Logger logger;
 
-    public OrganizationRestController(OrganizationService organizationService) {
+    public OrganizationRestController(OrganizationService organizationService, UserService userService) {
         this.organizationService = organizationService;
+        this.userService = userService;
         this.logger = LoggerFactory.getLogger(OrganizationRestController.class);
 
     }
@@ -36,6 +45,26 @@ public class OrganizationRestController {
 
         organizationService.blockOrganization(id, requestDTO.getBlocked(), requestDTO.getDaysBlocked());
         return ResponseEntity.noContent().build();
+    }
+
+    @PatchMapping
+    public ResponseEntity<Void> updateOrganization(@RequestBody UpdateOrganizationDTO updateOrganizationDTO, @AuthenticationPrincipal CustomUser customUser) {
+        try{
+            Organization organization = organizationService.getOrganizationById(customUser.getOrganizationId());
+            User user = userService.getUserByID(customUser.getUserId());
+
+            organizationService.updateOrganization(
+                    organization,
+                    updateOrganizationDTO.getDescription(),
+                    updateOrganizationDTO.getOrgType());
+            userService.updatePassword(
+                    user,
+                    updateOrganizationDTO.getPassword());
+        }catch(OrganizationNotFoundException | UserNotFoundException e){
+            return ResponseEntity.notFound().build();
+        }
+
+        return ResponseEntity.ok().build();
     }
 
 
