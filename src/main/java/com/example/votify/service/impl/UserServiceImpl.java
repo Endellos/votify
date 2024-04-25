@@ -42,7 +42,6 @@ public class UserServiceImpl implements UserService {
     @Override
 
     public void updatePassword(Long userId, String password) {
-
         userRepository.updatePasswordById(bCryptPasswordEncoder.encode(password),userId);
     }
 

@@ -5,6 +5,7 @@ import com.example.votify.exceptions.OrganizationNotFoundException;
 import com.example.votify.exceptions.UserNotFoundException;
 import com.example.votify.presentation.dtos.organizationsDTOs.BlockOrganizationRequestDTO;
 import com.example.votify.presentation.dtos.organizationsDTOs.ChangePasswordRequestDTO;
+import com.example.votify.presentation.dtos.organizationsDTOs.ChangeUserPassword;
 import com.example.votify.presentation.dtos.organizationsDTOs.UpdateOrganizationDTO;
 import com.example.votify.security.CustomUser;
 import com.example.votify.service.contracts.OrganizationService;
@@ -64,19 +65,16 @@ public class OrganizationRestController {
     }
 
 
-//    @PatchMapping("/{id}/change-password")
-//    public ResponseEntity<Void> changePassword(@PathVariable Long id,
-//                                               @RequestBody ChangePasswordRequestDTO requestDTO) {
-//
-//        Organization organization = organizationService.getOrganizationById(id);
-//        if (organization == null) {
-//            return new ResponseEntity<>(HttpStatus.NOT_FOUND);
-//        }
-//
-//        if (!requestDTO.getNewPassword().equals(requestDTO.getConfirmNewPassword())) {
-//            return new ResponseEntity<>(HttpStatus.BAD_REQUEST);
-//        }
-//        organizationService.changePassword(id, requestDTO.getNewPassword());
-//        return new ResponseEntity<>(HttpStatus.NO_CONTENT);
-//    }
+    @PatchMapping("/change-password")
+    public ResponseEntity<Void> changePassword(@AuthenticationPrincipal CustomUser customUser,
+                                               @RequestBody ChangeUserPassword requestDTO) {
+        try {
+            User user = userService.getUserByID(customUser.getUserId());
+
+            userService.updatePassword(user.getId(), requestDTO.password());
+        }catch(UserNotFoundException e){
+            return ResponseEntity.notFound().build();
+        }
+        return ResponseEntity.ok().build();
+    }
 }

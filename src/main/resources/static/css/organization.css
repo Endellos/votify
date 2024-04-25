@@ -19,24 +19,23 @@ body{
     background-size: cover;
 }
 
-.confirmation-container{
+.confirmation-container {
     display: none;
     position: fixed;
     background: rgba(20, 213, 18, 0.35);
     color: black;
     padding: 1rem;
     border-radius: 10px;
+    width: 50%;
+    margin-left: 25%;
 
-    .confirmation-text{
-         font-family: var(--base-font);
-         font-size: var(--base-font-size);
-         color: white;
-         text-align: center;
-         margin-top: 2rem;
-
+    .confirmation-text {
+        font-family: var(--base-font);
+        font-size: var(--base-font-size);
+        color: white;
+        text-align: center;
     }
 }
-
 
 .main-section{
     display: flex;
