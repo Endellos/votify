@@ -58,7 +58,7 @@ public class OrganizationRestController {
                     updateOrganizationDTO.getDescription(),
                     updateOrganizationDTO.getOrgType());
             userService.updatePassword(
-                    user,
+                    user.getId(),
                     updateOrganizationDTO.getPassword());
         }catch(OrganizationNotFoundException | UserNotFoundException e){
             return ResponseEntity.notFound().build();
