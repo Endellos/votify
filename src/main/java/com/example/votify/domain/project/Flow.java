@@ -1,7 +1,6 @@
 package com.example.votify.domain.project;
 
 import com.example.votify.domain.question.Question;
-import com.example.votify.presentation.viewModels.FlowViewModel;
 import jakarta.persistence.*;
 
 import java.util.List;
@@ -14,16 +13,18 @@ public class Flow {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    private String name;
     @Enumerated
     private FlowType flowType;
-    @OneToMany(mappedBy = "flow", orphanRemoval = true)
+
+
+    @OneToMany(fetch = FetchType.LAZY)
     private List<Question> questionList;
-    @OneToOne
+
+    @OneToOne(fetch = FetchType.LAZY)
     private Statement statement;
-    @OneToMany
-    private List<Notes> notes;
+
     @ManyToOne
-//    @JoinColumn(name = "subtheme_id")
     private Subtheme subtheme;
 
 
@@ -64,12 +65,12 @@ public class Flow {
         this.statement = statement;
     }
 
-    public List<Notes> getNotes() {
-        return notes;
+    public String getName() {
+        return name;
     }
 
-    public void setNotes(List<Notes> notes) {
-        this.notes = notes;
+    public void setName(String name) {
+        this.name = name;
     }
 
     public boolean isActive() {
@@ -109,8 +110,15 @@ public class Flow {
     public int hashCode() {
         return Objects.hash(getId());
     }
-    public FlowViewModel fromDomain(){
-        return new FlowViewModel(this.id, this.flowType);
-    }
 
+    @Override
+    public String toString() {
+        return "Flow{" +
+                "id=" + id +
+                ", flowType=" + flowType +
+                ", statement=" + statement +
+                ", notes=" +
+                ", isActive=" + isActive +
+                '}';
+    }
 }

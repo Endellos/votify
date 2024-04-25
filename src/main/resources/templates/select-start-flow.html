@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Flows</title>
+</head>
+<body>
+
+<h2>Flows</h2>
+
+<table>
+    <thead>
+    <tr>
+        <th>Name</th>
+        <th>Subtheme</th>
+        <th>Select</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="flow : ${flows}">
+        <td th:text="${flow.name}"></td>
+        <td th:text="${flow.subtheme.name}"></td>
+        <td><a th:href="@{'/installation/' + ${installationId} + '/flow/' + ${flow.id}}">Select</a></td>
+    </tr>
+    </tbody>
+</table>
+
+</body>
+</html>

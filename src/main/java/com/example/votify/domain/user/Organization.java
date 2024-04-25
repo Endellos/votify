@@ -3,6 +3,7 @@ package com.example.votify.domain.user;
 
 //import com.example.domain.ValueObjects.Address;
 import com.example.votify.domain.project.Project;
+import com.example.votify.domain.session.Installation;
 import jakarta.persistence.*;
 
 import java.time.LocalDateTime;
@@ -30,6 +31,9 @@ public class Organization {
 
     @OneToMany(mappedBy = "organization")
     private List<Facilitator> facilitators;
+
+    @OneToMany
+    private List<Installation> installations;
 
     public Organization() {
     }

@@ -37,19 +37,10 @@ VALUES (1, 'Description 1', 'Subtheme 1'),
        (1, 'Description 2', 'Subtheme 2'),
        (1, 'Description 3', 'Subtheme 3');
 
-INSERT INTO flow (flow_type, is_active, subtheme_id)
-VALUES (1, TRUE, 1),
-       (0, TRUE, 1),
-       (1, TRUE, 2),
-       (0, TRUE, 2),
-       (1, TRUE, 2),
-       (0, TRUE, 3),
-       (1, TRUE, 3);
-
-INSERT INTO installation (location, city, country)
-VALUES (1, 'City 1', 'Country 1'),
-       (2, 'City 2', 'Country 2'),
-       (3, 'City 3', 'Country 3');
+INSERT INTO installation (organization_id,location, city, country)
+VALUES (1,'SCHOOL', 'City 1', 'Country 1'),
+       (1,'UNIVERSITY', 'City 2', 'Country 2'),
+       (1,'COMPANY', 'City 3', 'Country 3');
 INSERT INTO notes (age, education_level, martial_status, text)
 VALUES (25, 1, 0, 'Text 1'),
        (30, 2, 1, 'Text 2'),
@@ -61,3 +52,17 @@ VALUES ('2024-01-01 12:00:00', 1, 1, '2024-01-01 10:00:00'),
 
 INSERT Into "token" (token, facilitator_id, expiration_timestamp)
 VALUES ('5249e9f5-de84-4356-b931-333da8831a01', 1, '2025-01-01 12:00:00');
+
+INSERT INTO Flow (name, flow_type, subtheme_id, is_active)
+VALUES ('name1', 1, 1, true),
+       ('name2', 1, 1, true),
+       ('name3', 1, 1, true);
+
+
+INSERT INTO installation_flows (installation_id, flows_id)
+VALUES (1, 1),
+       (1, 2),
+       (1, 3);
+
+
+
