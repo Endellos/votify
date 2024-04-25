@@ -51,7 +51,7 @@ public class OrganizationRestController {
     @PatchMapping
     public ResponseEntity<Void> updateOrganization(@RequestBody UpdateOrganizationDTO updateOrganizationDTO, @AuthenticationPrincipal CustomUser customUser) {
         try{
-            Organization organization = organizationService.getAndAdminOrganizationById(customUser.getOrganizationId());
+            Organization organization = organizationService.getOrganizationById(customUser.getOrganizationId());
 
             organizationService.updateOrganization(
                     organization,
