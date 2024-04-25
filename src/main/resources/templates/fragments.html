@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:sec="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<header th:fragment="nav">
+    <div class="right-corner-container">
+        <ul class="new-project-nav">
+            <li class="element">
+                <a th:href="@{#}" class="link" id="projects-link">projects</a>
+            </li>
+            <li class="element">
+                <a th:href="@{#}" class="link" id="account-link">account</a>
+            </li>
+            <li class="element" sec:authorize="!isAuthenticated()">
+                <a th:href="@{/login}" class="link" id="login">login</a>
+            </li>
+            <li class="element" sec:authorize="isAuthenticated()">
+                <a th:href="@{/logout}" class="link" id="logout">logout</a>
+            </li>
+        </ul>
+    </div>
+</header>
+</body>
+</html>

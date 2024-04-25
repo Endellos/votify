@@ -56,7 +56,7 @@ public class UserController {
         }
 
         try {
-            userService.setPassword(facilitatorId, setPasswordViewModel.getPassword());
+            userService.updatePassword(facilitatorId, setPasswordViewModel.getPassword());
             return "redirect:/login";
         } catch (EntityNotFoundException e) {
             model.addAttribute("error", e.getMessage());

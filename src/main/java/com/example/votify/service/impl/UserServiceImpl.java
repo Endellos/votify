@@ -32,16 +32,7 @@ public class UserServiceImpl implements UserService {
         return userRepository.findByUsernameAndRole(username, UserRole.FACILITATOR);
     }
 
-    @Override
-    public void setPassword(Long userId, String password) {
-//        User user = userRepository.findById(userId).orElseThrow( () -> new EntityNotFoundException("User not found"));
-//
-//            user.setPassword(bCryptPasswordEncoder.encode(password));
-//            userRepository.save(user);
 
-        userRepository.updatePasswordById(bCryptPasswordEncoder.encode(password), userId);
-
-    }
 
     @Override
     public User getUserByID(Long userId) {
@@ -49,9 +40,10 @@ public class UserServiceImpl implements UserService {
     }
 
     @Override
-    public void updatePassword(User user, String password) {
-        user.setPassword(bCryptPasswordEncoder.encode(password));
-        userRepository.save(user);
+
+    public void updatePassword(Long userId, String password) {
+
+        userRepository.updatePasswordById(bCryptPasswordEncoder.encode(password),userId);
     }
 
 }
