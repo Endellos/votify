@@ -20,7 +20,7 @@ public class Installation {
     private String city;
     private String country;
 
-    @Enumerated
+    @Enumerated(EnumType.STRING)
     private InstallationLocation location;
 
     @ManyToMany

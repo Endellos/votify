@@ -38,9 +38,9 @@ VALUES (1, 'Description 1', 'Subtheme 1'),
        (1, 'Description 3', 'Subtheme 3');
 
 INSERT INTO installation (organization_id,location, city, country)
-VALUES (1,1, 'City 1', 'Country 1'),
-       (1,2, 'City 2', 'Country 2'),
-       (1,3, 'City 3', 'Country 3');
+VALUES (1,'SCHOOL', 'City 1', 'Country 1'),
+       (1,'UNIVERSITY', 'City 2', 'Country 2'),
+       (1,'COMPANY', 'City 3', 'Country 3');
 INSERT INTO notes (age, education_level, martial_status, text)
 VALUES (25, 1, 0, 'Text 1'),
        (30, 2, 1, 'Text 2'),
