@@ -1,6 +1,7 @@
 package com.example.votify.domain.project;
 
 import com.example.votify.domain.question.Question;
+import com.example.votify.presentation.viewModels.FlowViewModel;
 import jakarta.persistence.*;
 
 import java.util.List;
@@ -120,5 +121,8 @@ public class Flow {
                 ", notes=" +
                 ", isActive=" + isActive +
                 '}';
+    }
+    public FlowViewModel fromDomain(){
+        return new FlowViewModel(this.id, this.flowType);
     }
 }
