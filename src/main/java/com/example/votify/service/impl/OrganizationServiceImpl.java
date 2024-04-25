@@ -71,6 +71,10 @@ public class OrganizationServiceImpl implements OrganizationService {
         organizationRepository.save(organization);
     }
 
+    @Override
+    public Organization getAndAdminOrganizationById(Long organizationId) {
+        return organizationRepository.findOrganizationWithAdmin(organizationId);
+    }
 
 
     /**

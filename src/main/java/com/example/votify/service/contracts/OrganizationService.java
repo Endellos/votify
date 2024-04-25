@@ -12,5 +12,7 @@ public interface OrganizationService {
 
     void updateOrganization(Organization organization, String description, String orgType);
 
+    Organization getAndAdminOrganizationById(Long organizationId);
+
 //    void changePassword(Long id, String newPassword);
 }

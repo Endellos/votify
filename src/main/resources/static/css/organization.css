@@ -19,6 +19,25 @@ body{
     background-size: cover;
 }
 
+.confirmation-container{
+    display: none;
+    position: fixed;
+    background: rgba(20, 213, 18, 0.35);
+    color: black;
+    padding: 1rem;
+    border-radius: 10px;
+
+    .confirmation-text{
+         font-family: var(--base-font);
+         font-size: var(--base-font-size);
+         color: white;
+         text-align: center;
+         margin-top: 2rem;
+
+    }
+}
+
+
 .main-section{
     display: flex;
     flex-direction: row;

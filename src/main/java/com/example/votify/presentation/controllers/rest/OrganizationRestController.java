@@ -50,17 +50,13 @@ public class OrganizationRestController {
     @PatchMapping
     public ResponseEntity<Void> updateOrganization(@RequestBody UpdateOrganizationDTO updateOrganizationDTO, @AuthenticationPrincipal CustomUser customUser) {
         try{
-            Organization organization = organizationService.getOrganizationById(customUser.getOrganizationId());
-            User user = userService.getUserByID(customUser.getUserId());
+            Organization organization = organizationService.getAndAdminOrganizationById(customUser.getOrganizationId());
 
             organizationService.updateOrganization(
                     organization,
                     updateOrganizationDTO.getDescription(),
                     updateOrganizationDTO.getOrgType());
-            userService.updatePassword(
-                    user,
-                    updateOrganizationDTO.getPassword());
-        }catch(OrganizationNotFoundException | UserNotFoundException e){
+        }catch(OrganizationNotFoundException e){
             return ResponseEntity.notFound().build();
         }
 
