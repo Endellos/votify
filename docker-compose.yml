@@ -13,7 +13,7 @@ services:
       - SPRING_DATASOURCE_USERNAME=spring
       - SPRING_DATASOURCE_PASSWORD=spring
       - SPRING_PROFILES_ACTIVE=production
-      - EXTERNAL_RESOURCE_PATH=file:///resources
+      - EXTERNAL_RESOURCE_PATH=/resources
     volumes:
       - $HOME/votify_app/resources:/resources
 
