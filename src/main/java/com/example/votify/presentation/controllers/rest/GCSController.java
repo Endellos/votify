@@ -8,39 +8,29 @@ import java.io.IOException;
 import java.net.URL;
 
 @RestController
-@RequestMapping("/gcs")
+@RequestMapping("/api/gcs")
 public class GCSController {
 
-    private final GcpStorageService gcpStorageService;
+    private final GcpStorageService GCS;
 
     @Autowired
-    public GCSController(GcpStorageService gcpStorageService) {
-        this.gcpStorageService = gcpStorageService;
+    public GCSController(GcpStorageService GCS) {
+        this.GCS = GCS;
     }
 
     @PostMapping("/upload")
     public ResponseEntity<String> uploadFile(@RequestParam("file") MultipartFile file) {
         try {
-            String blobName = gcpStorageService.uploadFile(file);
+            String blobName = GCS.uploadFile(file);
             return ResponseEntity.ok("File uploaded successfully: " + blobName);
         } catch (IOException e) {
             return ResponseEntity.internalServerError().body("Upload failed: " + e.getMessage());
         }
     }
 
-    @GetMapping("/download/{blobName}")
-    public ResponseEntity<byte[]> downloadFile(@PathVariable String blobName) {
-        try {
-            byte[] content = gcpStorageService.downloadFile(blobName);
-            return ResponseEntity.ok(content);
-        } catch (IOException e) {
-            return ResponseEntity.internalServerError().body(null);
-        }
-    }
-
     @DeleteMapping("/delete/{blobName}")
     public ResponseEntity<String> deleteFile(@PathVariable String blobName) {
-        boolean deleted = gcpStorageService.deleteFile(blobName);
+        boolean deleted = GCS.deleteFile(blobName);
         if (deleted) {
             return ResponseEntity.ok("File deleted successfully.");
         } else {
@@ -50,7 +40,7 @@ public class GCSController {
 
     @GetMapping("/download-url/{blobName}")
     public ResponseEntity<String> generateDownloadUrl(@PathVariable String blobName) {
-        URL signedUrl = gcpStorageService.generateSignedUrl(blobName, 15); // URL valid for 15 minutes
+        URL signedUrl = GCS.generateSignedUrl(blobName, 5); // URL valid for 5 minutes
         return ResponseEntity.ok(signedUrl.toString());
     }
 }
