@@ -19,7 +19,7 @@ public class Project {
 
     private LocalDate deadline;
 
-    @Enumerated
+    @Enumerated(EnumType.STRING)
     private ProjectStatus projectStatus;
 
     @ManyToOne

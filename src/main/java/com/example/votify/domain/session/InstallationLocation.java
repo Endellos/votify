@@ -7,6 +7,7 @@ public enum InstallationLocation {
    HOSPITAL("Hospital"),
     LIBRARY("Library"),
     SPORTS_CENTER("Sports Center"),
+    OFFICE("Office"),
     OTHER("Other");
 
     InstallationLocation(String name) {
