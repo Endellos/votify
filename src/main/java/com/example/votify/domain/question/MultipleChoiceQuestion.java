@@ -4,6 +4,7 @@ import com.example.votify.domain.answer.MultipleChoiceAnswer;
 import com.example.votify.domain.answer.YesNoAnswer;
 import jakarta.persistence.Entity;
 import jakarta.persistence.OneToMany;
+import org.hibernate.annotations.Fetch;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -12,7 +13,8 @@ import java.util.List;
 //Choose one or more
 public class MultipleChoiceQuestion extends Question{
 
-    @OneToMany
+    @OneToMany(fetch = jakarta.persistence.FetchType.EAGER)
+
     private List<Choice> possibleChoices;
 
     @OneToMany
