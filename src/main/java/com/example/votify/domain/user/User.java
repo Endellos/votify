@@ -49,6 +49,13 @@ public abstract class User {
         this.role = role;
     }
 
+    public User(String firstName, String lastName, String email, String password) {
+        this.firstName = firstName;
+        this.lastName = lastName;
+        this.username = email;
+        this.password = password;
+    }
+
     public Long getId() {
         return id;
     }

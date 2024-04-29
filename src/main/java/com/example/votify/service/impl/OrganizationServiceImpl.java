@@ -45,4 +45,9 @@ public class OrganizationServiceImpl implements OrganizationService {
         organization.setBlockExpirationTime(LocalDateTime.now().plusDays(blockExpirationTime));
         organizationRepository.save(organization);
     }
+
+    @Override
+    public void updateOrganization(Organization organization, String description, String orgType) {
+
+    }
 }
