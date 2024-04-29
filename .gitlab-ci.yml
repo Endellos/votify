@@ -46,9 +46,11 @@ test:
     DOCKER_HOST: tcp://docker:2375/
     DOCKER_DRIVER: overlay2
   script:
+    - apk add --no-cache openjdk11  # Install Java
+    - export JAVA_HOME=/usr/lib/jvm/java-11-openjdk  # Set JAVA_HOME
+    - export PATH=$JAVA_HOME/bin:$PATH  # Add Java to PATH
     - docker info
     - ./gradlew $GRADLE_ARGS_CI -g $GRADLE_USER_HOME test --info
-
   when: manual
 
 
