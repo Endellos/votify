@@ -74,7 +74,10 @@ VALUES ('name1', 1, 1, true),
 INSERT INTO installation_flows (installation_id, flows_id)
 VALUES (1, 1),
        (1, 2),
-       (1, 3);
+       (1, 3),
+       (1, 4),
+       (1, 5),
+       (1, 6);
 
 
 
