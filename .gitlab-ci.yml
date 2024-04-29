@@ -38,13 +38,27 @@ build:
       - build/libs/*.jar  # Store the JAR files as artifacts
       - build/resources/  # Store the RESOURCES files as artifacts
 
+
 test:
-  image: gradle:jdk17  # Using an image with JDK 17
+  stage: test
+  image: gradle:jdk11
+  services:
+    - docker:dind
+    - name: postgres:12-alpine
+      alias: postgres
+  variables:
+    SPRING_DATASOURCE_URL: "jdbc:postgresql://postgres:5432/votify_db"
+    SPRING_DATASOURCE_USERNAME: "spring"
+    SPRING_DATASOURCE_PASSWORD: "spring"
+    POSTGRES_DB: "votify_db"
+    POSTGRES_USER: "spring"
+    POSTGRES_PASSWORD: "spring"
+    JAVA_HOME: "/usr/lib/jvm/java-11-openjdk-amd64"
+  before_script:
+    - export PATH="$JAVA_HOME/bin:$PATH"
+    - chmod +x ./gradlew
   script:
-    - export JAVA_HOME=/usr/lib/jvm/java-17-openjdk
-    - export PATH=$JAVA_HOME/bin:$PATH
-    - ./gradlew $GRADLE_ARGS_CI -g $GRADLE_USER_HOME test --info
-  when: manual
+    - ./gradlew clean test --info  #
 
 
 
