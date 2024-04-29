@@ -14,7 +14,7 @@ services:
       - SPRING_PROFILES_ACTIVE=production
     volumes:
       - $HOME/votify_app/resources:/resources
-      - $Home/certs:/certs
+      - $HOME/certs:/certs
 
   db_proxy:
     image: gcr.io/cloudsql-docker/gce-proxy:1.17
