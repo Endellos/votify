@@ -11,26 +11,26 @@ import java.net.URL;
 @RequestMapping("/api/gcs")
 public class GCSController {
 
-    private final GcpStorageService GCS;
+    private final GcpStorageService gcs;
 
     @Autowired
     public GCSController(GcpStorageService GCS) {
-        this.GCS = GCS;
+        this.gcs = GCS;
     }
 
     @PostMapping("/upload")
     public ResponseEntity<String> uploadFile(@RequestParam("file") MultipartFile file) {
         try {
-            String blobName = GCS.uploadFile(file);
+            String blobName = gcs.uploadFile(file);
             return ResponseEntity.ok("File uploaded successfully: " + blobName);
         } catch (IOException e) {
             return ResponseEntity.internalServerError().body("Upload failed: " + e.getMessage());
         }
     }
 
-    @DeleteMapping("/delete/{blobName}")
+    @DeleteMapping("/{blobName}")
     public ResponseEntity<String> deleteFile(@PathVariable String blobName) {
-        boolean deleted = GCS.deleteFile(blobName);
+        boolean deleted = gcs.deleteFile(blobName);
         if (deleted) {
             return ResponseEntity.ok("File deleted successfully.");
         } else {
@@ -38,9 +38,10 @@ public class GCSController {
         }
     }
 
-    @GetMapping("/download-url/{blobName}")
+
+    @GetMapping("/{blobName}")
     public ResponseEntity<String> generateDownloadUrl(@PathVariable String blobName) {
-        URL signedUrl = GCS.generateSignedUrl(blobName, 5); // URL valid for 5 minutes
+        URL signedUrl = gcs.generateSignedUrl(blobName, 5); // URL valid for 5 minutes
         return ResponseEntity.ok(signedUrl.toString());
     }
 }

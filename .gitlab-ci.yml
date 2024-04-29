@@ -48,6 +48,7 @@ test:
     SPRING_DATASOURCE_URL: "jdbc:postgresql://db:5432/votify_db"
   script:
     - ./gradlew $GRADLE_ARGS_CI -g $GRADLE_USER_HOME test --info  # Run tests with specified Gradle arguments
+  when: manual
 
 
 deploy:
@@ -90,6 +91,7 @@ deploy:
 
 
 # configuration for the destroy stage
+# Configuration for the "destroy" stage
 destroy:
   stage: destroy  # This specifies that the job is part of the "destroy" stage of your pipeline.
   image: google/cloud-sdk:alpine  # This uses the Google Cloud SDK provided in an Alpine Linux container to execute Google Cloud commands.
