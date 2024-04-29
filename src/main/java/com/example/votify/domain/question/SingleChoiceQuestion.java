@@ -13,7 +13,7 @@ import java.util.List;
 public class SingleChoiceQuestion extends Question{
 
 
-    @OneToMany
+    @OneToMany(fetch = jakarta.persistence.FetchType.EAGER)
     private List<Choice> possibleChoices;
     @OneToMany
     private List<SingleChoiceAnswer> answers;
