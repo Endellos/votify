@@ -39,13 +39,15 @@ build:
       - build/resources/  # Store the RESOURCES files as artifacts
 
 test:
-  stage: test
-  before_script:
-    - echo "Running tests"
+  image: docker:19.03.12
+  services:
+    - docker:19.03.12-dind
   variables:
-    SPRING_DATASOURCE_URL: "jdbc:postgresql://db:5432/votify_db"
+    DOCKER_HOST: tcp://docker:2375/
+    DOCKER_DRIVER: overlay2
   script:
-    - ./gradlew $GRADLE_ARGS_CI -g $GRADLE_USER_HOME test --info  # Run tests with specified Gradle arguments
+    - docker info
+    - ./gradlew test  # or your test command
   when: manual
 
 
