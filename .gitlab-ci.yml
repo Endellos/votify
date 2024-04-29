@@ -117,3 +117,5 @@ destroy:
     # Output a message indicating that cleanup is completed.
     - echo "Cleanup completed"
 
+include:
+  - template: Jobs/SAST.gitlab-ci.yml
