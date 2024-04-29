@@ -72,7 +72,6 @@ async function createFlow(flow){
         }
 
         console.log(responseBody)
-        alert("Project"+  projectId)
         try {
             const response = await fetch(`/api/${projectId}/flows`, {
                 method: "POST",
@@ -110,7 +109,6 @@ document.addEventListener("click", async (event) => {
     if (event.target.classList.contains("edit")) {
         const flowItem = event.target.closest(".flow-item");
         await createFlow(flowItem); // Call createFlow function when "Add questions" button is clicked
-        alert(flowId)
-        window.location.href = `/${flowId}/add-questions`;
+        window.location.href = `/${projectId}/${flowId}/add-questions`;
     }
 });
