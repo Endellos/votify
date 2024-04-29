@@ -47,7 +47,8 @@ test:
     DOCKER_DRIVER: overlay2
   script:
     - docker info
-    - ./gradlew test  # or your test command
+    - ./gradlew $GRADLE_ARGS_CI -g $GRADLE_USER_HOME test --info
+
   when: manual
 
 
