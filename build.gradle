@@ -48,10 +48,6 @@ dependencies {
 
 }
 
-//processResources {
-//    exclude '**/static/**'
-//    exclude '**/templates/**'
-//}
 
 
 tasks.named('test') {
