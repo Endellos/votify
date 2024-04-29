@@ -137,21 +137,39 @@ body{
             }
 
             .add-button{
-                font-size: 3rem;
+                font-size: 5rem;
                 background: linear-gradient(107.93deg, rgba(255, 255, 255, 0.22) 2.63%, rgba(255, 255, 255, 0.4) 101.05%);
                 box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
                 backdrop-filter: blur(25px);
                 border: none;
-                padding: 1rem;
-                width: 2rem;
-                height: 2rem;
-                border-radius: 2.5rem;
-
+                padding: 0.5rem 2rem;
+                color: white;
+                border-radius: 3rem;
+                margin-top: -2rem;
+                margin-right: -2rem;
             }
 
         }
 
+        .facilitators-accounts{
+            width: 90%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            overflow-y: auto;
 
+            .facilitator-item{
+                width: 95%;
+                display: flex;
+                flex-direction: row;
+                justify-content: center;
+
+                background: linear-gradient(107.93deg, rgba(207, 207, 207, 0.22) 2.63%, rgba(255, 255, 255, 0.4) 101.05%);
+                box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+                border-radius: 22px;
+            }
+        }
     }
 }
 
