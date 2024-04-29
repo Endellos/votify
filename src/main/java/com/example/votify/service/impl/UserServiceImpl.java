@@ -30,7 +30,7 @@ public class UserServiceImpl implements UserService {
 
     @Override
     public User getFacilitatorByUserName(String username) {
-        return userRepository.findByUsernameAndRole(username, UserRole.FACILITATOR);
+        return userRepository.findByUsernameAndRole(username, UserRole.FACILITATOR).orElseThrow(() ->new UserNotFoundException("User not found"));
     }
 
 
@@ -49,6 +49,12 @@ public class UserServiceImpl implements UserService {
     @Override
     public List<User> getFacilitatorsByOrganization(Long organizationId) {
         return userRepository.getFacilitatorsByOrganization(organizationId);
+    }
+
+    @Override
+    public void deleteFacilitator(Long organizationId, String username) {
+        final User user = getFacilitatorByUserName(username);
+        userRepository.delete(user);
     }
 
 }

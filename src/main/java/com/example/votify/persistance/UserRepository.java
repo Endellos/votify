@@ -19,10 +19,11 @@ public interface UserRepository extends JpaRepository<User, Long>{
     @Query("update User u set u.password = ?1 where u.id = ?2")
     void updatePasswordById(String password, Long id);
     Optional<User> findByUsername(String username);
-    User findByUsernameAndRole(String username, UserRole userRole);
+    Optional<User> findByUsernameAndRole(String username, UserRole userRole);
 
     @Query("SELECT u FROM User u WHERE u.organization.id = :organizationId AND u.role = 'FACILITATOR'")
     List<User> getFacilitatorsByOrganization(@Param("organizationId") Long organizationId);
+
 
 
 //    find by organization ID

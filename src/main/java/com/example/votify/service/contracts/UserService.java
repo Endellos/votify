@@ -12,4 +12,6 @@ public interface UserService {
     void updatePassword(Long userId, String password);
 
     List<User> getFacilitatorsByOrganization(Long organizationId);
+
+    void deleteFacilitator(Long organizationId, String username);
 }
