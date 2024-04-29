@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Subthemes</title>
+    <link rel="stylesheet" th:href="@{/css/all-subthemes.css}">
+    <link rel="stylesheet" th:href="@{/css/fonts.css}">
+    <link rel="stylesheet" th:href="@{/css/components/scroll-bar.css}">
+    <link rel="stylesheet" th:href="@{/css/components/header.css}">
+    <script th:src="@{/js/allSubthemes.js}" defer></script>
+</head>
+<body>
+<header>
+    <div class="right-corner-container">
+        <ul class="new-project-nav">
+            <li class="element">
+                <a href="" class="link" id="projects-link">projects</a>
+            </li>
+            <li class="element">
+                <a th:href="@{/organization}" class="link" id="account-link">account</a>
+            </li>
+        </ul>
+    </div>
+</header>
+
+<section class="subthemes-section">
+    <h2 class="title" th:text="${projectName}"></h2>
+    <div class="subthemes-container" >
+        <div class="subtheme-item" th:each="subtheme : ${subthemes}">
+            <span class="subtheme-name" th:text="${subtheme.name}"></span>
+            <div class="flow-list">
+                <div class="flow-item" th:each="flow : ${subtheme.flows}">
+                    <span class="flow-number" th:text="'flow ' + ${flowStat.index + 1}"></span>
+                    <img
+                            th:src="@{/assets/Glyph.svg}"
+                            th:attr="flow-id=${flow.getId()}, project-id=${projectId}"
+                            alt="delete bucket"
+                            class="delete-flow-item">
+                </div>
+            </div>
+            <div class="subtheme-item-actions">
+                <button
+                        id="add-flow"
+                        class="subtheme-item-action"
+                        th:onclick="|window.location.href='/' + ${projectId} + '/create-flows'|">add a flow</button>
+<!--                TODO: add statistics link when functionality is ready-->
+                <button id="statistics" class="subtheme-item-action">statistics</button>
+            </div>
+        </div>
+    </div>
+    
+    <div class="subthemes-actions">
+        <button id="back-button" class="subtheme-button" th:onclick="|window.location.href='/projects'|">back</button>
+<!--        TODO: Create functionality to start a project-->
+        <button id="start-button" class="subtheme-button">start</button>
+    </div>
+</section>
+
+</body>
+</html>

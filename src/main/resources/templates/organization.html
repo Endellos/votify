@@ -1,10 +1,94 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
+    <meta charset="UTF-8" xmlns:th="http://www.thymeleaf.org">
     <title>Title</title>
+    <link rel="stylesheet" th:href="@{/css/fonts.css}">
+    <link rel="stylesheet" th:href="@{/css/components/header.css}">
+    <link rel="stylesheet" th:href="@{/css/components/scroll-bar.css}">
+    <link rel="stylesheet" th:href="@{/css/organization.css}">
+    <script th:src="@{/js/organization.js}" defer></script>
 </head>
 <body>
-<h1>Organization home page</h1>
+<div class="confirmation-container">
+    <p class="confirmation-text">Information has been updated</p>
+</div>
+<header>
+    <div class="right-corner-container">
+        <ul class="new-project-nav">
+            <li class="element">
+                <a href="" class="link" id="projects-link">projects</a>
+            </li>
+            <li class="element">
+                <a th:href="@{/organization}" class="link" id="account-link">account</a>
+            </li>
+        </ul>
+    </div>
+</header>
+
+<div class="main-section">
+
+    <div class="navigation-container">
+        <img th:src="@{/assets/user.svg}" alt="user image" class="user-image">
+        <div class="top-container">
+            <div class="top-text-container">
+                <a th:href="@{/organization}">Settings</a>
+                <a href="">Statistics</a>
+                <a href="">Organization users</a>
+            </div>
+        </div>
+        <div class="bottom-container">
+            <form th:action="@{/logout}" method="get" class="logout-form">
+                <button class="logout-button">
+                    Log out
+                </button>
+            </form>
+        </div>
+    </div>
+    <div class="main-info-container">
+        <h1 class="organization-name" th:text="${organization.getName()}"></h1>
+        <div class="left-and-right">
+            <div class="left-side-container">
+                <label for="description-text-area" class="description-label">Description</label>
+                <textarea th:text="${organization.getDescription()}" name="description-text-area" id="description-text-area"></textarea>
+                <label for="organization-select-type" class="organization-label">Organization type</label>
+                <select id="organization-select-type">
+                    <option value="NONPROFIT">Non-profit</option>
+                    <option value="SCHOOL">School</option>
+                    <option value="COLLEGE">College</option>
+                    <option value="UNIVERSITY">University</option>
+                    <option value="COMPANY">Company</option>
+                    <option value="GOVERNMENT">Government</option>
+                    <option value="GOVERNMENT_AGENCY">Government Agency</option>
+                    <option value="TECHNOLOGY">Technology</option>
+                    <option value="RND">RND</option>
+                    <option value="other">Other</option>
+                </select>
+            </div>
+            <div class="right-side-container">
+                <label for="new-password" class="new-password-label">New password</label>
+                <input
+                        class="password"
+                        type="password"
+                        id="new-password">
+                <label for="repeat-password" class="repeat-password-label">Repeat password</label>
+                <input
+                        class="password"
+                        type="password"
+                        id="repeat-password">
+                <p class="not-equal-passwords">Passwords do not match</p>
+            </div>
+        </div>
+        <div class="buttons-container">
+            <button class="back-button">
+                Back
+            </button>
+            <button class="change-button">
+                Change
+            </button>
+        </div>
+    </div>
+</div>
+
 </body>
 </html>

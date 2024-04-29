@@ -64,6 +64,7 @@ body{
                 text-decoration: none;
                 background: var(--button-gradient);
                 box-shadow:var(--shadow);
+                font-family: var(--base-font);
                 backdrop-filter: blur(25px);
                 width: 12rem;
                 height: 3.5rem;

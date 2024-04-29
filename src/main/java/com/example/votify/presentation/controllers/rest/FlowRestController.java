@@ -2,15 +2,14 @@ package com.example.votify.presentation.controllers.rest;
 
 import com.example.votify.domain.project.Flow;
 import com.example.votify.domain.project.Statement;
-import com.example.votify.exceptions.FlowNotFoundException;
-import com.example.votify.exceptions.SubthemeNotFoundException;
+import com.example.votify.exceptions.EntityNotFoundException;
+
 import com.example.votify.presentation.dtos.flowDTOs.FlowResponseDTO;
 
 import com.example.votify.presentation.dtos.flowDTOs.NewFlowDTO;
 import com.example.votify.presentation.dtos.flowDTOs.NewStatementRequestDTO;
 import com.example.votify.presentation.dtos.flowDTOs.StatementResponseDTO;
 import com.example.votify.service.contracts.FlowService;
-import com.example.votify.service.contracts.UserService;
 import org.modelmapper.ModelMapper;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -47,7 +46,7 @@ public class FlowRestController {
             // Here after i check everything, I return the flow to the facilitator with a response OK
             FlowResponseDTO responseDTO = modelMapper.map(flow, FlowResponseDTO.class);
             return ResponseEntity.ok(responseDTO);
-        }catch (FlowNotFoundException e){
+        }catch (EntityNotFoundException e){
             logger.error(e.getMessage());
             return ResponseEntity.notFound().build();}
         catch (Exception e){
@@ -81,7 +80,7 @@ public class FlowRestController {
                 return ResponseEntity.internalServerError().build();
             }
 
-        }catch (FlowNotFoundException e){
+        }catch (EntityNotFoundException e){
             logger.error(e.getMessage());
             return ResponseEntity.notFound().build();}
         catch (Exception e){
@@ -99,7 +98,7 @@ public class FlowRestController {
         try {
          flowService.getFlowById(flowId);
             // Here after i check everything, I return the flow to the facilitator with a response OK
-        }catch (FlowNotFoundException e){
+        }catch (EntityNotFoundException e){
             logger.error(e.getMessage());
             return ResponseEntity.notFound().build();}
         catch (Exception e){
@@ -126,7 +125,7 @@ public class FlowRestController {
             Flow flow = flowService.createNewFlow(newFlowDTO, projectId);
             FlowResponseDTO responseDTO = modelMapper.map(flow, FlowResponseDTO.class);
             return ResponseEntity.status(HttpStatus.CREATED).body(responseDTO);
-        } catch (SubthemeNotFoundException e) {
+        } catch (EntityNotFoundException e) {
             logger.error(e.getMessage());
             return ResponseEntity.status(HttpStatus.NOT_FOUND).body(null);
         } catch (Exception e) {
@@ -148,13 +147,13 @@ public class FlowRestController {
     }
 
     //delete a flow from the database
-    @DeleteMapping("/delete/{flowId}")
+    @DeleteMapping("/{flowId}")
     public ResponseEntity<Void> deleteFlowById(@PathVariable("flowId") Long flowId) {
 
         try {
            flowService.getFlowById(flowId);
 
-        }catch (FlowNotFoundException e){
+        }catch (EntityNotFoundException e){
             logger.error(e.getMessage());
             return ResponseEntity.notFound().build();}
         catch (Exception e){

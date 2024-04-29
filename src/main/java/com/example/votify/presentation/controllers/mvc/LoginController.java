@@ -7,9 +7,8 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 
 @Controller
-@RequestMapping("/login")
 public class LoginController {
-    @GetMapping
+    @GetMapping("/login")
     public String showLogin(HttpSession session, Model model) {
 
         // passing the blocking message to the template.
@@ -18,6 +17,12 @@ public class LoginController {
         model.addAttribute("blockedMsg", blockedMsg);
 
         return "organisation-login";
+    }
+
+    @GetMapping("/logout")
+    public String logout(HttpSession session) {
+        session.invalidate();
+        return "redirect:/login";
     }
 }
 

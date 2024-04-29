@@ -1,7 +1,7 @@
 package com.example.votify.exceptions;
-
-
 import org.springframework.security.core.AuthenticationException;
+
+
 
 public class UserBlockedException extends AuthenticationException {
 
@@ -10,3 +10,4 @@ public class UserBlockedException extends AuthenticationException {
         super(s);
     }
 }
+

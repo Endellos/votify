@@ -1,4 +1,5 @@
-package com.example.votify.viewmodel;
+package com.example.votify.presentation.viewModels;
+import com.example.votify.domain.user.OrganizationType;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
@@ -31,7 +32,7 @@ public class OrganizationRegisterViewModel {
     private String organizationName;
 
     @NotNull
-    private String organizationType;
+    private OrganizationType organizationType;
 
 
     public OrganizationRegisterViewModel() {
@@ -40,7 +41,7 @@ public class OrganizationRegisterViewModel {
     public OrganizationRegisterViewModel(String firstName,
                                          String lastName, String email,
                                          String password, String confirmPassword,
-                                         String organizationName, String organizationType) {
+                                         String organizationName, OrganizationType organizationType) {
         this.firstName = firstName;
         this.lastName = lastName;
         this.email = email;
@@ -98,11 +99,11 @@ public class OrganizationRegisterViewModel {
         this.organizationName = organizationName;
     }
 
-    public String getOrganizationType() {
+    public OrganizationType getOrganizationType() {
         return organizationType;
     }
 
-    public void setOrganizationType(String organizationType) {
+    public void setOrganizationType(OrganizationType organizationType) {
         this.organizationType = organizationType;
     }
 }

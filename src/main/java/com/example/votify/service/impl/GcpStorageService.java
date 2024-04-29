@@ -1,0 +1,41 @@
+package com.example.votify.service.impl;
+import com.google.cloud.storage.*;
+import org.springframework.stereotype.Service;
+import org.springframework.web.multipart.MultipartFile;
+import java.io.IOException;
+import java.net.URL;
+import java.util.concurrent.TimeUnit;
+
+@Service
+public class GcpStorageService {
+    private final Storage storage = StorageOptions.getDefaultInstance().getService();
+    private static final String BUCKET_NAME = "votify_bucket"; // Use your bucket name
+
+
+
+    public String uploadFile(MultipartFile file) throws IOException {
+        String blobName = generateBlobName(file.getOriginalFilename());
+        BlobId blobId = BlobId.of(BUCKET_NAME, blobName);
+        BlobInfo blobInfo = BlobInfo.newBuilder(blobId).build();
+        storage.create(blobInfo, file.getInputStream());
+        return "File uploaded successfully to the storage bucket: " +  blobName;
+    }
+
+
+
+    public boolean deleteFile(String blobName) {
+        BlobId blobId = BlobId.of(BUCKET_NAME, blobName);
+        return storage.delete(blobId);
+    }
+
+    public URL generateSignedUrl(String blobName, int durationMinutes) {
+        BlobId blobId = BlobId.of(BUCKET_NAME, blobName);
+        return storage.signUrl(BlobInfo.newBuilder(blobId).build(),
+                durationMinutes, TimeUnit.MINUTES,
+                Storage.SignUrlOption.httpMethod(HttpMethod.GET));
+    }
+
+    private String generateBlobName(String originalFilename) {
+        return "images/" + System.currentTimeMillis() + "-" + originalFilename;
+    }
+}

@@ -1,13 +1,27 @@
 version: '3.8'
-
 services:
-  db:
-    image: postgres:16.1-alpine
-    restart: always
-    environment:
-       POSTGRES_DB: 'votify_db'
-       POSTGRES_USER: 'spring'
-       POSTGRES_PASSWORD: 'spring'
-
+  web:
+    image: omarhammad997/votify:latest
     ports:
-      - '5435:5432'
+      - "80:8080"
+      - "443:443"
+    pull_policy: always
+    depends_on:
+      - db_proxy
+    environment:
+      - SPRING_DATASOURCE_URL=jdbc:postgresql://db_proxy:5432/votify_db
+      - SPRING_DATASOURCE_USERNAME=spring
+      - SPRING_DATASOURCE_PASSWORD=spring
+      - SPRING_PROFILES_ACTIVE=production
+    volumes:
+      - $HOME/votify_app/resources:/resources
+
+  db_proxy:
+    image: gcr.io/cloudsql-docker/gce-proxy:1.17
+    command: /cloud_sql_proxy -instances=valid-dragon-388714:europe-west1:votify-sql=tcp:0.0.0.0:5432 -credential_file=/config
+    volumes:
+      - $HOME/sql_proxy.json:/config
+    environment:
+      - POSTGRES_DB=votify_db
+      - POSTGRES_USER=spring
+      - POSTGRES_PASSWORD=spring

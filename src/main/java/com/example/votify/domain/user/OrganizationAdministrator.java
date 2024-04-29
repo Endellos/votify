@@ -12,6 +12,12 @@ public class OrganizationAdministrator extends User{
 
     public OrganizationAdministrator() {
     }
+
+    public OrganizationAdministrator(String firstName, String lastName, String email, String password) {
+        super(firstName, lastName, email, password);
+    }
+
+
     @Override
     public UserRole getRole() {
         return UserRole.ORG_ADMIN;

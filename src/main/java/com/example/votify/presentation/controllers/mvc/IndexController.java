@@ -13,13 +13,4 @@ public class IndexController {
     public String showIndex(){
         return "index";
     }
-
-    @GetMapping("/{id}/add-questions")
-    public String addQuestions(@PathVariable int id, Model model){
-        FlowViewModel flowViewModel = new FlowViewModel();
-        model.addAttribute("id", id);
-        model.addAttribute("flow", flowViewModel);
-        return "add-questions";
-    }
-
 }

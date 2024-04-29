@@ -1,7 +1,7 @@
 package com.example.votify.presentation.controllers.rest;
 
 import com.example.votify.domain.question.Question;
-import com.example.votify.exceptions.FlowNotFoundException;
+import com.example.votify.exceptions.EntityNotFoundException;
 import com.example.votify.exceptions.QuestionCreationException;
 import com.example.votify.presentation.dtos.questionDTOs.NewQuestionDTO;
 import com.example.votify.presentation.dtos.questionDTOs.UpdateQuestionDTO;
@@ -37,7 +37,7 @@ public class QuestionRestController {
         // Check if the flow exists
         try {
             flowService.getFlowById(flowId);
-        } catch (FlowNotFoundException e) {
+        } catch (EntityNotFoundException e) {
             logger.error(e.getMessage());
             return ResponseEntity.notFound().build();
         }

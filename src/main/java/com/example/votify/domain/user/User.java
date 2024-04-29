@@ -19,7 +19,7 @@ public abstract class User {
     private String firstName;
     @Column(name = "last_name")
     private String lastName;
-    @Column(name = "username")
+    @Column(name = "username", unique = true)
     private String username;
     @Column(name = "password")
     private String password;
@@ -47,6 +47,13 @@ public abstract class User {
         this.isBlocked = isBlocked;
         this.blockExpirationTime = blockExpirationTime;
         this.role = role;
+    }
+
+    public User(String firstName, String lastName, String email, String password) {
+        this.firstName = firstName;
+        this.lastName = lastName;
+        this.username = email;
+        this.password = password;
     }
 
     public Long getId() {
