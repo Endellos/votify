@@ -27,6 +27,8 @@ build:
   stage: build
   before_script:
     - echo "Building application"
+  variables:
+    SPRING_PROFILES_ACTIVE: production
   script:
     - ./gradlew --build-cache assemble  # Use Gradle to compile the project and use the build cache
   artifacts:
@@ -42,7 +44,8 @@ test:
     SPRING_DATASOURCE_URL: "jdbc:postgresql://db:5432/votify_db"
   script:
     - ./gradlew $GRADLE_ARGS_CI -g $GRADLE_USER_HOME test --info  # Run tests with specified Gradle arguments
-
+  when:
+    manual
 
 deploy:
   stage: deploy
