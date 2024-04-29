@@ -23,15 +23,14 @@ public class SubthemeServiceImpl implements SubthemeService {
         this.projectRepository = projectRepository;
     }
     @Override
-    @Transactional
     public Subtheme add(String title, String description, Long id) {
         Subtheme subtheme = new Subtheme();
         Project project = projectRepository.findById(id).orElseThrow(() -> new ProjectNotFoundException("Project not found with id: " + id));
         subtheme.setName(title);
         subtheme.setDescription(description);
         subtheme.setProject(project);
-        project.addSubtheme(subtheme);
-        return subtheme;
+        subtheme.setProject(project);
+        return subthemeRepository.save(subtheme);
     }
 
 
