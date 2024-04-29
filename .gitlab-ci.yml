@@ -39,19 +39,13 @@ build:
       - build/resources/  # Store the RESOURCES files as artifacts
 
 test:
-  image: docker:19.03.12
-  services:
-    - docker:19.03.12-dind
-  variables:
-    DOCKER_HOST: tcp://docker:2375/
-    DOCKER_DRIVER: overlay2
+  image: gradle:jdk17  # Using an image with JDK 17
   script:
-    - apk add --no-cache openjdk11  # Install Java
-    - export JAVA_HOME=/usr/lib/jvm/java-11-openjdk  # Set JAVA_HOME
-    - export PATH=$JAVA_HOME/bin:$PATH  # Add Java to PATH
-    - docker info
+    - export JAVA_HOME=/usr/lib/jvm/java-17-openjdk
+    - export PATH=$JAVA_HOME/bin:$PATH
     - ./gradlew $GRADLE_ARGS_CI -g $GRADLE_USER_HOME test --info
   when: manual
+
 
 
 deploy:
@@ -85,7 +79,6 @@ deploy:
     - echo "Pushing image to Docker Hub"
     - docker push $DOCKER_HUB_USERNAME/votify:$CI_COMMIT_SHORT_SHA
     - docker push $DOCKER_HUB_USERNAME/votify:latest
-
 
     # Access the VM instance then copy all resources from the bucket to the VM and make the docker-compose up again
     - gcloud compute ssh $VM_USER@web-vm --zone=europe-west1-b --command="mkdir -p \$HOME/votify_app/resources"
