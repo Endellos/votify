@@ -1,8 +1,10 @@
 image: gradle:alpine
 stages:
-  - build   # Compile the application
-  - test    # Run tests to ensure code quality
+  - build     # Compile the application
+  - test      # Run tests to ensure code quality
+  - gcSetup     # this step wil set up the
   - deploy    # deploy stage
+  - destroy   # destroy stage
 
 services:
   - name: postgres:16.1-alpine
@@ -14,11 +16,13 @@ services:
       POSTGRES_USER: 'spring'
       POSTGRES_PASSWORD: 'spring'
 
+
 variables:
   VM_USER: omarhammad                     # Set the Spring profile to 'test'
   APP_URL: "https://www.votify.be"
   GRADLE_USER_HOME: "cache/.gradle"
   GRADLE_ARGS_CI: "--no-daemon --stacktrace"
+
 
 before_script:
   - export GRADLE_USER_HOME="$(pwd)/.gradle"  # Set GRADLE_USER_HOME to a directory within the current working directory
@@ -84,4 +88,21 @@ deploy:
     - gcloud compute ssh $VM_USER@web-vm --zone=europe-west1-b --command="mkdir -p \$HOME/votify_app/resources"
     - gcloud compute ssh $VM_USER@web-vm --zone=europe-west1-b --command="gsutil -m rsync -r gs://votify_resources_bucket/resources/ \$HOME/votify_app/resources/"
     - gcloud compute ssh $VM_USER@web-vm --zone=europe-west1-b --command="cd \$HOME/votify_app/ && docker-compose up -d --force-recreate"
+
+
+# configuration for the destroy stage
+destroy:
+  stage: destroy  # Specifies that this job belongs to the 'destroy' stage
+  image: google/cloud-sdk:alpine  # Uses Google Cloud SDK in an Alpine Linux container for cloud operations
+  when: manual  # This job will only run when manually triggered, preventing automatic execution
+  script:
+    - echo "Destroying deployment resources"
+    - gcloud auth activate-service-account --key-file="$GCLOUD_SERVICE_KEY"
+    - gcloud config set project valid-dragon-388714
+    - gcloud compute instances delete web-vm --zone=europe-west1-b --quiet
+    - gsutil rm -r gs://votify_resources_bucket/resources/
+    - docker rmi $DOCKER_HUB_USERNAME/votify:$CI_COMMIT_SHORT_SHA
+    - docker rmi $DOCKER_HUB_USERNAME/votify:latest
+    - echo "Cleanup completed"
+
 
