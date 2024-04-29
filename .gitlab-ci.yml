@@ -1,8 +1,10 @@
 image: gradle:alpine
 stages:
-  - build   # Compile the application
-  - test    # Run tests to ensure code quality
+  - build     # Compile the application
+  - test      # Run tests to ensure code quality
+  - gcSetup     # this step wil set up the
   - deploy    # deploy stage
+  - destroy   # destroy stage
 
 services:
   - name: postgres:16.1-alpine
@@ -14,11 +16,13 @@ services:
       POSTGRES_USER: 'spring'
       POSTGRES_PASSWORD: 'spring'
 
+
 variables:
   VM_USER: omarhammad                     # Set the Spring profile to 'test'
   APP_URL: "https://www.votify.be"
   GRADLE_USER_HOME: "cache/.gradle"
   GRADLE_ARGS_CI: "--no-daemon --stacktrace"
+
 
 before_script:
   - export GRADLE_USER_HOME="$(pwd)/.gradle"  # Set GRADLE_USER_HOME to a directory within the current working directory
@@ -42,8 +46,8 @@ test:
     SPRING_DATASOURCE_URL: "jdbc:postgresql://db:5432/votify_db"
   script:
     - ./gradlew $GRADLE_ARGS_CI -g $GRADLE_USER_HOME test --info  # Run tests with specified Gradle arguments
-  when:
-    manual
+  when: manual
+
 
 deploy:
   stage: deploy
@@ -82,3 +86,37 @@ deploy:
     - gcloud compute ssh $VM_USER@web-vm --zone=europe-west1-b --command="mkdir -p \$HOME/votify_app/resources"
     - gcloud compute ssh $VM_USER@web-vm --zone=europe-west1-b --command="gsutil -m rsync -r gs://votify_resources_bucket/resources/ \$HOME/votify_app/resources/"
     - gcloud compute ssh $VM_USER@web-vm --zone=europe-west1-b --command="cd \$HOME/votify_app/ && docker-compose up -d --force-recreate"
+  when: manual
+
+# configuration for the destroy stage
+# Configuration for the "destroy" stage
+destroy:
+  stage: destroy  # This specifies that the job is part of the "destroy" stage of your pipeline.
+  image: google/cloud-sdk:alpine  # This uses the Google Cloud SDK provided in an Alpine Linux container to execute Google Cloud commands.
+  when: manual  # This job will only execute when manually triggered; it doesn't run automatically, enhancing control and security.
+
+  script:
+    - echo "Destroying deployment resources"  # Outputs a message indicating the start of the cleanup process.
+
+    # Authenticate with Google Cloud using the service account key file.
+    # This is necessary to perform actions with Google Cloud resources.
+    - gcloud auth activate-service-account --key-file="$GCLOUD_SERVICE_KEY"
+
+    # Set the current project in gcloud to ensure that all subsequent commands affect the correct project.
+    - gcloud config set project valid-dragon-388714
+
+    # Delete a specific virtual machine instance in Google Cloud, using the 'quiet' option to suppress prompts.
+    - gcloud compute instances delete web-vm --zone=europe-west1-b --quiet
+
+    # Remove all resources within a specified Google Cloud Storage bucket.
+    - gsutil rm -r gs://votify_resources_bucket/resources/
+
+    # Remove the Docker image with the tag corresponding to the commit SHA from the local Docker daemon to free up space.
+    - docker rmi $DOCKER_HUB_USERNAME/votify:$CI_COMMIT_SHORT_SHA
+
+    # Remove the 'latest' tag Docker image from the local Docker daemon. This is typically used to keep only the most recent image.
+    - docker rmi $DOCKER_HUB_USERNAME/votify:latest
+
+    # Output a message indicating that cleanup is completed.
+    - echo "Cleanup completed"
+

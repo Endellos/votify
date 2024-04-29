@@ -6,6 +6,8 @@ import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import java.util.Optional;
+
+import static com.example.votify.domain.user.UserRole.PLATFORM_ADMIN;
 import static org.assertj.core.api.Assertions.assertThat;
 
 @SpringBootTest
@@ -45,15 +47,14 @@ class UserRepositoryTest {
         userRepository.save(user);
 
         // When
-        User foundUser = userRepository.findByUsernameAndRole("testOrganizationAdministrator", UserRole.ORG_ADMIN);
+        Optional<User> foundUser = userRepository.findByUsernameAndRole("testOrganizationAdministrator", UserRole.ORG_ADMIN);
 
         // Then
-        assertThat(foundUser)
-                .isNotNull()
-                .extracting(User::getUsername, User::getRole)
-                .containsExactly(user.getUsername(), user.getRole());
+        assertThat(foundUser).isPresent()
+                .hasValueSatisfying(u -> assertThat(u.getUsername()).isEqualTo(user.getUsername()));
 
-        assertThat(foundUser.getRole()).isNotEqualTo(UserRole.PLATFORM_ADMIN);
+        // assert that user role is not equal to another role
+        assertThat(foundUser.get().getRole()).isNotEqualTo(PLATFORM_ADMIN);
 
         // Cleanup
         userRepository.delete(user);

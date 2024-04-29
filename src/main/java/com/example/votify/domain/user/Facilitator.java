@@ -2,6 +2,7 @@ package com.example.votify.domain.user;
 
 import jakarta.persistence.DiscriminatorValue;
 import jakarta.persistence.Entity;
+import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 
 import java.time.LocalDateTime;
@@ -12,6 +13,7 @@ import java.time.LocalDateTime;
 public class Facilitator extends User{
 
     @ManyToOne
+    @JoinColumn(name="organization_id")
    private Organization organization;
 
     @Override

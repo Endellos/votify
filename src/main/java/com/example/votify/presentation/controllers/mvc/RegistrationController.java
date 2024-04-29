@@ -39,7 +39,7 @@ public class RegistrationController {
                 registrationViewModel.getFirstName(),
                 registrationViewModel.getLastName(),
                 registrationViewModel.getPassword(),
-                registrationViewModel.getUsername());
+                registrationViewModel.getEmail());
         return "organisation-login";
     }
 
@@ -72,7 +72,7 @@ public class RegistrationController {
         }
 
 
-        return "redirect:/";
+        return "redirect:/organization/facilitators";
     }
 
 }

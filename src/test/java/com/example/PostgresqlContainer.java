@@ -3,8 +3,11 @@ package com.example;
 import org.testcontainers.containers.PostgreSQLContainer;
 
 public class PostgresqlContainer extends PostgreSQLContainer<PostgresqlContainer> {
+
+//    MAKE BASELNIE INTEGRATION TESTS AND MAKE ALL CALSSES EXTEND IT
     private static final String IMAGE_VERSION = "postgres:16.1-alpine";
     private static PostgresqlContainer container;
+
 
     private PostgresqlContainer() {
         super(IMAGE_VERSION);

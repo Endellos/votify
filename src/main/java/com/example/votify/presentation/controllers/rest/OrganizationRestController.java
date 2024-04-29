@@ -3,6 +3,7 @@ import com.example.votify.domain.user.Organization;
 import com.example.votify.domain.user.User;
 import com.example.votify.exceptions.OrganizationNotFoundException;
 import com.example.votify.exceptions.UserNotFoundException;
+import com.example.votify.presentation.dtos.FacilitatorDeleteDTO;
 import com.example.votify.presentation.dtos.organizationsDTOs.BlockOrganizationRequestDTO;
 import com.example.votify.presentation.dtos.organizationsDTOs.ChangePasswordRequestDTO;
 import com.example.votify.presentation.dtos.organizationsDTOs.ChangeUserPassword;
@@ -76,5 +77,15 @@ public class OrganizationRestController {
             return ResponseEntity.notFound().build();
         }
         return ResponseEntity.ok().build();
+    }
+
+    @DeleteMapping("/facilitator")
+    public ResponseEntity<Void> deleteFacilitator(@AuthenticationPrincipal CustomUser customUser, @RequestBody FacilitatorDeleteDTO facilitatorDeleteDTO){
+        try{
+            userService.deleteFacilitator(customUser.getOrganizationId(), facilitatorDeleteDTO.username());
+            return ResponseEntity.noContent().build();
+        }catch (UserNotFoundException e){
+            return ResponseEntity.notFound().build();
+        }
     }
 }
