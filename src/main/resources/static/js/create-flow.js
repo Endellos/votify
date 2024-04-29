@@ -10,9 +10,12 @@ const getSubthemes = async () => {
         });
 
         if (response.status === 200) {
+            console.log(response)
             const subthemeResp = await response.json();
+            console.log(subthemeResp)
             subthemes = subthemeResp.map(subtheme => subtheme.name)
             addFlowItem();
+            console.log("Subthemes were successfully retrieved");
         } else {
             throw new Error("Failed to retrieve subthemes");
         }
@@ -69,6 +72,7 @@ async function createFlow(flow){
         }
 
         console.log(responseBody)
+        alert("Project"+  projectId)
         try {
             const response = await fetch(`/api/${projectId}/flows`, {
                 method: "POST",
@@ -80,6 +84,7 @@ async function createFlow(flow){
             });
 
             if (response.status === 201) {
+                console.log("Flow created successfully");
                 const responseData = await response.json();
                 flowId = responseData.id;
 
@@ -105,6 +110,7 @@ document.addEventListener("click", async (event) => {
     if (event.target.classList.contains("edit")) {
         const flowItem = event.target.closest(".flow-item");
         await createFlow(flowItem); // Call createFlow function when "Add questions" button is clicked
-        window.location.href = `http://localhost:8080/${projectId}/${flowId}/add-questions`;
+        alert(flowId)
+        window.location.href = `/${flowId}/add-questions`;
     }
 });

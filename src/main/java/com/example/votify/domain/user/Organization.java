@@ -14,6 +14,7 @@ public class Organization {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
+    @Column(unique = true)
     private String name;
     private String description;
 
@@ -43,6 +44,11 @@ public class Organization {
         this.name = name;
         this.description = description;
 
+    }
+
+    public Organization(String name, OrganizationType organizationType) {
+        this.name = name;
+        this.organizationType = organizationType;
     }
 
     public Long getId() {
