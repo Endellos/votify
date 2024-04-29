@@ -1,13 +1,14 @@
 package com.example.votify.presentation.controllers.mvc;
 import com.example.votify.domain.user.Facilitator;
 import com.example.votify.domain.user.Organization;
+import com.example.votify.domain.user.OrganizationAdministrator;
 import com.example.votify.domain.user.User;
 import com.example.votify.presentation.viewModels.FacilitatorViewModel;
+import com.example.votify.presentation.viewModels.OrganizationRegisterViewModel;
 import com.example.votify.presentation.viewModels.OrganizationViewModel;
 import com.example.votify.security.CustomUser;
 import com.example.votify.service.contracts.OrganizationService;
 import com.example.votify.service.contracts.UserService;
-import com.example.votify.viewmodel.OrganizationRegisterViewModel;
 import jakarta.validation.Valid;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -65,9 +66,21 @@ public class OrganizationController {
             return "organization-register";
         }
 
-        organizationService.registerOrganizationWithAdministrator(organizationRegisterViewModel);
+        organizationService.registerOrganizationWithAdministrator(
+                new Organization(
+                        organizationRegisterViewModel.getOrganizationName(),
+                        organizationRegisterViewModel.getOrganizationType()
+                ),
+                new OrganizationAdministrator(
+                        organizationRegisterViewModel.getFirstName(),
+                        organizationRegisterViewModel.getLastName(),
+                        organizationRegisterViewModel.getEmail(),
+                        organizationRegisterViewModel.getPassword()
+                )
+        );
         return "organization-register";
     }
+
 
 
 }
