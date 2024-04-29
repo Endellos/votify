@@ -40,12 +40,12 @@ build:
 
 test:
   stage: test
-  image: gradle:jdk11  # Ensuring Java 11 compatibility
+  image: gradle:jdk11
   services:
     - postgres:12-alpine
   variables:
     SPRING_DATASOURCE_URL: "jdbc:postgresql://db:5432/votify_db"
-    SONAR_HOST_URL: "https://your-sonarqube-server.com"  # Replace with your SonarQube server URL
+    SONAR_HOST_URL: "https://your-sonarqube-server.com"
   before_script:
     - echo "Running tests and static analysis"
   script:
@@ -55,7 +55,7 @@ test:
   allow_failure: false
   only:
     - main
-    - merge_requests  # Ensures that SAST runs on merge requests and main branch
+    - merge_requests
 
 
 
