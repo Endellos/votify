@@ -16,12 +16,12 @@ public class FlowController {
         FlowViewModel flowViewModel = new FlowViewModel();
         model.addAttribute("flow", flowViewModel);
         model.addAttribute("projectId", projectId);
-        return "create-flows";
+        return "/createProject/create-flows";
     }
 
     @GetMapping("/{flowId}/add-questions")
     public String addQuestions(@PathVariable int projectId, @PathVariable int flowId, Model model){
         model.addAttribute("flowId", flowId);
-        return "add-questions";
+        return "/createProject/add-questions";
     }
 }

@@ -4,7 +4,6 @@ import jakarta.servlet.http.HttpSession;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
 
 @Controller
 public class LoginController {
@@ -16,7 +15,7 @@ public class LoginController {
         session.removeAttribute("blockedMsg");
         model.addAttribute("blockedMsg", blockedMsg);
 
-        return "organisation-login";
+        return "/organization/organisation-login";
     }
 
     @GetMapping("/logout")

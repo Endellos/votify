@@ -1,5 +1,4 @@
 package com.example.votify.presentation.controllers.mvc;
-import com.example.votify.domain.user.Facilitator;
 import com.example.votify.domain.user.Organization;
 import com.example.votify.domain.user.OrganizationAdministrator;
 import com.example.votify.domain.user.User;
@@ -40,7 +39,7 @@ public class OrganizationController {
     public String getOrganization(Model model, @AuthenticationPrincipal CustomUser user) {
         final Organization organization = organizationService.getOrganizationById(user.getOrganizationId());
         model.addAttribute("organization", new OrganizationViewModel(organization.getName(), organization.getDescription()));
-        return "organization";
+        return "/organization/organization";
     }
 
     @GetMapping("/facilitators")
@@ -53,7 +52,7 @@ public class OrganizationController {
         final Organization organization = organizationService.getOrganizationById(user.getOrganizationId());
         model.addAttribute("organization", new OrganizationViewModel(organization.getName(), organization.getDescription()));
         model.addAttribute("facilitators", facilitatorViewModels);
-        return "organization-facilitators";
+        return "/organization/organization-facilitators";
     }
 
 
@@ -63,7 +62,7 @@ public class OrganizationController {
 
         if (errors.hasErrors()) {
             logger.error(errors.toString());
-            return "organization-register";
+            return "/organization/organization-register";
         }
 
         organizationService.registerOrganizationWithAdministrator(
@@ -78,7 +77,7 @@ public class OrganizationController {
                         organizationRegisterViewModel.getPassword()
                 )
         );
-        return "organization-register";
+        return "/organization/organization-register";
     }
 
 
