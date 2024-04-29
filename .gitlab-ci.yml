@@ -38,28 +38,14 @@ build:
       - build/libs/*.jar  # Store the JAR files as artifacts
       - build/resources/  # Store the RESOURCES files as artifacts
 
-
 test:
   stage: test
-  image: gradle:jdk11
-  services:
-    - docker:dind
-    - name: postgres:12-alpine
-      alias: postgres
-  variables:
-    SPRING_DATASOURCE_URL: "jdbc:postgresql://postgres:5432/votify_db"
-    SPRING_DATASOURCE_USERNAME: "spring"
-    SPRING_DATASOURCE_PASSWORD: "spring"
-    POSTGRES_DB: "votify_db"
-    POSTGRES_USER: "spring"
-    POSTGRES_PASSWORD: "spring"
-    JAVA_HOME: "/usr/lib/jvm/java-11-openjdk-amd64"
   before_script:
-    - export PATH="$JAVA_HOME/bin:$PATH"
-    - chmod +x ./gradlew
+    - echo "Running tests"
+  variables:
+    SPRING_DATASOURCE_URL: "jdbc:postgresql://db:5432/votify_db"
   script:
-    - ./gradlew clean test --info  #
-
+    - ./gradlew $GRADLE_ARGS_CI -g $GRADLE_USER_HOME test --info
 
 
 deploy:
@@ -93,6 +79,7 @@ deploy:
     - echo "Pushing image to Docker Hub"
     - docker push $DOCKER_HUB_USERNAME/votify:$CI_COMMIT_SHORT_SHA
     - docker push $DOCKER_HUB_USERNAME/votify:latest
+
 
     # Access the VM instance then copy all resources from the bucket to the VM and make the docker-compose up again
     - gcloud compute ssh $VM_USER@web-vm --zone=europe-west1-b --command="mkdir -p \$HOME/votify_app/resources"
