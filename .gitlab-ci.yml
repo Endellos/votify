@@ -85,7 +85,6 @@ deploy:
     - gcloud compute ssh $VM_USER@web-vm --zone=europe-west1-b --command="mkdir -p \$HOME/votify_app/resources"
     - gcloud compute ssh $VM_USER@web-vm --zone=europe-west1-b --command="gsutil -m rsync -r gs://votify_resources_bucket/resources/ \$HOME/votify_app/resources/"
     - gcloud compute ssh $VM_USER@web-vm --zone=europe-west1-b --command="cd \$HOME/votify_app/ && docker-compose up -d --force-recreate"
-  when: manual
 
 # configuration for the destroy stage
 # Configuration for the "destroy" stage
