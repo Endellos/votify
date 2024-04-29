@@ -5,7 +5,7 @@ FROM openjdk:17
 COPY build/libs/votify-0.0.1-SNAPSHOT.jar app.jar
 
 # Expose multiple ports
-EXPOSE 8080 8443 5432
+EXPOSE 8080 443
 
 # Command to run the application
 ENTRYPOINT ["java", "-jar", "/app.jar"]
