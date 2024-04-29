@@ -1,10 +1,11 @@
 package com.example.votify.service.contracts;
 import com.example.votify.domain.user.Organization;
-import com.example.votify.viewmodel.OrganizationRegisterViewModel;
+import com.example.votify.domain.user.OrganizationAdministrator;
+import com.example.votify.presentation.viewModels.OrganizationRegisterViewModel;
 
 public interface OrganizationService {
 
-    void registerOrganizationWithAdministrator(OrganizationRegisterViewModel organizationRegisterViewModel);
+    void registerOrganizationWithAdministrator(Organization org, OrganizationAdministrator orgAdmin);
 
     Organization getOrganizationById(Long id);
 

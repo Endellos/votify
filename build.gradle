@@ -41,8 +41,18 @@ dependencies {
     implementation "org.modelmapper:modelmapper:3.2.0"
     implementation 'org.springframework.boot:spring-boot-starter-validation'
 
+    implementation group: 'com.google.cloud', name: 'google-cloud-storage', version: '2.37.0'
+
+
+
 
 }
+
+processResources {
+    exclude '**/static/**'
+    exclude '**/templates/**'
+}
+
 
 tasks.named('test') {
     useJUnitPlatform()

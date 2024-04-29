@@ -29,7 +29,7 @@ docker build -t votify_db .
 ```
 *--->Create a container and map its port to 5434:5432 on my machine*
 ```shell
-docker create --name votify_db_container -p 5434:5432 votify_db
+docker create --name votify_db_container -p 5435:5432 votify_db
 ```
 *--->Start the container:*
 ```shell
