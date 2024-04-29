@@ -3,7 +3,6 @@ services:
   web:
     image: omarhammad997/votify:latest
     ports:
-      - "80:8080"
       - "443:443"
     pull_policy: always
     depends_on:
@@ -15,6 +14,7 @@ services:
       - SPRING_PROFILES_ACTIVE=production
     volumes:
       - $HOME/votify_app/resources:/resources
+      - $Home/certs:/certs
 
   db_proxy:
     image: gcr.io/cloudsql-docker/gce-proxy:1.17
