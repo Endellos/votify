@@ -6,11 +6,9 @@ import com.example.votify.exceptions.ProjectNotFoundException;
 import com.example.votify.persistance.ProjectRepository;
 import com.example.votify.persistance.SubthemeRepository;
 import com.example.votify.service.contracts.SubthemeService;
-import jakarta.transaction.Transactional;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
-import java.util.Objects;
 import java.util.Optional;
 
 @Service

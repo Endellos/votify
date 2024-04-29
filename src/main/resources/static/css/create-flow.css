@@ -144,6 +144,19 @@ body{
                     justify-content: space-between;
                     margin-top: 1rem;
 
+                    .name{
+                        width: 30%;
+                        background: var(--input-gradient);
+                        box-shadow: var(--shadow);
+                        backdrop-filter: blur(25px);
+                        border-radius: 1em;
+                        color: white;
+                        font-size: var(--base-font-size);
+                        font-family: var(--base-font);
+                        border: none;
+
+                    }
+
                     .flow-type{
                         background: var(--input-gradient);
                         box-shadow: var(--shadow);

@@ -1,0 +1,59 @@
+:root{
+    --base-font: 'NeueHaasMedium', sans-serif;
+    --input-gradient: linear-gradient(107.93deg, rgba(255, 255, 255, 0.30) 2.63%, rgba(255, 255, 255, 0.40) 101.05%);
+    --shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+    --button-gradient: linear-gradient(107.93deg, rgba(255, 228, 92, 0.32) 2.63%, rgba(255, 167, 65, 0.59) 36.48%, rgba(255, 77, 77, 0.44) 64.04%, rgba(54, 131, 255, 0.67) 99.97%);
+    --base-font-size: 1.2rem;
+}
+
+body{
+    background-image: url("../assets/projectsBackground.png");
+    background-repeat: no-repeat;
+    background-size: cover;
+}
+
+.flow-container {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: 85%;
+    height: 80vh;
+    margin: 4rem auto;
+
+    .arrow{
+        width: 3rem;
+    }
+
+    .flow-item{
+        padding: 0.5rem 1rem;
+        margin-top: 1.5rem;
+        background: linear-gradient(107.93deg, rgba(207, 207, 207, 0.22) 2.63%, rgba(255, 255, 255, 0.4) 101.05%);
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        backdrop-filter: blur(25px);
+        border-radius: 22px;
+    }
+
+    .main{
+        width: 100%;
+    }
+
+    .secondary{
+        width: 80%;
+    }
+
+    .third{
+        width: 60%;
+    }
+
+    .unvisible{
+        display: none;
+    }
+
+    .visible{
+        display: flex;
+        flex-direction: row;
+        justify-content: space-between;
+    }
+}
+

@@ -27,7 +27,6 @@ public class InstallationController {
 
     @GetMapping
     public String allInstallationsForOrg(@AuthenticationPrincipal CustomUser userDetails, Model model) {
-
         model.addAttribute("installations", installationService.getAllInstallationsForOrg(userDetails.getOrganizationId()));
         return "start-installation";
     }

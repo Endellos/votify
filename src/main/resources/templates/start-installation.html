@@ -3,29 +3,34 @@
 <head>
     <meta charset="UTF-8">
     <title>Installations</title>
+    <link rel="stylesheet" th:href="@{/css/fonts.css}">
+    <link rel="stylesheet" th:href="@{/css/components/header.css}">
+    <link rel="stylesheet" th:href="@{/css/components/scroll-bar.css}">
+    <link rel="stylesheet" th:href="@{/css/installations.css}">
+    <script th:src="@{/js/select-installation.js}" defer></script>
 </head>
 <body>
+<header>
+    <div class="right-corner-container">
+        <ul class="new-project-nav">
+            <li class="element">
+                <a th:href="@{/projects}" class="link" id="projects-link">projects</a>
+            </li>
+            <li class="element">
+                <a th:href="@{/organization}" class="link" id="account-link">account</a>
+            </li>
+        </ul>
+    </div>
+</header>
 
-<h2>Start the installation</h2>
-
-<h3>Please select the proper installation</h3>
-<table>
-    <thead>
-    <tr>
-        <th>City</th>
-        <th>Country</th>
-        <th>Location</th>
-    </tr>
-    </thead>
-    <tbody>
-    <tr th:each="installation : ${installations}">
-        <td th:text="${installation.city}"></td>
-        <td th:text="${installation.country}"></td>
-        <td th:text="${installation.location.name()}"></td>
-        <td><a th:href="@{/installation/{id}(id=${installation.id})}">Select</a></td>
-    </tr>
-    </tbody>
-</table>
+<main class="installations">
+    <div class="installation-item" th:attr="installationId=${installation.getId()}" th:each="installation : ${installations}">
+        <img th:src="@{/assets/computer.svg}" class="computer-image">
+        <span class="installation-info" id="location" th:text="${installation.getLocation()}"></span>
+        <span class="installation-info" id="city" th:text="${installation.getCity()}"></span>
+        <span class="installation-info" id="country" th:text="${installation.getCountry()}"></span>
+    </div>
+</main>
 
 </body>
 </html>

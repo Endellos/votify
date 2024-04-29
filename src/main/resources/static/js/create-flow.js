@@ -51,6 +51,7 @@ function addFlowItem(){
                             "<option class='flow-option' value='LINEAR'>Linear</option>" +
                             "<option class='flow-option' value='CIRCULAR'>Circular</option>" +
                         "</select>" +
+                        "<input type='text' class='name' placeholder='Name'/>" +
                         `<a class='edit'>Add questions</a>` +
                     "</div>" +
                 "</div>" +
@@ -65,10 +66,12 @@ function addFlowItem(){
 async function createFlow(flow){
         const selectedSubtheme = flow.querySelector(".subthemes-options").value;
         const selectedFlowType = flow.querySelector(".flow-type").value;
+        const flowName = flow.querySelector(".name").value;
 
         const responseBody = {
             subtheme: selectedSubtheme,
-            flowType: selectedFlowType
+            flowType: selectedFlowType,
+            name: flowName
         }
 
         console.log(responseBody)
