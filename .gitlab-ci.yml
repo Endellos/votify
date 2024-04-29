@@ -2,7 +2,7 @@ image: gradle:alpine
 stages:
   - build     # Compile the application
   - test      # Run tests to ensure code quality
-  - gcSetup     # this step wil set up the
+  - sast      # Run static analysis
   - deploy    # deploy stage
   - destroy   # destroy stage
 
@@ -40,23 +40,18 @@ build:
 
 test:
   stage: test
-  image: gradle:jdk11
-  services:
-    - postgres:12-alpine
+  before_script:
+    - echo "Running tests"
   variables:
     SPRING_DATASOURCE_URL: "jdbc:postgresql://db:5432/votify_db"
-    SONAR_HOST_URL: "https://your-sonarqube-server.com"
-  before_script:
-    - echo "Running tests and static analysis"
   script:
     - ./gradlew $GRADLE_ARGS_CI -g $GRADLE_USER_HOME test --info
-    # Command to run SonarQube analysis; assumes SonarScanner is configured in the build environment
-    - ./gradlew sonarqube -Dsonar.projectKey=my_project_key -Dsonar.host.url=$SONAR_HOST_URL -Dsonar.login=$SONAR_TOKEN
-  allow_failure: false
-  only:
-    - main
-    - merge_requests
 
+sast:
+  stage: sast
+  script:
+    - echo "Performing SAST with SonarQube"
+    - ./gradlew sonarqube -Dsonar.qualitygate.wait=true
 
 
 deploy:
