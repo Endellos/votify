@@ -1,8 +1,12 @@
 package com.example.votify.presentation.controllers.mvc;
+import com.example.votify.domain.user.Facilitator;
 import com.example.votify.domain.user.Organization;
+import com.example.votify.domain.user.User;
+import com.example.votify.presentation.viewModels.FacilitatorViewModel;
 import com.example.votify.presentation.viewModels.OrganizationViewModel;
 import com.example.votify.security.CustomUser;
 import com.example.votify.service.contracts.OrganizationService;
+import com.example.votify.service.contracts.UserService;
 import com.example.votify.viewmodel.OrganizationRegisterViewModel;
 import jakarta.validation.Valid;
 import org.slf4j.Logger;
@@ -16,14 +20,18 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 
+import java.util.List;
+
 @Controller
 @RequestMapping("/organization")
 public class OrganizationController {
     private final OrganizationService organizationService;
+    private final UserService userService;
     private final Logger logger = LoggerFactory.getLogger(this.getClass());
     @Autowired
-    public OrganizationController(OrganizationService organizationService) {
+    public OrganizationController(OrganizationService organizationService, UserService userService) {
         this.organizationService = organizationService;
+        this.userService = userService;
     }
 
 
@@ -32,6 +40,19 @@ public class OrganizationController {
         final Organization organization = organizationService.getOrganizationById(user.getOrganizationId());
         model.addAttribute("organization", new OrganizationViewModel(organization.getName(), organization.getDescription()));
         return "organization";
+    }
+
+    @GetMapping("/facilitators")
+    public String getFacilitator(Model model, @AuthenticationPrincipal CustomUser user){
+        final List<User> facilitators = userService.getFacilitatorsByOrganization(user.getOrganizationId());
+        final List<FacilitatorViewModel> facilitatorViewModels = facilitators
+                .stream()
+                .map(f -> new FacilitatorViewModel(f.getUsername())).toList();
+
+        final Organization organization = organizationService.getOrganizationById(user.getOrganizationId());
+        model.addAttribute("organization", new OrganizationViewModel(organization.getName(), organization.getDescription()));
+        model.addAttribute("facilitators", facilitatorViewModels);
+        return "organization-facilitators";
     }
 
 

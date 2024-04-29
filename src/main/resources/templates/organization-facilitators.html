@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" xmlns:th="http://www.thymeleaf.org">
+    <title>Title</title>
+    <link rel="stylesheet" th:href="@{/css/fonts.css}">
+    <link rel="stylesheet" th:href="@{/css/components/header.css}">
+    <link rel="stylesheet" th:href="@{/css/components/scroll-bar.css}">
+    <link rel="stylesheet" th:href="@{/css/organization.css}">
+    <script th:src="@{/js/organization.js}" defer></script>
+</head>
+<body>
+<div class="confirmation-container">
+    <p class="confirmation-text">Information has been updated</p>
+</div>
+<header>
+    <div class="right-corner-container">
+        <ul class="new-project-nav">
+            <li class="element">
+                <a href="" class="link" id="projects-link">projects</a>
+            </li>
+            <li class="element">
+                <a th:href="@{/organization}" class="link" id="account-link">account</a>
+            </li>
+        </ul>
+    </div>
+</header>
+
+<div class="main-section">
+
+    <div class="navigation-container">
+        <img th:src="@{/assets/user.svg}" alt="user image" class="user-image">
+        <div class="top-container">
+            <div class="top-text-container">
+                <a th:href="@{/organization}">Settings</a>
+                <a>Statistics</a>
+                <a th:href="@{/organization/facilitators}">Organization users</a>
+            </div>
+        </div>
+        <div class="bottom-container">
+            <form th:action="@{/logout}" method="get" class="logout-form">
+                <button class="logout-button">
+                    Log out
+                </button>
+            </form>
+        </div>
+    </div>
+    <div class="main-info-container">
+        <div class="name-add-button">
+            <span class="organization-name" th:text="${organization.getName()}"></span>
+            <button class="add-button">+</button>
+        </div>
+        <div class="facilitators-accounts">
+            <div class="facilitator-item" th:each="facilitator : ${facilitators}">
+                <span class="name" th:text="${facilitator.getUsername()}"></span>
+                <img th:src="@{/assets/Glyph.svg}" alt="Delete icon">
+            </div>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

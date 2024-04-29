@@ -13,7 +13,8 @@ ALTER TABLE users
 
 -- passwords are all = test
 INSERT INTO "users" ( first_name, last_name, username,
-                     password, is_blocked, block_expiration_time, role, organization_id, dtype)
+                     password, is_blocked, block_expiration_time, role, organization_id,
+                     dtype)
 VALUES ('hamed', 'mahdavi', 'hamedAdmin', '$2a$10$znGn7kb5N/S4D2bc.veqEOFA5rfbZYNCeDT5CG5MCQ0Nh9hZHaiFa', FALSE,
         null, 'ORG_ADMIN', 1, 'DISC_ORG_ADMIN'),
        ( 'Margarita', 'Stoyanova', 'margaritaAdmin', '$2a$10$znGn7kb5N/S4D2bc.veqEOFA5rfbZYNCeDT5CG5MCQ0Nh9hZHaiFa',
@@ -24,6 +25,8 @@ VALUES ('hamed', 'mahdavi', 'hamedAdmin', '$2a$10$znGn7kb5N/S4D2bc.veqEOFA5rfbZY
         null, 'ORG_ADMIN', 4, 'DISC_ORG_ADMIN'),
        ( 'Leonid', 'romaniukha', 'leoAdmin', '$2a$10$znGn7kb5N/S4D2bc.veqEOFA5rfbZYNCeDT5CG5MCQ0Nh9hZHaiFa', FALSE,
         null, 'ORG_ADMIN', 6, 'DISC_ORG_ADMIN'),
+       ( 'Facilitator', '1', 'facilitator1', '$2a$10$znGn7kb5N/S4D2bc.veqEOFA5rfbZYNCeDT5CG5MCQ0Nh9hZHaiFa', FALSE,
+         null, 'FACILITATOR', 6, 'ROLE_ORG_FACILITATOR'),
        ( 'artem', 'diakunchak', 'artemAdmin', '$2a$10$znGn7kb5N/S4D2bc.veqEOFA5rfbZYNCeDT5CG5MCQ0Nh9hZHaiFa', FALSE,
         null, 'ORG_ADMIN', 5, 'DISC_ORG_ADMIN');
 

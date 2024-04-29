@@ -2,12 +2,13 @@ package com.example.votify.service.impl;
 
 import com.example.votify.domain.user.User;
 import com.example.votify.domain.user.UserRole;
-import com.example.votify.exceptions.EntityNotFoundException;
 import com.example.votify.exceptions.UserNotFoundException;
 import com.example.votify.persistance.UserRepository;
 import com.example.votify.service.contracts.UserService;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Service;
+
+import java.util.List;
 
 @Service
 public class UserServiceImpl implements UserService {
@@ -43,6 +44,11 @@ public class UserServiceImpl implements UserService {
 
     public void updatePassword(Long userId, String password) {
         userRepository.updatePasswordById(bCryptPasswordEncoder.encode(password),userId);
+    }
+
+    @Override
+    public List<User> getFacilitatorsByOrganization(Long organizationId) {
+        return userRepository.getFacilitatorsByOrganization(organizationId);
     }
 
 }
