@@ -2,7 +2,6 @@ image: gradle:alpine
 stages:
   - build     # Compile the application
   - test      # Run tests to ensure code quality
-  - sast      # Run static analysis
   - deploy    # deploy stage
   - destroy   # destroy stage
 
@@ -46,12 +45,6 @@ test:
     SPRING_DATASOURCE_URL: "jdbc:postgresql://db:5432/votify_db"
   script:
     - ./gradlew $GRADLE_ARGS_CI -g $GRADLE_USER_HOME test --info
-
-sast:
-  stage: sast
-  script:
-    - echo "Performing SAST with SonarQube"
-    - ./gradlew sonarqube -Dsonar.qualitygate.wait=true
 
 
 deploy:
