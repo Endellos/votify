@@ -1,6 +1,7 @@
 package com.example.votify.presentation.controllers.rest;
 
 import com.example.votify.security.OrgAdminOnly;
+import com.example.votify.service.contracts.GoogleCloudStorageBucketService;
 import com.example.votify.service.impl.GoogleCloudStorageBucketServiceImpl;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
@@ -17,16 +18,16 @@ import java.util.concurrent.CompletableFuture;
 @RequestMapping("/api/gcs")
 public class GoogleCloudStorageBucketController {
 
-    private final GoogleCloudStorageBucketServiceImpl googleCloudStorageBucketServiceImpl;
+    private final GoogleCloudStorageBucketService googleCloudStorageBucketService;
 
     /**
      * Constructs a GoogleCloudStorageBucketController with the specified GoogleCloudStorageBucketServiceImpl.
      *
-     * @param googleCloudStorageBucketServiceImpl the service implementation used for interacting with Google Cloud Storage
+     * @param googleCloudStorageBucketService the service implementation used for interacting with Google Cloud Storage
      */
     @Autowired
-    public GoogleCloudStorageBucketController(GoogleCloudStorageBucketServiceImpl googleCloudStorageBucketServiceImpl) {
-        this.googleCloudStorageBucketServiceImpl = googleCloudStorageBucketServiceImpl;
+    public GoogleCloudStorageBucketController(GoogleCloudStorageBucketService googleCloudStorageBucketService) {
+        this.googleCloudStorageBucketService = googleCloudStorageBucketService;
     }
 
     /**
@@ -37,7 +38,7 @@ public class GoogleCloudStorageBucketController {
      */
     @PostMapping("/upload")
     public ResponseEntity<CompletableFuture<String>> uploadFile(@RequestParam("file") MultipartFile file) {
-        CompletableFuture<String> uploadFuture = googleCloudStorageBucketServiceImpl.uploadFile(file);
+        CompletableFuture<String> uploadFuture = googleCloudStorageBucketService.uploadFile(file);
         return ResponseEntity.ok(uploadFuture);
     }
 
@@ -51,7 +52,7 @@ public class GoogleCloudStorageBucketController {
     @OrgAdminOnly
     @DeleteMapping("/{blobName}")
     public ResponseEntity<CompletableFuture<Boolean>> deleteFile(@PathVariable String blobName) {
-        CompletableFuture<Boolean> deleteFuture = googleCloudStorageBucketServiceImpl.deleteFile(blobName);
+        CompletableFuture<Boolean> deleteFuture = googleCloudStorageBucketService.deleteFile(blobName);
         return ResponseEntity.ok(deleteFuture);
     }
 
@@ -64,7 +65,7 @@ public class GoogleCloudStorageBucketController {
      */
     @GetMapping("/{blobName}")
     public ResponseEntity<String> generateDownloadUrl(@PathVariable String blobName) {
-        URL signedUrl = googleCloudStorageBucketServiceImpl.generateSignedUrl(blobName, 5);
+        URL signedUrl = googleCloudStorageBucketService.generateSignedUrl(blobName, 5);
         return ResponseEntity.ok(signedUrl.toString());
     }
 }
