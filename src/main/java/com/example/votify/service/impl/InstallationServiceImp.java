@@ -15,7 +15,7 @@ import java.util.List;
 @Service
 public class InstallationServiceImp implements InstallationService {
 
-    private InstallationRepository installationRepository;
+    private final InstallationRepository installationRepository;
 
     private Logger logger= LoggerFactory.getLogger(InstallationServiceImp.class);
 
