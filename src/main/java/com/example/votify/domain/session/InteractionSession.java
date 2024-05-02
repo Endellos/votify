@@ -79,4 +79,8 @@ public class InteractionSession {
         this.flows = flows;
     }
 
+    public void addFlow(Flow flow) {
+        this.flows.add(flow);
+    }
+
 }

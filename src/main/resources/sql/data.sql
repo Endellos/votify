@@ -85,17 +85,17 @@ INSERT INTO installation (organization_id,location, city, country)
 VALUES (1,'SCHOOL', 'City 1', 'Country 1'),
        (1,'UNIVERSITY', 'City 2', 'Country 2'),
        (1,'COMPANY', 'City 3', 'Country 3');
-INSERT INTO notes (age, education_level, martial_status, text)
-VALUES (25, 1, 0, 'Text 1'),
-       (30, 2, 1, 'Text 2'),
-       (35, 3, 2, 'Text 3');
-INSERT INTO interaction_session (end_time, installation_id, notes_id, start_time)
-VALUES ('2024-01-01 12:00:00', 1, 1, '2024-01-01 10:00:00'),
-       ('2024-01-02 15:00:00', 2, 2, '2024-01-02 13:00:00'),
-       ('2024-01-03 18:00:00', 3, 3, '2024-01-03 16:00:00');
-
-INSERT Into "token" (token, facilitator_id, expiration_timestamp)
-VALUES ('5249e9f5-de84-4356-b931-333da8831a01', 1, '2025-01-01 12:00:00');
+-- INSERT INTO notes (age, education_level, martial_status, text)
+-- VALUES (25, 1, 0, 'Text 1'),
+--        (30, 2, 1, 'Text 2'),
+--        (35, 3, 2, 'Text 3');
+-- INSERT INTO interaction_session (end_time, installation_id, notes_id, start_time)
+-- VALUES ('2024-01-01 12:00:00', 1, 1, '2024-01-01 10:00:00'),
+--        ('2024-01-02 15:00:00', 2, 2, '2024-01-02 13:00:00'),
+--        ('2024-01-03 18:00:00', 3, 3, '2024-01-03 16:00:00');
+--
+-- INSERT Into "token" (token, facilitator_id, expiration_timestamp)
+-- VALUES ('5249e9f5-de84-4356-b931-333da8831a01', 1, '2025-01-01 12:00:00');
 
 INSERT INTO flow (name, flow_type, subtheme_id, is_active)
 VALUES ('name1', 1, 1, true),
