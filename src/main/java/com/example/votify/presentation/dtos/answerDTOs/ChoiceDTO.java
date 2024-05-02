@@ -8,14 +8,14 @@ public class ChoiceDTO {
     private Long id;
     @NotNull
     @Size(min = 1, max = 100)
-    private String choice;
+    private String value;
 
     public ChoiceDTO() {
     }
 
-    public ChoiceDTO(Long id, String choice) {
+    public ChoiceDTO(Long id, String value) {
         this.id = id;
-        this.choice = choice;
+        this.value = value;
     }
 
     public Long getId() {
@@ -26,19 +26,19 @@ public class ChoiceDTO {
         this.id = id;
     }
 
-    public String getChoice() {
-        return choice;
+    public String getValue() {
+        return value;
     }
 
-    public void setChoice(String choice) {
-        this.choice = choice;
+    public void setValue(String value) {
+        this.value = value;
     }
 
     @Override
     public String toString() {
         return "ChoiceDTO{" +
                 "id=" + id +
-                ", choice='" + choice + '\'' +
+                ", choice='" + value + '\'' +
                 '}';
     }
 }

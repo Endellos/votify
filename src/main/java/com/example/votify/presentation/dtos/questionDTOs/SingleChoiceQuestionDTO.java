@@ -1,14 +1,15 @@
 package com.example.votify.presentation.dtos.questionDTOs;
 
 import com.example.votify.domain.answer.Choice;
+import com.example.votify.presentation.dtos.answerDTOs.ChoiceDTO;
 
 import java.util.List;
 
 public class SingleChoiceQuestionDTO {
-
+    private final String FLAG = "Single Choice";
     private Long id;
     private String questionContent;
-    private List<Choice> possibleChoices;
+    private List<ChoiceDTO> possibleChoices;
 
 
     public SingleChoiceQuestionDTO() {
@@ -35,12 +36,16 @@ public class SingleChoiceQuestionDTO {
         this.questionContent = questionContent;
     }
 
-    public List<Choice> getPossibleChoices() {
+    public List<ChoiceDTO> getPossibleChoices() {
         return possibleChoices;
     }
 
-    public void setPossibleChoices(List<Choice> possibleChoices) {
+    public void setPossibleChoices(List<ChoiceDTO> possibleChoices) {
         this.possibleChoices = possibleChoices;
+    }
+
+    public String getFLAG() {
+        return FLAG;
     }
 
     @Override

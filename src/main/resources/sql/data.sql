@@ -69,3 +69,27 @@ VALUES (1, 1),
        (1, 3);
 
 
+-- Insert statements for MultipleChoiceQuestion
+INSERT INTO multiple_choice_question (id, question_content, flow_id)
+VALUES (1, 'Multiple choice', 1);
+
+-- Insert statements for SingleChoiceQuestion
+INSERT INTO single_choice_question (id, question_content, flow_id)
+VALUES  (2,'Question content for single choice', 1);
+INSERT INTO single_choice_question (id, question_content, flow_id)
+VALUES  (4,'BIPBUP', 1);
+
+-- Insert statements for SingleChoiceQuestion
+INSERT INTO yes_no_question (id, question_content, flow_id)
+VALUES  (3,'Question content for yesno choice', 1);
+
+INSERT INTO Choice ( value, question_id)
+VALUES
+    ( 'Option 1 for question 1', 1),
+    ( 'Option 2 for question 1', 1),
+    ( 'Option 3 for question 1', 1),
+    ( 'Option 1 for question 2', 2),
+    ( 'Option 2 for question 2', 2),
+    ( 'Option 3 for question 2', 2);
+INSERT INTO multiple_choice_question_possible_choices (multiple_choice_question_id, possible_choices_id)
+VALUES (1, 1), (1, 2), (1, 3);
