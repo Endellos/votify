@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+    <link rel="stylesheet" th:href="@{/css/components/header.css}">
+    <link rel="stylesheet" th:href="@{/css/fonts.css}">
+    <link rel="stylesheet" th:href="@{/css/organization-register.css}">
+</head>
+<body>
+<header>
+    <div class="right-corner-container">
+        <ul class="new-project-nav">
+            <li class="element">
+                <a th:href="@{/projects}" class="link" id="projects-link">projects</a>
+            </li>
+            <li class="element">
+                <a th:href="@{/organization}" class="link" id="account-link">account</a>
+            </li>
+        </ul>
+    </div>
+</header>
+
+<video loop muted autoplay>
+    <source th:src="@{/assets/video-background.mp4}" type="video/mp4">
+</video>
+<div class="registration-container">
+    <h2 class="votify-title">votify</h2>
+    <form class="registration-form" method="post" th:object="${installation}" th:action="@{/installation/add}">
+        <span class="register_title">Register a facilitator</span>
+        <div class="name-section">
+            <input
+                    th:field="*{city}"
+                    type="text"
+                    id="city"
+                    placeholder="City"
+                    class="name-registration-input"
+            />
+            <input
+                    th:field="*{country}"
+                    type="text"
+                    id="country"
+                    placeholder="Country"
+                    class="name-registration-input"
+            />
+        </div>
+        <select
+                th:field="*{location}"
+                id="location"
+                class="registration-input"
+        >
+            <option value="SCHOOL">School</option>
+            <option value="UNIVERSITY">University</option>
+            <option value="COMPANY">Company</option>
+            <option value="HOSPITAL">Hospital</option>
+            <option value="LIBRARY">Library</option>
+            <option value="SPORTS_CENTER">Sports Center</option>
+            <option value="OTHER">Other</option>
+
+        </select>
+
+            <div th:if="${error}" class="error" th:text="${error}"></div>
+
+            <button class="register-button">Add</button>
+
+    </form>
+
+</div>
+</body>
+</html>

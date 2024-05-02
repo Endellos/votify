@@ -3,8 +3,10 @@ package com.example.votify.service.impl;
 import com.example.votify.domain.project.Flow;
 import com.example.votify.domain.session.Installation;
 import com.example.votify.domain.session.InstallationFlow;
+import com.example.votify.domain.user.Organization;
 import com.example.votify.exceptions.InstallationNotFoundException;
 import com.example.votify.persistance.InstallationRepository;
+import com.example.votify.persistance.OrganizationRepository;
 import com.example.votify.service.contracts.InstallationService;
 
 import org.slf4j.Logger;
@@ -19,11 +21,13 @@ import java.util.List;
 public class InstallationServiceImp implements InstallationService {
 
     private final InstallationRepository installationRepository;
+    private final OrganizationRepository organizationRepository;
 
     private Logger logger= LoggerFactory.getLogger(InstallationServiceImp.class);
 
-    public InstallationServiceImp(InstallationRepository installationRepository) {
+    public InstallationServiceImp(InstallationRepository installationRepository, OrganizationRepository organizationRepository) {
         this.installationRepository = installationRepository;
+        this.organizationRepository = organizationRepository;
     }
     @Override
       @Transactional
@@ -57,6 +61,13 @@ public class InstallationServiceImp implements InstallationService {
             flows.add(installationFlow.getFlow());
         }
         return flows;
+    }
+
+    @Override
+    public Installation addInstallation(Installation installation, Long organizationId) {
+        final Organization organization = organizationRepository.findById(organizationId).orElseThrow(() -> new InstallationNotFoundException("Organization was not found"));
+        installation.setOrganization(organization);
+        return installationRepository.save(installation);
     }
 
 }

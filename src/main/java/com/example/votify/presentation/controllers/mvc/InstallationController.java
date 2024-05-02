@@ -3,20 +3,21 @@ package com.example.votify.presentation.controllers.mvc;
 
 import com.example.votify.domain.project.Flow;
 import com.example.votify.domain.session.Installation;
+import com.example.votify.exceptions.OrganizationNotFoundException;
 import com.example.votify.presentation.viewModels.FlowViewModel;
+import com.example.votify.presentation.viewModels.InstallationViewModel;
 import com.example.votify.security.CustomUser;
 import com.example.votify.service.contracts.FlowService;
 import com.example.votify.service.contracts.InstallationService;
 import com.example.votify.service.contracts.OrganizationService;
+import jakarta.validation.Valid;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.validation.BindingResult;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
@@ -26,7 +27,7 @@ public class InstallationController {
 
     private final InstallationService installationService;
     private final FlowService flowService;
-    private Logger logger= LoggerFactory.getLogger(InstallationController.class);
+    private Logger logger = LoggerFactory.getLogger(InstallationController.class);
 
     public InstallationController(InstallationService installationService, FlowService flowService) {
         this.installationService = installationService;
@@ -66,5 +67,26 @@ public class InstallationController {
         model.addAttribute("allFlowsForOrg", allFlowsForOrg.stream().map(Flow::fromDomain).toList());
         model.addAttribute("flowsForInstallation", flowsForInstallation.stream().map(Flow::fromDomain).toList());
         return "/organization/installation-details";
+    }
+
+    @GetMapping("/add")
+    public String addInstallation(@AuthenticationPrincipal CustomUser userDetails, Model model) {
+        model.addAttribute("installation", new InstallationViewModel());
+        return "/organization/add-installation";
+    }
+
+    @PostMapping("/add")
+    public String addInstallation(@AuthenticationPrincipal CustomUser userDetails, @Valid InstallationViewModel installationViewModel, BindingResult errors) {
+        if (errors.hasErrors()) {
+            logger.error(errors.toString());
+            return "/organization/add-installation";
+        }
+        try {
+            final Installation installation = installationService.addInstallation(installationViewModel.toDomain(), userDetails.getOrganizationId());
+        }catch (OrganizationNotFoundException e){
+            logger.error(e.getMessage());
+            return "/organization/add-installation";
+        }
+        return "redirect:/installation";
     }
 }

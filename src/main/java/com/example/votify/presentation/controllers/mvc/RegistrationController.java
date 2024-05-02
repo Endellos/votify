@@ -47,7 +47,7 @@ public class RegistrationController {
 
         FacilitatorRegisterViewModel registrationViewModel = new FacilitatorRegisterViewModel();
         model.addAttribute("facilitator", registrationViewModel);
-        return "facilitator-register";
+        return "/organization/facilitator-register";
     }
 
     @PostMapping("/facilitator")
@@ -56,7 +56,7 @@ public class RegistrationController {
 
         if (bindingResult.hasErrors()) {
             model.addAttribute("error", bindingResult.getFieldError().getDefaultMessage());
-            return "facilitator-register";
+            return "/organization/facilitator-register";
         }
 
         try {

@@ -17,4 +17,6 @@ public interface InstallationService {
     Installation getInstallationById(Long installationId);
 
     List<Flow> getFlowsByInstallationId(long installationId);
+
+    Installation addInstallation(Installation installation, Long organizationId);
 }
