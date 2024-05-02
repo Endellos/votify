@@ -3,7 +3,7 @@
       xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
-    <title>Title</title>
+    <title>Add installation</title>
     <link rel="stylesheet" th:href="@{/css/components/header.css}">
     <link rel="stylesheet" th:href="@{/css/fonts.css}">
     <link rel="stylesheet" th:href="@{/css/organization-register.css}">
@@ -28,7 +28,7 @@
 <div class="registration-container">
     <h2 class="votify-title">votify</h2>
     <form class="registration-form" method="post" th:object="${installation}" th:action="@{/installation/add}">
-        <span class="register_title">Register a facilitator</span>
+        <span class="register_title">Add an installation</span>
         <div class="name-section">
             <input
                     th:field="*{city}"
