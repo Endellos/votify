@@ -1,28 +1,33 @@
 package com.example.votify.presentation.dtos.questionDTOs;
 
 import com.example.votify.domain.answer.Choice;
+import com.example.votify.presentation.dtos.answerDTOs.ChoiceDTO;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
 
 import java.util.List;
 
 public class MultipleChoiceQuestionDTO {
-
+    private final String FLAG = "Multiple Choice";
     private Long id;
 
     @NotNull
     @Size(min = 1, max = 255)
     private String questionContent;
 
-    List<Choice> possibleAnswerChoices;
+    private List<ChoiceDTO> possibleChoices;
+
+
+
+
 
     public MultipleChoiceQuestionDTO() {
     }
 
-    public MultipleChoiceQuestionDTO(Long id, String questionContent, List<Choice> possibleAnswerChoices) {
+    public MultipleChoiceQuestionDTO(Long id, String questionContent, List<ChoiceDTO> possibleChoices) {
         this.id = id;
         this.questionContent = questionContent;
-        this.possibleAnswerChoices = possibleAnswerChoices;
+        this.possibleChoices = possibleChoices;
     }
 
     public Long getId() {
@@ -41,12 +46,16 @@ public class MultipleChoiceQuestionDTO {
         this.questionContent = questionContent;
     }
 
-    public List<Choice> getPossibleAnswerChoices() {
-        return possibleAnswerChoices;
+    public List<ChoiceDTO> getPossibleChoices() {
+        return possibleChoices;
     }
 
-    public void setPossibleAnswerChoices(List<Choice> possibleAnswerChoices) {
-        this.possibleAnswerChoices = possibleAnswerChoices;
+    public void setPossibleChoices(List<ChoiceDTO> possibleAnswerChoices) {
+        this.possibleChoices = possibleAnswerChoices;
+    }
+
+    public String getFlag() {
+        return FLAG;
     }
 
     @Override
@@ -54,7 +63,7 @@ public class MultipleChoiceQuestionDTO {
         return "MultipleChoiceQuestionDTO{" +
                 "id=" + id +
                 ", questionContent='" + questionContent + '\'' +
-                ", possibleAnswerChoices=" + possibleAnswerChoices +
+                ", possibleChoices=" + possibleChoices +
                 '}';
     }
 

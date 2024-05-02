@@ -24,4 +24,6 @@ public interface QuestionService {
 
     Question editQuestion(Question question);
 
+    List<Question> getQuestionsPerFlowId(Long flowId);
+
 }

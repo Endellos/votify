@@ -4,6 +4,7 @@ import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
 
 public class OpenQuestionDTO {
+    private final String FLAG = "Open";
     private Long id;
 
     @NotNull
@@ -32,6 +33,9 @@ public class OpenQuestionDTO {
         this.questionContent = questionContent;
     }
 
+    public String getFLAG() {
+        return FLAG;
+    }
 
     @Override
     public String toString() {

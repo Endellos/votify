@@ -130,4 +130,9 @@ public class QuestionServiceImpl implements QuestionService {
     public Question editQuestion(Question question) {
         return questionRepository.save(question);
     }
+
+    @Override
+    public List<Question> getQuestionsPerFlowId(Long flowId) {
+        return questionRepository.findByFlow_Id(flowId);
+    }
 }

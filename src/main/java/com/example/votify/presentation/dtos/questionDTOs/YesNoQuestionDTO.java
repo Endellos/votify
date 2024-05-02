@@ -4,6 +4,7 @@ import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
 
 public class YesNoQuestionDTO {
+    private final String FLAG = "YesNo";
 
     private Long id;
     @NotNull
@@ -32,6 +33,10 @@ public class YesNoQuestionDTO {
 
     public void setQuestionContent(String questionContent) {
         this.questionContent = questionContent;
+    }
+
+    public String getFLAG() {
+        return FLAG;
     }
 
     @Override
