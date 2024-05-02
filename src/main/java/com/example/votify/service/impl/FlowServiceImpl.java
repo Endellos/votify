@@ -4,6 +4,7 @@ import com.example.votify.domain.project.*;
 import com.example.votify.domain.question.Question;
 import com.example.votify.exceptions.EntityNotFoundException;
 
+import com.example.votify.exceptions.FlowNotFoundException;
 import com.example.votify.exceptions.SubthemeNotFoundException;
 import com.example.votify.persistance.FlowRepository;
 import com.example.votify.persistance.QuestionRepository;
@@ -144,6 +145,10 @@ public class FlowServiceImpl implements FlowService {
 
     }
 
+    @Override
+    public List<Flow> getAllFlowsForOrg(Long organizationId) {
+        return flowRepository.findAllByOrganizationId(organizationId).orElseThrow(() -> new FlowNotFoundException("Flows were not found"));
+    }
 
 
 }

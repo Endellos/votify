@@ -2,6 +2,7 @@ package com.example.votify.domain.session;
 
 import com.example.votify.domain.project.Flow;
 import com.example.votify.domain.user.Organization;
+import com.example.votify.presentation.viewModels.InstallationViewModel;
 import jakarta.persistence.*;
 
 import java.util.List;
@@ -20,11 +21,23 @@ public class Installation {
     private String city;
     private String country;
 
+    @OneToMany(mappedBy = "installation", orphanRemoval = true)
+    private List<InteractionSession> interactionSessions;
+
+
     @Enumerated(EnumType.STRING)
     private InstallationLocation location;
 
-    @ManyToMany
-    private List<Flow> flows;
+    @OneToMany(mappedBy = "installation", orphanRemoval = true)
+    private List<InstallationFlow> installationFlows;
+
+    public List<InstallationFlow> getInstallationFlows() {
+        return installationFlows;
+    }
+
+    public void setInstallationFlows(List<InstallationFlow> installationFlows) {
+        this.installationFlows = installationFlows;
+    }
 
     public Organization getOrganization() {
         return organization;
@@ -34,6 +47,13 @@ public class Installation {
         this.organization = organization;
     }
 
+    public List<InteractionSession> getInteractionSessions() {
+        return interactionSessions;
+    }
+
+    public void setInteractionSessions(List<InteractionSession> interactionSessions) {
+        this.interactionSessions = interactionSessions;
+    }
 
     public Long getId() {
         return id;
@@ -67,19 +87,7 @@ public class Installation {
         this.location = location;
     }
 
-    public List<Flow> getFlows() {
-        return flows;
-    }
-
-    @Override
-    public String toString() {
-        return "Installation{" +
-                "id=" + id +
-                ", organization=" + organization +
-                ", city='" + city + '\'' +
-                ", country='" + country + '\'' +
-                ", location=" + location +
-                ", flows=" + flows +
-                '}';
+    public InstallationViewModel fromDomain() {
+        return new InstallationViewModel(this.id, this.city, this.country, this.location.name());
     }
 }

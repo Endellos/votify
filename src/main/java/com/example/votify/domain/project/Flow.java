@@ -1,6 +1,8 @@
 package com.example.votify.domain.project;
 
 import com.example.votify.domain.question.Question;
+import com.example.votify.domain.session.Installation;
+import com.example.votify.domain.session.InstallationFlow;
 import com.example.votify.presentation.viewModels.FlowViewModel;
 import jakarta.persistence.*;
 
@@ -28,6 +30,16 @@ public class Flow {
     @ManyToOne
     private Subtheme subtheme;
 
+    @OneToMany(mappedBy = "flow", orphanRemoval = true)
+    private List<InstallationFlow> installations;
+
+    public List<InstallationFlow> getInstallations() {
+        return installations;
+    }
+
+    public void setInstallations(List<InstallationFlow> installations) {
+        this.installations = installations;
+    }
 
     private boolean isActive;
 
@@ -123,6 +135,6 @@ public class Flow {
                 '}';
     }
     public FlowViewModel fromDomain(){
-        return new FlowViewModel(this.id, this.flowType);
+        return new FlowViewModel(this.id, this.flowType, this.name);
     }
 }

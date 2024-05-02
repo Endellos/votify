@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" xmlns:th="http://www.thymeleaf.org">
+    <title>Installation details</title>
+    <link rel="stylesheet" th:href="@{/css/fonts.css}">
+    <link rel="stylesheet" th:href="@{/css/components/header.css}">
+    <link rel="stylesheet" th:href="@{/css/components/scroll-bar.css}">
+    <link rel="stylesheet" th:href="@{/css/installation-details.css}">
+    <script type="text/javascript" th:src="@{/js/installation-details.js}" defer></script>
+</head>
+<body>
+<header>
+    <div class="right-corner-container">
+        <ul class="new-project-nav">
+            <li class="element">
+                <a th:href="@{/projects}" class="link" id="projects-link">projects</a>
+            </li>
+            <li class="element">
+                <a th:href="@{/organization}" class="link" id="account-link">account</a>
+            </li>
+        </ul>
+    </div>
+</header>
+<main class="main-section" th:attr="installationId=${installation.getId()}">
+    <div class="installation-info">
+        <span class="info" id="country" th:text="${installation.getCountry()}"></span>
+        <span class="info" id="city" th:text="${installation.getCity()}"></span>
+        <span class="info" id="location" th:text="${installation.getLocation().toLowerCase()}"></span>
+    </div>
+    <div class="flows">
+        <div class="flows-container" id="organizationFlows">
+            <span class="heading">Flows linked to the installation</span>
+            <div class="flow-item" th:attr="flowId=${installationFlow.getId()}"
+                 th:each="installationFlow : ${flowsForInstallation}">
+                <div class="flow-info">
+                    <span class="flow-name" th:text="${installationFlow.getName()}"></span>
+                    <span class="flow-type" th:text="${installationFlow.getFlowType()}"></span>
+                </div>
+                <span class="removeFlow">-</span>
+            </div>
+        </div>
+        <div class="flows-container">
+            <span class="heading">All flows in your organization</span>
+            <div class="flow-item" th:attr="flowId=${orgFlow.getId()}" th:each="orgFlow : ${allFlowsForOrg}">
+                <div class="flow-info">
+                    <span class="flow-name" th:text="${orgFlow.getName()}"></span>
+                    <span class="flow-type" th:text="${orgFlow.getFlowType()}"></span>
+                </div>
+                <span class="addFlow">+</span>
+            </div>
+        </div>
+    </div>
+    <div class="confirmation-container">
+        <p class="confirmation-text">Flow has already been assigned to the installation</p>
+    </div>
+</main>
+</body>
+</html>
