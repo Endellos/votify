@@ -28,7 +28,7 @@ public class SubthemeController {
 
     @GetMapping("/create-subtheme")
     public String createSubtheme(@PathVariable("projectId") int projectId){
-        return "create-subtheme";
+        return "/createProject/create-subtheme";
     }
 
     @GetMapping("/subthemes")
@@ -55,7 +55,7 @@ public class SubthemeController {
         model.addAttribute("subthemes", subthemeViewModels);
         model.addAttribute("projectName", project.getName());
         model.addAttribute("projectId", project.getId());
-        return "subthemesForProject";
+        return "/project/subthemesForProject";
     }
 
 }

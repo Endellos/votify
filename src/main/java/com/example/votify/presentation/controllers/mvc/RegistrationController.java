@@ -1,6 +1,5 @@
 package com.example.votify.presentation.controllers.mvc;
 
-import com.example.votify.domain.user.Organization;
 import com.example.votify.exceptions.EntityNotFoundException;
 import com.example.votify.presentation.viewModels.FacilitatorRegisterViewModel;
 import com.example.votify.presentation.viewModels.RegistrationViewModel;
@@ -29,7 +28,7 @@ public class RegistrationController {
     public String registerOrganization(Model model) {
         RegistrationViewModel registrationViewModel = new RegistrationViewModel();
         model.addAttribute("organization", registrationViewModel);
-        return "organization-register";
+        return "/organization/organization-register";
     }
 
     @PostMapping
@@ -40,7 +39,7 @@ public class RegistrationController {
                 registrationViewModel.getLastName(),
                 registrationViewModel.getPassword(),
                 registrationViewModel.getEmail());
-        return "organisation-login";
+        return "/organization/organisation-login";
     }
 
     @GetMapping("/facilitator")
@@ -48,7 +47,7 @@ public class RegistrationController {
 
         FacilitatorRegisterViewModel registrationViewModel = new FacilitatorRegisterViewModel();
         model.addAttribute("facilitator", registrationViewModel);
-        return "facilitator-register";
+        return "/organization/facilitator-register";
     }
 
     @PostMapping("/facilitator")
@@ -57,7 +56,7 @@ public class RegistrationController {
 
         if (bindingResult.hasErrors()) {
             model.addAttribute("error", bindingResult.getFieldError().getDefaultMessage());
-            return "facilitator-register";
+            return "/organization/facilitator-register";
         }
 
         try {

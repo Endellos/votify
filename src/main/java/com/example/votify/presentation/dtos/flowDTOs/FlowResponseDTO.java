@@ -1,5 +1,6 @@
 package com.example.votify.presentation.dtos.flowDTOs;
 
+import com.example.votify.domain.project.Flow;
 import com.example.votify.domain.project.FlowType;
 import com.example.votify.domain.project.Notes;
 import com.example.votify.domain.project.Statement;
@@ -12,12 +13,19 @@ import java.util.List;
 public class FlowResponseDTO {
 
     private Long id;
-    private FlowType flowType;
+    private String flowType;
     private Statement statement;
     private List<Notes> notes;
-    private String subtheme;
+    private String name;
+
 
     public FlowResponseDTO() {
+    }
+    public FlowResponseDTO(Flow flow) {
+        this.id = flow.getId();
+        this.flowType = flow.getFlowType().toString();
+        this.statement = flow.getStatement();
+        this.name = flow.getName();
     }
 
     public Long getId() {
@@ -28,12 +36,20 @@ public class FlowResponseDTO {
         this.id = id;
     }
 
-    public FlowType getFlowType() {
+    public String getFlowType() {
         return flowType;
     }
 
-    public void setFlowType(FlowType flowType) {
+    public void setFlowType(String flowType) {
         this.flowType = flowType;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public void setName(String name) {
+        this.name = name;
     }
 
     public Statement getStatement() {

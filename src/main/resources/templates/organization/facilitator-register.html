@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+    <link rel="stylesheet" th:href="@{/css/components/header.css}">
+    <link rel="stylesheet" th:href="@{/css/fonts.css}">
+    <link rel="stylesheet" th:href="@{/css/organization-register.css}">
+    <script th:src="@{/js/organization-register.js}" defer></script>
+</head>
+<body>
+<header>
+    <div class="right-corner-container">
+        <ul class="new-project-nav">
+            <li class="element">
+                <a th:href="@{/projects}" class="link" id="projects-link">projects</a>
+            </li>
+            <li class="element">
+                <a th:href="@{/organization}" class="link" id="account-link">account</a>
+            </li>
+        </ul>
+    </div>
+</header>
+
+<video loop muted autoplay>
+    <source th:src="@{/assets/video-background.mp4}" type="video/mp4">
+</video>
+<div class="registration-container">
+    <h2 class="votify-title">votify</h2>
+    <form action="" class="registration-form" method="post" th:object="${facilitator}" th:action="@{/register/facilitator}">
+        <span class="register_title">Register a facilitator</span>
+        <div class="name-section">
+            <input
+                    th:field="*{firstName}"
+                    type="text"
+                    id="first-name"
+                    placeholder="First name"
+                    class="name-registration-input"
+            />
+            <input
+                    th:field="*{lastName}"
+                    type="text"
+                    id="last-name"
+                    placeholder="Last name"
+                    class="name-registration-input"
+            />
+        </div>
+        <input
+                th:field="*{email}"
+                type="text"
+                id="email"
+                placeholder="Email"
+                class="registration-input"
+        />
+
+        <div th:if="${error}" class="error" th:text="${error}"></div>
+
+        <button class="register-button">Register</button>
+
+    </form>
+
+</div>
+</body>
+</html>

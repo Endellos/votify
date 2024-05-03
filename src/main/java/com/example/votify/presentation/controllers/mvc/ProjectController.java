@@ -40,7 +40,7 @@ public class ProjectController {
     @GetMapping("/create")
     public String createProject(Model model) {
         model.addAttribute("project", new ProjectViewModel());
-        return "create-project";
+        return "/createProject/create-project";
     }
 
     @GetMapping
@@ -55,7 +55,7 @@ public class ProjectController {
 
         model.addAttribute("projects", projectViewModels);
 
-        return "all-projects";
+        return "/project/all-projects";
     }
 
 
@@ -66,7 +66,7 @@ public class ProjectController {
         if (bindingResult.hasErrors()) {
             // If validation errors exist, return to the form with the error details
             logger.error(bindingResult.toString());
-            return "create-project";
+            return "/createProject/create-project";
         }
 
         // Convert the view model to your entity and save it using your ProjectService

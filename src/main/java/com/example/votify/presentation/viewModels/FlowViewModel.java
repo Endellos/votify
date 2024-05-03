@@ -9,13 +9,23 @@ public class FlowViewModel {
     private Long id;
     private FlowType flowType;
     private List<Question> questions;
+    private String name;
+
 
     public FlowViewModel() {
     }
 
-    public FlowViewModel(Long id, FlowType flowType) {
+    public FlowViewModel(Long id, FlowType flowType, String name) {
         this.id = id;
         this.flowType = flowType;
+        this.name = name;
+    }
+    public String getName() {
+        return name;
+    }
+
+    public void setName(String name) {
+        this.name = name;
     }
 
     public Long getId() {

@@ -4,6 +4,8 @@ import com.example.votify.domain.project.*;
 import com.example.votify.domain.question.Question;
 import com.example.votify.exceptions.EntityNotFoundException;
 
+import com.example.votify.exceptions.FlowNotFoundException;
+import com.example.votify.exceptions.SubthemeNotFoundException;
 import com.example.votify.persistance.FlowRepository;
 import com.example.votify.persistance.QuestionRepository;
 import com.example.votify.persistance.StatementRepository;
@@ -36,17 +38,14 @@ public class FlowServiceImpl implements FlowService {
     public Flow createNewFlow(NewFlowDTO newFlowDTO, int projectId) {
         final Flow flow = new Flow();
         Subtheme subtheme = subthemeService.getByNameAndProjectId(newFlowDTO.subtheme(), projectId);
-
         if (subtheme == null) {
-            throw new EntityNotFoundException("Subtheme not found");
+            throw new SubthemeNotFoundException("Subtheme not found");
         }
-
         flow.setSubtheme(subtheme);
+        flow.setName(newFlowDTO.name());
         flow.setFlowType(FlowType.valueOf(newFlowDTO.flowType()));
-        subtheme.addFlow(flow);
-        flowRepository.save(flow);
-        subthemeService.updateSubtheme(subtheme);
-        return flow;
+        flow.setSubtheme(subtheme);
+        return flowRepository.save(flow);
     }
 
 
@@ -146,6 +145,10 @@ public class FlowServiceImpl implements FlowService {
 
     }
 
+    @Override
+    public List<Flow> getAllFlowsForOrg(Long organizationId) {
+        return flowRepository.findAllByOrganizationId(organizationId).orElseThrow(() -> new FlowNotFoundException("Flows were not found"));
+    }
 
 
 }

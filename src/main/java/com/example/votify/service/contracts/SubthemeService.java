@@ -3,6 +3,7 @@ package com.example.votify.service.contracts;
 import com.example.votify.domain.project.Subtheme;
 
 import java.util.List;
+import java.util.Optional;
 
 public interface SubthemeService {
 

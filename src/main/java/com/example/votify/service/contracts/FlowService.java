@@ -20,8 +20,6 @@ public interface FlowService {
 
     Statement addNewStatement(Long id, String statement, String staticVisual, String dynamicVisual);
 
-
-
     Flow addStatementToTheFlow(Long flowId,Statement statement);
 
     Flow addQuestionToTheFlow(Long flowId, Question questionList);
@@ -30,4 +28,5 @@ public interface FlowService {
     Flow addSubthemeToTheFlow(Long flowId, Subtheme subTheme);
 
 
+    List<Flow> getAllFlowsForOrg(Long organizationId);
 }

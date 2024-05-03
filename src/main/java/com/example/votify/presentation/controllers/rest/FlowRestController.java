@@ -46,17 +46,13 @@ public class FlowRestController {
             // Here after i check everything, I return the flow to the facilitator with a response OK
             FlowResponseDTO responseDTO = modelMapper.map(flow, FlowResponseDTO.class);
             return ResponseEntity.ok(responseDTO);
-        }catch (EntityNotFoundException e){
+        } catch (EntityNotFoundException e) {
             logger.error(e.getMessage());
-            return ResponseEntity.notFound().build();}
-        catch (Exception e){
+            return ResponseEntity.notFound().build();
+        } catch (Exception e) {
             logger.error(e.getMessage());
             return ResponseEntity.badRequest().build();
         }
-
-
-
-
 
     }
 
@@ -80,10 +76,10 @@ public class FlowRestController {
                 return ResponseEntity.internalServerError().build();
             }
 
-        }catch (EntityNotFoundException e){
+        } catch (EntityNotFoundException e) {
             logger.error(e.getMessage());
-            return ResponseEntity.notFound().build();}
-        catch (Exception e){
+            return ResponseEntity.notFound().build();
+        } catch (Exception e) {
             logger.error(e.getMessage());
             return ResponseEntity.badRequest().build();
         }
@@ -96,12 +92,12 @@ public class FlowRestController {
 
 
         try {
-         flowService.getFlowById(flowId);
+            flowService.getFlowById(flowId);
             // Here after i check everything, I return the flow to the facilitator with a response OK
-        }catch (EntityNotFoundException e){
+        } catch (EntityNotFoundException e) {
             logger.error(e.getMessage());
-            return ResponseEntity.notFound().build();}
-        catch (Exception e){
+            return ResponseEntity.notFound().build();
+        } catch (Exception e) {
             logger.error(e.getMessage());
             return ResponseEntity.badRequest().build();
         }
@@ -151,12 +147,12 @@ public class FlowRestController {
     public ResponseEntity<Void> deleteFlowById(@PathVariable("flowId") Long flowId) {
 
         try {
-           flowService.getFlowById(flowId);
+            flowService.getFlowById(flowId);
 
-        }catch (EntityNotFoundException e){
+        } catch (EntityNotFoundException e) {
             logger.error(e.getMessage());
-            return ResponseEntity.notFound().build();}
-        catch (Exception e){
+            return ResponseEntity.notFound().build();
+        } catch (Exception e) {
             logger.error(e.getMessage());
             return ResponseEntity.badRequest().build();
         }

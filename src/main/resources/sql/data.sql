@@ -38,12 +38,18 @@ VALUES ('2024-06-30', 1, '2024-04-15', 1, 'Project 1 description', 'https://exam
 INSERT INTO subtheme (project_id, description, name)
 VALUES (1, 'Description 1', 'Subtheme 1'),
        (1, 'Description 2', 'Subtheme 2'),
-       (1, 'Description 3', 'Subtheme 3');
+       (1, 'Description 3', 'Subtheme 3'),
+       (1, 'Description 4', 'Subtheme 4'),
+       (1, 'Description 5', 'Subtheme 5'),
+       (1, 'Description 6', 'Subtheme 6');
 
 INSERT INTO installation (organization_id,location, city, country)
 VALUES (1,'SCHOOL', 'City 1', 'Country 1'),
        (1,'UNIVERSITY', 'City 2', 'Country 2'),
-       (1,'COMPANY', 'City 3', 'Country 3');
+       (1,'COMPANY', 'City 3', 'Country 3'),
+       (1,'SCHOOL', 'City 4', 'Country 4'),
+       (1,'UNIVERSITY', 'City 5', 'Country 5'),
+       (1,'COMPANY', 'City 6', 'Country 6');
 INSERT INTO notes (age, education_level, martial_status, text)
 VALUES (25, 1, 0, 'Text 1'),
        (30, 2, 1, 'Text 2'),
@@ -58,14 +64,20 @@ VALUES ('5249e9f5-de84-4356-b931-333da8831a01', 1, '2025-01-01 12:00:00');
 
 INSERT INTO Flow (name, flow_type, subtheme_id, is_active)
 VALUES ('name1', 1, 1, true),
-       ('name2', 1, 1, true),
-       ('name3', 1, 1, true);
+       ('name2', 1, 2, true),
+       ('name3', 1, 3, true),
+       ('name4', 1, 4, true),
+       ('name5', 1, 5, true),
+       ('name6', 1, 6, true);
 
 
 INSERT INTO installation_flows (installation_id, flows_id)
 VALUES (1, 1),
        (1, 2),
-       (1, 3);
+       (1, 3),
+       (1, 4),
+       (1, 5),
+       (1, 6);
 
 
 

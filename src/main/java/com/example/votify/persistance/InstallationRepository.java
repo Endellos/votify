@@ -14,6 +14,4 @@ public interface InstallationRepository extends JpaRepository<Installation, Long
 
     @Query("SELECT  i FROM Installation i  JOIN FETCH i.flows f WHERE i.id = :installationId")
     Installation findByIdWithFlows(@Param("installationId") Long installationId);
-
-
 }
