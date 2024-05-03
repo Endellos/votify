@@ -25,7 +25,7 @@ public class InteractionSessionServiceImpl implements InteractionSessionService 
 
 
     public boolean isSessionActiveOnInstallation(Long installationId) {
-     if (interactionSessionRepository.findByInstallation_IdAndEndTimeEmpty(installationId) != null) {
+     if (interactionSessionRepository.findByInstallation_IdAndEndTimeNull(installationId) != null) {
          return true;
      }  else {
          return false;
@@ -34,7 +34,7 @@ public class InteractionSessionServiceImpl implements InteractionSessionService 
 
     @Override
     public void addFlowToSession(Long installationId, Long flowId) {
-        var session = interactionSessionRepository.findByInstallation_IdAndEndTimeEmpty(installationId);
+        var session = interactionSessionRepository.findByInstallation_IdAndEndTimeNull(installationId);
         var flow = flowRepository.findById(flowId);
         session.addFlow(flow.get());
         interactionSessionRepository.save(session);
@@ -52,7 +52,7 @@ public class InteractionSessionServiceImpl implements InteractionSessionService 
     @Override
 
     public void endSession(Long installationId) {
-        var session = interactionSessionRepository.findByInstallation_IdAndEndTimeEmpty(installationId);
+        var session = interactionSessionRepository.findByInstallation_IdAndEndTimeNull(installationId);
         //    TODO: localdatetime.now - timeout time
         session.setEndTime(LocalDateTime.now());
         interactionSessionRepository.save(session);
