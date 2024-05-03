@@ -7,7 +7,7 @@ import java.util.List;
 
 public interface AnswerService {
 
-    Answer createAnswer();
+    Answer createAnswer(Answer answer);
     Answer getAnswerById(Long id);
     Answer getAnswerByQuestion(Question question);
     List<Answer> getAllAnswer();

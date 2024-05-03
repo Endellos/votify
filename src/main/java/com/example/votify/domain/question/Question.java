@@ -17,7 +17,6 @@ public abstract class Question {
     @ManyToOne
     private Flow flow;
 
-//    TODO: add notes
 
     public Question() {
     }

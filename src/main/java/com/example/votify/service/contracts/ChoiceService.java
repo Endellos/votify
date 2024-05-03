@@ -7,4 +7,9 @@ import java.util.List;
 
 public interface ChoiceService {
     Choice save(Choice choice);
-    List<Choice> saveAll(List<Choice> choices);}
+    List<Choice> saveAll(List<Choice> choices);
+
+    Choice findById(Long id);
+}
+
+

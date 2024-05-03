@@ -9,7 +9,7 @@ import java.time.LocalDateTime;
 
 @Entity
 @Inheritance(strategy = InheritanceType.SINGLE_TABLE)
-public class Answer {
+public abstract class Answer {
     @Id
     private Long id;
 
