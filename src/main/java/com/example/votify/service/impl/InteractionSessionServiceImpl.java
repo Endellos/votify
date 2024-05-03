@@ -50,8 +50,10 @@ public class InteractionSessionServiceImpl implements InteractionSessionService 
     }
 
     @Override
+
     public void endSession(Long installationId) {
-        var session = interactionSessionRepository.findByInstallation_IdAndEndTimeEmpty(1L);
+        var session = interactionSessionRepository.findByInstallation_IdAndEndTimeEmpty(installationId);
+        //    TODO: localdatetime.now - timeout time
         session.setEndTime(LocalDateTime.now());
         interactionSessionRepository.save(session);
     }
