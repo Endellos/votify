@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <title>Projects</title>
-    <link rel="stylesheet" th:href="@{../css/projects.css}">
+    <link rel="stylesheet" th:href="@{/css/projects.css}">
     <link rel="stylesheet" th:href="@{/css/fonts.css}">
     <link rel="stylesheet" th:href="@{/css/components/header.css}">
     <link rel="stylesheet" th:href="@{/css/components/scroll-bar.css}">
@@ -16,7 +16,7 @@
                 <a th:href="@{/projects}" class="link" id="projects-link">projects</a>
             </li>
             <li class="element">
-                <a th:href="@{/organization/organization}" class="link" id="account-link">account</a>
+                <a th:href="@{/organization}" class="link" id="account-link">account</a>
             </li>
         </ul>
     </div>
@@ -31,8 +31,8 @@
             <button th:href="@{/projects/create}" class="add-projects-button">New Project</button>
         </form>
     </div>
-    <div id="projects-container" class="single-project-container" th:each="project : ${projects}">
-        <div class="single-project-container" >
+    <div id="projects-container" class="project-container" >
+        <div class="single-project-container" th:each="project : ${projects}">
             <div class="single-project-back">
                 <button class="single-project-delete-button">
                     delete

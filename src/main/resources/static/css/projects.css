@@ -24,6 +24,7 @@ body{
     margin-top: 3rem;
     border-radius: 30px;
     backdrop-filter: blur(20px);
+    height: 80vh;
 
     .title-actions-container{
         display: flex;
@@ -73,80 +74,88 @@ body{
 
 
 
-    .single-project-container{
+    .project-container{
+        width: 90%;
+        margin: auto;
+        overflow-y: auto;
         display: flex;
-        align-items: center;
-        justify-content: center;
-        flex-direction: column;
-        width: 25%;
-        height: 10rem;
-        margin-top: 3rem;
-        padding-bottom: 2rem;
-        .single-project-back{
+        flex-wrap: wrap;
+
+        .single-project-container{
             display: flex;
             align-items: center;
             justify-content: center;
             flex-direction: column;
-            background: linear-gradient(107.93deg, rgba(255, 255, 255, 0.48) 2.63%, rgba(255, 255, 255, 0.55) 101.05%);
-            box-shadow:var(--shadow);
-            border: none;
-            border-radius: 20px;
-            cursor: pointer;
-            backdrop-filter: blur(20px);
-            width: 14rem;
-            height: 15rem;
-
-            .single-project-delete-button{
+            width: 25%;
+            height: 10rem;
+            margin-top: 3rem;
+            padding-bottom: 2rem;
+            .single-project-back{
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                flex-direction: column;
                 background: linear-gradient(107.93deg, rgba(255, 255, 255, 0.48) 2.63%, rgba(255, 255, 255, 0.55) 101.05%);
                 box-shadow:var(--shadow);
                 border: none;
-                border-radius: 15px;
-                width: 5rem;
-                height: 3rem;
-                font-size: 1.2rem;
-                backdrop-filter: blur(100px);
-                color: white;
-                align-self: flex-end;
-                margin-top:-1rem;
-                margin-bottom:-1rem;
-                margin-right: -2rem;
+                border-radius: 20px;
+                cursor: pointer;
+                backdrop-filter: blur(20px);
+                width: 14rem;
+                height: 15rem;
 
-            }
-            .info-start-container{
-                display: flex;
-                .single-project-info-button, .single-project-start-button{
+                .single-project-delete-button{
                     background: linear-gradient(107.93deg, rgba(255, 255, 255, 0.48) 2.63%, rgba(255, 255, 255, 0.55) 101.05%);
                     box-shadow:var(--shadow);
                     border: none;
-                    border-radius: 20px;
-                    width: 4.5rem;
+                    border-radius: 15px;
+                    width: 5rem;
                     height: 3rem;
                     font-size: 1.2rem;
-                    backdrop-filter: blur(40px);
+                    backdrop-filter: blur(100px);
                     color: white;
-                    margin-bottom: -1.5rem;
-                    margin-top: -1.5rem;
+                    align-self: flex-end;
+                    margin-top:-1rem;
+                    margin-bottom:-1rem;
+                    margin-right: -2rem;
+
                 }
-                .single-project-start-button{
-                    background: linear-gradient(107.93deg, rgba(255, 228, 92, 1) 2.63%, rgba(255, 167, 65, 1) 36.48%, rgba(255, 77, 77, 0.67) 64.04%, rgba(54, 131, 255, 0.67) 99.97%);
-                    margin-left: 3.5rem;
+                .info-start-container{
+                    display: flex;
+                    .single-project-info-button, .single-project-start-button{
+                        background: linear-gradient(107.93deg, rgba(255, 255, 255, 0.48) 2.63%, rgba(255, 255, 255, 0.55) 101.05%);
+                        box-shadow:var(--shadow);
+                        border: none;
+                        border-radius: 20px;
+                        width: 4.5rem;
+                        height: 3rem;
+                        font-size: 1.2rem;
+                        backdrop-filter: blur(40px);
+                        color: white;
+                        margin-bottom: -1.5rem;
+                        margin-top: -1.5rem;
+                    }
+                    .single-project-start-button{
+                        background: linear-gradient(107.93deg, rgba(255, 228, 92, 1) 2.63%, rgba(255, 167, 65, 1) 36.48%, rgba(255, 77, 77, 0.67) 64.04%, rgba(54, 131, 255, 0.67) 99.97%);
+                        margin-left: 3.5rem;
+                    }
+
                 }
 
+                .single-project-image{
+                    width: 80%;
+                    height: 80%;
+                    border-radius: 15px;
+                    margin-bottom: 1rem;
+                }
             }
-
-            .single-project-image{
-                width: 80%;
-                height: 80%;
-                border-radius: 15px;
-                margin-bottom: 1rem;
+            .single-projects-name{
+                display: flex;
+                font-family: var(--base-font);
+                color: white;
+                font-size: 1.2rem;
+                margin-top: 1rem;
             }
-        }
-        .single-projects-name{
-            display: flex;
-            font-family: var(--base-font);
-            color: white;
-            font-size: 1.2rem;
-            margin-top: 1rem;
         }
     }
 }
