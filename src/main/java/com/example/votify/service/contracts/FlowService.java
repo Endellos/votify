@@ -1,4 +1,5 @@
 package com.example.votify.service.contracts;
+
 import com.example.votify.domain.project.Flow;
 import com.example.votify.domain.project.Notes;
 import com.example.votify.domain.project.Statement;
@@ -16,13 +17,15 @@ public interface FlowService {
     Flow getFlowById(Long id);
 
     List<Flow> getAllFlows();
+
     Flow saveFlow(Flow flow);
 
-    Statement addNewStatement(Long id, String statement, String staticVisual, String dynamicVisual);
+    Statement addNewStatement(Long id, String statement);
 
-    Flow addStatementToTheFlow(Long flowId,Statement statement);
+    Flow addStatementToTheFlow(Long flowId, Statement statement);
 
     Flow addQuestionToTheFlow(Long flowId, Question questionList);
+
     void deleteFlow(Long id);
 
     Flow addSubthemeToTheFlow(Long flowId, Subtheme subTheme);

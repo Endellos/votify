@@ -11,12 +11,13 @@ public class Statement {
     private Long id;
     private String statement;
 
-    //url
-    //only one photo and video??
-    private String staticVisual;
 
-    private String dynamicVisual;
+    public Statement() {
+    }
 
+    public Statement(String statement) {
+        this.statement = statement;
+    }
 
     public Long getId() {
         return id;
@@ -32,21 +33,5 @@ public class Statement {
 
     public void setStatement(String statement) {
         this.statement = statement;
-    }
-
-    public String getStaticVisual() {
-        return staticVisual;
-    }
-
-    public void setStaticVisual(String staticVisual) {
-        this.staticVisual = staticVisual;
-    }
-
-    public String getDynamicVisual() {
-        return dynamicVisual;
-    }
-
-    public void setDynamicVisual(String dynamicVisual) {
-        this.dynamicVisual = dynamicVisual;
     }
 }

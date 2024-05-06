@@ -6,9 +6,6 @@ public class StatementResponseDTO {
     private Long id;
 
     private String statement;
-    private String staticVisual;
-
-    private String dynamicVisual;
 
     public StatementResponseDTO() {
     }
@@ -29,19 +26,4 @@ public class StatementResponseDTO {
         this.statement = statement;
     }
 
-    public String getStaticVisual() {
-        return staticVisual;
-    }
-
-    public void setStaticVisual(String staticVisual) {
-        this.staticVisual = staticVisual;
-    }
-
-    public String getDynamicVisual() {
-        return dynamicVisual;
-    }
-
-    public void setDynamicVisual(String dynamicVisual) {
-        this.dynamicVisual = dynamicVisual;
-    }
 }
