@@ -1,14 +1,11 @@
 document.addEventListener('DOMContentLoaded', function() {
-    // Select the upload container div by its ID
+    // Trigger file selection when upload container is clicked
     const uploadContainer = document.getElementById('upload-container');
-
-    // Add a click event listener to the upload container
     uploadContainer.addEventListener('click', function() {
-        // Get the file input element by its ID and trigger a click on it
         document.getElementById('file-upload').click();
     });
-});
-document.addEventListener('DOMContentLoaded', function() {
+
+    // function to upload the image after validating its extension
     function uploadImage() {
         const input = document.getElementById('file-input');
         const file = input.files[0];
@@ -18,8 +15,16 @@ document.addEventListener('DOMContentLoaded', function() {
             return;
         }
 
+        const validImageTypes = ['image/jpeg', 'image/png', 'image/jpg'];
+        if (!validImageTypes.includes(file.type)) {
+            alert("Invalid file type. Please select an image file (jpeg, png, gif).");
+            return;
+        }
+
         const formData = new FormData();
         formData.append('file', file);
+
+        // fetch API to send the form data
         fetch('/upload', {
             method: 'POST',
             body: formData

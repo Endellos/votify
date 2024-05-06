@@ -28,6 +28,7 @@
 <section class="create-new-project">
     <h2 class="title">New Project</h2>
     <form
+            enctype="multipart/form-data"
             class="input-section"
             method="POST"
             action="#"
@@ -54,8 +55,8 @@
             </div>
 
             <div style="cursor: pointer;" id="upload-container">
-                <img th:src="@{/assets/projectBackground.png}" class="backgroundImage" alt="Upload Image"/>
-                <input type="file" id="file-upload" name="file" accept="image/*" style="display: none;"/>
+                <img src="/assets/projectBackground.png" class="backgroundImage" alt="Upload Image" />
+                <input type="file" id="file-upload" th:field="*{image}" accept="image/*" style="display: none;"/>
             </div>
         </div>
         <div class="project-actions">

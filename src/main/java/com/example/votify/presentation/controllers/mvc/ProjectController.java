@@ -5,11 +5,13 @@ import com.example.votify.domain.project.ProjectStatus;
 import com.example.votify.presentation.viewModels.AllProjectsViewModel;
 import com.example.votify.presentation.viewModels.ProjectViewModel;
 import com.example.votify.security.CustomUser;
+import com.example.votify.service.contracts.GoogleCloudStorageBucketService;
 import com.example.votify.service.contracts.OrganizationService;
 import com.example.votify.service.contracts.ProjectService;
 import jakarta.validation.Valid;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -29,12 +31,13 @@ public class ProjectController {
 
     private final Logger logger = LoggerFactory.getLogger(this.getClass());
     private final ProjectService projectService;
-
     private final OrganizationService organizationService;
-
-    public ProjectController(ProjectService projectService, OrganizationService organizationService) {
+    private final GoogleCloudStorageBucketService googleCloudStorageBucketService;
+    @Autowired
+    public ProjectController(ProjectService projectService, OrganizationService organizationService, GoogleCloudStorageBucketService googleCloudStorageBucketService) {
         this.projectService = projectService;
         this.organizationService = organizationService;
+        this.googleCloudStorageBucketService = googleCloudStorageBucketService;
     }
 
     @GetMapping("/create")
@@ -60,23 +63,26 @@ public class ProjectController {
 
 
 
+
     @PostMapping("/create")
-    public String createProject(@ModelAttribute("project") @Valid ProjectViewModel projectViewModel, BindingResult bindingResult, @AuthenticationPrincipal CustomUser userDetails) {
+    public String createProject(@ModelAttribute("project") @Valid ProjectViewModel projectViewModel,
+                                BindingResult bindingResult,
+                                @AuthenticationPrincipal CustomUser userDetails) {
 
         if (bindingResult.hasErrors()) {
-            // If validation errors exist, return to the form with the error details
             logger.error(bindingResult.toString());
             return "/createProject/create-project";
         }
 
-        // Convert the view model to your entity and save it using your ProjectService
         Project project = projectService.createNewProject(new Project(projectViewModel.getName(),
                 projectViewModel.getDescription(), LocalDate.now(), projectViewModel.getDeadline(),
                 ProjectStatus.ONGOING, organizationService.getOrganizationById(userDetails.getOrganizationId())));
 
-        logger.info(project.toString());
-
-        // Redirect to a success page or another appropriate view
+        if (projectViewModel.getImage() != null && !projectViewModel.getImage().isEmpty()) {
+            googleCloudStorageBucketService.uploadFile(projectViewModel.getImage()).thenAccept(logger::info);
+        }else {
+            project.setImageUrl("default.jpg");
+        }
         return "redirect:/" + project.getId() + "/create-subtheme";
     }
 }

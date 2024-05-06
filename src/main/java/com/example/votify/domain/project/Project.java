@@ -19,6 +19,8 @@ public class Project {
 
     private LocalDate deadline;
 
+    private String imageUrl;
+
     @Enumerated
     private ProjectStatus projectStatus;
 
@@ -29,7 +31,6 @@ public class Project {
     @OneToMany(mappedBy = "project", orphanRemoval = true)
     private List<Subtheme> subthemes;
 
-    private String imageUrl;
     public void addSubtheme(Subtheme subtheme) {
         subthemes.add(subtheme);
     }
