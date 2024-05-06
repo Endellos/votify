@@ -1,7 +1,7 @@
 package com.example.votify.presentation.controllers.rest;
 
-import com.example.votify.domain.session.Installation;
 import com.example.votify.exceptions.InstallationNotFoundException;
+import com.example.votify.service.contracts.InstallationFlowService;
 import com.example.votify.service.contracts.InstallationService;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.junit.jupiter.api.BeforeEach;
@@ -20,7 +20,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 @SpringBootTest
 @AutoConfigureMockMvc
 @Testcontainers
-class InstallationRestControllerInegrationTest {
+class InstallationRestControllerIntegrationTest {
 
 
     @Autowired
@@ -28,6 +28,8 @@ class InstallationRestControllerInegrationTest {
 
     @Autowired
     private InstallationService installationService;
+    @Autowired
+    private InstallationFlowService installationFlowService;
 
     @Autowired
     private ObjectMapper objectMapper;
@@ -50,4 +52,18 @@ class InstallationRestControllerInegrationTest {
             installationService.getFlowsByInstallationId(installationId);
         });
     }
+
+    @Test
+    void shouldNotAllowToDeleteInstallation() throws Exception {
+        final var request = delete("/api/installation/{id}", installationId);
+
+        mockMvc.perform(request)
+                .andExpect(status().isUnauthorized());
+    }
+
+    @Test
+    void shouldRemoveFlowFromInstallation() throws Exception {
+        var
+    }
+
 }

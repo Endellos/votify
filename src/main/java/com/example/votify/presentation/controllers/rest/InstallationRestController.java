@@ -25,8 +25,6 @@ public class InstallationRestController {
     @DeleteMapping("/{installationId}")
     public ResponseEntity<Void> deleteInstallationById(@PathVariable Long installationId) {
         try{
-            Installation installation = installationService.getInstallationById(installationId);
-            System.out.println("HERE" + installation.getLocation().name());
             installationService.deleteInstallationById(installationId);
         }catch (Exception e){
             return ResponseEntity.notFound().build();

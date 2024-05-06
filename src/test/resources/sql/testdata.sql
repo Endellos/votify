@@ -42,4 +42,10 @@ INSERT INTO multiple_choice_question_possible_choices (multiple_choice_question_
 VALUES (1, 1), (1, 2), (1, 3);
 
 
-
+INSERT INTO installation (organization_id,location, city, country)
+VALUES (1,'SCHOOL', 'City 1', 'Country 1'),
+       (1,'UNIVERSITY', 'City 2', 'Country 2'),
+       (1,'COMPANY', 'City 3', 'Country 3'),
+       (1,'SCHOOL', 'City 4', 'Country 4'),
+       (1,'UNIVERSITY', 'City 5', 'Country 5'),
+       (1,'COMPANY', 'City 6', 'Country 6');
