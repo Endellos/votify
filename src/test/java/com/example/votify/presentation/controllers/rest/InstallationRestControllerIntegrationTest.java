@@ -61,9 +61,4 @@ class InstallationRestControllerIntegrationTest {
                 .andExpect(status().isUnauthorized());
     }
 
-    @Test
-    void shouldRemoveFlowFromInstallation() throws Exception {
-        var
-    }
-
 }

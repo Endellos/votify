@@ -82,8 +82,8 @@ public class InstallationController {
             return "/organization/add-installation";
         }
         try {
-            final Installation installation = installationService.addInstallation(installationViewModel.toDomain(), userDetails.getOrganizationId());
-        }catch (OrganizationNotFoundException e){
+            installationService.addInstallation(installationViewModel.toDomain(), userDetails.getOrganizationId());
+        } catch (OrganizationNotFoundException e) {
             logger.error(e.getMessage());
             return "/organization/add-installation";
         }
