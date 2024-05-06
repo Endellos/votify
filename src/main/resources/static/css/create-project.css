@@ -8,7 +8,7 @@
 
 }
 
-body{
+body {
     background-image: var(--background);
     background-size: cover;
     background-repeat: no-repeat;
@@ -19,7 +19,7 @@ body{
 }
 
 
-.create-new-project{
+.create-new-project {
     width: 70%;
     margin-top: 5%;
     background: rgba(255, 255, 255, 0.2);
@@ -29,7 +29,7 @@ body{
     -webkit-backdrop-filter: blur(5px);
     border: 1px solid rgba(255, 255, 255, 0.3);
 
-    .title{
+    .title {
         font-size: 4.5em;
         margin-top: -5%;
         margin-left: 5%;
@@ -37,103 +37,109 @@ body{
         font-family: var(--base-font);
     }
 
-    .input-section{
+    .input-section {
         display: flex;
         flex-direction: column;
         width: 90%;
         margin-left: 10%;
 
-        .error-container{
-            background-color: rgba(223,86,0,0.78);
-            padding: 0.1rem;
-            border-radius: 6px;
-            width: 25%;
-
-            .error-message{
-                font-size: 0.8rem;
-                font-family: var(--base-font);
-                color: white;
-            }
-        }
-
-        .project-title{
-            width: 25%;
-            border-radius: 8px;
-            border: none;
-            box-shadow: var(--shadow);
-            padding: 18px;
-            background: var(--input-gradient);
-            margin-bottom: 3%;
-            font-size: var(--base-font-size);
-            font-family: var(--base-font);
-        }
-
-        .project-title::placeholder{
-            color: white;
-        }
-
-        .deadline-part{
+        .container {
             display: flex;
             flex-direction: row;
-            align-items: center;
-            justify-content: space-between;
-            width: 29%;
-            margin-bottom: 3%;
+            justify-content: flex-start;
+            align-items: flex-end;
 
-            .label {
-                font-size: 1.2rem;
-                color: white;
-                font-family: var(--base-font);
+            .fields-container {
+                display: flex;
+                flex-direction: column;
+                width: 50%;
+
+                .error-container {
+                    background-color: rgba(223, 86, 0, 0.78);
+                    padding: 0.1rem;
+                    border-radius: 6px;
+                    width: 100%;
+
+                    .error-message {
+                        font-size: 0.8rem;
+                        font-family: var(--base-font);
+                        color: white;
+                    }
+                }
+
+                .project-title {
+                    width: 80%;
+                    border-radius: 8px;
+                    border: none;
+                    box-shadow: var(--shadow);
+                    padding: 18px;
+                    background: var(--input-gradient);
+                    margin-bottom: 3%;
+                    font-size: var(--base-font-size);
+                    font-family: var(--base-font);
+                }
+
+                .project-title::placeholder {
+                    color: white;
+                }
+
+                .deadline-part {
+                    display: flex;
+                    flex-direction: row;
+                    align-items: center;
+                    justify-content: space-between;
+                    width: 85%;
+                    margin-bottom: 3%;
+
+                    .label {
+                        font-size: 1.2rem;
+                        color: white;
+                        font-family: var(--base-font);
+                    }
+
+                    .deadline {
+                        width: 100%;
+                        border-radius: 8px;
+                        border: none;
+                        box-shadow: var(--shadow);
+                        padding: 18px;
+                        background: var(--input-gradient);
+                        margin-left: 2%;
+                        font-size: var(--base-font-size);
+                        color: white;
+                    }
+                }
+                .description {
+                    width: 80%;
+                    border-radius: 8px;
+                    border: none;
+                    box-shadow: var(--shadow);
+                    padding: 16px;
+                    background: var(--input-gradient);
+                    display: block;
+                    font-size: var(--base-font-size);
+                    font-family: var(--base-font);
+                }
+
+                .description::placeholder {
+                    color: white;
+                }
+
             }
 
-            .deadline{
-                width: 60%;
-                border-radius: 8px;
-                border: none;
-                box-shadow: var(--shadow);
-                padding: 18px;
-                background: var(--input-gradient);
-                margin-left: 2%;
-                font-size: var(--base-font-size);
-                color: white;
-            }
-        }
 
-
-
-        .text-image{
-            display: flex;
-            flex-direction: row;
-            align-items: flex-start;
-
-            .description{
-                width: 40%;
-                border-radius: 8px;
-                border: none;
-                box-shadow: var(--shadow);
-                padding: 16px;
-                background: var(--input-gradient);
-                display: block;
-                font-size: var(--base-font-size);
-                font-family: var(--base-font);
-            }
-
-            .description::placeholder{
-                color: white;
-            }
-
-            .backgroundImage{
-                background-color: transparent;
-                border: none;
+            #upload-container {
                 width: 15%;
-                height: 15%;
-                box-shadow: none;
-                display: block;
-                margin-left: 3%;
+
+                .backgroundImage {
+                    width: 100%;
+                    margin-bottom: -1rem;
+                }
             }
         }
 
-        .project-actions{
+
+        .project-actions {
             width: 100%;
             display: flex;
             justify-content: space-between;
@@ -156,7 +162,7 @@ body{
                 backdrop-filter: blur(25px);
             }
 
-            #cancel-button{
+            #cancel-button {
                 margin-left: -9%;
             }
         }
