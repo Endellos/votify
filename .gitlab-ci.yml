@@ -55,10 +55,6 @@ deploy:
   variables:
     DOCKER_HOST: tcp://docker:2375/
     DOCKER_TLS_CERTDIR: ""
-  before_script:
-    - echo "Preparing for deployment by cleaning up Docker resources..."
-    - docker system prune -af  # Forcefully remove all unused containers, networks, and images
-    - docker volume prune -f  # Forcefully remove all unused volumes
   script:
     - echo "Deploying application resources"
     - gcloud auth activate-service-account --key-file="$GCLOUD_SERVICE_KEY"
