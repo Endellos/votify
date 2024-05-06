@@ -1,0 +1,53 @@
+package com.example.votify.presentation.controllers.rest;
+
+import com.example.votify.domain.session.Installation;
+import com.example.votify.exceptions.InstallationNotFoundException;
+import com.example.votify.service.contracts.InstallationService;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.security.test.context.support.WithUserDetails;
+import org.springframework.test.web.servlet.MockMvc;
+import org.testcontainers.junit.jupiter.Testcontainers;
+
+import static org.junit.jupiter.api.Assertions.*;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
+
+@SpringBootTest
+@AutoConfigureMockMvc
+@Testcontainers
+class InstallationRestControllerInegrationTest {
+
+
+    @Autowired
+    private MockMvc mockMvc;
+
+    @Autowired
+    private InstallationService installationService;
+
+    @Autowired
+    private ObjectMapper objectMapper;
+    private Long installationId;
+
+    @BeforeEach
+    void setup() {
+        installationId = installationService.getInstallationById(1L).getId();
+    }
+
+    @Test
+    @WithUserDetails(value = "orgAdmin")
+    void shouldDeleteInstallationById() throws Exception {
+        final var request = delete("/api/installation/{id}", installationId);
+
+        mockMvc.perform(request)
+                .andExpect(status().isNoContent());
+
+        assertThrows(InstallationNotFoundException.class, () -> {
+            installationService.getFlowsByInstallationId(installationId);
+        });
+    }
+}
