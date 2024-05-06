@@ -8,3 +8,35 @@ document.addEventListener('DOMContentLoaded', function() {
         document.getElementById('file-upload').click();
     });
 });
+document.addEventListener('DOMContentLoaded', function() {
+    function uploadImage() {
+        const input = document.getElementById('file-input');
+        const file = input.files[0];
+
+        if (!file) {
+            alert("Please select a file.");
+            return;
+        }
+
+        const formData = new FormData();
+        formData.append('file', file);
+        fetch('/upload', {
+            method: 'POST',
+            body: formData
+        })
+            .then(response => response.json())
+            .then(data => {
+                console.log(data);
+                alert('Upload successful!');
+            })
+            .catch(error => {
+                console.error('Error uploading the file:', error);
+                alert('Upload failed.');
+            });
+    }
+
+    const uploadButton = document.querySelector('button');
+    if (uploadButton) {
+        uploadButton.addEventListener('click', uploadImage);
+    }
+});
