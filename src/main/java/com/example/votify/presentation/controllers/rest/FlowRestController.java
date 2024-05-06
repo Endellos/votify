@@ -93,7 +93,6 @@ public class FlowRestController {
 
         try {
             flowService.getFlowById(flowId);
-            // Here after i check everything, I return the flow to the facilitator with a response OK
         } catch (EntityNotFoundException e) {
             logger.error(e.getMessage());
             return ResponseEntity.notFound().build();
@@ -102,7 +101,7 @@ public class FlowRestController {
             return ResponseEntity.badRequest().build();
         }
         // Here I add a new statement and connect it to the Flow
-        Statement statement = flowService.addNewStatement(flowId, requestDTO.getStatement(), requestDTO.getStaticVisual(), requestDTO.getDynamicVisual());
+        Statement statement = flowService.addNewStatement(flowId, requestDTO.getStatement());
         if (statement == null) {
             return ResponseEntity.internalServerError().build();
         }

@@ -34,7 +34,8 @@ INSERT INTO project (deadline, project_status, start_data, organization_id, desc
 VALUES ('2024-06-30', 1, '2024-04-15', 1, 'Project 1 description', 'https://example.com/image1.jpg', 'Project 1'),
        ('2024-07-31', 2, '2024-05-01', 1, 'Project 2 description', 'https://example.com/image2.jpg', 'Project 2'),
        ('2024-08-15', 0, '2024-06-01', 1, 'Project 3 description', 'https://example.com/image3.jpg', 'Project 3'),
-    ('2024-08-15', 0, '2024-06-01', 1, 'Project 3 description', 'https://example.com/image3.jpg', 'Project 4');
+    ('2024-08-15', 0, '2024-06-01', 1, 'Project 3 description', 'https://example.com/image3.jpg', 'Project 4'),
+       ('2024-08-15', 0, '2024-06-01', 1, 'Project 3 description', 'https://example.com/image3.jpg', 'Project 5');
 
 INSERT INTO subtheme (project_id, description, name)
 VALUES (1, 'Description 1', 'Subtheme 1'),
@@ -80,13 +81,6 @@ VALUES (1, 1),
        (1, 5),
        (1, 6);
 
-
-
-
-INSERT INTO project (deadline, project_status, start_data, organization_id, description, image_url, name)
-VALUES ('2024-06-30', 1, '2024-04-15', 1, 'Project 1 description', 'https://example.com/image1.jpg', 'Project 1'),
-       ('2024-07-31', 2, '2024-05-01', 2, 'Project 2 description', 'https://example.com/image2.jpg', 'Project 2'),
-       ('2024-08-15', 0, '2024-06-01', 3, 'Project 3 description', 'https://example.com/image3.jpg', 'Project 3');
 
 INSERT INTO subtheme (project_id, description, name)
 VALUES (1, 'Description 1', 'Subtheme 1'),
