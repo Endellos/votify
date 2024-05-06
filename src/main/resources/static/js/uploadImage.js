@@ -1,35 +1,42 @@
 document.addEventListener('DOMContentLoaded', function() {
-    const uploadButton = document.getElementById('uploadImage');
-    uploadButton.addEventListener('click', async function() {
-        const fileInput = document.getElementById('imageFile');
-        const file = fileInput.files[0]; // Getting the file from the input element
+    // Select the upload container div by its ID
+    const uploadContainer = document.getElementById('upload-container');
+
+    // Add a click event listener to the upload container
+    uploadContainer.addEventListener('click', function() {
+        // Get the file input element by its ID and trigger a click on it
+        document.getElementById('file-upload').click();
+    });
+});
+document.addEventListener('DOMContentLoaded', function() {
+    function uploadImage() {
+        const input = document.getElementById('file-input');
+        const file = input.files[0];
+
         if (!file) {
-            alert('Please select a file to upload.');
+            alert("Please select a file.");
             return;
         }
 
         const formData = new FormData();
         formData.append('file', file);
-
-        // Setting the API endpoint URL
-        const apiUrl = 'http://localhost:8080/api/files/upload';
-
-        try {
-            const response = await fetch(apiUrl, {
-                method: 'POST',
-                body: formData
+        fetch('/upload', {
+            method: 'POST',
+            body: formData
+        })
+            .then(response => response.json())
+            .then(data => {
+                console.log(data);
+                alert('Upload successful!');
+            })
+            .catch(error => {
+                console.error('Error uploading the file:', error);
+                alert('Upload failed.');
             });
+    }
 
-            if (response.ok) {
-                const data = await response.text();
-                console.log('Success:', data);
-                alert('Image uploaded successfully!');
-            } else {
-                throw new Error('Network response was not ok.');
-            }
-        } catch (error) {
-            console.error('Error:', error);
-            alert('Error uploading image.');
-        }
-    });
+    const uploadButton = document.querySelector('button');
+    if (uploadButton) {
+        uploadButton.addEventListener('click', uploadImage);
+    }
 });
