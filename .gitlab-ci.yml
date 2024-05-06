@@ -28,6 +28,8 @@ before_script:
   - export GRADLE_USER_HOME="$(pwd)/.gradle"  # Set GRADLE_USER_HOME to a directory within the current working directory
 
 
+
+
 build:
   stage: build
   script:
@@ -40,8 +42,7 @@ build:
     - ./gradlew --build-cache assemble  # Use Gradle to compile the project and use the build cache
 
     # Schedule a cleanup 15 minutes after the initial cleanup
-    - >
-      nohup sh -c 'sleep 900 && docker system prune -af && docker volume prune -f' &
+    - nohup sh -c 'sleep 900 && docker system prune -af && docker volume prune -f' &
 
 
 test:
