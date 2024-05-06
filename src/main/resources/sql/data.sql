@@ -33,7 +33,7 @@ VALUES ('hamed', 'mahdavi', 'hamedAdmin', '$2a$10$znGn7kb5N/S4D2bc.veqEOFA5rfbZY
 INSERT INTO project (deadline, project_status, start_data, organization_id, description, image_url, name)
 VALUES ('2024-06-30', 1, '2024-04-15', 1, 'Project 1 description', 'https://example.com/image1.jpg', 'Project 1'),
        ('2024-07-31', 2, '2024-05-01', 1, 'Project 2 description', 'https://example.com/image2.jpg', 'Project 2'),
-       ('2024-08-15', 0, '2024-06-01', 1, 'Project 3 description', 'https://example.com/image3.jpg', 'Project 3'),
+       ('2024-08-15', 0, '2024-06-01', 1, 'Project 3 description', 'https://example.com/ image3.jpg', 'Project 3'),
     ('2024-08-15', 0, '2024-06-01', 1, 'Project 3 description', 'https://example.com/image3.jpg', 'Project 4'),
        ('2024-08-15', 0, '2024-06-01', 1, 'Project 3 description', 'https://example.com/image3.jpg', 'Project 5');
 
