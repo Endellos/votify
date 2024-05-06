@@ -4,6 +4,7 @@ stages:
   - test      # Run tests to ensure code quality
   - deploy    # deploy stage
   - destroy   # destroy stage
+  - cleanup   # cleanup stage
 
 services:
   - name: postgres:16.1-alpine
@@ -26,16 +27,22 @@ variables:
 before_script:
   - export GRADLE_USER_HOME="$(pwd)/.gradle"  # Set GRADLE_USER_HOME to a directory within the current working directory
 
+
 build:
   stage: build
-  before_script:
-    - echo "Building application"
   script:
+    - echo "Initial cleanup of Docker artifacts..."
+    - docker system prune -af
+    - docker volume prune -f
+
+    # Proceed with the build
+    - echo "Building application..."
     - ./gradlew --build-cache assemble  # Use Gradle to compile the project and use the build cache
-  artifacts:
-    paths:
-      - build/libs/*.jar  # Store the JAR files as artifacts
-      - build/resources/  # Store the RESOURCES files as artifacts
+
+    # Schedule a cleanup 15 minutes after the initial cleanup
+    - >
+      nohup sh -c 'sleep 900 && docker system prune -af && docker volume prune -f' &
+
 
 test:
   stage: test
