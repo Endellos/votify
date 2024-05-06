@@ -1,6 +1,7 @@
 package com.example.votify.domain.question;
 
 
+import com.example.votify.domain.answer.Answer;
 import com.example.votify.domain.answer.ScaleAnswer;
 import jakarta.persistence.*;
 
@@ -25,6 +26,16 @@ public class ScaleQuestion extends Question{
 
     public ScaleQuestion() {
         super();
+    }
+
+    @Override
+    public void addAnswer(Answer answer) {
+        ScaleAnswer scaleAnswer = (ScaleAnswer) answer;
+        if(answers == null){
+            answers = List.of(scaleAnswer);
+        }else{
+            answers.add(scaleAnswer);
+        }
     }
 
 

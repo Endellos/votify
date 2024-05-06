@@ -1,9 +1,6 @@
 package com.example.votify.domain.answer;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.Id;
-import jakarta.persistence.Inheritance;
-import jakarta.persistence.InheritanceType;
+import jakarta.persistence.*;
 
 import java.time.LocalDateTime;
 
@@ -11,6 +8,9 @@ import java.time.LocalDateTime;
 @Inheritance(strategy = InheritanceType.SINGLE_TABLE)
 public abstract class Answer {
     @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(nullable = false)
+
     private Long id;
 
     private LocalDateTime answerDateTime;
@@ -40,4 +40,6 @@ public abstract class Answer {
     public void setSkipped(boolean skipped) {
         isSkipped = skipped;
     }
+
+
 }

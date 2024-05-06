@@ -2,15 +2,23 @@ package com.example.votify.service.contracts;
 
 import com.example.votify.domain.answer.Answer;
 import com.example.votify.domain.question.Question;
+import com.example.votify.presentation.dtos.answerDTOs.NewMultipleChoiceAnswerDTO;
 
 import java.util.List;
 
 public interface AnswerService {
 
     Answer createAnswer(Answer answer);
+
     Answer getAnswerById(Long id);
+
     Answer getAnswerByQuestion(Question question);
+
     List<Answer> getAllAnswer();
+
+    Answer save(Answer answer);
+
+    void createMultipleChoiceAnswer(NewMultipleChoiceAnswerDTO newDto);
 
 
 }

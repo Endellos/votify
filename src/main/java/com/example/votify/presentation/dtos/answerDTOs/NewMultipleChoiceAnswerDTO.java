@@ -1,11 +1,8 @@
 package com.example.votify.presentation.dtos.answerDTOs;
-import com.example.votify.domain.answer.Choice;
-import jakarta.validation.constraints.NotNull;
 
-import java.time.LocalDateTime;
 import java.util.List;
 
-public class NewMultipleChoiceAnswer {
+public class NewMultipleChoiceAnswerDTO {
 
     private Long questionId;
 

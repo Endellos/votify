@@ -1,5 +1,6 @@
 package com.example.votify.domain.question;
 
+import com.example.votify.domain.answer.Answer;
 import com.example.votify.domain.answer.Choice;
 import com.example.votify.domain.answer.MultipleChoiceAnswer;
 import com.example.votify.domain.answer.SingleChoiceAnswer;
@@ -32,5 +33,15 @@ public class SingleChoiceQuestion extends Question{
 
     public void setPossibleChoices(List<Choice> possibleChoices) {
         this.possibleChoices = possibleChoices;
+    }
+
+    @Override
+    public void addAnswer(Answer answer) {
+        SingleChoiceAnswer singleChoiceAnswer = (SingleChoiceAnswer) answer;
+        if(answers == null){
+            answers = List.of(singleChoiceAnswer);
+        }else{
+            answers.add(singleChoiceAnswer);
+        }
     }
 }

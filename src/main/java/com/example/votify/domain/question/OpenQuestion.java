@@ -1,4 +1,5 @@
 package com.example.votify.domain.question;
+import com.example.votify.domain.answer.Answer;
 import com.example.votify.domain.answer.OpenAnswer;
 import jakarta.persistence.Entity;
 import jakarta.persistence.OneToMany;
@@ -17,5 +18,15 @@ public class OpenQuestion extends Question{
 
     public void setAnswers(List<OpenAnswer> answers) {
         this.answers = answers;
+    }
+
+    @Override
+    public void addAnswer(Answer answer) {
+        OpenAnswer openAnswer = (OpenAnswer) answer;
+        if(answers == null){
+            answers = List.of(openAnswer);
+        }else{
+            answers.add(openAnswer);
+        }
     }
 }

@@ -1,4 +1,5 @@
 package com.example.votify.domain.question;
+import com.example.votify.domain.answer.Answer;
 import com.example.votify.domain.answer.YesNoAnswer;
 import jakarta.persistence.Entity;
 import jakarta.persistence.JoinColumn;
@@ -13,6 +14,16 @@ public class YesNoQuestion extends Question{
     private List<YesNoAnswer> answers;
     public YesNoQuestion() {
         super();
+    }
+
+    @Override
+    public void addAnswer(Answer answer) {
+        YesNoAnswer yesNoAnswer = (YesNoAnswer) answer;
+        if(answers == null){
+            answers = List.of(yesNoAnswer);
+        }else{
+            answers.add(yesNoAnswer);
+        }
     }
 
     public List<YesNoAnswer> getAnswers() {

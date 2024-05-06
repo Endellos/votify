@@ -46,5 +46,7 @@ public abstract class Question {
     public void setFlow(Flow flow) {
         this.flow = flow;
     }
+
+    public abstract void addAnswer(Answer answer);
 }
 
