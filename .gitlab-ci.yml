@@ -31,12 +31,16 @@ build:
   stage: build
   before_script:
     - echo "Building application"
+    # Clean up Docker space before building
+    - docker system prune -af
+    - docker volume prune -f
   script:
-    - ./gradlew --build-cache assemble  # Use Gradle to compile the project and use the build cache
+    - ./gradlew --build-cache assemble
   artifacts:
     paths:
-      - build/libs/*.jar  # Store the JAR files as artifacts
-      - build/resources/  # Store the RESOURCES files as artifacts
+      - build/libs/*.jar
+      - build/resources/
+
 
 test:
   stage: test
