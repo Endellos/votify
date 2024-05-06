@@ -15,6 +15,7 @@ import com.example.votify.service.contracts.SubthemeService;
 import jakarta.transaction.Transactional;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+
 import java.util.List;
 
 @Service
@@ -68,7 +69,6 @@ public class FlowServiceImpl implements FlowService {
     }
 
 
-
     @Override
     public List<Flow> getAllFlows() {
         return flowRepository.findAll();
@@ -81,17 +81,12 @@ public class FlowServiceImpl implements FlowService {
 
 
     @Override
-    public Statement addNewStatement(Long id, String statement, String staticVisual, String dynamicVisual) {
+    public Statement addNewStatement(Long id, String statement) {
         Flow flow = flowRepository.getFlowById(id).orElse(null);
         if (flow == null) {
             return null;
         }
-
-        Statement s = new Statement();
-        s.setStatement(statement);
-        s.setDynamicVisual(dynamicVisual);
-        s.setStaticVisual(staticVisual);
-
+        Statement s = new Statement(statement);
         flow.setStatement(s);
 
         flowRepository.save(flow);

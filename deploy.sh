@@ -26,9 +26,5 @@ gcloud compute ssh $instance_name --command "mkdir -p ~/votify_app/"
 gcloud compute scp $compose_path $instance_name:~/votify_app/docker-compose.yml
 gcloud compute scp $key_path $instance_name:~
 
-# Deploy the website and run it using Docker Compose
-gcloud compute ssh $instance_name --command "bash -s" <<'EOF'
-cd ~/votify_app/
-docker-compose up -d
 EOF
 

@@ -27,6 +27,34 @@ variables:
 before_script:
   - export GRADLE_USER_HOME="$(pwd)/.gradle"  # Set GRADLE_USER_HOME to a directory within the current working directory
 
+setup:
+  stage: setup
+  image: google/cloud-sdk:alpine
+  services:
+    - docker:19.03.12-dind
+  variables:
+    DOCKER_HOST: tcp://docker:2375/
+    DOCKER_TLS_CERTDIR: ""
+  script:
+    # Authenticate with GCLOUD
+    - echo "Setting up deployment resources"
+    - gcloud auth activate-service-account --key-file="$GCLOUD_SERVICE_KEY"
+    - gcloud config set project valid-dragon-388714
+
+    # Create a virtual machine instance in Google Cloud
+    - echo "Creating a virtual machine instance"
+    - gcloud compute instances create web-vm
+      --zone=europe-west1-b
+      --machine-type=e2-micro
+      --image-family=ubuntu-2004-lts
+      --image-project=ubuntu-os-cloud
+      --tags=https-server
+    # making the set up stage manual
+  when: manual
+
+
+
+
 build:
   stage: build
   before_script:
@@ -47,49 +75,6 @@ test:
   script:
     - ./gradlew $GRADLE_ARGS_CI -g $GRADLE_USER_HOME test --info
 
-setup:
-    stage: setup
-    image: google/cloud-sdk:alpine
-    services:
-        - docker:19.03.12-dind
-    variables:
-        DOCKER_HOST: tcp://docker:2375/
-        DOCKER_TLS_CERTDIR: ""
-    script:
-        # Authenticate with GCLOUD
-        - echo "Setting up deployment resources"
-        - gcloud auth activate-service-account --key-file="$GCLOUD_SERVICE_KEY"
-        - gcloud config set project valid-dragon-388714
-
-        # Create a virtual machine instance in Google Cloud
-        - echo "Creating a virtual machine instance"
-        - gcloud compute instances create web-vm
-          --zone=europe-west1-b
-          --machine-type=e2-micro
-          --image-family=ubuntu-2004-lts
-          --image-project=ubuntu-os-cloud
-          --tags=https-server
-          # Create a storage bucket in Google Cloud
-          - echo "Creating a storage bucket"
-          - gsutil mb -l europe-west1 gs://votify_storage_bucket/ || exit 1
-          # Creating the SQL instance
-          - echo "Creating a SQL instance"
-          - gcloud sql instances create votify-sql \
-          --tier=db-f1-micro \
-          --region=europe-west1 \
-          --root-password=$SQL_ROOT_PASSWORD || exit 1
-          - gcloud sql databases create votify_db --instance=votify-sql || exit 1
-          - gcloud sql users set-password root --host=% --instance=votify-sql --password=$SQL_ROOT_PASSWORD || exit 1
-          - gcloud sql users create spring --host=% --instance=votify-sql --password=$SPRING_USER_PASSWORD || exit 1
-          # Create a storage bucket in Google Cloud
-      # making the set up stage manual
-    when: manual
-
-
-
-
-
-
 
 deploy:
   stage: deploy
@@ -100,7 +85,6 @@ deploy:
     DOCKER_HOST: tcp://docker:2375/
     DOCKER_TLS_CERTDIR: ""
   script:
-    # Authenticate with GCLOUD
     - echo "Deploying application resources"
     - gcloud auth activate-service-account --key-file="$GCLOUD_SERVICE_KEY"
     - gcloud config set project valid-dragon-388714
@@ -123,11 +107,12 @@ deploy:
     - docker push $DOCKER_HUB_USERNAME/votify:$CI_COMMIT_SHORT_SHA
     - docker push $DOCKER_HUB_USERNAME/votify:latest
 
-
     # Access the VM instance then copy all resources from the bucket to the VM and make the docker-compose up again
     - gcloud compute ssh $VM_USER@web-vm --zone=europe-west1-b --command="mkdir -p \$HOME/votify_app/resources"
     - gcloud compute ssh $VM_USER@web-vm --zone=europe-west1-b --command="gsutil -m rsync -r gs://votify_resources_bucket/resources/ \$HOME/votify_app/resources/"
     - gcloud compute ssh $VM_USER@web-vm --zone=europe-west1-b --command="cd \$HOME/votify_app/ && docker-compose up -d --force-recreate"
+
+
 
 # configuration for the destroy stage
 # Configuration for the "destroy" stage
@@ -163,3 +148,6 @@ destroy:
 
 include:
   - template: Jobs/SAST.gitlab-ci.yml
+
+
+
