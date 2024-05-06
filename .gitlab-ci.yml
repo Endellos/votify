@@ -46,7 +46,6 @@ test:
   script:
     - ./gradlew $GRADLE_ARGS_CI -g $GRADLE_USER_HOME test --info
 
-
 deploy:
   stage: deploy
   image: google/cloud-sdk:alpine
@@ -55,6 +54,9 @@ deploy:
   variables:
     DOCKER_HOST: tcp://docker:2375/
     DOCKER_TLS_CERTDIR: ""
+  before_script:
+    - echo "Cleaning up Docker environment before deployment..."
+    - docker system prune -af --volumes  # Clean up Docker to free space
   script:
     - echo "Deploying application resources"
     - gcloud auth activate-service-account --key-file="$GCLOUD_SERVICE_KEY"
