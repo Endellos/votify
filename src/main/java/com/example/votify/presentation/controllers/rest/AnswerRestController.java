@@ -1,9 +1,6 @@
 package com.example.votify.presentation.controllers.rest;
 
-import com.example.votify.presentation.dtos.answerDTOs.NewMultipleChoiceAnswerDTO;
-import com.example.votify.presentation.dtos.answerDTOs.NewOpenAnswerDTO;
-import com.example.votify.presentation.dtos.answerDTOs.NewSingleChoiceAnswerDTO;
-import com.example.votify.presentation.dtos.answerDTOs.NewYesNoAnswerDTO;
+import com.example.votify.presentation.dtos.answerDTOs.*;
 import com.example.votify.service.contracts.AnswerService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -44,7 +41,7 @@ public class AnswerRestController {
     }
 
     @PostMapping("/create/open")
-    public ResponseEntity<String> createSingleChoiceAnswer(@RequestBody NewOpenAnswerDTO newDto) {
+    public ResponseEntity<String> createOpenAnswer(@RequestBody NewOpenAnswerDTO newDto) {
         try {
             answerService.createOpenAnswer(newDto);
             return ResponseEntity.ok("Open answer created successfully!");
@@ -57,7 +54,17 @@ public class AnswerRestController {
     public ResponseEntity<String> createYesNoChoiceAnswer(@RequestBody NewYesNoAnswerDTO newDto) {
         try {
             answerService.createYesNoAnswer(newDto);
-            return ResponseEntity.ok("Open answer created successfully!");
+            return ResponseEntity.ok("Yes No answer created successfully!");
+        } catch (Exception e) {
+            return ResponseEntity.badRequest().body( e.getMessage());
+        }
+    }
+
+    @PostMapping("/create/scale")
+    public ResponseEntity<String> createScaleAnswer(@RequestBody NewScaleAnswerDTO newDto) {
+        try {
+            answerService.createScaleAnswer(newDto);
+            return ResponseEntity.ok("Scale answer created successfully!");
         } catch (Exception e) {
             return ResponseEntity.badRequest().body( e.getMessage());
         }

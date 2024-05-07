@@ -6,10 +6,7 @@ import com.example.votify.domain.question.Question;
 import com.example.votify.domain.question.YesNoQuestion;
 import com.example.votify.exceptions.EntityNotFoundException;
 import com.example.votify.persistance.AnswerRepository;
-import com.example.votify.presentation.dtos.answerDTOs.NewMultipleChoiceAnswerDTO;
-import com.example.votify.presentation.dtos.answerDTOs.NewOpenAnswerDTO;
-import com.example.votify.presentation.dtos.answerDTOs.NewSingleChoiceAnswerDTO;
-import com.example.votify.presentation.dtos.answerDTOs.NewYesNoAnswerDTO;
+import com.example.votify.presentation.dtos.answerDTOs.*;
 import com.example.votify.service.contracts.AnswerService;
 import com.example.votify.service.contracts.ChoiceService;
 import com.example.votify.service.contracts.QuestionService;
@@ -143,6 +140,25 @@ public class AnswerServiceImpl implements AnswerService {
         } catch (EntityNotFoundException e) {
             logger.error("Failed to create yes/no answer: " + e.getMessage());
             throw new RuntimeException("Failed to create yes/no answer: " + e.getMessage());
+        }
+    }
+
+    @Override
+    @Transactional
+    public void createScaleAnswer(NewScaleAnswerDTO newDto) {
+        ScaleAnswer scaleAnswer = new ScaleAnswer();
+        scaleAnswer.setAnswerDateTime(LocalDateTime.now());
+        scaleAnswer.setSkipped(false);
+        scaleAnswer.setAnswerValue(newDto.getAnswer());
+
+        try {
+            var question = questionService.getQuestionById(newDto.getQuestionId());
+            scaleAnswer.setQuestion(question);
+            question.addAnswer(scaleAnswer);
+            save(scaleAnswer);
+        } catch (EntityNotFoundException e) {
+            logger.error("Failed to create scale answer: " + e.getMessage());
+            throw new RuntimeException("Failed to create scale answer: " + e.getMessage());
         }
     }
 

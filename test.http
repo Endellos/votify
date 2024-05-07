@@ -57,3 +57,23 @@ Authorization: Basic aGFtZWRBZG1pbjp0ZXN0
   "questionId": 5,
   "answer": "This is an open answer."
 }
+
+
+###
+POST http://localhost:8080/api/answers/create/yesno
+Content-Type: application/json
+Authorization: Basic aGFtZWRBZG1pbjp0ZXN0
+
+{
+  "questionId": 3,
+  "answer": "TRUE"
+}
+###
+POST http://localhost:8080/api/answers/create/scale
+Content-Type: application/json
+Authorization: Basic aGFtZWRBZG1pbjp0ZXN0
+
+{
+  "questionId": 7,
+  "answer": 1
+}

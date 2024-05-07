@@ -126,6 +126,8 @@ VALUES  (3,'Question content for yesno choice', 1);
 INSERT INTO open_question (id, question_content, flow_id)
 VALUES  (5,'OPEN question', 1);
 
+INSERT INTO scale_question (id, question_content, flow_id)
+VALUES  (7,'sCALE question', 1);
 INSERT INTO Choice ( value, question_id)
 VALUES
     ( 'Option 1 for question 1', 1),
