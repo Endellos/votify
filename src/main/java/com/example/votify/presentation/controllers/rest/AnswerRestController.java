@@ -1,6 +1,7 @@
 package com.example.votify.presentation.controllers.rest;
 
 import com.example.votify.presentation.dtos.answerDTOs.NewMultipleChoiceAnswerDTO;
+import com.example.votify.presentation.dtos.answerDTOs.NewSingleChoiceAnswerDTO;
 import com.example.votify.service.contracts.AnswerService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -20,14 +21,23 @@ public class AnswerRestController {
 
 
     @PostMapping("/create/multiple-choice")
-    public ResponseEntity<Void> createMultipleChoiceAnswer(@RequestBody NewMultipleChoiceAnswerDTO newDto){
-        answerService.createMultipleChoiceAnswer(newDto);
+    public ResponseEntity<String> createMultipleChoiceAnswer(@RequestBody NewMultipleChoiceAnswerDTO newDto) {
+        try {
+            answerService.createMultipleChoiceAnswer(newDto);
+            return ResponseEntity.ok("Multiple choice answer created successfully!");
+        } catch (Exception e) {
+            return ResponseEntity.badRequest().body( e.getMessage());
+        }
+    }
 
-        return ResponseEntity.ok().build();
 
-
-
-
-
+    @PostMapping("/create/single-choice")
+    public ResponseEntity<String> createSingleChoiceAnswer(@RequestBody NewSingleChoiceAnswerDTO newDto) {
+        try {
+            answerService.createSingleChoiceAnswer(newDto);
+            return ResponseEntity.ok("Single choice answer created successfully!");
+        } catch (Exception e) {
+            return ResponseEntity.badRequest().body( e.getMessage());
+        }
     }
 }

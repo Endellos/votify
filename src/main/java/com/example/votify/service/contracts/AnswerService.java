@@ -3,6 +3,7 @@ package com.example.votify.service.contracts;
 import com.example.votify.domain.answer.Answer;
 import com.example.votify.domain.question.Question;
 import com.example.votify.presentation.dtos.answerDTOs.NewMultipleChoiceAnswerDTO;
+import com.example.votify.presentation.dtos.answerDTOs.NewSingleChoiceAnswerDTO;
 
 import java.util.List;
 
@@ -19,6 +20,7 @@ public interface AnswerService {
     Answer save(Answer answer);
 
     void createMultipleChoiceAnswer(NewMultipleChoiceAnswerDTO newDto);
+    void createSingleChoiceAnswer(NewSingleChoiceAnswerDTO newDto);
 
 
 }

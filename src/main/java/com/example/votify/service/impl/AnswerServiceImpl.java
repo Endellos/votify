@@ -2,13 +2,18 @@ package com.example.votify.service.impl;
 
 import com.example.votify.domain.answer.Answer;
 import com.example.votify.domain.answer.MultipleChoiceAnswer;
+import com.example.votify.domain.answer.SingleChoiceAnswer;
 import com.example.votify.domain.question.MultipleChoiceQuestion;
 import com.example.votify.domain.question.Question;
+import com.example.votify.exceptions.EntityNotFoundException;
 import com.example.votify.persistance.AnswerRepository;
 import com.example.votify.presentation.dtos.answerDTOs.NewMultipleChoiceAnswerDTO;
+import com.example.votify.presentation.dtos.answerDTOs.NewSingleChoiceAnswerDTO;
 import com.example.votify.service.contracts.AnswerService;
 import com.example.votify.service.contracts.ChoiceService;
 import com.example.votify.service.contracts.QuestionService;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -22,6 +27,8 @@ public class AnswerServiceImpl implements AnswerService {
     private final QuestionService questionService;
 
     private final ChoiceService choiceService;
+
+    private Logger logger = LoggerFactory.getLogger(AnswerServiceImpl.class);
 
     public AnswerServiceImpl(AnswerRepository answerRepository, QuestionService questionService, ChoiceService choiceService) {
         this.answerRepository = answerRepository;
@@ -65,11 +72,37 @@ public class AnswerServiceImpl implements AnswerService {
                 .map(choiceId -> choiceService.findById(choiceId))
                 .toList());
 
-        var question = questionService.getQuestionById(newDto.getQuestionId());
-        multipleChoiceAnswer.setQuestion( question);
-        question.addAnswer(multipleChoiceAnswer);
+
+        try {
+            var question = questionService.getQuestionById(newDto.getQuestionId());
+            multipleChoiceAnswer.setQuestion(question);
+            question.addAnswer(multipleChoiceAnswer);
 //        questionService.save(question);
-        save(multipleChoiceAnswer);
+            save(multipleChoiceAnswer);
+        } catch (EntityNotFoundException e) {
+            logger.error("Failed to create multiple choice answer: " + e.getMessage());
+            throw new RuntimeException("Failed to create multiple choice answer: " + e.getMessage());
+        }
+    }
+
+    @Override
+    @Transactional
+    public void createSingleChoiceAnswer(NewSingleChoiceAnswerDTO newDto) {
+        // Fetch the necessary data for creating a SingleChoiceAnswer
+        SingleChoiceAnswer singleChoiceAnswer = new SingleChoiceAnswer();
+        singleChoiceAnswer.setAnswerDateTime(LocalDateTime.now());
+        singleChoiceAnswer.setSkipped(false);
+        singleChoiceAnswer.setSelectedChoice(choiceService.findById(newDto.getSelectedChoicesId()));
+
+        try {
+            var question = questionService.getQuestionById(newDto.getQuestionId());
+            singleChoiceAnswer.setQuestion(question);
+            question.addAnswer(singleChoiceAnswer);
+            save(singleChoiceAnswer);
+        } catch (EntityNotFoundException e) {
+            logger.error("Failed to create single choice answer: " + e.getMessage());
+            throw new RuntimeException("Failed to create single choice answer: " + e.getMessage());
+        }
     }
 
 }

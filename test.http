@@ -35,8 +35,16 @@ Authorization: Basic aGFtZWRBZG1pbjp0ZXN0
 
 {
 "questionId": 1,
-"selectedChoicesIds": [1, 2, 3]
+"selectedChoicesIds": [1, 2]
 }
 
+###
+POST http://localhost:8080/api/answers/create/single-choice
+Content-Type: application/json
+Authorization: Basic aGFtZWRBZG1pbjp0ZXN0
 
+{
+"questionId": 2,
+"selectedChoicesId": 4
+}
 

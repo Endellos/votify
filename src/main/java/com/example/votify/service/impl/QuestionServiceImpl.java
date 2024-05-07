@@ -6,6 +6,7 @@ import com.example.votify.domain.project.Flow;
 import com.example.votify.domain.question.*;
 
 import com.example.votify.domain.question.Question;
+import com.example.votify.exceptions.EntityNotFoundException;
 import com.example.votify.exceptions.QuestionCreationException;
 import com.example.votify.persistance.QuestionRepository;
 import com.example.votify.presentation.dtos.questionDTOs.NewQuestionDTO;
@@ -81,7 +82,8 @@ public class QuestionServiceImpl implements QuestionService {
 
     @Override
     public Question getQuestionById(Long id) {
-        return questionRepository.findById(id).get();
+        return questionRepository.findById(id).orElseThrow(() -> new EntityNotFoundException("Question not found"));
+
     }
 
 
