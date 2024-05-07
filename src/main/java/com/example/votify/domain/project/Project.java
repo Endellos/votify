@@ -19,6 +19,7 @@ public class Project {
 
     private LocalDate deadline;
 
+    @Column(columnDefinition = "TEXT")
     private String imageUrl;
 
     @Enumerated
@@ -56,13 +57,14 @@ public class Project {
         this.subthemes = subthemes;
     }
 
-    public Project(String name, String description, LocalDate startData, LocalDate deadline, ProjectStatus projectStatus, Organization organization) {
+    public Project(String name, String description, LocalDate startData, LocalDate deadline, ProjectStatus projectStatus, Organization organization, String imageUrl) {
         this.name = name;
         this.description = description;
         this.startData = startData;
         this.deadline = deadline;
         this.projectStatus = projectStatus;
         this.organization = organization;
+        this.imageUrl = imageUrl;
     }
 
     public Long getId() {

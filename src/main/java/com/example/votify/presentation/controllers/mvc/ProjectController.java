@@ -24,6 +24,8 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.ExecutionException;
 
 @Controller
 @RequestMapping("/projects")
@@ -48,11 +50,13 @@ public class ProjectController {
 
     @GetMapping
     public String allProjects(Model model, @AuthenticationPrincipal CustomUser userDetails) {
-        List<Project> projects = projectService.getAllProjects(organizationService.getOrganizationById(userDetails.getOrganizationId()));
+        List<Project> projects = projectService.getAllProjects(
+                organizationService.getOrganizationById(userDetails.getOrganizationId()));
 
         List<AllProjectsViewModel> projectViewModels = new ArrayList<>();
         for (Project project : projects) {
-            AllProjectsViewModel projectViewModel = new AllProjectsViewModel(project.getId(), project.getName());
+            AllProjectsViewModel projectViewModel = new AllProjectsViewModel(project.getId(),
+                    project.getName());
             projectViewModels.add(projectViewModel);
         }
 
@@ -67,22 +71,20 @@ public class ProjectController {
     @PostMapping("/create")
     public String createProject(@ModelAttribute("project") @Valid ProjectViewModel projectViewModel,
                                 BindingResult bindingResult,
-                                @AuthenticationPrincipal CustomUser userDetails) {
+                                @AuthenticationPrincipal CustomUser userDetails) throws ExecutionException, InterruptedException {
 
+         CompletableFuture<String> publicUrl = null;
         if (bindingResult.hasErrors()) {
             logger.error(bindingResult.toString());
             return "/createProject/create-project";
         }
 
+        if (projectViewModel.getImage() != null && !projectViewModel.getImage().isEmpty()) {
+            publicUrl = googleCloudStorageBucketService.uploadFile(projectViewModel.getImage());
+        }
         Project project = projectService.createNewProject(new Project(projectViewModel.getName(),
                 projectViewModel.getDescription(), LocalDate.now(), projectViewModel.getDeadline(),
-                ProjectStatus.ONGOING, organizationService.getOrganizationById(userDetails.getOrganizationId())));
-
-        if (projectViewModel.getImage() != null && !projectViewModel.getImage().isEmpty()) {
-            googleCloudStorageBucketService.uploadFile(projectViewModel.getImage()).thenAccept(logger::info);
-        }else {
-            project.setImageUrl("default.jpg");
-        }
+                ProjectStatus.ONGOING, organizationService.getOrganizationById(userDetails.getOrganizationId()),publicUrl.get()));
         return "redirect:/" + project.getId() + "/create-subtheme";
     }
 }

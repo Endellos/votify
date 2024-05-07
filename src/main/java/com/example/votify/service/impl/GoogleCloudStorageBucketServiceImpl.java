@@ -19,8 +19,8 @@ import java.util.concurrent.TimeUnit;
 public class GoogleCloudStorageBucketServiceImpl implements GoogleCloudStorageBucketService {
     private static final String BUCKET_NAME = "votify_bucket";
     private static final String KEY_PATH = "src/main/resources/valid-dragon-388714-f724ccca2a7e.json";
-    GoogleCredentials credentials = GoogleCredentials.fromStream(new FileInputStream(KEY_PATH));
-    Storage googleCloudStorage = StorageOptions.newBuilder().setCredentials(credentials).build().getService();
+    private final GoogleCredentials credentials = GoogleCredentials.fromStream(new FileInputStream(KEY_PATH));
+    private final Storage googleCloudStorage = StorageOptions.newBuilder().setCredentials(credentials).build().getService();
     Logger logger = org.slf4j.LoggerFactory.getLogger(this.getClass());
 
     public GoogleCloudStorageBucketServiceImpl() throws IOException {}
@@ -32,9 +32,9 @@ public class GoogleCloudStorageBucketServiceImpl implements GoogleCloudStorageBu
             BlobId blobId = BlobId.of(BUCKET_NAME, blobName);
             BlobInfo blobInfo = BlobInfo.newBuilder(blobId).build();
             googleCloudStorage.createFrom(blobInfo, file.getInputStream());
-            final String publicUrl = "https://storage.cloud.google.com/votify_bucket/" + blobName;
+            URL publicUrl = generateSignedUrl(blobName, 5);
             logger.info("Public URL: " + publicUrl);
-            return CompletableFuture.completedFuture("File uploaded successfully to the storage bucket: " + blobName);
+            return CompletableFuture.completedFuture(publicUrl.toString());
         } catch (IOException e) {
             CompletableFuture<String> failedFuture = new CompletableFuture<>();
             failedFuture.completeExceptionally(e);
@@ -57,6 +57,6 @@ public class GoogleCloudStorageBucketServiceImpl implements GoogleCloudStorageBu
 
     private String generateBlobName(String originalFilename) {
         final String uuid = UUID.randomUUID().toString();
-        return "images/" + uuid + "-" + originalFilename;
+        return "https://storage.cloud.google.com/votify_bucket/images/" + uuid + "-" + originalFilename;
     }
 }
