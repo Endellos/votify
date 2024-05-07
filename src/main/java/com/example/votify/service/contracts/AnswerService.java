@@ -5,6 +5,7 @@ import com.example.votify.domain.question.Question;
 import com.example.votify.presentation.dtos.answerDTOs.NewMultipleChoiceAnswerDTO;
 import com.example.votify.presentation.dtos.answerDTOs.NewOpenAnswerDTO;
 import com.example.votify.presentation.dtos.answerDTOs.NewSingleChoiceAnswerDTO;
+import com.example.votify.presentation.dtos.answerDTOs.NewYesNoAnswerDTO;
 
 import java.util.List;
 
@@ -24,6 +25,7 @@ public interface AnswerService {
     void createSingleChoiceAnswer(NewSingleChoiceAnswerDTO newDto);
 
     void createOpenAnswer(NewOpenAnswerDTO newDto);
+    void createYesNoAnswer(NewYesNoAnswerDTO newDto);
 
 
 }

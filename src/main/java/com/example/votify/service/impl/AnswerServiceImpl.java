@@ -1,16 +1,15 @@
 package com.example.votify.service.impl;
 
-import com.example.votify.domain.answer.Answer;
-import com.example.votify.domain.answer.MultipleChoiceAnswer;
-import com.example.votify.domain.answer.OpenAnswer;
-import com.example.votify.domain.answer.SingleChoiceAnswer;
+import com.example.votify.domain.answer.*;
 import com.example.votify.domain.question.MultipleChoiceQuestion;
 import com.example.votify.domain.question.Question;
+import com.example.votify.domain.question.YesNoQuestion;
 import com.example.votify.exceptions.EntityNotFoundException;
 import com.example.votify.persistance.AnswerRepository;
 import com.example.votify.presentation.dtos.answerDTOs.NewMultipleChoiceAnswerDTO;
 import com.example.votify.presentation.dtos.answerDTOs.NewOpenAnswerDTO;
 import com.example.votify.presentation.dtos.answerDTOs.NewSingleChoiceAnswerDTO;
+import com.example.votify.presentation.dtos.answerDTOs.NewYesNoAnswerDTO;
 import com.example.votify.service.contracts.AnswerService;
 import com.example.votify.service.contracts.ChoiceService;
 import com.example.votify.service.contracts.QuestionService;
@@ -124,6 +123,26 @@ public class AnswerServiceImpl implements AnswerService {
         } catch (EntityNotFoundException e) {
             logger.error("Failed to create open answer: " + e.getMessage());
             throw new RuntimeException("Failed to create open answer: " + e.getMessage());
+        }
+    }
+
+    @Override
+    @Transactional
+    public void createYesNoAnswer(NewYesNoAnswerDTO newDto) {
+
+        YesNoAnswer yesNoAnswer = new YesNoAnswer();
+        yesNoAnswer.setAnswerDateTime(LocalDateTime.now());
+        yesNoAnswer.setSkipped(false);
+        yesNoAnswer.setSelectedChoice(newDto.getAnswer());
+
+        try {
+            var question = questionService.getQuestionById(newDto.getQuestionId());
+            yesNoAnswer.setQuestion(question);
+            question.addAnswer(yesNoAnswer);
+            save(yesNoAnswer);
+        } catch (EntityNotFoundException e) {
+            logger.error("Failed to create yes/no answer: " + e.getMessage());
+            throw new RuntimeException("Failed to create yes/no answer: " + e.getMessage());
         }
     }
 

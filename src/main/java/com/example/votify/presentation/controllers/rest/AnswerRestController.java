@@ -3,6 +3,7 @@ package com.example.votify.presentation.controllers.rest;
 import com.example.votify.presentation.dtos.answerDTOs.NewMultipleChoiceAnswerDTO;
 import com.example.votify.presentation.dtos.answerDTOs.NewOpenAnswerDTO;
 import com.example.votify.presentation.dtos.answerDTOs.NewSingleChoiceAnswerDTO;
+import com.example.votify.presentation.dtos.answerDTOs.NewYesNoAnswerDTO;
 import com.example.votify.service.contracts.AnswerService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -52,6 +53,14 @@ public class AnswerRestController {
         }
     }
 
-
+    @PostMapping("/create/yesno")
+    public ResponseEntity<String> createYesNoChoiceAnswer(@RequestBody NewYesNoAnswerDTO newDto) {
+        try {
+            answerService.createYesNoAnswer(newDto);
+            return ResponseEntity.ok("Open answer created successfully!");
+        } catch (Exception e) {
+            return ResponseEntity.badRequest().body( e.getMessage());
+        }
+    }
 
 }
