@@ -1,6 +1,7 @@
 package com.example.votify.presentation.controllers.rest;
 
 import com.example.votify.presentation.dtos.answerDTOs.NewMultipleChoiceAnswerDTO;
+import com.example.votify.presentation.dtos.answerDTOs.NewOpenAnswerDTO;
 import com.example.votify.presentation.dtos.answerDTOs.NewSingleChoiceAnswerDTO;
 import com.example.votify.service.contracts.AnswerService;
 import org.springframework.http.ResponseEntity;
@@ -40,4 +41,17 @@ public class AnswerRestController {
             return ResponseEntity.badRequest().body( e.getMessage());
         }
     }
+
+    @PostMapping("/create/open")
+    public ResponseEntity<String> createSingleChoiceAnswer(@RequestBody NewOpenAnswerDTO newDto) {
+        try {
+            answerService.createOpenAnswer(newDto);
+            return ResponseEntity.ok("Open answer created successfully!");
+        } catch (Exception e) {
+            return ResponseEntity.badRequest().body( e.getMessage());
+        }
+    }
+
+
+
 }

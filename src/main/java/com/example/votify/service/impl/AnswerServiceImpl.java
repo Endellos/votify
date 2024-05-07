@@ -2,12 +2,14 @@ package com.example.votify.service.impl;
 
 import com.example.votify.domain.answer.Answer;
 import com.example.votify.domain.answer.MultipleChoiceAnswer;
+import com.example.votify.domain.answer.OpenAnswer;
 import com.example.votify.domain.answer.SingleChoiceAnswer;
 import com.example.votify.domain.question.MultipleChoiceQuestion;
 import com.example.votify.domain.question.Question;
 import com.example.votify.exceptions.EntityNotFoundException;
 import com.example.votify.persistance.AnswerRepository;
 import com.example.votify.presentation.dtos.answerDTOs.NewMultipleChoiceAnswerDTO;
+import com.example.votify.presentation.dtos.answerDTOs.NewOpenAnswerDTO;
 import com.example.votify.presentation.dtos.answerDTOs.NewSingleChoiceAnswerDTO;
 import com.example.votify.service.contracts.AnswerService;
 import com.example.votify.service.contracts.ChoiceService;
@@ -102,6 +104,26 @@ public class AnswerServiceImpl implements AnswerService {
         } catch (EntityNotFoundException e) {
             logger.error("Failed to create single choice answer: " + e.getMessage());
             throw new RuntimeException("Failed to create single choice answer: " + e.getMessage());
+        }
+    }
+
+    @Override
+    @Transactional
+    public void createOpenAnswer(NewOpenAnswerDTO newDto) {
+        // Fetch the necessary data for creating a SingleChoiceAnswer
+        OpenAnswer openAnswer = new OpenAnswer();
+        openAnswer.setAnswerDateTime(LocalDateTime.now());
+        openAnswer.setSkipped(false);
+        openAnswer.setTextAnswer(newDto.getAnswer());
+
+        try {
+            var question = questionService.getQuestionById(newDto.getQuestionId());
+            openAnswer.setQuestion(question);
+            question.addAnswer(openAnswer);
+            save(openAnswer);
+        } catch (EntityNotFoundException e) {
+            logger.error("Failed to create open answer: " + e.getMessage());
+            throw new RuntimeException("Failed to create open answer: " + e.getMessage());
         }
     }
 

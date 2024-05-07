@@ -48,3 +48,12 @@ Authorization: Basic aGFtZWRBZG1pbjp0ZXN0
 "selectedChoicesId": 4
 }
 
+###
+POST http://localhost:8080/api/answers/create/open
+Content-Type: application/json
+Authorization: Basic aGFtZWRBZG1pbjp0ZXN0
+
+{
+  "questionId": 5,
+  "answer": "This is an open answer."
+}
