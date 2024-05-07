@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+</head>
+<body>
+<div th:fragment="customFooter">
+    <footer class="footer-container" style="background-color: #117e9b; color: #ffffff;
+     text-align: center; padding: 10px 0; position: absolute; bottom: 0; width: 100%; min-height: 40px; max-height: 40px;">
+        <p>© 2024 Votify.be All rights reserved.</p>
+        <p><button href="#" onclick="alert('We at Votify are fully committed to safeguarding your privacy and' +
+         ' ensuring the confidentiality and security of all personal information provided.' +
+          ' Please be assured that your data is strictly protected and will never be shared' +
+           ' with any third parties without your explicit consent. Our systems and processes ' +
+            'are designed to prevent unauthorized access or disclosure, ensuring that your personal' +
+             ' details remain private. We do not track or record your choices beyond the necessary' +
+              ' operational requirements and do not engage in sending unsolicited advertising or' +
+               ' marketing emails. Your trust and security are paramount to us, and we continuously ' +
+                'work to protect your information and uphold your privacy rights at all times.');
+            return false;">Privacy and Security Statement</button></p>
+    </footer>
+</div>
+</body>
+</html>

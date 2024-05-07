@@ -5,7 +5,7 @@ import com.example.votify.domain.project.ProjectStatus;
 import com.example.votify.presentation.viewModels.AllProjectsViewModel;
 import com.example.votify.presentation.viewModels.ProjectViewModel;
 import com.example.votify.security.CustomUser;
-import com.example.votify.service.contracts.GoogleCloudStorageBucketService;
+import com.example.votify.service.contracts.GoogleCloudStorageBucketRestService;
 import com.example.votify.service.contracts.OrganizationService;
 import com.example.votify.service.contracts.ProjectService;
 import jakarta.validation.Valid;
@@ -34,12 +34,12 @@ public class ProjectController {
     private final Logger logger = LoggerFactory.getLogger(this.getClass());
     private final ProjectService projectService;
     private final OrganizationService organizationService;
-    private final GoogleCloudStorageBucketService googleCloudStorageBucketService;
+    private final GoogleCloudStorageBucketRestService googleCloudStorageBucketRestService;
     @Autowired
-    public ProjectController(ProjectService projectService, OrganizationService organizationService, GoogleCloudStorageBucketService googleCloudStorageBucketService) {
+    public ProjectController(ProjectService projectService, OrganizationService organizationService, GoogleCloudStorageBucketRestService googleCloudStorageBucketRestService) {
         this.projectService = projectService;
         this.organizationService = organizationService;
-        this.googleCloudStorageBucketService = googleCloudStorageBucketService;
+        this.googleCloudStorageBucketRestService = googleCloudStorageBucketRestService;
     }
 
     @GetMapping("/create")
@@ -80,7 +80,7 @@ public class ProjectController {
         }
 
         if (projectViewModel.getImage() != null && !projectViewModel.getImage().isEmpty()) {
-            publicUrl = googleCloudStorageBucketService.uploadFile(projectViewModel.getImage());
+            publicUrl = googleCloudStorageBucketRestService.uploadFile(projectViewModel.getImage());
         }
         Project project = projectService.createNewProject(new Project(projectViewModel.getName(),
                 projectViewModel.getDescription(), LocalDate.now(), projectViewModel.getDeadline(),
