@@ -2,16 +2,26 @@ package com.example.votify.presentation.dtos.answerDTOs;
 
 import jakarta.validation.constraints.NotNull;
 
-public class YesNoAnswerDTO {
+public class NewYesNoAnswerDTO {
+    private Long questionId;
 
     @NotNull
     private Boolean answer;
 
-    public YesNoAnswerDTO() {
+    public NewYesNoAnswerDTO() {
     }
 
-    public YesNoAnswerDTO(Boolean answer) {
+
+    public NewYesNoAnswerDTO(Boolean answer) {
         this.answer = answer;
+    }
+
+    public Long getQuestionId() {
+        return questionId;
+    }
+
+    public void setQuestionId(Long questionId) {
+        this.questionId = questionId;
     }
 
     public Boolean getAnswer() {

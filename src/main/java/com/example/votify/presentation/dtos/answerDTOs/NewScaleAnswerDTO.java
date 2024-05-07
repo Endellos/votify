@@ -2,10 +2,20 @@ package com.example.votify.presentation.dtos.answerDTOs;
 
 import jakarta.validation.constraints.NotNull;
 
-public class ScaleAnswerDTO {
+public class NewScaleAnswerDTO {
+
+    private Long questionId;
 
     @NotNull
     private Integer answer;
+
+    public Long getQuestionId() {
+        return questionId;
+    }
+
+    public void setQuestionId(Long questionId) {
+        this.questionId = questionId;
+    }
 
     public Integer getAnswer() {
         return answer;

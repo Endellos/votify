@@ -6,6 +6,7 @@ import com.example.votify.domain.project.Flow;
 import com.example.votify.domain.question.*;
 
 import com.example.votify.domain.question.Question;
+import com.example.votify.exceptions.EntityNotFoundException;
 import com.example.votify.exceptions.QuestionCreationException;
 import com.example.votify.persistance.QuestionRepository;
 import com.example.votify.presentation.dtos.questionDTOs.NewQuestionDTO;
@@ -81,7 +82,8 @@ public class QuestionServiceImpl implements QuestionService {
 
     @Override
     public Question getQuestionById(Long id) {
-        return questionRepository.findById(id).get();
+        return questionRepository.findById(id).orElseThrow(() -> new EntityNotFoundException("Question not found"));
+
     }
 
 
@@ -119,11 +121,12 @@ public class QuestionServiceImpl implements QuestionService {
         }
     }
 
-
     @Override
-    public Answer getAnswerForThisQuestion(Question question) {
+    public Question getQuestionWithAnswers(Long id) {
+//        return questionRepository.findQuestionByIdWithAnswers(id);
         return null;
     }
+
 
     //edit question in case of a mistake in the content of the question
     @Override
@@ -134,5 +137,11 @@ public class QuestionServiceImpl implements QuestionService {
     @Override
     public List<Question> getQuestionsPerFlowId(Long flowId) {
         return questionRepository.findByFlow_Id(flowId);
+    }
+
+    @Override
+    @Transactional
+    public List<Answer> getAnswersForQuestionId(Long questionId) {
+        return questionRepository.findById(questionId).get().getGenericAnswers();
     }
 }
