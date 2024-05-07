@@ -2,9 +2,18 @@ package com.example.votify.presentation.dtos.answerDTOs;
 
 import jakarta.validation.constraints.NotNull;
 
-public class OpenAnswerDTO {
+public class NewOpenAnswerDTO {
+    private Long questionId;
     @NotNull
     private String answer;
+
+    public Long getQuestionId() {
+        return questionId;
+    }
+
+    public void setQuestionId(Long questionId) {
+        this.questionId = questionId;
+    }
 
     public String getAnswer() {
         return answer;

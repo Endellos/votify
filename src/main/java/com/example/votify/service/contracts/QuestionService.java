@@ -20,10 +20,12 @@ public interface QuestionService {
 
     void updateQuestion(UpdateQuestionDTO questionDTO);
 
-    Answer getAnswerForThisQuestion(Question question);
+    Question getQuestionWithAnswers(Long id);
 
     Question editQuestion(Question question);
 
     List<Question> getQuestionsPerFlowId(Long flowId);
+
+    List<Answer> getAnswersForQuestionId(Long questionId);
 
 }

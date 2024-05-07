@@ -17,7 +17,6 @@ public abstract class Question {
     @ManyToOne
     private Flow flow;
 
-//    TODO: add notes
 
     public Question() {
     }
@@ -47,5 +46,9 @@ public abstract class Question {
     public void setFlow(Flow flow) {
         this.flow = flow;
     }
+
+    public abstract void addAnswer(Answer answer);
+
+    public abstract List<Answer> getGenericAnswers();
 }
 

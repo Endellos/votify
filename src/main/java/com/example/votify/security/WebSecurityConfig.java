@@ -30,7 +30,8 @@ public class WebSecurityConfig {
             auth.requestMatchers("/").permitAll()
                     .requestMatchers(
                             antMatcher("/register"),
-                            antMatcher("/set-password")
+                            antMatcher("/set-password"),
+                            antMatcher("/api/answers/create/**")
                     ).permitAll()
                     .requestMatchers(
                             antMatcher("/css/**/**"),
@@ -38,7 +39,8 @@ public class WebSecurityConfig {
                             antMatcher("/webjars/**"),
                             antMatcher("/assets/*.mp4")
 //                            for now, we are allowing all requests to the api
-//                            antMatcher("/api/**")
+                            ,antMatcher("/api/**")
+//                           , antMatcher("/api/answers/create/multiple-choice")
                     ).permitAll()
                     .anyRequest().authenticated();
         });

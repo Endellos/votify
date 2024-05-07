@@ -23,4 +23,9 @@ public class ChoiceServiceImpl implements ChoiceService {
     public List<Choice> saveAll(List<Choice> choices) {
         return choiceRepository.saveAll(choices);
     }
+
+    @Override
+    public Choice findById(Long id) {
+        return choiceRepository.findById(id).orElse(null);
+    }
 }
