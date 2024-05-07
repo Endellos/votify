@@ -34,4 +34,8 @@ public class YesNoQuestion extends Question{
         this.answers = answers;
     }
 
+    @Override
+    public List<Answer> getGenericAnswers() {
+        return getAnswers().stream().map(answer -> (Answer) answer).toList();
+    }
 }

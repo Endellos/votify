@@ -12,7 +12,7 @@ public interface AnswerService {
 
     Answer getAnswerById(Long id);
 
-    Answer getAnswerByQuestion(Question question);
+    Answer getAnswerByQuestionId(Long questionId);
 
     List<Answer> getAllAnswer();
 

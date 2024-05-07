@@ -40,9 +40,10 @@ public class AnswerServiceImpl implements AnswerService {
     }
 
     @Override
-    public Answer getAnswerByQuestion(Question question) {
+    public Answer getAnswerByQuestionId(Long questionId) {
         return null;
     }
+
 
     @Override
     public List<Answer> getAllAnswer() {
@@ -65,7 +66,9 @@ public class AnswerServiceImpl implements AnswerService {
                 .toList());
 
         var question = questionService.getQuestionById(newDto.getQuestionId());
+        multipleChoiceAnswer.setQuestion( question);
         question.addAnswer(multipleChoiceAnswer);
+//        questionService.save(question);
         save(multipleChoiceAnswer);
     }
 

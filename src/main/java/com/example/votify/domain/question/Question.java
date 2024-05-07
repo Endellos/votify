@@ -48,5 +48,7 @@ public abstract class Question {
     }
 
     public abstract void addAnswer(Answer answer);
+
+    public abstract List<Answer> getGenericAnswers();
 }
 

@@ -63,4 +63,8 @@ public class ScaleQuestion extends Question{
     public void setAnswers(List<ScaleAnswer> answers) {
         this.answers = answers;
     }
+    @Override
+    public List<Answer> getGenericAnswers() {
+        return getAnswers().stream().map(answer -> (Answer) answer).toList();
+    }
 }

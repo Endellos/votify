@@ -43,6 +43,11 @@ public class MultipleChoiceQuestion extends Question{
         this.possibleChoices = possibleChoices;
     }
 
+    @Override
+    public List<Answer> getGenericAnswers() {
+        return getAnswers().stream().map(answer -> (Answer) answer).toList();
+    }
+
     public List<MultipleChoiceAnswer> getAnswers() {
         return answers;
     }

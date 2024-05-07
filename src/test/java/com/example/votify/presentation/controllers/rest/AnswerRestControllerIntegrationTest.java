@@ -2,6 +2,7 @@ package com.example.votify.presentation.controllers.rest;
 
 import com.example.votify.presentation.dtos.answerDTOs.NewMultipleChoiceAnswerDTO;
 import com.example.votify.service.contracts.AnswerService;
+import com.example.votify.service.contracts.QuestionService;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.junit.jupiter.api.Test;
 import org.modelmapper.ModelMapper;
@@ -35,6 +36,9 @@ public class AnswerRestControllerIntegrationTest {
     @Autowired
     private AnswerService answerService;
 
+    @Autowired
+    private QuestionService questionService;
+
     @Test
     @WithUserDetails("orgAdmin")
     void testCreateMultipleChoiceAnswer() throws Exception {
@@ -52,8 +56,16 @@ public class AnswerRestControllerIntegrationTest {
         // Assertions
         assertEquals(200, mvcResult.getResponse().getStatus());
 
+
+
+
         var ansers = answerService.getAllAnswer();
+
+        var answersforQuestion = questionService.getAnswersForQuestionId(1L);
+
         assertFalse(ansers.isEmpty(), "Answers should not be empty");
+        assertFalse(answersforQuestion.isEmpty(), "Answers should not be empty");
+
     }
 
 }

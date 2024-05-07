@@ -29,4 +29,9 @@ public class OpenQuestion extends Question{
             answers.add(openAnswer);
         }
     }
+
+    @Override
+    public List<Answer> getGenericAnswers() {
+        return getAnswers().stream().map(answer -> (Answer) answer).toList();
+    }
 }

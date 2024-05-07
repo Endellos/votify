@@ -119,11 +119,12 @@ public class QuestionServiceImpl implements QuestionService {
         }
     }
 
-
     @Override
-    public Answer getAnswerForThisQuestion(Question question) {
+    public Question getQuestionWithAnswers(Long id) {
+//        return questionRepository.findQuestionByIdWithAnswers(id);
         return null;
     }
+
 
     //edit question in case of a mistake in the content of the question
     @Override
@@ -134,5 +135,11 @@ public class QuestionServiceImpl implements QuestionService {
     @Override
     public List<Question> getQuestionsPerFlowId(Long flowId) {
         return questionRepository.findByFlow_Id(flowId);
+    }
+
+    @Override
+    @Transactional
+    public List<Answer> getAnswersForQuestionId(Long questionId) {
+        return questionRepository.findById(questionId).get().getGenericAnswers();
     }
 }
