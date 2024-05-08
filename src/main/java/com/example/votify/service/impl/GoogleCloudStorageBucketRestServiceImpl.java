@@ -18,7 +18,7 @@ import java.util.concurrent.TimeUnit;
 @Service
 public class GoogleCloudStorageBucketRestServiceImpl implements GoogleCloudStorageBucketRestService {
     private static final String BUCKET_NAME = "votify_bucket";
-    private static final String KEY_PATH = "src/main/resources/valid-dragon-388714-f724ccca2a7e.json";
+    private static final String KEY_PATH = "static/util/valid-dragon-388714-f724ccca2a7e.json";
     private final GoogleCredentials credentials = GoogleCredentials.fromStream(new FileInputStream(KEY_PATH));
     private final Storage googleCloudStorage = StorageOptions.newBuilder().setCredentials(credentials).build().getService();
     Logger logger = org.slf4j.LoggerFactory.getLogger(this.getClass());
