@@ -16,25 +16,8 @@
 
 
 <div class="main-section">
-    <div class="navigation-container">
-        <img th:src="@{/assets/user.svg}" alt="user image" class="user-image">
-        <div class="top-container">
-            <div class="top-text-container">
-                <a th:href="@{/organization}">Settings</a>
-                <a>Statistics</a>
-                <a th:href="@{/organization/facilitators}">Organization users</a>
-                <a th:href="@{/installation/select}">Choose Installation</a>
-                <a th:href="@{/installation}">Manage Installations</a>
-            </div>
-        </div>
-        <div class="bottom-container">
-            <form th:action="@{/logout}" method="get" class="logout-form">
-                <button class="logout-button">
-                    Log out
-                </button>
-            </form>
-        </div>
-    </div>
+    <div th:replace="~{fragments/organization-navigation.html :: organizationNavigation}"></div>
+
     <div class="main-info-container">
         <div class="heading-add-button">
             <span class="heading">Installations</span>
