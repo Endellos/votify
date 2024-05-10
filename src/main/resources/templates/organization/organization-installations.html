@@ -7,21 +7,13 @@
     <link rel="stylesheet" th:href="@{/css/components/header.css}">
     <link rel="stylesheet" th:href="@{/css/components/scroll-bar-none.css}">
     <link rel="stylesheet" th:href="@{/css/manage-installation.css}">
+    <link rel="stylesheet" th:href="@{/css/components/footer.css}">
     <script th:src="@{/js/installation.js}" defer></script>
+    <script th:src="@{/js/footer.js}" defer></script>
 </head>
 <body>
-<header>
-    <div class="right-corner-container">
-        <ul class="new-project-nav">
-            <li class="element">
-                <a th:href="@{projects}" class="link" id="projects-link">projects</a>
-            </li>
-            <li class="element">
-                <a th:href="@{/organization}" class="link" id="account-link">account</a>
-            </li>
-        </ul>
-    </div>
-</header>
+<div th:replace="~{fragments/logged-header.html :: customLoggedHeader}"></div>
+
 
 <div class="main-section">
     <div class="navigation-container">
@@ -62,8 +54,6 @@
     </div>
 </div>
 
+<div th:replace="~{fragments/footer.html :: customFooter}"></div>
 </body>
-<footer>
-    <div th:replace="~{fragmants/footer.html :: customFooter}"></div>
-</footer>
 </html>

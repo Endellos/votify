@@ -66,6 +66,14 @@ public class Project {
         this.organization = organization;
         this.imageUrl = imageUrl;
     }
+    public Project(String name, String description, LocalDate startData, LocalDate deadline, ProjectStatus projectStatus, Organization organization) {
+        this.name = name;
+        this.description = description;
+        this.startData = startData;
+        this.deadline = deadline;
+        this.projectStatus = projectStatus;
+        this.organization = organization;
+    }
 
     public Long getId() {
         return id;

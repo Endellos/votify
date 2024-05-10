@@ -7,24 +7,18 @@
     <link rel="stylesheet" th:href="@{/css/components/header.css}">
     <link rel="stylesheet" th:href="@{/css/components/scroll-bar.css}">
     <link rel="stylesheet" th:href="@{/css/installations.css}">
+    <link rel="stylesheet" th:href="@{/css/components/footer.css}">
+    <script th:src="@{/js/footer.js}" defer></script>
+
     <script th:src="@{/js/select-installation.js}" defer></script>
 </head>
 <body>
-<header>
-    <div class="right-corner-container">
-        <ul class="new-project-nav">
-            <li class="element">
-                <a th:href="@{/projects}" class="link" id="projects-link">projects</a>
-            </li>
-            <li class="element">
-                <a th:href="@{/organization}" class="link" id="account-link">account</a>
-            </li>
-        </ul>
-    </div>
-</header>
+<div th:replace="~{fragments/logged-header.html :: customLoggedHeader}"></div>
+
 
 <main class="installations">
-    <div class="installation-item" th:attr="installationId=${installation.getId()}" th:each="installation : ${installations}">
+    <div class="installation-item" th:attr="installationId=${installation.getId()}"
+         th:each="installation : ${installations}">
         <img th:src="@{/assets/computer.svg}" class="computer-image">
         <span class="installation-info" id="location" th:text="${installation.getLocation()}"></span>
         <span class="installation-info" id="city" th:text="${installation.getCity()}"></span>
@@ -32,8 +26,6 @@
     </div>
 </main>
 
+<div th:replace="~{fragments/footer.html :: customFooter}"></div>
 </body>
-<footer>
-    <div th:replace="~{fragmants/footer.html :: customFooter}"></div>
-</footer>
 </html>

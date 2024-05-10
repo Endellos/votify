@@ -7,28 +7,22 @@
     <link rel="stylesheet" th:href="@{/css/components/header.css}">
     <link rel="stylesheet" th:href="@{/css/fonts.css}">
     <link rel="stylesheet" th:href="@{/css/organization-register.css}">
+    <link rel="stylesheet" th:href="@{/css/components/footer.css}">
     <script th:src="@{/js/organization-register.js}" defer></script>
+    <script th:src="@{/js/footer.js}" defer></script>
+
 </head>
 <body>
-<header>
-    <div class="right-corner-container">
-        <ul class="new-project-nav">
-            <li class="element">
-                <a th:href="@{/projects}" class="link" id="projects-link">projects</a>
-            </li>
-            <li class="element">
-                <a th:href="@{/organization}" class="link" id="account-link">account</a>
-            </li>
-        </ul>
-    </div>
-</header>
+<div th:replace="~{fragments/logged-header.html :: customLoggedHeader}"></div>
+
 
 <video loop muted autoplay>
     <source th:src="@{/assets/video-background.mp4}" type="video/mp4">
 </video>
 <div class="registration-container">
     <h2 class="votify-title">votify</h2>
-    <form action="" class="registration-form" method="post" th:object="${facilitator}" th:action="@{/register/facilitator}">
+    <form action="" class="registration-form" method="post" th:object="${facilitator}"
+          th:action="@{/register/facilitator}">
         <span class="register_title">Register a facilitator</span>
         <div class="name-section">
             <input
@@ -61,8 +55,6 @@
     </form>
 
 </div>
+<div th:replace="~{fragments/footer.html :: customFooter}"></div>
 </body>
-<footer>
-    <div th:replace="~{fragmants/footer.html :: customFooter}"></div>
-</footer>
 </html>

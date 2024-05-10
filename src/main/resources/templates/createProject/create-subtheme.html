@@ -7,21 +7,13 @@
     <link rel="stylesheet" th:href="@{/css/fonts.css}">
     <link rel="stylesheet" th:href="@{/css/components/header.css}">
     <link rel="stylesheet" th:href="@{/css/components/scroll-bar.css}">
+    <link rel="stylesheet" th:href="@{/css/components/footer.css}">
     <script th:src="@{/js/create-subtheme.js}" defer></script>
+    <script th:src="@{/js/footer.js}" defer></script>
+
 </head>
 <body>
-<header>
-    <div class="right-corner-container">
-        <ul class="new-project-nav">
-            <li class="element">
-                <a th:href="@{/projects}" class="link" id="projects-link">projects</a>
-            </li>
-            <li class="element">
-                <a th:href="@{/organization}" class="link" id="account-link">account</a>
-            </li>
-        </ul>
-    </div>
-</header>
+<div th:replace="~{fragments/logged-header.html :: customLoggedHeader}"></div>
 
 <section class="subtheme-section">
     <div class="title-subtheme-container">
@@ -34,7 +26,7 @@
         <main class="subthemes-container">
         </main>
     </div>
-    <form class="subtheme-form" >
+    <form class="subtheme-form">
         <input type="text" class="subtheme-title" placeholder="Title"/>
 
         <div class="description-pictures-container">
@@ -44,63 +36,83 @@
                 <div class="musicImage">
                     <svg width="250" height="115" viewBox="0 0 300 256" fill="none" xmlns="http://www.w3.org/2000/svg">
                         <g id="Frame_14">
-                            <path id="3D Model" d="M86.852 208.525C84.122 208.525 81.8587 207.778 80.062 206.285C78.2653 204.792 77.3437 202.727 77.297 200.09H80.202C80.2487 202.003 80.8437 203.485 81.987 204.535C83.1537 205.562 84.7403 206.075 86.747 206.075C88.4737 206.075 89.8503 205.655 90.877 204.815C91.9037 203.952 92.417 202.692 92.417 201.035C92.417 199.518 91.8687 198.363 90.772 197.57C89.6987 196.777 88.147 196.38 86.117 196.38H84.612V194.105H86.082C87.9253 194.105 89.3253 193.743 90.282 193.02C91.2387 192.297 91.717 191.282 91.717 189.975C91.717 188.692 91.2153 187.677 90.212 186.93C89.232 186.16 87.9953 185.775 86.502 185.775C84.7987 185.775 83.4453 186.288 82.442 187.315C81.462 188.318 80.972 189.66 80.972 191.34H78.102C78.1253 188.96 78.8953 187.058 80.412 185.635C81.9287 184.188 83.9937 183.465 86.607 183.465C88.8937 183.465 90.7953 184.06 92.312 185.25C93.8287 186.417 94.587 188.015 94.587 190.045C94.587 192.518 93.2687 194.198 90.632 195.085V195.19C93.852 196.03 95.462 198.072 95.462 201.315C95.462 203.555 94.6453 205.317 93.012 206.6C91.402 207.883 89.3487 208.525 86.852 208.525ZM98.9388 208V182.975H108.039C111.702 182.975 114.467 184.107 116.334 186.37C118.2 188.633 119.134 191.702 119.134 195.575C119.134 199.425 118.165 202.458 116.229 204.675C114.292 206.892 111.48 208 107.794 208H98.9388ZM102.089 205.235H107.689C113.172 205.235 115.914 202.015 115.914 195.575C115.914 188.995 113.254 185.705 107.934 185.705H102.089V205.235ZM128.436 208V182.975H132.461L140.581 203.765H140.651L148.701 182.975H152.796V208H149.786V187.42H149.716C149.272 188.727 148.899 189.777 148.596 190.57L141.736 208H139.321L132.461 190.57L131.341 187.42H131.271V208H128.436ZM171.139 205.76C169.552 207.58 167.44 208.49 164.804 208.49C162.167 208.49 160.044 207.58 158.434 205.76C156.847 203.94 156.054 201.677 156.054 198.97C156.054 196.263 156.847 194 158.434 192.18C160.044 190.36 162.167 189.45 164.804 189.45C167.44 189.45 169.552 190.36 171.139 192.18C172.725 194 173.519 196.263 173.519 198.97C173.519 201.677 172.725 203.94 171.139 205.76ZM160.464 204.115C161.49 205.445 162.937 206.11 164.804 206.11C166.67 206.11 168.105 205.445 169.109 204.115C170.112 202.762 170.614 201.047 170.614 198.97C170.614 196.87 170.1 195.155 169.074 193.825C168.07 192.472 166.647 191.795 164.804 191.795C162.937 191.795 161.49 192.472 160.464 193.825C159.46 195.178 158.959 196.893 158.959 198.97C158.959 201.047 159.46 202.762 160.464 204.115ZM183.346 208.525C180.873 208.525 178.913 207.673 177.466 205.97C176.043 204.243 175.331 201.922 175.331 199.005C175.331 196.065 176.078 193.743 177.571 192.04C179.064 190.337 180.966 189.485 183.276 189.485C185.726 189.485 187.616 190.477 188.946 192.46H189.016V182.975H191.851V208H189.016V205.795H188.946C187.523 207.615 185.656 208.525 183.346 208.525ZM183.451 206.145C185.388 206.145 186.823 205.503 187.756 204.22C188.713 202.937 189.191 201.21 189.191 199.04C189.191 196.893 188.678 195.167 187.651 193.86C186.648 192.553 185.236 191.9 183.416 191.9C181.759 191.9 180.476 192.565 179.566 193.895C178.679 195.202 178.236 196.917 178.236 199.04C178.236 201.163 178.679 202.878 179.566 204.185C180.476 205.492 181.771 206.145 183.451 206.145ZM203.427 208.49C200.743 208.49 198.608 207.592 197.022 205.795C195.458 203.975 194.677 201.7 194.677 198.97C194.677 196.287 195.47 194.035 197.057 192.215C198.667 190.372 200.732 189.45 203.252 189.45C205.912 189.45 207.965 190.383 209.412 192.25C210.858 194.093 211.582 196.555 211.582 199.635H197.582C197.698 201.548 198.258 203.112 199.262 204.325C200.288 205.515 201.677 206.11 203.427 206.11C206.133 206.11 207.802 204.873 208.432 202.4H211.197C210.777 204.337 209.89 205.842 208.537 206.915C207.183 207.965 205.48 208.49 203.427 208.49ZM207.032 193.23C206.122 192.203 204.862 191.69 203.252 191.69C201.642 191.69 200.358 192.227 199.402 193.3C198.468 194.373 197.885 195.773 197.652 197.5H208.537C208.443 195.68 207.942 194.257 207.032 193.23ZM214.459 208V182.975H217.294V208H214.459Z" fill="white"/>
+                            <path id="3D Model"
+                                  d="M86.852 208.525C84.122 208.525 81.8587 207.778 80.062 206.285C78.2653 204.792 77.3437 202.727 77.297 200.09H80.202C80.2487 202.003 80.8437 203.485 81.987 204.535C83.1537 205.562 84.7403 206.075 86.747 206.075C88.4737 206.075 89.8503 205.655 90.877 204.815C91.9037 203.952 92.417 202.692 92.417 201.035C92.417 199.518 91.8687 198.363 90.772 197.57C89.6987 196.777 88.147 196.38 86.117 196.38H84.612V194.105H86.082C87.9253 194.105 89.3253 193.743 90.282 193.02C91.2387 192.297 91.717 191.282 91.717 189.975C91.717 188.692 91.2153 187.677 90.212 186.93C89.232 186.16 87.9953 185.775 86.502 185.775C84.7987 185.775 83.4453 186.288 82.442 187.315C81.462 188.318 80.972 189.66 80.972 191.34H78.102C78.1253 188.96 78.8953 187.058 80.412 185.635C81.9287 184.188 83.9937 183.465 86.607 183.465C88.8937 183.465 90.7953 184.06 92.312 185.25C93.8287 186.417 94.587 188.015 94.587 190.045C94.587 192.518 93.2687 194.198 90.632 195.085V195.19C93.852 196.03 95.462 198.072 95.462 201.315C95.462 203.555 94.6453 205.317 93.012 206.6C91.402 207.883 89.3487 208.525 86.852 208.525ZM98.9388 208V182.975H108.039C111.702 182.975 114.467 184.107 116.334 186.37C118.2 188.633 119.134 191.702 119.134 195.575C119.134 199.425 118.165 202.458 116.229 204.675C114.292 206.892 111.48 208 107.794 208H98.9388ZM102.089 205.235H107.689C113.172 205.235 115.914 202.015 115.914 195.575C115.914 188.995 113.254 185.705 107.934 185.705H102.089V205.235ZM128.436 208V182.975H132.461L140.581 203.765H140.651L148.701 182.975H152.796V208H149.786V187.42H149.716C149.272 188.727 148.899 189.777 148.596 190.57L141.736 208H139.321L132.461 190.57L131.341 187.42H131.271V208H128.436ZM171.139 205.76C169.552 207.58 167.44 208.49 164.804 208.49C162.167 208.49 160.044 207.58 158.434 205.76C156.847 203.94 156.054 201.677 156.054 198.97C156.054 196.263 156.847 194 158.434 192.18C160.044 190.36 162.167 189.45 164.804 189.45C167.44 189.45 169.552 190.36 171.139 192.18C172.725 194 173.519 196.263 173.519 198.97C173.519 201.677 172.725 203.94 171.139 205.76ZM160.464 204.115C161.49 205.445 162.937 206.11 164.804 206.11C166.67 206.11 168.105 205.445 169.109 204.115C170.112 202.762 170.614 201.047 170.614 198.97C170.614 196.87 170.1 195.155 169.074 193.825C168.07 192.472 166.647 191.795 164.804 191.795C162.937 191.795 161.49 192.472 160.464 193.825C159.46 195.178 158.959 196.893 158.959 198.97C158.959 201.047 159.46 202.762 160.464 204.115ZM183.346 208.525C180.873 208.525 178.913 207.673 177.466 205.97C176.043 204.243 175.331 201.922 175.331 199.005C175.331 196.065 176.078 193.743 177.571 192.04C179.064 190.337 180.966 189.485 183.276 189.485C185.726 189.485 187.616 190.477 188.946 192.46H189.016V182.975H191.851V208H189.016V205.795H188.946C187.523 207.615 185.656 208.525 183.346 208.525ZM183.451 206.145C185.388 206.145 186.823 205.503 187.756 204.22C188.713 202.937 189.191 201.21 189.191 199.04C189.191 196.893 188.678 195.167 187.651 193.86C186.648 192.553 185.236 191.9 183.416 191.9C181.759 191.9 180.476 192.565 179.566 193.895C178.679 195.202 178.236 196.917 178.236 199.04C178.236 201.163 178.679 202.878 179.566 204.185C180.476 205.492 181.771 206.145 183.451 206.145ZM203.427 208.49C200.743 208.49 198.608 207.592 197.022 205.795C195.458 203.975 194.677 201.7 194.677 198.97C194.677 196.287 195.47 194.035 197.057 192.215C198.667 190.372 200.732 189.45 203.252 189.45C205.912 189.45 207.965 190.383 209.412 192.25C210.858 194.093 211.582 196.555 211.582 199.635H197.582C197.698 201.548 198.258 203.112 199.262 204.325C200.288 205.515 201.677 206.11 203.427 206.11C206.133 206.11 207.802 204.873 208.432 202.4H211.197C210.777 204.337 209.89 205.842 208.537 206.915C207.183 207.965 205.48 208.49 203.427 208.49ZM207.032 193.23C206.122 192.203 204.862 191.69 203.252 191.69C201.642 191.69 200.358 192.227 199.402 193.3C198.468 194.373 197.885 195.773 197.652 197.5H208.537C208.443 195.68 207.942 194.257 207.032 193.23ZM214.459 208V182.975H217.294V208H214.459Z"
+                                  fill="white"/>
                             <g id="back" filter="url(#filter0_bd_263_166)">
-                                <rect x="57.6865" y="20" width="187.179" height="153" rx="15" fill="url(#paint0_linear_263_166)" shape-rendering="crispEdges"/>
+                                <rect x="57.6865" y="20" width="187.179" height="153" rx="15"
+                                      fill="url(#paint0_linear_263_166)" shape-rendering="crispEdges"/>
                             </g>
                             <g id="middle" filter="url(#filter1_bd_263_166)">
-                                <rect x="82" y="40" width="138" height="113" rx="15" fill="url(#paint1_linear_263_166)" shape-rendering="crispEdges"/>
+                                <rect x="82" y="40" width="138" height="113" rx="15" fill="url(#paint1_linear_263_166)"
+                                      shape-rendering="crispEdges"/>
                             </g>
                             <g id="front" filter="url(#filter2_bd_263_166)">
-                                <rect x="104" y="58" width="94" height="77" rx="15" fill="url(#paint2_linear_263_166)" shape-rendering="crispEdges"/>
+                                <rect x="104" y="58" width="94" height="77" rx="15" fill="url(#paint2_linear_263_166)"
+                                      shape-rendering="crispEdges"/>
                             </g>
                         </g>
                         <defs>
-                            <filter id="filter0_bd_263_166" x="7.68652" y="-30" width="287.179" height="263" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+                            <filter id="filter0_bd_263_166" x="7.68652" y="-30" width="287.179" height="263"
+                                    filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
                                 <feFlood flood-opacity="0" result="BackgroundImageFix"/>
                                 <feGaussianBlur in="BackgroundImageFix" stdDeviation="25"/>
                                 <feComposite in2="SourceAlpha" operator="in" result="effect1_backgroundBlur_263_166"/>
-                                <feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+                                <feColorMatrix in="SourceAlpha" type="matrix"
+                                               values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
                                 <feOffset dy="20"/>
                                 <feGaussianBlur stdDeviation="20"/>
                                 <feComposite in2="hardAlpha" operator="out"/>
                                 <feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.1 0"/>
-                                <feBlend mode="normal" in2="effect1_backgroundBlur_263_166" result="effect2_dropShadow_263_166"/>
-                                <feBlend mode="normal" in="SourceGraphic" in2="effect2_dropShadow_263_166" result="shape"/>
+                                <feBlend mode="normal" in2="effect1_backgroundBlur_263_166"
+                                         result="effect2_dropShadow_263_166"/>
+                                <feBlend mode="normal" in="SourceGraphic" in2="effect2_dropShadow_263_166"
+                                         result="shape"/>
                             </filter>
-                            <filter id="filter1_bd_263_166" x="32" y="-10" width="238" height="223" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+                            <filter id="filter1_bd_263_166" x="32" y="-10" width="238" height="223"
+                                    filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
                                 <feFlood flood-opacity="0" result="BackgroundImageFix"/>
                                 <feGaussianBlur in="BackgroundImageFix" stdDeviation="25"/>
                                 <feComposite in2="SourceAlpha" operator="in" result="effect1_backgroundBlur_263_166"/>
-                                <feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+                                <feColorMatrix in="SourceAlpha" type="matrix"
+                                               values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
                                 <feOffset dy="20"/>
                                 <feGaussianBlur stdDeviation="20"/>
                                 <feComposite in2="hardAlpha" operator="out"/>
                                 <feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.1 0"/>
-                                <feBlend mode="normal" in2="effect1_backgroundBlur_263_166" result="effect2_dropShadow_263_166"/>
-                                <feBlend mode="normal" in="SourceGraphic" in2="effect2_dropShadow_263_166" result="shape"/>
+                                <feBlend mode="normal" in2="effect1_backgroundBlur_263_166"
+                                         result="effect2_dropShadow_263_166"/>
+                                <feBlend mode="normal" in="SourceGraphic" in2="effect2_dropShadow_263_166"
+                                         result="shape"/>
                             </filter>
-                            <filter id="filter2_bd_263_166" x="54" y="8" width="194" height="187" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+                            <filter id="filter2_bd_263_166" x="54" y="8" width="194" height="187"
+                                    filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
                                 <feFlood flood-opacity="0" result="BackgroundImageFix"/>
                                 <feGaussianBlur in="BackgroundImageFix" stdDeviation="25"/>
                                 <feComposite in2="SourceAlpha" operator="in" result="effect1_backgroundBlur_263_166"/>
-                                <feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+                                <feColorMatrix in="SourceAlpha" type="matrix"
+                                               values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
                                 <feOffset dy="20"/>
                                 <feGaussianBlur stdDeviation="20"/>
                                 <feComposite in2="hardAlpha" operator="out"/>
                                 <feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.1 0"/>
-                                <feBlend mode="normal" in2="effect1_backgroundBlur_263_166" result="effect2_dropShadow_263_166"/>
-                                <feBlend mode="normal" in="SourceGraphic" in2="effect2_dropShadow_263_166" result="shape"/>
+                                <feBlend mode="normal" in2="effect1_backgroundBlur_263_166"
+                                         result="effect2_dropShadow_263_166"/>
+                                <feBlend mode="normal" in="SourceGraphic" in2="effect2_dropShadow_263_166"
+                                         result="shape"/>
                             </filter>
-                            <linearGradient id="paint0_linear_263_166" x1="61.1768" y1="27.6265" x2="271.98" y2="111.08" gradientUnits="userSpaceOnUse">
+                            <linearGradient id="paint0_linear_263_166" x1="61.1768" y1="27.6265" x2="271.98" y2="111.08"
+                                            gradientUnits="userSpaceOnUse">
                                 <stop stop-color="white" stop-opacity="0.48"/>
                                 <stop offset="1" stop-color="white" stop-opacity="0.55"/>
                             </linearGradient>
-                            <linearGradient id="paint1_linear_263_166" x1="84.5733" y1="45.6327" x2="240.064" y2="107.081" gradientUnits="userSpaceOnUse">
+                            <linearGradient id="paint1_linear_263_166" x1="84.5733" y1="45.6327" x2="240.064"
+                                            y2="107.081" gradientUnits="userSpaceOnUse">
                                 <stop stop-color="white" stop-opacity="0.48"/>
                                 <stop offset="1" stop-color="white" stop-opacity="0.55"/>
                             </linearGradient>
-                            <linearGradient id="paint2_linear_263_166" x1="105.753" y1="61.8382" x2="211.678" y2="103.683" gradientUnits="userSpaceOnUse">
+                            <linearGradient id="paint2_linear_263_166" x1="105.753" y1="61.8382" x2="211.678"
+                                            y2="103.683" gradientUnits="userSpaceOnUse">
                                 <stop stop-color="white" stop-opacity="0.48"/>
                                 <stop offset="1" stop-color="white" stop-opacity="0.55"/>
                             </linearGradient>
@@ -116,8 +128,7 @@
 
 </section>
 
+<div th:replace="~{fragments/footer.html :: customFooter}"></div>
 </body>
-<footer>
-    <div th:replace="~{fragmants/footer.html :: customFooter}"></div>
-</footer>
+
 </html>

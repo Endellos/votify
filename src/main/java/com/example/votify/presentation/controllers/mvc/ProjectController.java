@@ -75,7 +75,7 @@ public class ProjectController {
                                 BindingResult bindingResult,
                                 @AuthenticationPrincipal CustomUser userDetails) throws ExecutionException, InterruptedException {
 
-         CompletableFuture<String> publicUrl = null;
+        CompletableFuture<String> publicUrl = null;
         if (bindingResult.hasErrors()) {
             logger.error(bindingResult.toString());
             return "/createProject/create-project";
@@ -84,9 +84,21 @@ public class ProjectController {
         if (projectViewModel.getImage() != null && !projectViewModel.getImage().isEmpty()) {
             publicUrl = googleCloudStorageBucketRestService.uploadFile(projectViewModel.getImage());
         }
+
+        String imageUrl = null;
+        if (publicUrl != null) {
+            try {
+                imageUrl = publicUrl.get();
+            } catch (Exception e) {
+                logger.error("Error retrieving public URL from CompletableFuture: " + e.getMessage());
+            }
+        }
+
         Project project = projectService.createNewProject(new Project(projectViewModel.getName(),
                 projectViewModel.getDescription(), LocalDate.now(), projectViewModel.getDeadline(),
-                ProjectStatus.ONGOING, organizationService.getOrganizationById(userDetails.getOrganizationId()),publicUrl.get()));
+                ProjectStatus.ONGOING, organizationService.getOrganizationById(userDetails.getOrganizationId()), imageUrl));
+
         return "redirect:/" + project.getId() + "/create-subtheme";
     }
+
 }

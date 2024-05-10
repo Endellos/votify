@@ -7,32 +7,23 @@
     <link rel="stylesheet" th:href="@{/css/components/header.css}">
     <link rel="stylesheet" th:href="@{/css/components/scroll-bar.css}">
     <link rel="stylesheet" th:href="@{/css/select-subthemes.css}">
+    <link rel="stylesheet" th:href="@{/css/components/footer.css}">
     <script th:src="@{/js/select-flow.js}" defer></script>
+    <script th:src="@{/js/footer.js}" defer></script>
+
 </head>
 <body>
-<header>
-    <div class="right-corner-container">
-        <ul class="new-project-nav">
-            <li class="element">
-                <a th:href="@{/projects}" class="link" id="projects-link">projects</a>
-            </li>
-            <li class="element">
-                <a th:href="@{/organization}" class="link" id="account-link">account</a>
-            </li>
-        </ul>
-    </div>
-</header>
+<div th:replace="~{fragments/logged-header.html :: customLoggedHeader}"></div>
+
 <main th:attr="installationId=${installationId}" class="flow-container">
-<img th:src="@{/assets/arrow-up.svg}" id="up" class="arrow"/>
+    <img th:src="@{/assets/arrow-up.svg}" id="up" class="arrow"/>
     <div class="flow-item" th:attr="flow-id=${flow.getId()}" th:each="flow : ${flows}">
         <span class="flow-name" th:text="${flow.getName()}"></span>
         <span class="subtheme-name" th:text="${flow.getSubtheme().getName()}"></span>
     </div>
-<img th:src="@{/assets/arrow-down.svg}" id="down" class="arrow"/>
+    <img th:src="@{/assets/arrow-down.svg}" id="down" class="arrow"/>
 </main>
 
+<div th:replace="~{fragments/footer.html :: customFooter}"></div>
 </body>
-<footer>
-    <div th:replace="~{fragmants/footer.html :: customFooter}"></div>
-</footer>
 </html>

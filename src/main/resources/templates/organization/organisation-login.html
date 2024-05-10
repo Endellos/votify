@@ -8,6 +8,8 @@
     <link rel="stylesheet" th:href="@{/css/components/header.css}">
     <link rel="stylesheet" th:href="@{/css/components/scroll-bar.css}">
     <link rel="stylesheet" th:href="@{/css/login.css}">
+    <link rel="stylesheet" th:href="@{/css/components/footer.css}">
+    <script th:src="@{/js/footer.js}" defer></script>
     <style>
         video {
             width: 100vw;
@@ -22,18 +24,8 @@
     </style>
 </head>
 <body>
-<header>
-    <div class="right-corner-container">
-        <ul class="new-project-nav">
-            <li class="element">
-                <a href="" class="link" id="projects-link">home</a>
-            </li>
-            <li class="element">
-                <a href="" class="link" id="account-link">login</a>
-            </li>
-        </ul>
-    </div>
-</header>
+<div th:replace="~{fragments/header.html :: customHeader}"></div>
+
 <video autoplay muted loop>
     <source th:src="@{/assets/bg_video.mp4}" type="video/mp4">
 </video>
@@ -69,14 +61,6 @@
 <div class="title-container">
     <h2 class="login-title">votify</h2>
 </div>
-<!-- Other HTML content -->
-
-<!-- End of HTML content -->
-
-<!--including the fotter fragment-->
-
+<div th:replace="~{fragments/footer.html :: customFooter}"></div>
 </body>
-<footer>
-<div th:replace="~{fragmants/footer.html :: customFooter}"></div>
-</footer>
 </html>
