@@ -2,15 +2,11 @@ package com.example.votify.domain.user;
 
 import jakarta.persistence.*;
 
-import java.time.LocalDateTime;
-
 @Entity
 @DiscriminatorValue("ROLE_ORG_FACILITATOR")
-
 public class Facilitator extends User {
-
     @ManyToOne
-    @JoinColumn(name = "organization_id", foreignKey = @ForeignKey)
+    @JoinColumn(name = "organization_id", unique = false, foreignKey = @ForeignKey)
     private Organization organization;
 
     @Override
@@ -26,6 +22,4 @@ public class Facilitator extends User {
     public void setOrganization(Organization organization) {
         this.organization = organization;
     }
-
-
 }

@@ -26,7 +26,7 @@ public class Project {
     private ProjectStatus projectStatus;
 
     @ManyToOne
-    @JoinColumn(name = "organization_id")
+    @JoinColumn(name = "organization_id", unique = false, foreignKey = @ForeignKey)
     private Organization organization;
 
     @OneToMany(mappedBy = "project", orphanRemoval = true)
