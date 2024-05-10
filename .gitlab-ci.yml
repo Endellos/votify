@@ -1,7 +1,7 @@
 image: gradle:alpine
 stages:
   - build     # Compile the application
-#  - test      # Run tests to ensure code quality
+  - test      # Run tests to ensure code quality
   - setup     # setup stage
   - deploy    # deploy stage
   - destroy   # destroy stage
@@ -66,14 +66,15 @@ build:
       - build/libs/*.jar  # Store the JAR files as artifacts
       - build/resources/  # Store the RESOURCES files as artifacts
 
-#test:
-#  stage: test
-#  before_script:
-#    - echo "Running tests"
-#  variables:
-#    SPRING_DATASOURCE_URL: "jdbc:postgresql://db:5432/votify_db"
-#  script:
-#    - ./gradlew $GRADLE_ARGS_CI -g $GRADLE_USER_HOME test --info
+test:
+  stage: test
+  before_script:
+    - echo "Running tests"
+  variables:
+    SPRING_DATASOURCE_URL: "jdbc:postgresql://db:5432/votify_db"
+  script:
+    - ./gradlew $GRADLE_ARGS_CI -g $GRADLE_USER_HOME test --info
+  when: manual
 
 deploy:
   stage: deploy
