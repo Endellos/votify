@@ -15,18 +15,8 @@
 <div class="confirmation-container">
     <p class="confirmation-text">Information has been updated</p>
 </div>
-<header>
-    <div class="right-corner-container">
-        <ul class="new-project-nav">
-            <li class="element">
-                <a th:href="@{/projects}" class="link" id="projects-link">projects</a>
-            </li>
-            <li class="element">
-                <a th:href="@{/organization}" class="link" id="account-link">account</a>
-            </li>
-        </ul>
-    </div>
-</header>
+<div th:replace="~{fragments/logged-header.html :: customLoggedHeader}"></div>
+
 
 <div class="main-section">
 
