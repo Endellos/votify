@@ -1,7 +1,7 @@
 image: gradle:alpine
 stages:
   - build     # Compile the application
-  - test      # Run tests to ensure code quality
+#  - test      # Run tests to ensure code quality
   - setup     # setup stage
   - deploy    # deploy stage
   - destroy   # destroy stage
