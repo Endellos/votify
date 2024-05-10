@@ -22,7 +22,7 @@ import java.util.List;
 
 
 @RestController
-@RequestMapping("/api/{projectId}/flows")
+@RequestMapping("/api/{ignoredProjectId}/flows")
 public class FlowRestController {
     private final FlowService flowService;
 
@@ -58,18 +58,27 @@ public class FlowRestController {
 
 
     @PatchMapping("/{flowId}")
-    public ResponseEntity<Void> toggleFlowState(@RequestParam(name = "active", defaultValue = "true") boolean active,
-                                                @PathVariable("flowId") Long flowId) {
+    public ResponseEntity<Void> toggleFlowState(
+            @RequestParam(name = "enable", required = false) Boolean isEnabled,
+            @RequestParam(name = "pause", required = false) Boolean isPaused,
+            @PathVariable String ignoredProjectId,
+            @PathVariable Long flowId) {
 
-
-        // I return the flow by id
         try {
-            Flow flow = flowService.getFlowById(flowId);
-            // Here after i check everything, I return the flow to the facilitator with a response OK
-            FlowResponseDTO responseDTO = modelMapper.map(flow, FlowResponseDTO.class);
-            // Here I update the flow state either pause or resume the flow base on
-            // the param passed "active" and then I return a response NoContent which means success
-            boolean updated = flowService.pauseOrResumeFlow(flowId, active);
+            // Check if flow exists
+            flowService.getFlowById(flowId);
+
+            // Update Enable/Disable or Pause/Resume flow
+            boolean updated = false;
+            if (isEnabled != null) {
+                System.out.println();
+                updated = flowService.disableOrEnableFlow(flowId, isEnabled);
+            }
+            if (isPaused != null) {
+                updated = flowService.pauseOrResumeFlow(flowId, isPaused);
+            }
+
+            // Return appropriate response based on the update result
             if (updated) {
                 return ResponseEntity.noContent().build();
             } else {
@@ -77,13 +86,12 @@ public class FlowRestController {
             }
 
         } catch (EntityNotFoundException e) {
-            logger.error(e.getMessage());
+            logger.error("Flow not found: {}", e.getMessage());
             return ResponseEntity.notFound().build();
         } catch (Exception e) {
-            logger.error(e.getMessage());
+            logger.error("Error updating the flow state: {}", e.getMessage());
             return ResponseEntity.badRequest().build();
         }
-
     }
 
     @PostMapping("/{flowId}/statement")
@@ -114,7 +122,7 @@ public class FlowRestController {
     }
 
     @PostMapping
-    public ResponseEntity<FlowResponseDTO> createNewFlow(@RequestBody NewFlowDTO newFlowDTO, @PathVariable("projectId") int projectId) {
+    public ResponseEntity<FlowResponseDTO> createNewFlow(@RequestBody NewFlowDTO newFlowDTO, @PathVariable("ignoredProjectId") int projectId) {
 
         try {
             Flow flow = flowService.createNewFlow(newFlowDTO, projectId);
