@@ -1,0 +1,357 @@
+import * as THREE from 'https://cdn.skypack.dev/three@0.136.0';
+import { RGBELoader } from 'https://cdn.skypack.dev/three@0.136.0/examples/jsm/loaders/RGBELoader.js';
+import { EffectComposer } from 'https://cdn.skypack.dev/three@0.136.0/examples/jsm/postprocessing/EffectComposer.js';
+import { RenderPass } from 'https://cdn.skypack.dev/three@0.136.0/examples/jsm/postprocessing/RenderPass.js';
+import { AfterimagePass } from 'https://cdn.skypack.dev/three@0.136.0/examples/jsm/postprocessing/AfterimagePass.js';
+import { UnrealBloomPass } from 'https://cdn.skypack.dev/three@0.136.0/examples/jsm/postprocessing/UnrealBloomPass.js';
+import { FBXLoader } from 'https://cdn.skypack.dev/three@0.136.0/examples/jsm/loaders/FBXLoader.js';
+import TWEEN from 'https://cdn.skypack.dev/@tweenjs/tween.js';
+
+let composer;
+let body_01_mixer, eyes_01_mixer;
+const clock = new THREE.Clock();
+
+var renderer = new THREE.WebGLRenderer({ canvas: document.getElementById('canvas'), antialias: true });
+renderer.setClearColor(0x11151c);
+renderer.setPixelRatio(window.devicePixelRatio);
+renderer.setSize(window.innerWidth, window.innerHeight);
+
+var scene = new THREE.Scene();
+
+let hdrEquirect = new RGBELoader()
+    .setPath('../assets/')
+    .load('gradient_min_01.hdr', function () {
+        hdrEquirect.mapping = THREE.EquirectangularReflectionMapping;
+    });
+scene.environment = hdrEquirect;
+
+var camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 1000);
+camera.position.z = 20;
+camera.position.y = 40;
+
+var blob_mat = new THREE.MeshPhysicalMaterial({
+    color: 0xffffff,
+    roughness: 0.3,
+    metalness: 0,
+    envMap: hdrEquirect,
+    envMapIntensity: 0.5
+});
+
+var uni_mat = new THREE.MeshPhysicalMaterial({
+    envMap: hdrEquirect,
+    envMapIntensity: 0,
+    emissive: 0x11151c
+});
+
+var scale = 0.03;
+
+const loader = new FBXLoader();
+loader.setPath('../assets/');
+const body_01 = await loader.loadAsync('body_03.fbx');
+body_01_mixer = new THREE.AnimationMixer(body_01);
+const body_01_action = body_01_mixer.clipAction(body_01.animations[0]);
+body_01_action.play();
+
+body_01.traverse(function (child) {
+    if (child.isMesh) {
+        child.material = blob_mat;
+    }
+});
+
+body_01.position.set(0, -5, 0);
+body_01.scale.setScalar(scale);
+scene.add(body_01);
+
+const eyes_01 = await loader.loadAsync('eyes_03.fbx');
+eyes_01_mixer = new THREE.AnimationMixer(eyes_01);
+const eyes_01_action = eyes_01_mixer.clipAction(eyes_01.animations[0]);
+eyes_01_action.play();
+
+eyes_01.traverse(function (child) {
+    if (child.isMesh) {
+        child.material = uni_mat;
+    }
+});
+
+eyes_01.position.set(0, -5, 0);
+eyes_01.scale.setScalar(scale);
+scene.add(eyes_01);
+
+scene.fog = new THREE.FogExp2(0x11151c, 0.005);
+
+const renderScene = new RenderPass(scene, camera);
+const afterimagePass = new AfterimagePass();
+afterimagePass.uniforms['damp'].value = 0.85;
+
+const bloomparams = {
+    bloomStrength: 1.35,
+    bloomThreshold: 0.1,
+    bloomRadius: 1,
+};
+
+const bloomPass = new UnrealBloomPass(new THREE.Vector2(window.innerWidth, window.innerHeight));
+bloomPass.threshold = bloomparams.bloomThreshold;
+bloomPass.strength = bloomparams.bloomStrength;
+bloomPass.radius = bloomparams.bloomRadius;
+
+composer = new EffectComposer(renderer);
+composer.addPass(renderScene);
+composer.addPass(afterimagePass);
+composer.addPass(bloomPass);
+
+window.addEventListener('resize', onWindowResize);
+
+let theta1 = 0;
+let theta2 = 0;
+let theta3 = 0;
+
+const questions = [
+    { question: "Open Question", type: "open" },
+    { question: "Single Choice Question", description: 'Very cool question', type: "single", choices: ["Choice 1", "Choice 2", "Choice 3"] },
+    { question: "Multiple Choice Question", description: 'Select multiple options', type: "multiple", choices: ["Choice 1", "Choice 2", "Choice 3", "Choice 4"] },
+    { question: "Scale Question", description: 'Very cool question', type: "scale" },
+    { question: "Yes/No Question", description: 'Very cool question', type: "yesno" }
+];
+
+let answers = [];
+
+function onWindowResize() {
+    camera.aspect = window.innerWidth / window.innerHeight;
+    camera.updateProjectionMatrix();
+    renderer.setSize(window.innerWidth, window.innerHeight);
+}
+
+let isQuestionTextVisible = false;
+
+const button = document.createElement('button');
+button.classList.add('question-button');
+button.textContent = 'Click me!';
+button.addEventListener('click', () => {
+    const music = document.getElementById('music');
+    /*
+        music.play();
+    */
+    button.style.display = 'none';
+    displayQuestion(questions[0], 0);
+});
+
+function displayQuestion(questionObj, index){
+    const container = document.createElement('div');
+    container.classList.add('question-container');
+
+    const text = document.createElement('div');
+    text.classList.add('question-text');
+    text.textContent = questionObj.question;
+    const description = document.createElement('div');
+    description.textContent = questionObj.description;
+    description.classList.add('question-description');
+    container.appendChild(text);
+    container.appendChild(description);
+
+    if (questionObj.type === 'open') {
+        const answer = document.createElement('textarea');
+        answer.classList.add('question-answer');
+        container.appendChild(answer);
+    } else if (questionObj.type === 'single') {
+        const choiceContainer = document.createElement('ul');
+        choiceContainer.classList.add('single-choice-container');
+        questionObj.choices.forEach(choice => {
+            const choiceItem = document.createElement('li');
+            choiceItem.classList.add('choice-item');
+
+            const choiceInput = document.createElement('input');
+            choiceInput.type = 'radio';
+            choiceInput.name = 'option';
+            choiceInput.value = choice;
+
+            const choiceText = document.createElement('label');
+            choiceText.classList.add('choice-text');
+            choiceText.textContent = choice;
+
+            choiceItem.appendChild(choiceInput);
+            choiceItem.appendChild(choiceText);
+
+            choiceInput.addEventListener('change', () => {
+                const selectedChoice = document.querySelector('.choice-item input:checked').parentNode;
+                const choiceItems = document.querySelectorAll('.choice-item');
+                choiceItems.forEach(otherItem => {
+                    otherItem.classList.remove('selected');
+                });
+
+                selectedChoice.classList.add('selected');
+            });
+
+            choiceContainer.appendChild(choiceItem);
+        });
+        container.appendChild(choiceContainer);
+    } else if (questionObj.type === 'multiple') {
+        const choiceContainer = document.createElement('ul');
+        choiceContainer.classList.add('multiple-choice-container');
+        questionObj.choices.forEach(choice => {
+            const choiceItem = document.createElement('li');
+            choiceItem.classList.add('choice-item');
+
+            const choiceInput = document.createElement('input');
+            choiceInput.type = 'checkbox';
+            choiceInput.name = 'option';
+            choiceInput.value = choice;
+
+            const choiceText = document.createElement('label');
+            choiceText.classList.add('choice-text');
+            choiceText.textContent = choice;
+
+            choiceItem.appendChild(choiceInput);
+            choiceItem.appendChild(choiceText);
+
+            choiceContainer.appendChild(choiceItem);
+        });
+        container.appendChild(choiceContainer);
+    } else if (questionObj.type === 'scale') {
+        const scaleInput = document.createElement('input');
+        scaleInput.setAttribute('type', 'range');
+        scaleInput.setAttribute('min', '0');
+        scaleInput.setAttribute('max', '10');
+        scaleInput.classList.add('scale-input');
+        container.appendChild(scaleInput);}
+    else if (questionObj.type === 'yesno') {
+        const yesnoContainer = document.createElement('ul');
+        yesnoContainer.classList.add('yesno-choice-container');
+
+        const yesItem = document.createElement('li');
+        const yesRadio = document.createElement('input');
+        yesRadio.type = 'radio';
+        yesRadio.name = 'yesno-option';
+        yesRadio.value = 'Yes';
+        yesRadio.id = 'yes-option';
+        yesItem.classList.add('choice-item');
+
+        const yesLabel = document.createElement('label');
+        yesLabel.textContent = 'Yes';
+        yesLabel.setAttribute('for', 'yes-option');
+        yesLabel.classList.add('choice-text');
+        yesItem.appendChild(yesRadio);
+        yesItem.appendChild(yesLabel);
+
+        const noItem = document.createElement('li');
+        const noRadio = document.createElement('input');
+        noRadio.type = 'radio';
+        noRadio.name = 'yesno-option';
+        noRadio.value = 'No';
+        noRadio.id = 'no-option';
+        noItem.classList.add('choice-item')
+        const noLabel = document.createElement('label');
+        noLabel.textContent = 'No';
+        noLabel.setAttribute('for', 'no-option');
+        noLabel.classList.add('choice-text');
+        noItem.appendChild(noRadio);
+        noItem.appendChild(noLabel);
+
+        yesnoContainer.appendChild(yesItem);
+        yesnoContainer.appendChild(noItem);
+
+        container.appendChild(yesnoContainer);
+    }
+
+
+
+    const answerButton = document.createElement('button');
+    answerButton.classList.add('answer-button');
+    answerButton.textContent = 'Submit';
+    answerButton.addEventListener('click', ()=> {
+        index++;
+        if (questionObj.type === 'open' || questionObj.type === 'single' || questionObj.type === 'scale' || questionObj.type === 'yesno') {
+            const answer = container.querySelector('.question-answer')?.value
+                || container.querySelector('.choice-item input:checked')?.value
+                || container.querySelector('.scale-input')?.value
+                || container.querySelector('.yesno-choice-container input:checked')?.value;
+            answers.push(answer);
+        } else if (questionObj.type === 'multiple') {
+            const selectedChoices = Array.from(container.querySelectorAll('.choice-item input:checked')).map(input => input.value);
+            answers.push(selectedChoices);
+        }
+        if(questions.length !== index){
+            displayQuestion(questions[index], index)
+            container.remove();
+        }
+        container.remove()
+        isQuestionTextVisible = false;
+        console.log(answers)
+    });
+
+
+    container.appendChild(answerButton);
+
+    document.body.appendChild(container);
+}
+
+document.body.appendChild(button);
+
+document.body.addEventListener('click', onClickEvent);
+
+function onClickEvent(event) {
+    if (isQuestionTextVisible) {
+        return;
+    }
+
+    theta1 += 0.5;
+
+    const newX = -Math.sin(theta1 + 1) * (45 + theta2);
+    const newZ = -Math.cos(theta1 + 1) * (45 + theta2);
+    const newY = 20 * Math.cos(theta1 + 1) + 20 + (theta3);
+
+    new TWEEN.Tween(camera.position)
+        .to({ x: newX, y: newY, z: newZ })
+        .easing(TWEEN.Easing.Quadratic.InOut)
+        .start();
+
+    const lookAtPosition = new THREE.Vector3(0, 5, 0);
+
+    new TWEEN.Tween(camera.position)
+        .to({ x: lookAtPosition.x, y: lookAtPosition.y, z: lookAtPosition.z })
+        .easing(TWEEN.Easing.Quadratic.InOut)
+        .onUpdate(() => {
+            camera.lookAt(lookAtPosition);
+            composer.render();
+        })
+        .start();
+    isQuestionTextVisible = true;
+}
+
+const observer = new MutationObserver((mutations) => {
+    mutations.forEach((mutation) => {
+        if (mutation.type === 'childList') {
+            mutation.addedNodes.forEach((node) => {
+                if (node.classList && node.classList.contains('question-text')) {
+                    isQuestionTextVisible = true;
+                }
+            });
+            mutation.removedNodes.forEach((node) => {
+                if (node.classList && node.classList.contains('question-text')) {
+                    isQuestionTextVisible = false;
+                }
+            });
+        }
+    });
+});
+
+observer.observe(document.body, { childList: true });
+
+var update = function () {
+    theta1 += 0.005 + (window.pageYOffset * 0.0000025);
+    camera.position.x = -Math.sin(theta1 + 1) * (45 + theta2);
+    camera.position.z = -Math.cos(theta1 + 1) * (45 + theta2);
+    camera.position.y = 20 * Math.cos(theta1 + 1) + 20 + (theta3);
+    camera.lookAt(0, 5, 0);
+}
+
+function animate() {
+    const delta = clock.getDelta();
+    if (body_01_mixer) body_01_mixer.update(delta / 2);
+    if (eyes_01_mixer) eyes_01_mixer.update(delta / 2);
+    update();
+    composer.render();
+    TWEEN.update();
+    requestAnimationFrame(animate);
+}
+
+requestAnimationFrame(animate);
