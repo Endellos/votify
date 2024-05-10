@@ -8,23 +8,29 @@ import org.springframework.scheduling.annotation.Async;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
 
-import java.io.FileInputStream;
 import java.io.IOException;
+import java.io.InputStream;
 import java.net.URL;
 import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.TimeUnit;
 
-
 @Service
 public class GoogleCloudStorageBucketRestServiceImpl implements GoogleCloudStorageBucketRestService {
     private static final String BUCKET_NAME = "votify_bucket";
-    private static final String KEY_PATH = "src/main/resources/valid-dragon-388714-f724ccca2a7e.json";
-    private final GoogleCredentials credentials = GoogleCredentials.fromStream(new FileInputStream(KEY_PATH));
-    private final Storage googleCloudStorage = StorageOptions.newBuilder().setCredentials(credentials).build().getService();
+    private final GoogleCredentials credentials;
+    private final Storage googleCloudStorage;
     Logger logger = org.slf4j.LoggerFactory.getLogger(this.getClass());
 
-    public GoogleCloudStorageBucketRestServiceImpl() throws IOException {}
+    public GoogleCloudStorageBucketRestServiceImpl() throws IOException {
+        try (InputStream is = getClass().getClassLoader().getResourceAsStream("valid-dragon-388714-f724ccca2a7e.json")) {
+            if (is == null) {
+                throw new IOException("Credential file not found in classpath.");
+            }
+            this.credentials = GoogleCredentials.fromStream(is);
+            this.googleCloudStorage = StorageOptions.newBuilder().setCredentials(credentials).build().getService();
+        }
+    }
 
     @Async
     public CompletableFuture<String> uploadFile(MultipartFile file) {
