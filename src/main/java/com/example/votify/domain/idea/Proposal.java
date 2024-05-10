@@ -15,6 +15,7 @@ public class Proposal {
     private ContactInfo contactInfo;
     private String description;
 
+    @Enumerated(EnumType.STRING)
     private ProposalStatus proposalStatus;
 
     private LocalDateTime dateTime;

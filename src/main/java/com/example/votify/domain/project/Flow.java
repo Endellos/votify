@@ -14,6 +14,7 @@ public class Flow {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "flow_id")
     private Long id;
 
     private String name;
