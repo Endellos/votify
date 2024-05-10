@@ -11,7 +11,6 @@ import com.example.votify.service.contracts.ProjectService;
 import jakarta.validation.Valid;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -35,12 +34,15 @@ public class ProjectController {
     private final ProjectService projectService;
     private final OrganizationService organizationService;
     private final GoogleCloudStorageBucketRestService googleCloudStorageBucketRestService;
-    @Autowired
-    public ProjectController(ProjectService projectService, OrganizationService organizationService, GoogleCloudStorageBucketRestService googleCloudStorageBucketRestService) {
+
+    public ProjectController(ProjectService projectService,
+                             OrganizationService organizationService,
+                             GoogleCloudStorageBucketRestService googleCloudStorageBucketRestService) {
         this.projectService = projectService;
         this.organizationService = organizationService;
         this.googleCloudStorageBucketRestService = googleCloudStorageBucketRestService;
     }
+
 
     @GetMapping("/create")
     public String createProject(Model model) {
