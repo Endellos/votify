@@ -4,11 +4,9 @@ import com.example.votify.domain.project.Flow;
 import com.example.votify.domain.project.Statement;
 import com.example.votify.exceptions.EntityNotFoundException;
 
-import com.example.votify.presentation.dtos.flowDTOs.FlowResponseDTO;
+import com.example.votify.exceptions.FlowNotFoundException;
+import com.example.votify.presentation.dtos.flowDTOs.*;
 
-import com.example.votify.presentation.dtos.flowDTOs.NewFlowDTO;
-import com.example.votify.presentation.dtos.flowDTOs.NewStatementRequestDTO;
-import com.example.votify.presentation.dtos.flowDTOs.StatementResponseDTO;
 import com.example.votify.service.contracts.FlowService;
 import org.modelmapper.ModelMapper;
 import org.slf4j.Logger;
@@ -57,26 +55,15 @@ public class FlowRestController {
     }
 
 
-    @PatchMapping("/{flowId}")
-    public ResponseEntity<Void> toggleFlowState(@RequestParam(name = "active", defaultValue = "true") boolean active,
-                                                @PathVariable("flowId") Long flowId) {
+    @PatchMapping
+    public ResponseEntity<Void> toggleFlowState(@RequestBody ChangeStateFlowDTO changeStateFlowDTO,
+                                                @PathVariable("projectId") Long projectId) {
 
-
-        // I return the flow by id
         try {
-            Flow flow = flowService.getFlowById(flowId);
-            // Here after i check everything, I return the flow to the facilitator with a response OK
-            FlowResponseDTO responseDTO = modelMapper.map(flow, FlowResponseDTO.class);
-            // Here I update the flow state either pause or resume the flow base on
-            // the param passed "active" and then I return a response NoContent which means success
-            boolean updated = flowService.pauseOrResumeFlow(flowId, active);
-            if (updated) {
-                return ResponseEntity.noContent().build();
-            } else {
-                return ResponseEntity.internalServerError().build();
-            }
-
-        } catch (EntityNotFoundException e) {
+            System.out.println(changeStateFlowDTO.isActive());
+            flowService.pauseOrResumeFlow(changeStateFlowDTO.flowId(), changeStateFlowDTO.isActive());
+            return ResponseEntity.noContent().build();
+        } catch (FlowNotFoundException e) {
             logger.error(e.getMessage());
             return ResponseEntity.notFound().build();
         } catch (Exception e) {

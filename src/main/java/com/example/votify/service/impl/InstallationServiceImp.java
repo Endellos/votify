@@ -23,14 +23,15 @@ public class InstallationServiceImp implements InstallationService {
     private final InstallationRepository installationRepository;
     private final OrganizationRepository organizationRepository;
 
-    private Logger logger= LoggerFactory.getLogger(InstallationServiceImp.class);
+    private Logger logger = LoggerFactory.getLogger(InstallationServiceImp.class);
 
     public InstallationServiceImp(InstallationRepository installationRepository, OrganizationRepository organizationRepository) {
         this.installationRepository = installationRepository;
         this.organizationRepository = organizationRepository;
     }
+
     @Override
-      @Transactional
+    @Transactional
     public List<Installation> getAllInstallationsForOrg(Long orgId) {
         return installationRepository.findByOrganization_Id(orgId);
     }
@@ -57,8 +58,10 @@ public class InstallationServiceImp implements InstallationService {
     public List<Flow> getFlowsByInstallationId(long installationId) {
         final Installation installation = installationRepository.findById(installationId).orElseThrow(() -> new InstallationNotFoundException("Installation was not found"));
         final List<Flow> flows = new ArrayList<>();
-        for(final InstallationFlow installationFlow : installation.getInstallationFlows()){
-            flows.add(installationFlow.getFlow());
+        for (final InstallationFlow installationFlow : installation.getInstallationFlows()) {
+            if (installationFlow.getFlow().isActive()) {
+                flows.add(installationFlow.getFlow());
+            }
         }
         return flows;
     }

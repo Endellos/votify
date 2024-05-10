@@ -12,7 +12,7 @@ import java.util.List;
 public interface FlowService {
     Flow createNewFlow(NewFlowDTO flowDTO, int projectId);
 
-    boolean pauseOrResumeFlow(Long id, boolean isActive);
+    void pauseOrResumeFlow(Long id, boolean isActive);
 
     Flow getFlowById(Long id);
 

@@ -51,14 +51,10 @@ public class FlowServiceImpl implements FlowService {
 
 
     @Override
-    public boolean pauseOrResumeFlow(Long id, boolean isActive) {
-        Flow fLow = flowRepository.getFlowById(id).orElse(null);
-        if (fLow == null) {
-            return false;
-        }
-        fLow.setActive(isActive);
-        flowRepository.save(fLow);
-        return true;
+    public void pauseOrResumeFlow(Long id, boolean isActive) {
+        Flow flow = flowRepository.getFlowById(id).orElseThrow(() -> new FlowNotFoundException("Flow not found"));
+        flow.setActive(isActive);
+        flowRepository.save(flow);
     }
 
 
