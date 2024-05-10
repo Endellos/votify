@@ -50,7 +50,6 @@ public class InstallationController {
     @GetMapping("/{installationId}")
     public String flowsPerInstallation(@PathVariable("installationId") long installationId, Model model) {
         final List<Flow> flows = installationService.getFlowsByInstallationId(installationId);
-//        var flows = installationService.getInstallationWithFlows(installationId).getFlows();
         model.addAttribute("flows", flows);
         model.addAttribute("installationId", installationId);
         logger.info(flows.toString());
