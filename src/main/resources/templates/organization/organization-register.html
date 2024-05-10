@@ -7,7 +7,9 @@
     <link rel="stylesheet" th:href="@{/css/components/header.css}">
     <link rel="stylesheet" th:href="@{/css/fonts.css}">
     <link rel="stylesheet" th:href="@{/css/organization-register.css}">
+    <link rel="stylesheet" th:href="@{/css/components/footer.css}">
     <script th:src="@{/js/organization-register.js}" defer></script>
+    <script th:src="@{/js/footer.js}" defer></script>
 </head>
 <body>
 <header>
@@ -74,6 +76,6 @@
     </form>
 
 </div>
+<div th:replace="~{fragments/footer.html :: customFooter}"></div>
 </body>
-<div th:replace="~{fragmants/footer.html :: customFooter}"></div>
 </html>

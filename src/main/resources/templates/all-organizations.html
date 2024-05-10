@@ -3,14 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <title>Title</title>
+    <link rel="stylesheet" th:href="@{/css/components/footer.css}">
+    <script th:src="@{/js/footer.js}" defer></script>
 </head>
 <body>
 
 
-
-
+<div th:replace="~{fragments/footer.html :: customFooter}"></div>
 </body>
-<footer>
-    <div th:replace="~{fragmants/footer.html :: customFooter}"></div>
-</footer>
+
 </html>

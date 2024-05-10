@@ -6,7 +6,9 @@
     <link rel="stylesheet" th:href="@{/css/fonts.css}">
     <link rel="stylesheet" th:href="@{/css/components/header.css}">
     <link rel="stylesheet" th:href="@{/css/components/scroll-bar.css}">
+    <link rel="stylesheet" th:href="@{/css/components/footer.css}">
     <script th:src="@{/js/add-questions.js}" defer></script>
+    <script th:src="@{/js/footer.js}" defer></script>
     <title>Add questions</title>
 </head>
 <body>
@@ -34,11 +36,10 @@
     <div class="create-question-actions">
         <button
                 th:onclick="|window.location.href='/' + ${projectId} + '/create-flows'|"
-                class="create">Back to Flows</button>
+                class="create">Back to Flows
+        </button>
     </div>
 </section>
+<div th:replace="~{fragments/footer.html :: customFooter}"></div>
 </body>
-<footer>
-    <div th:replace="~{fragmants/footer.html :: customFooter}"></div>
-</footer>
 </html>

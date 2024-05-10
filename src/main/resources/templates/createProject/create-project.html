@@ -5,8 +5,10 @@
     <link rel="stylesheet" th:href="@{/css/create-project.css}">
     <link rel="stylesheet" th:href="@{/css/fonts.css}">
     <link rel="stylesheet" th:href="@{/css/components/header.css}">
+    <link rel="stylesheet" th:href="@{/css/components/footer.css}">
     <script th:src="@{/js/create-project.js}" defer></script>
     <script th:src="@{/js/uploadImage.js}" defer></script>
+    <script th:src="@{/js/footer.js}" defer></script>
 
     <title>Create Project</title>
 </head>
@@ -50,12 +52,12 @@
                     <p class="error-message">Please provide description for your project</p>
                 </div>
 
-                    <textarea th:field="*{description}" id="project-description" cols="30" rows="4"
-                      class="description" placeholder="Description"></textarea>
+                <textarea th:field="*{description}" id="project-description" cols="30" rows="4"
+                          class="description" placeholder="Description"></textarea>
             </div>
 
             <div style="cursor: pointer;" id="upload-container">
-                <img src="/assets/projectBackground.png" class="backgroundImage" alt="Upload Image" />
+                <img src="/assets/projectBackground.png" class="backgroundImage" alt="Upload Image"/>
                 <input type="file" id="file-upload" th:field="*{image}" accept="image/*" style="display: none;"/>
             </div>
         </div>
@@ -66,8 +68,8 @@
     </form>
 
 </section>
+<div th:replace="~{fragments/footer.html :: customFooter}"></div>
 </body>
-<footer>
-    <div th:replace="~{fragmants/footer.html :: customFooter}"></div>
-</footer>
+
+
 </html>

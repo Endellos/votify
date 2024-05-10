@@ -6,7 +6,10 @@
     <link rel="stylesheet" th:href="@{/css/fonts.css}">
     <link rel="stylesheet" th:href="@{/css/components/header.css}">
     <link rel="stylesheet" th:href="@{/css/components/scroll-bar.css}">
+    <link rel="stylesheet" th:href="@{/css/components/footer.css}">
     <script th:src="@{/js/create-flow.js}" defer></script>
+    <script th:src="@{/js/footer.js}" defer></script>
+
     <title>Create Flows</title>
 </head>
 <body>
@@ -35,11 +38,10 @@
     <div class="create-flow-actions">
         <button
                 class="create"
-                th:onclick="|window.location.href='/' + ${projectId} + '/subthemes'|">Create</button>
+                th:onclick="|window.location.href='/' + ${projectId} + '/subthemes'|">Create
+        </button>
     </div>
 </section>
+<div th:replace="~{fragments/footer.html :: customFooter}"></div>
 </body>
-<footer>
-    <div th:replace="~{fragmants/footer.html :: customFooter}"></div>
-</footer>
 </html>

@@ -7,7 +7,10 @@
     <link rel="stylesheet" th:href="@{/css/components/header.css}">
     <link rel="stylesheet" th:href="@{/css/components/scroll-bar.css}">
     <link rel="stylesheet" th:href="@{/css/organization.css}">
+    <link rel="stylesheet" th:href="@{/css/components/footer.css}">
     <script th:src="@{/js/organization.js}" defer></script>
+    <script th:src="@{/js/footer.js}" defer></script>
+
 </head>
 <body>
 <div class="confirmation-container">
@@ -52,7 +55,8 @@
         <div class="left-and-right">
             <div class="left-side-container">
                 <label for="description-text-area" class="description-label">Description</label>
-                <textarea th:text="${organization.getDescription()}" name="description-text-area" id="description-text-area"></textarea>
+                <textarea th:text="${organization.getDescription()}" name="description-text-area"
+                          id="description-text-area"></textarea>
                 <label for="organization-select-type" class="organization-label">Organization type</label>
                 <select id="organization-select-type">
                     <option value="NONPROFIT">Non-profit</option>
@@ -92,8 +96,6 @@
     </div>
 </div>
 
+<div th:replace="~{fragments/footer.html :: customFooter}"></div>
 </body>
-<footer>
-    <div th:replace="~{fragmants/footer.html :: customFooter}"></div>
-</footer>
 </html>

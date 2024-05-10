@@ -7,6 +7,9 @@
     <link rel="stylesheet" th:href="@{/css/fonts.css}">
     <link rel="stylesheet" th:href="@{/css/components/header.css}">
     <link rel="stylesheet" th:href="@{/css/components/scroll-bar.css}">
+    <link rel="stylesheet" th:href="@{/css/components/footer.css}">
+
+    <script th:src="@{/js/footer.js}" defer></script>
 </head>
 <body>
 <header>
@@ -31,7 +34,7 @@
             <button th:href="@{/projects/create}" class="add-projects-button">New Project</button>
         </form>
     </div>
-    <div id="projects-container" class="project-container" >
+    <div id="projects-container" class="project-container">
         <div class="single-project-container" th:each="project : ${projects}">
             <div class="single-project-back">
                 <button class="single-project-delete-button">
@@ -39,7 +42,8 @@
                 </button>
                 <img th:src="@{/assets/education.png}" alt="education image" class="single-project-image">
                 <div class="info-start-container">
-                    <button th:onclick="|window.location.href='/' + ${project.getId()} + '/subthemes'|" class="single-project-info-button">
+                    <button th:onclick="|window.location.href='/' + ${project.getId()} + '/subthemes'|"
+                            class="single-project-info-button">
                         info
                     </button>
                     <button class="single-project-start-button">
@@ -54,8 +58,7 @@
         </div>
     </div>
 </section>
+<div th:replace="~{fragments/footer.html :: customFooter}"></div>
 </body>
-<footer>
-    <div th:replace="~{fragmants/footer.html :: customFooter}"></div>
-</footer>
+
 </html>

@@ -7,7 +7,9 @@
     <link rel="stylesheet" th:href="@{/css/fonts.css}">
     <link rel="stylesheet" th:href="@{/css/components/scroll-bar.css}">
     <link rel="stylesheet" th:href="@{/css/components/header.css}">
+    <link rel="stylesheet" th:href="@{/css/components/footer.css}">
     <script th:src="@{/js/allSubthemes.js}" defer></script>
+    <script th:src="@{/js/footer.js}" defer></script>
 </head>
 <body>
 <header>
@@ -25,7 +27,7 @@
 
 <section class="subthemes-section">
     <h2 class="title" th:text="${projectName}"></h2>
-    <div class="subthemes-container" >
+    <div class="subthemes-container">
         <div class="subtheme-item" th:each="subtheme : ${subthemes}">
             <span class="subtheme-name" th:text="${subtheme.name}"></span>
             <div class="flow-list">
@@ -42,22 +44,23 @@
                 <button
                         id="add-flow"
                         class="subtheme-item-action"
-                        th:onclick="|window.location.href='/' + ${projectId} + '/create-flows'|">add a flow</button>
-<!--                TODO: add statistics link when functionality is ready-->
+                        th:onclick="|window.location.href='/' + ${projectId} + '/create-flows'|">add a flow
+                </button>
+                <!--                TODO: add statistics link when functionality is ready-->
                 <button id="statistics" class="subtheme-item-action">statistics</button>
             </div>
         </div>
     </div>
-    
+
     <div class="subthemes-actions">
         <button id="back-button" class="subtheme-button" th:onclick="|window.location.href='/projects'|">back</button>
-<!--        TODO: Create functionality to start a project-->
-        <button id="start-button" class="subtheme-button" th:onclick="|window.location.href='/' + ${projectId} + '/create-subtheme'|">Add</button>
+        <!--        TODO: Create functionality to start a project-->
+        <button id="start-button" class="subtheme-button"
+                th:onclick="|window.location.href='/' + ${projectId} + '/create-subtheme'|">Add
+        </button>
     </div>
 </section>
 
+<div th:replace="~{fragments/footer.html :: customFooter}"></div>
 </body>
-<footer>
-    <div th:replace="~{fragmants/footer.html :: customFooter}"></div>
-</footer>
 </html>
