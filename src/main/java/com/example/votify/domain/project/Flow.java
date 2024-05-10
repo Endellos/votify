@@ -1,7 +1,6 @@
 package com.example.votify.domain.project;
 
 import com.example.votify.domain.question.Question;
-import com.example.votify.domain.session.Installation;
 import com.example.votify.domain.session.InstallationFlow;
 import com.example.votify.presentation.viewModels.FlowViewModel;
 import jakarta.persistence.*;
@@ -19,7 +18,6 @@ public class Flow {
     private String name;
     @Enumerated
     private FlowType flowType;
-
 
     @OneToMany(fetch = FetchType.LAZY, orphanRemoval = true)
     private List<Question> questionList;
@@ -41,7 +39,9 @@ public class Flow {
         this.installations = installations;
     }
 
-    private boolean isActive;
+    private boolean isEnabeld;
+
+    private boolean isPaused;
 
     public Flow() {
     }
@@ -86,12 +86,12 @@ public class Flow {
         this.name = name;
     }
 
-    public boolean isActive() {
-        return isActive;
+    public boolean isEnabeld() {
+        return isEnabeld;
     }
 
-    public void setActive(boolean active) {
-        isActive = active;
+    public void setEnabeld(boolean enabeld) {
+        isEnabeld = enabeld;
     }
 
     public void addQuestion(Question question) {
@@ -111,7 +111,6 @@ public class Flow {
     }
 
 
-
     @Override
     public boolean equals(Object o) {
         if (this == o) return true;
@@ -124,6 +123,15 @@ public class Flow {
         return Objects.hash(getId());
     }
 
+
+    public boolean isPaused() {
+        return isPaused;
+    }
+
+    public void setPaused(boolean paused) {
+        isPaused = paused;
+    }
+
     @Override
     public String toString() {
         return "Flow{" +
@@ -131,10 +139,12 @@ public class Flow {
                 ", flowType=" + flowType +
                 ", statement=" + statement +
                 ", notes=" +
-                ", isActive=" + isActive +
+                ", isEnabeld=" + isEnabeld +
+                ", isPaused=" + isPaused +
                 '}';
     }
-    public FlowViewModel fromDomain(){
+
+    public FlowViewModel fromDomain() {
         return new FlowViewModel(this.id, this.flowType, this.name);
     }
 }

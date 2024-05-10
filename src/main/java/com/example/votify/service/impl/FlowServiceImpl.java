@@ -51,13 +51,27 @@ public class FlowServiceImpl implements FlowService {
 
 
     @Override
-    public boolean pauseOrResumeFlow(Long id, boolean isActive) {
+    public boolean disableOrEnableFlow(Long id, boolean isActive) {
         Flow fLow = flowRepository.getFlowById(id).orElse(null);
         if (fLow == null) {
             return false;
         }
-        fLow.setActive(isActive);
+        fLow.setEnabeld(isActive);
         flowRepository.save(fLow);
+        System.out.println("Disabling/Enabling a Flow : " + getFlowById(id));
+        return true;
+    }
+
+    @Override
+    public boolean pauseOrResumeFlow(Long id, boolean isPaused) {
+        Flow fLow = flowRepository.getFlowById(id).orElse(null);
+        if (fLow == null) {
+            return false;
+        }
+        fLow.setPaused(isPaused);
+        flowRepository.save(fLow);
+        System.out.println("Pause/Resume a Flow : " + getFlowById(id));
+
         return true;
     }
 
