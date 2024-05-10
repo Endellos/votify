@@ -66,11 +66,11 @@ VALUES ('5249e9f5-de84-4356-b931-333da8831a01', 1, '2025-01-01 12:00:00');
 
 INSERT INTO Flow (name, flow_type, subtheme_id, is_active)
 VALUES ('name1', 1, 1, true),
-       ('name2', 1, 2, true),
+       ('name2', 1, 2, false),
        ('name3', 1, 3, true),
-       ('name4', 1, 4, true),
+       ('name4', 1, 4, false),
        ('name5', 1, 5, true),
-       ('name6', 1, 6, true);
+       ('name6', 1, 6, false);
 
 
 INSERT INTO installation_flows (installation_id, flows_id)
@@ -101,7 +101,7 @@ VALUES (1, 'Description 1', 'Subtheme 1'),
 -- VALUES ('5249e9f5-de84-4356-b931-333da8831a01', 1, '2025-01-01 12:00:00');
 
 INSERT INTO flow (name, flow_type, subtheme_id, is_active)
-VALUES ('name1', 1, 1, true),
+VALUES ('name1', 1, 1, false),
        ('name2', 1, 1, true),
        ('name3', 1, 1, true);
 

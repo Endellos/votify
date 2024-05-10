@@ -33,6 +33,8 @@ public class Flow {
     @OneToMany(mappedBy = "flow", orphanRemoval = true)
     private List<InstallationFlow> installations;
 
+    private boolean isActive;
+
     public List<InstallationFlow> getInstallations() {
         return installations;
     }
@@ -41,7 +43,6 @@ public class Flow {
         this.installations = installations;
     }
 
-    private boolean isActive;
 
     public Flow() {
     }
@@ -135,6 +136,6 @@ public class Flow {
                 '}';
     }
     public FlowViewModel fromDomain(){
-        return new FlowViewModel(this.id, this.flowType, this.name);
+        return new FlowViewModel(this.id, this.flowType, this.name, this.isActive);
     }
 }

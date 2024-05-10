@@ -10,16 +10,27 @@ public class FlowViewModel {
     private FlowType flowType;
     private List<Question> questions;
     private String name;
+    private boolean isActive;
 
 
     public FlowViewModel() {
     }
 
-    public FlowViewModel(Long id, FlowType flowType, String name) {
+    public FlowViewModel(Long id, FlowType flowType, String name, boolean isActive) {
         this.id = id;
         this.flowType = flowType;
         this.name = name;
+        this.isActive = isActive;
     }
+
+    public boolean isActive() {
+        return isActive;
+    }
+
+    public void setActive(boolean active) {
+        isActive = active;
+    }
+
     public String getName() {
         return name;
     }

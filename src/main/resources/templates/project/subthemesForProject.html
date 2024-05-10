@@ -22,12 +22,23 @@
             <span class="subtheme-name" th:text="${subtheme.name}"></span>
             <div class="flow-list">
                 <div class="flow-item" th:each="flow : ${subtheme.flows}">
-                    <span class="flow-number" th:text="'flow ' + ${flowStat.index + 1}"></span>
-                    <img
-                            th:src="@{/assets/Glyph.svg}"
-                            th:attr="flow-id=${flow.getId()}, project-id=${projectId}"
-                            alt="delete bucket"
-                            class="delete-flow-item">
+                    <span class="flow-name" th:text="${flow.getName()}"></span>
+                    <div class="flow-actions">
+                        <label class="switch">
+                            <input
+                                    class="switch-input"
+                                    type="checkbox"
+                                    th:checked="${flow.isActive}"
+                                    th:attr="flow-id=${flow.getId()}, project-id=${projectId}">
+
+                            <span class="slider"></span>
+                        </label>
+                        <img
+                                th:src="@{/assets/Glyph.svg}"
+                                th:attr="flow-id=${flow.getId()}, project-id=${projectId}"
+                                alt="delete bucket"
+                                class="delete-flow-item">
+                    </div>
                 </div>
             </div>
             <div class="subtheme-item-actions">

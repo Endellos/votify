@@ -7,7 +7,7 @@
     --background: url('../assets/projectsBackground.png');
 }
 
-body{
+body {
     background-image: var(--background);
     background-size: cover;
     background-repeat: no-repeat;
@@ -17,7 +17,7 @@ body{
     align-items: center;
 }
 
-.subthemes-section{
+.subthemes-section {
     width: 70%;
     margin-top: 5%;
     display: flex;
@@ -31,7 +31,7 @@ body{
     background: linear-gradient(109.51deg, rgba(255, 255, 255, 0.22) 4.84%, rgba(255, 255, 255, 0.4) 101.03%);
     height: 70vh;
 
-    .title{
+    .title {
         font-size: 4rem;
         color: white;
         font-family: var(--base-font);
@@ -39,7 +39,7 @@ body{
         align-self: flex-start;
     }
 
-    .subthemes-container{
+    .subthemes-container {
         display: flex;
         flex-direction: column;
         align-items: center;
@@ -47,12 +47,12 @@ body{
         box-shadow: 0px 20px 40px rgba(0, 0, 0, 0.1);
         backdrop-filter: blur(25px);
         width: 85%;
-        height: 50% ;
+        height: 50%;
         overflow-y: auto;
         padding: 1rem;
         border-radius: 1rem;
 
-        .subtheme-item{
+        .subtheme-item {
             display: flex;
             flex-direction: row;
             justify-content: space-between;
@@ -67,7 +67,7 @@ body{
             border-radius: 1rem;
 
 
-            .subtheme-name{
+            .subtheme-name {
                 font-size: var(--base-font-size);
                 font-family: var(--base-font);
                 color: #ffa741;
@@ -75,7 +75,7 @@ body{
                 margin-left: 2rem;
             }
 
-            .flow-list{
+            .flow-list {
                 display: flex;
                 flex-direction: column;
                 align-items: center;
@@ -84,9 +84,10 @@ body{
                 overflow-y: auto;
                 padding: 1rem 0;
 
-                .flow-item{
+                .flow-item {
                     display: flex;
                     flex-direction: row;
+                    justify-content: space-between;
                     align-items: center;
                     width: 90%;
                     height: 40%;
@@ -97,8 +98,60 @@ body{
                     border-radius: 1rem;
                     margin-bottom: 0.5rem;
 
-                    .flow-number{
-                        width: 90%;
+                    .flow-actions {
+                        width: 40%;
+                        display: flex;
+                        flex-direction: row;
+                        justify-content: space-between;
+
+
+                        .switch {
+                            position: relative;
+                            display: inline-block;
+                            width: 40%;
+                            border-radius: 34px;
+
+                            .slider {
+                                cursor: pointer;
+                                background-color: #ccc;
+                                -webkit-transition: .4s;
+                                transition: .4s;
+                                border-radius: 34px;
+                            }
+
+                            .switch-input {
+                                opacity: 0;
+                                width: 0;
+                                height: 0;
+                            }
+
+                            .slider:before {
+                                position: absolute;
+                                content: "";
+                                height: 100%;
+                                width: 40%;
+                                background-color: white;
+                                -webkit-transition: .4s;
+                                transition: .4s;
+                                border-radius: 50%;
+                            }
+
+                            .switch-input:checked + .slider:before {
+                                -webkit-transform: translateX(120%);
+                                -ms-transform: translateX(120%);
+                                transform: translateX(120%);
+                            }
+                        }
+
+
+                        .delete-flow-item {
+                            width: 15%;
+                            color: white;
+                        }
+                    }
+
+                    .flow-name {
+                        width: 50%;
                         background: linear-gradient(107.81deg, rgba(255, 228, 92, 0.32) -34.82%, rgba(255, 167, 65, 0.59) 11.92%, rgba(255, 77, 77, 0.44) 49.96%, rgba(54, 131, 255, 0.67) 99.55%);
                         -webkit-background-clip: text;
                         -webkit-text-fill-color: transparent;
@@ -109,18 +162,15 @@ body{
                         font-size: var(--base-font-size);
                     }
 
-                    .delete-flow-item{
-                        width: 5%;
-                    }
                 }
             }
 
-            .subtheme-item-actions{
+            .subtheme-item-actions {
                 width: 20%;
                 display: flex;
                 flex-direction: column;
 
-                .subtheme-item-action{
+                .subtheme-item-action {
                     background: linear-gradient(107.93deg, rgba(255, 228, 92, 0.32) 2.63%, rgba(255, 167, 65, 0.59) 36.48%, rgba(255, 77, 77, 0.44) 64.04%, rgba(54, 131, 255, 0.67) 99.97%);
                     box-shadow: 0px 20px 40px rgba(0, 0, 0, 0.1);
                     backdrop-filter: blur(25px);
@@ -132,33 +182,34 @@ body{
                     font-size: var(--base-font-size);
                 }
 
-                #add-flow{
+                #add-flow {
                     margin-bottom: 0.5rem;
                 }
 
-                #statistics{
+                #statistics {
                     margin-top: 0.5rem;
                 }
             }
         }
     }
 
-    .subthemes-actions{
+    .subthemes-actions {
         width: 90%;
         display: flex;
         justify-content: space-between;
         align-items: center;
         margin: auto 0;
-        #start-button{
+
+        #start-button {
             background: linear-gradient(107.81deg, rgba(255, 228, 92, 0.32) -34.82%, rgba(255, 167, 65, 0.59) 11.92%, rgba(255, 77, 77, 0.44) 49.96%, rgba(54, 131, 255, 0.67) 99.55%);
         }
 
-        #back-button{
+        #back-button {
             background: linear-gradient(109.51deg, rgba(255, 255, 255, 0.22) 4.84%, rgba(255, 255, 255, 0.4) 101.03%);
 
         }
 
-        .subtheme-button{
+        .subtheme-button {
             box-shadow: 0px 20px 40px rgba(0, 0, 0, 0.1);
             backdrop-filter: blur(25px);
             border-radius: 0.8rem;
@@ -171,3 +222,5 @@ body{
         }
     }
 }
+
+
