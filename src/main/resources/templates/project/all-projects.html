@@ -8,8 +8,10 @@
     <link rel="stylesheet" th:href="@{/css/components/header.css}">
     <link rel="stylesheet" th:href="@{/css/components/scroll-bar.css}">
     <link rel="stylesheet" th:href="@{/css/components/footer.css}">
+    <link rel="stylesheet" th:href="@{/css/components/confirmation.css}">
 
     <script th:src="@{/js/footer.js}" defer></script>
+    <script th:src="@{/js/delete-project.js}" defer></script>
 </head>
 <body>
 <div th:replace="~{fragments/logged-header.html :: customLoggedHeader}"></div>
@@ -27,9 +29,15 @@
     <div id="projects-container" class="project-container">
         <div class="single-project-container" th:each="project : ${projects}">
             <div class="single-project-back">
-                <button class="single-project-delete-button">
+
+
+                <button class="single-project-delete-button" id="single-project-delete-button" name="single-project-delete-button"
+                        th:attr="project-id=${project.id}">
                     delete
                 </button>
+
+
+
                 <img th:src="@{/assets/education.png}" alt="education image" class="single-project-image">
                 <div class="info-start-container">
                     <button th:onclick="|window.location.href='/' + ${project.getId()} + '/subthemes'|"
@@ -48,6 +56,16 @@
         </div>
     </div>
 </section>
+<div class="confirmation" id="confirmation" style="display: none;">
+    <div class="confirmation-box">
+        <h2>Are you sure?</h2>
+        <p>Do you want to delete the project?</p>
+        <div class="confirmation-buttons">
+            <button class="button" id="yesDelete">Yes, Delete</button>
+            <button class="button" id="noDontDelete">Cancel</button>
+        </div>
+    </div>
+</div>
 <div th:replace="~{fragments/footer.html :: customFooter}"></div>
 </body>
 

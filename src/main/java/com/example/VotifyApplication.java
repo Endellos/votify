@@ -21,4 +21,3 @@ public class VotifyApplication {
                 " " + "https://votify.be/login");
     }
 }
-

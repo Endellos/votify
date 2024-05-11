@@ -1,15 +1,20 @@
 package com.example.votify.domain.project;
 
 
+import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
+import jakarta.persistence.OneToOne;
 
 
 @Entity
 public class Statement {
     @Id
     private Long id;
+    @Column(name = "statement_content")
     private String statement;
+    @OneToOne
+    private Flow flow;
 
 
     public Statement() {
@@ -33,5 +38,13 @@ public class Statement {
 
     public void setStatement(String statement) {
         this.statement = statement;
+    }
+
+    public Flow getFlow() {
+        return flow;
+    }
+
+    public void setFlow(Flow flow) {
+        this.flow = flow;
     }
 }

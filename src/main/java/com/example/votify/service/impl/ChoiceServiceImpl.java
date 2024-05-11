@@ -28,4 +28,9 @@ public class ChoiceServiceImpl implements ChoiceService {
     public Choice findById(Long id) {
         return choiceRepository.findById(id).orElse(null);
     }
+
+    @Override
+    public void deleteById(Long id) {
+        choiceRepository.deleteById(id);
+    }
 }
