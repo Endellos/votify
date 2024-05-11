@@ -149,57 +149,58 @@ ALTER TABLE installation
     DROP CONSTRAINT installation_location_check;
 
 INSERT INTO installation (organization_id, location, city, country)
-VALUES (1, 'SCHOOL', 'Antwerp', 'Belgium'),
-       (1, 'UNIVERSITY', 'Brussels', 'Belgium'),
-       (1, 'COMPANY', 'Ghent', 'Belgium'),
-       (1, 'SCHOOL', 'Leuven', 'Belgium'),
-       (1, 'UNIVERSITY', 'Bruges', 'Belgium'),
-       (2, 'HOSPITAL', 'Paris', 'France'),
-       (2, 'CLINIC', 'Marseille', 'France'),
-       (2, 'PHARMACY', 'Lyon', 'France'),
-       (2, 'HOSPITAL', 'Nice', 'France'),
-       (2, 'CLINIC', 'Toulouse', 'France'),
-       (3, 'RETAIL_STORE', 'Berlin', 'Germany'),
-       (3, 'WAREHOUSE', 'Hamburg', 'Germany'),
-       (3, 'OFFICE', 'Munich', 'Germany'),
-       (3, 'RETAIL_STORE', 'Cologne', 'Germany'),
-       (3, 'WAREHOUSE', 'Frankfurt', 'Germany'),
-       (4, 'MUSEUM', 'Rome', 'Italy'),
-       (4, 'ART_GALLERY', 'Milan', 'Italy'),
-       (4, 'THEATER', 'Venice', 'Italy'),
-       (4, 'MUSEUM', 'Florence', 'Italy'),
-       (4, 'ART_GALLERY', 'Naples', 'Italy'),
-       (5, 'PARK', 'Tokyo', 'Japan'),
-       (5, 'ZOO', 'Osaka', 'Japan'),
-       (5, 'BOTANICAL_GARDEN', 'Kyoto', 'Japan'),
-       (5, 'PARK', 'Sapporo', 'Japan'),
-       (5, 'ZOO', 'Nagoya', 'Japan'),
-       (6, 'SPORTS_CENTER', 'New York City', 'United States'),
-       (6, 'GYM', 'Los Angeles', 'United States'),
-       (6, 'STADIUM', 'Chicago', 'United States'),
-       (6, 'SPORTS_CENTER', 'Houston', 'United States'),
-       (6, 'GYM', 'Phoenix', 'United States'),
-       (7, 'RESTAURANT', 'London', 'United Kingdom'),
-       (7, 'CAFETERIA', 'Manchester', 'United Kingdom'),
-       (7, 'BAR', 'Birmingham', 'United Kingdom'),
-       (7, 'RESTAURANT', 'Glasgow', 'United Kingdom'),
-       (7, 'CAFETERIA', 'Edinburgh', 'United Kingdom'),
-       (8, 'HOTEL', 'Madrid', 'Spain'),
-       (8, 'RESORT', 'Barcelona', 'Spain'),
-       (8, 'MOTEL', 'Valencia', 'Spain'),
-       (8, 'HOTEL', 'Seville', 'Spain'),
-       (8, 'RESORT', 'Bilbao', 'Spain'),
-       (9, 'LIBRARY', 'Sydney', 'Australia'),
-       (9, 'BOOKSTORE', 'Melbourne', 'Australia'),
-       (9, 'PUBLISHING_HOUSE', 'Brisbane', 'Australia'),
-       (9, 'LIBRARY', 'Perth', 'Australia'),
-       (9, 'BOOKSTORE', 'Adelaide', 'Australia'),
-       (10, 'BANK', 'Toronto', 'Canada'),
-       (10, 'INSURANCE_COMPANY', 'Montreal', 'Canada'),
-       (10, 'INVESTMENT_FIRM', 'Vancouver', 'Canada'),
-       (10, 'BANK', 'Calgary', 'Canada'),
-       (10, 'INSURANCE_COMPANY', 'Ottawa', 'Canada');
--- --
+VALUES
+    (1, 'SCHOOL', 'Antwerp', 'Belgium'),
+    (1, 'UNIVERSITY', 'Brussels', 'Belgium'),
+    (1, 'COMPANY', 'Ghent', 'Belgium'),
+    (1, 'SCHOOL', 'Leuven', 'Belgium'),
+    (1, 'UNIVERSITY', 'Bruges', 'Belgium'),
+    (2, 'HOSPITAL', 'Paris', 'France'),
+    (2, 'HOSPITAL', 'Marseille', 'France'),
+    (2, 'OTHER', 'Lyon', 'France'),  -- Changed to OTHER
+    (2, 'HOSPITAL', 'Nice', 'France'),
+    (2, 'HOSPITAL', 'Toulouse', 'France'),
+    (3, 'OTHER', 'Berlin', 'Germany'),  -- Changed to OTHER
+    (3, 'OTHER', 'Hamburg', 'Germany'),  -- Changed to OTHER
+    (3, 'OTHER', 'Munich', 'Germany'),  -- Changed to OTHER
+    (3, 'OTHER', 'Cologne', 'Germany'),  -- Changed to OTHER
+    (3, 'OTHER', 'Frankfurt', 'Germany'),  -- Changed to OTHER
+    (4, 'OTHER', 'Rome', 'Italy'),  -- Changed to OTHER
+    (4, 'OTHER', 'Milan', 'Italy'),  -- Changed to OTHER
+    (4, 'OTHER', 'Venice', 'Italy'),  -- Changed to OTHER
+    (4, 'OTHER', 'Florence', 'Italy'),  -- Changed to OTHER
+    (4, 'OTHER', 'Naples', 'Italy'),  -- Changed to OTHER
+    (5, 'OTHER', 'Tokyo', 'Japan'),  -- Changed to OTHER
+    (5, 'OTHER', 'Osaka', 'Japan'),  -- Changed to OTHER
+    (5, 'OTHER', 'Kyoto', 'Japan'),  -- Changed to OTHER
+    (5, 'OTHER', 'Sapporo', 'Japan'),  -- Changed to OTHER
+    (5, 'OTHER', 'Nagoya', 'Japan'),  -- Changed to OTHER
+    (6, 'OTHER', 'New York City', 'United States'),  -- Changed to OTHER
+    (6, 'OTHER', 'Los Angeles', 'United States'),  -- Changed to OTHER
+    (6, 'OTHER', 'Chicago', 'United States'),  -- Changed to OTHER
+    (6, 'OTHER', 'Houston', 'United States'),  -- Changed to OTHER
+    (6, 'OTHER', 'Phoenix', 'United States'),  -- Changed to OTHER
+    (7, 'OTHER', 'London', 'United Kingdom'),  -- Changed to OTHER
+    (7, 'OTHER', 'Manchester', 'United Kingdom'),  -- Changed to OTHER
+    (7, 'OTHER', 'Birmingham', 'United Kingdom'),  -- Changed to OTHER
+    (7, 'OTHER', 'Glasgow', 'United Kingdom'),  -- Changed to OTHER
+    (7, 'OTHER', 'Edinburgh', 'United Kingdom'),  -- Changed to OTHER
+    (8, 'OTHER', 'Madrid', 'Spain'),  -- Changed to OTHER
+    (8, 'OTHER', 'Barcelona', 'Spain'),  -- Changed to OTHER
+    (8, 'OTHER', 'Valencia', 'Spain'),  -- Changed to OTHER
+    (8, 'OTHER', 'Seville', 'Spain'),  -- Changed to OTHER
+    (8, 'OTHER', 'Bilbao', 'Spain'),  -- Changed to OTHER
+    (9, 'LIBRARY', 'Sydney', 'Australia'),
+    (9, 'OTHER', 'Melbourne', 'Australia'),  -- Changed to OTHER
+    (9, 'OTHER', 'Brisbane', 'Australia'),  -- Changed to OTHER
+    (9, 'LIBRARY', 'Perth', 'Australia'),
+    (9, 'OTHER', 'Adelaide', 'Australia'),  -- Changed to OTHER
+    (10, 'OTHER', 'Toronto', 'Canada'),  -- Changed to OTHER
+    (10, 'OTHER', 'Montreal', 'Canada'),  -- Changed to OTHER
+    (10, 'OTHER', 'Vancouver', 'Canada'),  -- Changed to OTHER
+    (10, 'OTHER', 'Calgary', 'Canada'),  -- Changed to OTHER
+    (10, 'OTHER', 'Ottawa', 'Canada');  -- Changed to OTHER
+
 --
 INSERT INTO notes (age, education_level, martial_status, text)
 VALUES (25, 1, 0,
@@ -829,40 +830,40 @@ VALUES
 
 
 
--- Assume that multiple_choice_answer_id corresponds to the multiple_choice_question_id for simplicity
-INSERT INTO answer_selected_choices (multiple_choice_answer_id, selected_choices_id)
-VALUES
-    (1, 1),   -- Assuming the answer to question 1 was 'Jupiter'
-    (2, 5),   -- Assuming the answer to question 2 was 'Deoxyribonucleic Acid'
-    (3, 9),   -- Assuming the answer to question 3 was 'William Shakespeare'
-    (4, 13),  -- Assuming the answer to question 4 was '1912'
-    (5, 17),  -- Assuming the answer to question 5 was 'Diamond'
-    (6, 21),  -- Assuming the answer to question 6 was 'Three'
-    (7, 25),  -- Assuming the answer to question 7 was 'Canberra'
-    (8, 29),  -- Assuming the answer to question 8 was 'Leonardo da Vinci'
-    (9, 33),  -- Assuming the answer to question 9 was '100°C'
-    (10, 37), -- Assuming the answer to question 10 was 'Amazon River'
-    -- Add additional lines for the rest of the questions and their assumed correct answers
-    (11, 41),
-    (12, 45),
-    (13, 49),
-    (14, 53),
-    (15, 57),
-    (16, 61),
-    (17, 65),
-    (18, 69),
-    (19, 73),
-    (20, 77),
-    (21, 81),
-    (22, 85),
-    (23, 89),
-    (24, 93),
-    (25, 97),
-    (26, 101),
-    (27, 105),
-    (28, 109),
-    (29, 113),
-    (30, 117);
+-- -- Assume that multiple_choice_answer_id corresponds to the multiple_choice_question_id for simplicity
+-- INSERT INTO answer_selected_choices (multiple_choice_answer_id, selected_choices_id)
+-- VALUES
+--     (1, 1),   -- Assuming the answer to question 1 was 'Jupiter'
+--     (2, 5),   -- Assuming the answer to question 2 was 'Deoxyribonucleic Acid'
+--     (3, 9),   -- Assuming the answer to question 3 was 'William Shakespeare'
+--     (4, 13),  -- Assuming the answer to question 4 was '1912'
+--     (5, 17),  -- Assuming the answer to question 5 was 'Diamond'
+--     (6, 21),  -- Assuming the answer to question 6 was 'Three'
+--     (7, 25),  -- Assuming the answer to question 7 was 'Canberra'
+--     (8, 29),  -- Assuming the answer to question 8 was 'Leonardo da Vinci'
+--     (9, 33),  -- Assuming the answer to question 9 was '100°C'
+--     (10, 37), -- Assuming the answer to question 10 was 'Amazon River'
+--     -- Add additional lines for the rest of the questions and their assumed correct answers
+--     (11, 41),
+--     (12, 45),
+--     (13, 49),
+--     (14, 53),
+--     (15, 57),
+--     (16, 61),
+--     (17, 65),
+--     (18, 69),
+--     (19, 73),
+--     (20, 77),
+--     (21, 81),
+--     (22, 85),
+--     (23, 89),
+--     (24, 93),
+--     (25, 97),
+--     (26, 101),
+--     (27, 105),
+--     (28, 109),
+--     (29, 113),
+--     (30, 117);
 
 
 
@@ -940,18 +941,18 @@ VALUES
 
 
 -- Insert data into your table (assuming the table is named 'subtheme_emails')
-INSERT INTO contact_info (subtheme_id, email)
-VALUES
-    (1, 'user1@example.com'),
-    (2, 'user2@example.com'),
-    (3, 'user3@example.com'),
-    (4, 'user4@example.com'),
-    (5, 'user5@example.com'),
-    (6, 'user6@example.com'),
-    (7, 'user7@example.com'),
-    (8, 'user8@example.com'),
-    (9, 'user9@example.com'),
-    (10, 'user10@example.com');
+-- INSERT INTO contact_info (subtheme_id, email)
+-- VALUES
+--     (1, 'user1@example.com'),
+--     (2, 'user2@example.com'),
+--     (3, 'user3@example.com'),
+--     (4, 'user4@example.com'),
+--     (5, 'user5@example.com'),
+--     (6, 'user6@example.com'),
+--     (7, 'user7@example.com'),
+--     (8, 'user8@example.com'),
+--     (9, 'user9@example.com'),
+--     (10, 'user10@example.com');
 
 
 INSERT INTO multiple_choice_question_answers (answers_id, multiple_choice_question_id)
@@ -1000,16 +1001,16 @@ VALUES
     (29, 29),  -- Mapping answer ID 29 to question ID 29
     (30, 30);
 
-INSERT INTO proposal (like_number, proposal_status, date_time, id, subtheme_id, contact_info_email, description, image, video)
-VALUES
-    (45, 'DECLINED', CURRENT_TIMESTAMP, 11, 1, 'user1@example.com', 'Project aimed at providing clean drinking water access to remote rural communities using sustainable technologies.', NULL, NULL),
-    (120, 'PENDING', CURRENT_TIMESTAMP, 12, 2, 'user2@example.com', 'Initiative to establish mentorship programs for underprivileged youth to enhance their career prospects.', NULL, NULL),
-    (30, 'DECLINED', CURRENT_TIMESTAMP, 13, 3, 'user3@example.com', 'Proposal for developing an app to facilitate waste management and recycling efforts in urban areas.', NULL, NULL);
+-- INSERT INTO proposal (like_number, proposal_status, date_time, id, subtheme_id, contact_info_email, description, image, video)
+-- VALUES
+--     (45, 'DECLINED', CURRENT_TIMESTAMP, 11, 1, 'user1@example.com', 'Project aimed at providing clean drinking water access to remote rural communities using sustainable technologies.', NULL, NULL),
+--     (120, 'PENDING', CURRENT_TIMESTAMP, 12, 2, 'user2@example.com', 'Initiative to establish mentorship programs for underprivileged youth to enhance their career prospects.', NULL, NULL),
+--     (30, 'DECLINED', CURRENT_TIMESTAMP, 13, 3, 'user3@example.com', 'Proposal for developing an app to facilitate waste management and recycling efforts in urban areas.', NULL, NULL);
+--
 
 
-
-INSERT INTO proposal_comments (comments_id, proposal_id)
-VALUES
-    (1, 11),
-    (2, 12),
-    (3, 13);
+-- INSERT INTO proposal_comments (comments_id, proposal_id)
+-- VALUES
+--     (1, 11),
+--     (2, 12),
+--     (3, 13);

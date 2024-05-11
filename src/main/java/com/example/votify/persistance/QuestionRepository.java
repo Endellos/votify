@@ -11,9 +11,6 @@ import java.util.List;
 public interface QuestionRepository extends JpaRepository<Question, Long> {
     List<Question> findByFlow_Id(Long id);
 
-//    @Query("SELECT q FROM Question q LEFT JOIN FETCH q.answers WHERE q.id = :questionId")
-//    Question findQuestionByIdWithAnswers(@Param("questionId") Long questionId);
-
 
 
 

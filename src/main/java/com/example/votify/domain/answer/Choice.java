@@ -10,7 +10,6 @@ public class Choice {
     @Column(name = "id", nullable = false)
     private Long id;
 
-
     private String value;
 
     @ManyToOne

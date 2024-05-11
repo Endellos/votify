@@ -25,5 +25,4 @@ public interface AnswerService {
     void createYesNoAnswer(NewYesNoAnswerDTO newDto);
     void createScaleAnswer(NewScaleAnswerDTO newDto);
 
-
 }
