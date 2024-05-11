@@ -8,6 +8,7 @@ import com.example.votify.service.contracts.InteractionSessionService;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
+import java.util.List;
 
 @Service
 public class InteractionSessionServiceImpl implements InteractionSessionService {
@@ -38,6 +39,11 @@ public class InteractionSessionServiceImpl implements InteractionSessionService 
         var flow = flowRepository.findById(flowId);
         session.addFlow(flow.get());
         interactionSessionRepository.save(session);
+    }
+
+    @Override
+    public List<InteractionSession> getActiveSessionsForOrganization(Long organizationId) {
+        return interactionSessionRepository.findByInstallation_Organization_IdAndEndTimeNull(organizationId);
     }
 
     @Override

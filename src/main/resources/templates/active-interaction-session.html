@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Active interactions sessions</title>
+</head>
+<body>
+<h2>Interaction Sessions</h2>
+
+<table>
+    <thead>
+    <tr>
+        <th>ID</th>
+        <th>Notes</th>
+
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="interactionSession : ${interactionSessions}">
+
+
+        <td th:text="${interactionSession.installation.getId()}"></td>
+
+        <td>
+            <a th:href="@{/interaction-session/{id}/notes(id=${interactionSession.id})}">
+                <button>Add Notes</button>
+            </a>
+        </td>
+    </tr>
+    </tbody>
+</table>
+
+</body>
+</html>
