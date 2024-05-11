@@ -151,7 +151,7 @@ body {
                     }
 
                     .flow-name {
-                        width: 50%;
+                        width: 60%;
                         background: linear-gradient(107.81deg, rgba(255, 228, 92, 0.32) -34.82%, rgba(255, 167, 65, 0.59) 11.92%, rgba(255, 77, 77, 0.44) 49.96%, rgba(54, 131, 255, 0.67) 99.55%);
                         -webkit-background-clip: text;
                         -webkit-text-fill-color: transparent;
@@ -159,7 +159,7 @@ body {
                         text-shadow: 0px 20px 40px rgba(0, 0, 0, 0.1);
                         backdrop-filter: blur(25px);
                         font-family: var(--base-font);
-                        font-size: var(--base-font-size);
+                        font-size: 0.8rem;
                     }
 
                 }
