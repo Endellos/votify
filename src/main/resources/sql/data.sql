@@ -176,7 +176,7 @@ VALUES (1, 1),
        (1, 2),
        (1, 3);
 
--- INSERT INTO interaction_session(end_time, installation_id, start_time)
--- values ('2024-07-15 12:05:03',1,'2024-07-15 12:03:03')
+INSERT INTO interaction_session(end_time, installation_id, start_time, notes_id)
+values ('2024-07-15 12:07:03',1,'2024-07-15 12:01:03',7)
 
 
