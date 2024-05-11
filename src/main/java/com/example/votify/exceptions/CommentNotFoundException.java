@@ -1,2 +1,7 @@
-package com.example.votify.exceptions;public class CommentNotFoundException {
+package com.example.votify.exceptions;
+
+public class CommentNotFoundException extends RuntimeException {
+    public CommentNotFoundException(String message) {
+        super(message);
+    }
 }

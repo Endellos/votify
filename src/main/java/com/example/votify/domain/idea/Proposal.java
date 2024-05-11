@@ -1,6 +1,6 @@
 package com.example.votify.domain.idea;
 
-import com.example.votify.domain.project.Subtheme;
+import com.example.votify.domain.project.Project;
 import jakarta.persistence.*;
 
 import java.time.LocalDateTime;
@@ -10,30 +10,116 @@ import java.util.List;
 public class Proposal {
 
     @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
-    @OneToOne
-    private ContactInfo contactInfo;
-    private String description;
-
-    private ProposalStatus proposalStatus;
-
-    private LocalDateTime dateTime;
-
-    private String image;
-
-    private String video;
 
     @ManyToOne
-    private Subtheme subtheme;
+    private ContactInfo contactInfo;
+
+    private String description;
+
+    @Enumerated(EnumType.STRING)
+    private ProposalStatus proposalStatus;
+
+    private LocalDateTime creationTime;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "project_id")
+    private Project project;
 
     private int likeNumber;
 
-    @OneToMany
+    @OneToMany(mappedBy = "proposal", cascade = CascadeType.ALL)
     private List<Comment> comments;
 
-    @OneToMany
+    @OneToMany(mappedBy = "proposal", cascade = CascadeType.ALL)
     private List<Report> reports;
 
     public Proposal() {
+    }
+
+    public Long getId() {
+        return id;
+    }
+
+    public void setId(Long id) {
+        this.id = id;
+    }
+
+    public ContactInfo getContactInfo() {
+        return contactInfo;
+    }
+
+    public void setContactInfo(ContactInfo contactInfo) {
+        this.contactInfo = contactInfo;
+    }
+
+    public String getDescription() {
+        return description;
+    }
+
+    public void setDescription(String description) {
+        this.description = description;
+    }
+
+    public ProposalStatus getProposalStatus() {
+        return proposalStatus;
+    }
+
+    public void setProposalStatus(ProposalStatus proposalStatus) {
+        this.proposalStatus = proposalStatus;
+    }
+
+    public LocalDateTime getCreationTime() {
+        return creationTime;
+    }
+
+    public void setCreationTime(LocalDateTime proposalStart) {
+        this.creationTime = proposalStart;
+    }
+
+    public Project getProject() {
+        return project;
+    }
+
+    public void setProject(Project project) {
+        this.project = project;
+    }
+
+    public int getLikeNumber() {
+        return likeNumber;
+    }
+
+    public void setLikeNumber(int likeNumber) {
+        this.likeNumber = likeNumber;
+    }
+
+    public List<Comment> getComments() {
+        return comments;
+    }
+
+    public void setComments(List<Comment> comments) {
+        this.comments = comments;
+    }
+
+    public List<Report> getReports() {
+        return reports;
+    }
+
+    public void setReports(List<Report> reports) {
+        this.reports = reports;
+    }
+
+
+    @Override
+    public String toString() {
+        return "Proposal{" +
+                "id=" + id +
+                ", contactInfo=" + contactInfo.toString() +
+                ", description='" + description + '\'' +
+                ", proposalStatus=" + proposalStatus +
+                ", proposalStart=" + creationTime +
+                ", likeNumber=" + likeNumber +
+                '}';
     }
 }

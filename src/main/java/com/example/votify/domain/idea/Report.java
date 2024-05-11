@@ -1,9 +1,6 @@
 package com.example.votify.domain.idea;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.Id;
-import jakarta.persistence.ManyToOne;
-import jakarta.persistence.OneToMany;
+import jakarta.persistence.*;
 
 @Entity
 public class Report {
@@ -11,7 +8,7 @@ public class Report {
     @Id
     private Long id;
 
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.LAZY)
     private Proposal proposal;
     private ReportReason reportReason;
 

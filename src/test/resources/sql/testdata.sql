@@ -11,7 +11,27 @@ VALUES ('Bob', 'Mob', 'orgAdmin', '$2a$12$.Ezsj7vfgmCpqA5Lq6CkBuHS0Q3qHrQY6rmu/P
 
 -- insert with id 1 so i can use it in tests
 INSERT INTO project (name, description, start_data, deadline, project_status, organization_id)
-VALUES ('Sample Project', 'Sample project description', CURRENT_DATE, '2025-01-01', 1, 1);
+VALUES ('Sample Project 1', 'Sample project description 2', CURRENT_DATE, '2025-01-01', 1, 1),
+       ('Sample Project 2', 'Sample project description 1', CURRENT_DATE, '2025-01-01', 1, 1),
+       ('Sample Project 3', 'Sample project description 3', CURRENT_DATE, '2025-01-01', 1, 1);
+
+
+
+INSERT INTO contact_info(email)
+VALUES ('omar@email.com'),
+       ('hamed@email.com'),
+       ('leo@email.com');
+
+
+INSERT INTO proposal(contact_info_email, description, proposal_status, creation_time, project_id, like_number)
+VALUES ('omar@email.com', 'improvement 1', 'PENDING', '2024-05-10 12:00 PM', 1, 0),
+       ('hamed@email.com', 'improvement 1', 'PENDING', '2024-05-10 01:00 PM', 1, 0),
+       ('leo@email.com', 'improvement 1', 'PENDING', '2024-05-10 02:00 PM', 2, 0);
+
+INSERT INTO comment(proposal_id, email, comment_txt)
+VALUES (2, 'sam@email.com', 'I agree with this idea'),
+       (2, 'josie@email.com', 'I disagree with this idea'),
+       (2, 'margarita@email.com', 'fantastic Idea!!!');
 
 INSERT INTO subtheme (name, description, project_id)
 VALUES ('Subtheme Name', 'Subtheme Description', 1);
@@ -50,8 +70,12 @@ VALUES (1, 1),
 
 INSERT INTO installation (organization_id, location, city, country)
 VALUES (1, 'SCHOOL', 'City 1', 'Country 1'),
-       (1, 'UNIVERSITY', 'City 2', 'Country 2'),
-       (1, 'COMPANY', 'City 3', 'Country 3'),
-       (1, 'SCHOOL', 'City 4', 'Country 4'),
-       (1, 'UNIVERSITY', 'City 5', 'Country 5'),
+       (1, 'UNIVERSITY', 'City 2', 'Country 2')
+        ,
+       (1, 'COMPANY', 'City 3', 'Country 3')
+        ,
+       (1, 'SCHOOL', 'City 4', 'Country 4')
+        ,
+       (1, 'UNIVERSITY', 'City 5', 'Country 5')
+        ,
        (1, 'COMPANY', 'City 6', 'Country 6');

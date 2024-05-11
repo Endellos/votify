@@ -1,2 +1,9 @@
-package com.example.votify.presentation.controllers.rest;public class ReportRestController {
+package com.example.votify.presentation.controllers.rest;
+
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+@RestController
+@RequestMapping("/api/reports")
+public class ReportRestController {
 }

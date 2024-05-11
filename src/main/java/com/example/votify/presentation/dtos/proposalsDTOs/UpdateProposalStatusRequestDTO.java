@@ -1,19 +1,6 @@
 package com.example.votify.presentation.dtos.proposalsDTOs;
 
-import com.example.votify.domain.idea.Comment;
-import com.example.votify.domain.idea.ContactInfo;
-import com.example.votify.domain.idea.ProposalStatus;
-import com.example.votify.domain.idea.Report;
-import com.example.votify.domain.project.Project;
-import jakarta.persistence.Id;
-import jakarta.persistence.ManyToOne;
-import jakarta.persistence.OneToMany;
-import jakarta.persistence.OneToOne;
-
-import java.time.LocalDateTime;
-import java.util.List;
-
-public class UpdateProposalRequestDTO {
+public class UpdateProposalStatusRequestDTO {
 
 
     private Long proposalId;
@@ -21,7 +8,7 @@ public class UpdateProposalRequestDTO {
     private String proposalStatus;
 
 
-    public UpdateProposalRequestDTO() {
+    public UpdateProposalStatusRequestDTO() {
     }
 
     public Long getProposalId() {

@@ -1,10 +1,8 @@
 package com.example.votify.domain.idea;
 
 import com.example.votify.domain.project.Subtheme;
-import jakarta.persistence.Entity;
-import jakarta.persistence.Id;
-import jakarta.persistence.ManyToMany;
-import jakarta.persistence.OneToOne;
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+import jakarta.persistence.*;
 
 import java.util.List;
 
@@ -14,6 +12,32 @@ public class ContactInfo {
     private String email;
 
 
-    @OneToOne
-    private Subtheme subtheme;
+
+    @OneToMany(mappedBy = "contactInfo")
+    @JsonIgnoreProperties(value = "contactInfo")
+    private List<Proposal> proposals;
+
+    public ContactInfo() {
+    }
+
+    public ContactInfo(String email) {
+        this.email = email;
+    }
+
+    // why OneToOne ??
+//    @OneToOne
+//    private Subtheme subtheme;
+
+
+    public String getEmail() {
+        return email;
+    }
+
+    @Override
+    public String toString() {
+        return "ContactInfo{" +
+                "email='" + email + '\'' +
+                '}';
+    }
+
 }
