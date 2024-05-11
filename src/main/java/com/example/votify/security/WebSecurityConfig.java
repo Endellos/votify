@@ -37,7 +37,10 @@ public class WebSecurityConfig {
                             antMatcher("/css/**/**"),
                             antMatcher("/js/**"),
                             antMatcher("/webjars/**"),
-                            antMatcher("/assets/*.mp4")
+                            antMatcher("/assets/*.mp4"),
+                            // TODO: Delete these 2 antMatchers later
+                            antMatcher("/assets/*.fbx"),
+                            antMatcher("/assets/*.hdr")
 //                            for now, we are allowing all requests to the api
 //                            ,antMatcher("/api/**")
 //                           , antMatcher("/api/answers/create/multiple-choice")

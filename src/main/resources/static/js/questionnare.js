@@ -106,7 +106,7 @@ let theta2 = 0;
 let theta3 = 0;
 
 const questions = [
-    { question: "Open Question", type: "open" },
+    { question: "Open Question",description: 'Very cool question', type: "open" },
     { question: "Single Choice Question", description: 'Very cool question', type: "single", choices: ["Choice 1", "Choice 2", "Choice 3"] },
     { question: "Multiple Choice Question", description: 'Select multiple options', type: "multiple", choices: ["Choice 1", "Choice 2", "Choice 3", "Choice 4"] },
     { question: "Scale Question", description: 'Very cool question', type: "scale" },
