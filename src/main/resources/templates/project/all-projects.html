@@ -38,7 +38,12 @@
 
 
 
-                <img th:src="@{/assets/education.png}" alt="education image" class="single-project-image">
+                <a th:href="@{'/' + ${project.getId()} + '/subthemes'}">
+                    <img th:src="@{/assets/education.png}" alt="education image" class="single-project-image">
+                </a>
+
+
+
                 <div class="info-start-container">
                     <button th:onclick="|window.location.href='/' + ${project.getId()} + '/subthemes'|"
                             class="single-project-info-button">
