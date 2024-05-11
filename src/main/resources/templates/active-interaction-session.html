@@ -3,32 +3,39 @@
 <head>
     <meta charset="UTF-8">
     <title>Active interactions sessions</title>
+    <link rel="stylesheet" th:href="@{/css/fonts.css}">
+    <link rel="stylesheet" th:href="@{/css/components/header.css}">
+    <link rel="stylesheet" th:href="@{/css/components/scroll-bar.css}">
+    <link rel="stylesheet" th:href="@{/css/installations.css}">
+    <script th:src="@{/js/select-active-installation.js}" defer></script>
 </head>
 <body>
-<h2>Interaction Sessions</h2>
+<header>
+    <div class="right-corner-container">
+        <ul class="new-project-nav">
+            <li class="element">
+                <a th:href="@{/projects}" class="link" id="projects-link">projects</a>
+            </li>
+            <li class="element">
+                <a th:href="@{/organization}" class="link" id="account-link">account</a>
+            </li>
+        </ul>
+    </div>
+</header>
 
-<table>
-    <thead>
-    <tr>
-        <th>ID</th>
-        <th>Notes</th>
-
-    </tr>
-    </thead>
-    <tbody>
-    <tr th:each="interactionSession : ${interactionSessions}">
-
-
-        <td th:text="${interactionSession.installation.getId()}"></td>
-
-        <td>
-            <a th:href="@{/interaction-session/{id}/notes(id=${interactionSession.id})}">
-                <button>Add Notes</button>
-            </a>
-        </td>
-    </tr>
-    </tbody>
-</table>
+<main class="installations">
+    <div class="installation-item"
+         th:attr="installationId=${interactionSession.getInstallation().getId()}"
+         th:each="interactionSession : ${interactionSessions}">
+        <img th:src="@{/assets/computer.svg}" class="computer-image">
+        <span class="installation-info" id="location"
+              th:text="${interactionSession.getInstallation().getLocation()}"></span>
+        <span class="installation-info" id="city" th:text="${interactionSession.getInstallation().getCity()}"></span>
+        <span class="installation-info" id="country"
+              th:text="${interactionSession.getInstallation().getCountry()}"></span>
+        <span class="installation-info" id="start-time" th:text="${interactionSession.getStartTime()}"></span>
+    </div>
+</main>
 
 </body>
 </html>

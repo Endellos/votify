@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Notes</title>
+    <link rel="stylesheet" th:href="@{/css/fonts.css}">
+    <link rel="stylesheet" th:href="@{/css/components/header.css}">
+    <link rel="stylesheet" th:href="@{/css/components/scroll-bar.css}">
+</head>
+<body>
+
+<header>
+    <div class="right-corner-container">
+        <ul class="new-project-nav">
+            <li class="element">
+                <a th:href="@{/projects}" class="link" id="projects-link">projects</a>
+            </li>
+            <li class="element">
+                <a th:href="@{/organization}" class="link" id="account-link">account</a>
+            </li>
+        </ul>
+    </div>
+</header>
+
+<section class="notes">
+    <form
+            class="input-section"
+            method="POST"
+            action="#"
+            th:object="${installationNotes}">
+        <div class="fields-container">
+            <select name='educationLevel' class='flow-type' th:field="*{educationLevel}">
+                <option class='education-option' value=\"\" disabled selected>Education Level</option>
+                <option class='education-option' value='PRIMARY'>Primary</option>
+                <option class='education-option' value='SECONDARY'>Secondary</option>
+                <option class='education-option' value='DIPLOMA'>Diploma</option>
+                <option class='education-option' value='GRADUATE'>Graduate</option>
+                <option class='education-option' value='BACHELOR'>Bachelor</option>
+                <option class='education-option' value='MASTERS'>Masters</option>
+                <option class='education-option' value='CERTIFICATE'>Certificate</option>
+                <option class='education-option' value='PHD'>PHD</option>
+                <option class='education-option' value='OTHER'>Other</option>
+            </select>
+
+            <select name='maritalStatus' class='flow-type' th:field="*{martialStatus}">
+                <option class='flow-option' value=\"\" disabled selected>Martial Status</option>
+                <option class='flow-option' value='SINGLE'>Primary</option>
+                <option class='flow-option' value='MARRIED'>Secondary</option>
+                <option class='flow-option' value='IN_A_RELATIONSHIP'>Diploma</option>
+                <option class='flow-option' value='ENGAGED'>Graduate</option>
+                <option class='flow-option' value='DIVORCED'>Bachelor</option>
+                <option class='flow-option' value='OTHER'>Masters</option>
+
+            </select>
+
+
+            <textarea th:field="*{description}" id="project-description" cols="30" rows="4"
+                      class="description" placeholder="Description"></textarea>
+        </div>
+        <div class="project-actions">
+            <button type="button" class="project-button" id="cancel-button">Cancel</button>
+            <button type="submit" class="project-button" id="create-button">Create</button>
+        </div>
+    </form>
+
+</section>
+</body>
+</html>

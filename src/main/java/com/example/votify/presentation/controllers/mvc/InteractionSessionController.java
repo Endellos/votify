@@ -1,12 +1,15 @@
 package com.example.votify.presentation.controllers.mvc;
 
 
+import com.example.votify.domain.session.Installation;
+import com.example.votify.presentation.viewModels.NotesViewModel;
 import com.example.votify.security.CustomUser;
 import com.example.votify.service.contracts.InteractionSessionService;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 
 @Controller
@@ -27,5 +30,11 @@ public class InteractionSessionController {
         var sessions = interactionSessionService.getActiveSessionsForOrganization(customUser.getOrganizationId());
         model.addAttribute("interactionSessions", sessions);
         return "active-interaction-session";
+    }
+
+    @GetMapping("/{installationId}/notes")
+    public String getInstallationNotes(@PathVariable("installationId") long installationId, Model model) {
+        model.addAttribute("installationNotes", new NotesViewModel());
+        return "/organization/session-notes";
     }
 }
