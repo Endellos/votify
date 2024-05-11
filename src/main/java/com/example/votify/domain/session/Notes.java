@@ -18,6 +18,16 @@ public class Notes {
     @Column(columnDefinition = "TEXT")
     private String text;
 
+    public Notes(EducationLevel educationLevel, MartialStatus martialStatus, int age, String text) {
+        this.educationLevel = educationLevel;
+        this.martialStatus = martialStatus;
+        this.age = age;
+        this.text = text;
+    }
+
+    public Notes() {
+    }
+
     public Long getId() {
         return id;
     }

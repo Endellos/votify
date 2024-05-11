@@ -25,7 +25,7 @@
 
 <main class="installations">
     <div class="installation-item"
-         th:attr="installationId=${interactionSession.getInstallation().getId()}"
+         th:attr="interactionSessionId=${interactionSession.getId()}"
          th:each="interactionSession : ${interactionSessions}">
         <img th:src="@{/assets/computer.svg}" class="computer-image">
         <span class="installation-info" id="location"

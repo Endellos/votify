@@ -91,6 +91,20 @@ body {
             width: 100%;
             resize: none;
         }
+
+        .submit-button{
+            background: linear-gradient(107.93deg, rgba(255, 255, 255, 0.48) 2.63%, rgba(255, 255, 255, 0.55) 101.05%);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(25px);
+            border-radius: 10px;
+            font-family: var(--base-font);
+            font-size: var(--base-font-size);
+            width: 20%;
+            border: none;
+            margin-left: auto;
+            color: white;
+            padding: 1rem 2rem;
+        }
     }
 }
 

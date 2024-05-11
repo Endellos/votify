@@ -7,6 +7,7 @@
     <link rel="stylesheet" th:href="@{/css/components/header.css}">
     <link rel="stylesheet" th:href="@{/css/components/scroll-bar.css}">
     <link rel="stylesheet" th:href="@{/css/notes.css}">
+    <script th:src="@{/js/save-notes.js}" defer></script>
 </head>
 <body>
 
@@ -26,8 +27,8 @@
 <section class="notes">
     <form
             class="notes-form"
-            method="POST"
-            th:object="${installationNotes}">
+            th:object="${installationNotes}"
+            th:attr="interactionSessionId=${interactionSessionId}">
         <input type="number" class="notes-field" id="age" placeholder="Age" />
         <select name='educationLevel' id="educationLevel" class='notes-field' th:field="*{educationLevel}">
             <option class='education-option' value=\"\" disabled selected>Education Level</option>
@@ -57,6 +58,7 @@
         <textarea th:field="*{text}" id="text" cols="30" rows="4"
                   class="notes-field" placeholder="Additional notes"></textarea>
 
+        <button class="submit-button" type="submit">Save</button>
     </form>
 
 </section>

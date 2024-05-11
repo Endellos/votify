@@ -2,8 +2,8 @@ const installations = document.querySelectorAll(".installation-item");
 
 installations.forEach(installation => {
     installation.addEventListener("click", () =>{
-        const installationId = installation.getAttribute("installationId");
-        console.log(installationId)
-        window.location.href = `/interaction-session/${installationId}/notes`;
+        const interactionSessionId = installation.getAttribute("interactionSessionId");
+        console.log(interactionSessionId)
+        window.location.href = `/interaction-session/${interactionSessionId}/notes`;
     })
 })

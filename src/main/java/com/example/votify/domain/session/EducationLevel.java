@@ -7,5 +7,6 @@ public enum EducationLevel {
     BACHELOR,
     MASTERS,
     CERTIFICATE,
-    PHD;
+    PHD,
+    OTHER;
 }

@@ -25,15 +25,16 @@ public class InteractionSessionController {
     }
 
 
-    @GetMapping("")
+    @GetMapping
     public String getActiveSessions(@AuthenticationPrincipal CustomUser customUser, Model model) {
         var sessions = interactionSessionService.getActiveSessionsForOrganization(customUser.getOrganizationId());
         model.addAttribute("interactionSessions", sessions);
         return "active-interaction-session";
     }
 
-    @GetMapping("/{installationId}/notes")
-    public String getInstallationNotes(@PathVariable("installationId") long installationId, Model model) {
+    @GetMapping("/{interactionSessionId}/notes")
+    public String interactionSessionNotes(@PathVariable("interactionSessionId") long interactionSessionId, Model model) {
+        model.addAttribute("interactionSessionId", interactionSessionId);
         model.addAttribute("installationNotes", new NotesViewModel());
         return "/organization/session-notes";
     }
