@@ -1,0 +1,16 @@
+package be.kdg.votify.domain.idea;
+
+import be.kdg.votify.domain.project.Subtheme;
+import jakarta.persistence.Entity;
+import jakarta.persistence.Id;
+import jakarta.persistence.OneToOne;
+
+@Entity
+public class ContactInfo {
+    @Id
+    private String email;
+
+
+    @OneToOne
+    private Subtheme subtheme;
+}

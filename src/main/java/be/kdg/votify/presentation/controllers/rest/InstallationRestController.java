@@ -1,0 +1,57 @@
+package be.kdg.votify.presentation.controllers.rest;
+
+import be.kdg.votify.domain.session.InstallationFlow;
+import be.kdg.votify.exceptions.FlowIsInInstallationException;
+import be.kdg.votify.exceptions.FlowNotFoundException;
+import be.kdg.votify.exceptions.InstallationNotFoundException;
+import be.kdg.votify.presentation.dtos.flowDTOs.FlowResponseDTO;
+import be.kdg.votify.service.contracts.InstallationFlowService;
+import be.kdg.votify.service.contracts.InstallationService;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+
+@RestController
+@RequestMapping("/api/installation")
+public class InstallationRestController {
+    private final InstallationService installationService;
+    private final InstallationFlowService installationFlowService;
+
+    public InstallationRestController(InstallationService installationService, InstallationFlowService installationFlowService) {
+        this.installationService = installationService;
+        this.installationFlowService = installationFlowService;
+    }
+
+    @DeleteMapping("/{installationId}")
+    public ResponseEntity<Void> deleteInstallationById(@PathVariable Long installationId) {
+        try{
+            installationService.deleteInstallationById(installationId);
+        }catch (Exception e){
+            return ResponseEntity.notFound().build();
+        }
+        return ResponseEntity.noContent().build();
+    }
+
+    @DeleteMapping("/{installationId}/flows/{flowId}")
+    public ResponseEntity<Void> removeFlowFromInstallation(@PathVariable Long installationId, @PathVariable Long flowId){
+        try{
+            installationFlowService.removeFlow(installationId, flowId);
+            return ResponseEntity.noContent().build();
+        }catch (Exception e){
+            return ResponseEntity.notFound().build();
+        }
+    }
+
+    @PostMapping("/{installationId}/flows/{flowId}")
+    public ResponseEntity<FlowResponseDTO> addFlowToInstallation(@PathVariable Long installationId, @PathVariable Long flowId){
+        try{
+            final InstallationFlow installationFlow = installationFlowService.addFlow(installationId, flowId);
+            return ResponseEntity.ok(new FlowResponseDTO(installationFlow.getFlow()));
+        }catch (FlowIsInInstallationException e){
+            return ResponseEntity.status(409).build();
+        }catch (InstallationNotFoundException e){
+            return ResponseEntity.notFound().build();
+        }catch (FlowNotFoundException e){
+            return ResponseEntity.badRequest().build();
+        }
+    }
+}

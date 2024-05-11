@@ -1,0 +1,37 @@
+package be.kdg.votify.domain.question;
+import be.kdg.votify.domain.answer.Answer;
+import be.kdg.votify.domain.answer.OpenAnswer;
+import jakarta.persistence.Entity;
+import jakarta.persistence.OneToMany;
+
+import java.util.List;
+
+@Entity
+public class OpenQuestion extends Question{
+
+    @OneToMany
+    private List<OpenAnswer> answers;
+
+    public List<OpenAnswer> getAnswers() {
+        return answers;
+    }
+
+    public void setAnswers(List<OpenAnswer> answers) {
+        this.answers = answers;
+    }
+
+    @Override
+    public void addAnswer(Answer answer) {
+        OpenAnswer openAnswer = (OpenAnswer) answer;
+        if(answers == null){
+            answers = List.of(openAnswer);
+        }else{
+            answers.add(openAnswer);
+        }
+    }
+
+    @Override
+    public List<Answer> getGenericAnswers() {
+        return getAnswers().stream().map(answer -> (Answer) answer).toList();
+    }
+}

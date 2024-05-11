@@ -1,0 +1,40 @@
+package be.kdg.votify.domain.question;
+import be.kdg.votify.domain.answer.Answer;
+import be.kdg.votify.domain.answer.YesNoAnswer;
+import jakarta.persistence.Entity;
+import jakarta.persistence.OneToMany;
+
+import java.util.List;
+
+@Entity
+public class YesNoQuestion extends Question{
+
+    @OneToMany(orphanRemoval=true)
+    private List<YesNoAnswer> answers;
+    public YesNoQuestion() {
+        super();
+    }
+
+    @Override
+    public void addAnswer(Answer answer) {
+        YesNoAnswer yesNoAnswer = (YesNoAnswer) answer;
+        if(answers == null){
+            answers = List.of(yesNoAnswer);
+        }else{
+            answers.add(yesNoAnswer);
+        }
+    }
+
+    public List<YesNoAnswer> getAnswers() {
+        return answers;
+    }
+
+    public void setAnswers(List<YesNoAnswer> answers) {
+        this.answers = answers;
+    }
+
+    @Override
+    public List<Answer> getGenericAnswers() {
+        return getAnswers().stream().map(answer -> (Answer) answer).toList();
+    }
+}
