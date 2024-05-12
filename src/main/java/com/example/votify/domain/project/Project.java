@@ -1,5 +1,6 @@
 package com.example.votify.domain.project;
 
+import com.example.votify.domain.idea.Proposal;
 import com.example.votify.domain.user.Organization;
 import jakarta.persistence.*;
 
@@ -32,17 +33,8 @@ public class Project {
     @OneToMany(mappedBy = "project", orphanRemoval = true)
     private List<Subtheme> subthemes;
 
-    public void addSubtheme(Subtheme subtheme) {
-        subthemes.add(subtheme);
-    }
-
-    public Organization getOrganization() {
-        return organization;
-    }
-
-    public void setOrganization(Organization organization) {
-        this.organization = organization;
-    }
+    @OneToMany(mappedBy = "project", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
+    private List<Proposal> proposals;
 
     public Project() {
     }
@@ -66,6 +58,7 @@ public class Project {
         this.organization = organization;
         this.imageUrl = imageUrl;
     }
+
     public Project(String name, String description, LocalDate startData, LocalDate deadline, ProjectStatus projectStatus, Organization organization) {
         this.name = name;
         this.description = description;
@@ -115,12 +108,28 @@ public class Project {
         this.deadline = deadline;
     }
 
+    public String getImageUrl() {
+        return imageUrl;
+    }
+
+    public void setImageUrl(String imageUrl) {
+        this.imageUrl = imageUrl;
+    }
+
     public ProjectStatus getProjectStatus() {
         return projectStatus;
     }
 
     public void setProjectStatus(ProjectStatus projectStatus) {
         this.projectStatus = projectStatus;
+    }
+
+    public Organization getOrganization() {
+        return organization;
+    }
+
+    public void setOrganization(Organization organization) {
+        this.organization = organization;
     }
 
     public List<Subtheme> getSubthemes() {
@@ -131,12 +140,11 @@ public class Project {
         this.subthemes = subthemes;
     }
 
-    public String getImageUrl() {
-        return imageUrl;
+    public List<Proposal> getProposals() {
+        return proposals;
     }
 
-    public void setImageUrl(String imageUrl) {
-        this.imageUrl = imageUrl;
+    public void setProposals(List<Proposal> proposals) {
+        this.proposals = proposals;
     }
-
 }

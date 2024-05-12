@@ -20,11 +20,17 @@ public class Subtheme {
 //    Can a subtheme have more than one flow??
     @ManyToOne
     private Project project;
+
     @OneToMany(mappedBy = "subtheme", orphanRemoval = true)
     private List<Flow> flows;
+
+
+
     public void addFlow(Flow flow) {
         flows.add(flow);
     }
+
+
 
     public Project getProject() {
         return project;
@@ -34,8 +40,7 @@ public class Subtheme {
         this.project = project;
     }
 
-    @OneToMany(mappedBy = "subtheme")
-    private List<Proposal> proposals;
+
     public Long getId() {
         return id;
     }
@@ -68,13 +73,6 @@ public class Subtheme {
         this.flows = flows;
     }
 
-    public List<Proposal> getProposals() {
-        return proposals;
-    }
-
-    public void setProposals(List<Proposal> proposals) {
-        this.proposals = proposals;
-    }
     public SubthemeViewModel fromDomain() {
         return new SubthemeViewModel(this.id, this.name);
     }
