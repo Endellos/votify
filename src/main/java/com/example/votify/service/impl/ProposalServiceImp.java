@@ -65,16 +65,13 @@ public class ProposalServiceImp implements ProposalService {
         Project project = projectRepository.findById(projectId).orElseThrow(() ->
                 new ProjectNotFoundException("Project Not Found!"));
 
-        ContactInfo contactInfo = contactInfoRepository.findByEmail(contactEmail).orElseGet(() ->
-                contactInfoRepository.save(new ContactInfo(contactEmail)));
-
 
         Proposal proposal = new Proposal();
         proposal.setDescription(description);
         proposal.setProposalStatus(ProposalStatus.PENDING);
         proposal.setCreationTime(LocalDateTime.now());
         proposal.setLikeNumber(0);
-        proposal.setContactInfo(contactInfo);
+        proposal.setContactEmail(contactEmail);
         proposal.setProject(project);
 
         return modelMapper.map(proposalRepository.save(proposal), ProposalResponseDTO.class);
@@ -85,9 +82,7 @@ public class ProposalServiceImp implements ProposalService {
         Proposal proposal = proposalRepository.findById(proposalId).orElseThrow(() -> new ProposalNotFoundException("Proposal Not Found!"));
         proposal.setProposalStatus(proposalStatus);
 
-        ProposalResponseDTO responseDTO = modelMapper.map(proposalRepository.save(proposal), ProposalResponseDTO.class);
-        responseDTO.setContactInfo(proposal.getContactInfo().getEmail());
-        return responseDTO;
+        return modelMapper.map(proposalRepository.save(proposal), ProposalResponseDTO.class);
     }
 
     @Override

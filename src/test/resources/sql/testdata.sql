@@ -23,7 +23,7 @@ VALUES ('omar@email.com'),
        ('leo@email.com');
 
 
-INSERT INTO proposal(contact_info_email, description, proposal_status, creation_time, project_id, like_number)
+INSERT INTO proposal(contact_email, description, proposal_status, creation_time, project_id, like_number)
 VALUES ('omar@email.com', 'improvement 1', 'PENDING', '2024-05-10 12:00 PM', 1, 0),
        ('hamed@email.com', 'improvement 1', 'PENDING', '2024-05-10 01:00 PM', 1, 0),
        ('leo@email.com', 'improvement 1', 'PENDING', '2024-05-10 02:00 PM', 2, 0);

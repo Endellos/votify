@@ -13,8 +13,7 @@ public class Proposal {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @ManyToOne
-    private ContactInfo contactInfo;
+    private String contactEmail;
 
     private String description;
 
@@ -46,12 +45,12 @@ public class Proposal {
         this.id = id;
     }
 
-    public ContactInfo getContactInfo() {
-        return contactInfo;
+    public String getContactEmail() {
+        return contactEmail;
     }
 
-    public void setContactInfo(ContactInfo contactInfo) {
-        this.contactInfo = contactInfo;
+    public void setContactEmail(String contactEmail) {
+        this.contactEmail = contactEmail;
     }
 
     public String getDescription() {
@@ -115,7 +114,7 @@ public class Proposal {
     public String toString() {
         return "Proposal{" +
                 "id=" + id +
-                ", contactInfo=" + contactInfo.toString() +
+                ", contactInfo=" + contactEmail +
                 ", description='" + description + '\'' +
                 ", proposalStatus=" + proposalStatus +
                 ", proposalStart=" + creationTime +

@@ -11,33 +11,26 @@ public class ContactInfo {
     @Id
     private String email;
 
+    @OneToOne
+    private Subtheme subtheme;
 
-
-    @OneToMany(mappedBy = "contactInfo")
-    @JsonIgnoreProperties(value = "contactInfo")
-    private List<Proposal> proposals;
 
     public ContactInfo() {
     }
-
-    public ContactInfo(String email) {
-        this.email = email;
-    }
-
-    // why OneToOne ??
-//    @OneToOne
-//    private Subtheme subtheme;
-
 
     public String getEmail() {
         return email;
     }
 
-    @Override
-    public String toString() {
-        return "ContactInfo{" +
-                "email='" + email + '\'' +
-                '}';
+    public void setEmail(String email) {
+        this.email = email;
     }
 
+    public Subtheme getSubtheme() {
+        return subtheme;
+    }
+
+    public void setSubtheme(Subtheme subtheme) {
+        this.subtheme = subtheme;
+    }
 }

@@ -8,7 +8,7 @@ import java.time.LocalDateTime;
 public class ProposalResponseDTO {
     private Long id;
 
-    private String contactInfo;
+    private String contactEmail;
 
     private String description;
 
@@ -30,12 +30,12 @@ public class ProposalResponseDTO {
         this.id = id;
     }
 
-    public String getContactInfo() {
-        return contactInfo;
+    public String getContactEmail() {
+        return contactEmail;
     }
 
-    public void setContactInfo(String contactInfo) {
-        this.contactInfo = contactInfo;
+    public void setContactEmail(String contactEmail) {
+        this.contactEmail = contactEmail;
     }
 
     public String getDescription() {
@@ -75,7 +75,7 @@ public class ProposalResponseDTO {
     public String toString() {
         return "ProposalResponseDTO{" +
                 "id=" + id +
-                ", contactInfo=" + contactInfo +
+                ", contactInfo=" + contactEmail +
                 ", description='" + description + '\'' +
                 ", proposalStatus=" + proposalStatus +
                 ", proposalStart=" + creationTime +
