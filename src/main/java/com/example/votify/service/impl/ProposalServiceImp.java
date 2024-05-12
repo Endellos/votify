@@ -1,7 +1,6 @@
 package com.example.votify.service.impl;
 
 import com.example.votify.domain.idea.Comment;
-import com.example.votify.domain.idea.ContactInfo;
 import com.example.votify.domain.idea.Proposal;
 import com.example.votify.domain.idea.ProposalStatus;
 import com.example.votify.domain.project.Project;
@@ -113,7 +112,7 @@ public class ProposalServiceImp implements ProposalService {
                 -> new ProposalNotFoundException("Proposal Not Found!"));
         Comment comment = new Comment();
         comment.setEmail(email);
-        comment.setCommentTxt(commentTxt);
+        comment.setText(commentTxt);
         comment.setProposal(proposal);
 
         return modelMapper.map(commentsRepository.save(comment), CommentResponseDTO.class);

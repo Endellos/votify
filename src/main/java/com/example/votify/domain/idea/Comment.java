@@ -10,7 +10,7 @@ public class Comment {
 
     private String email;
 
-    private String commentTxt;
+    private String text;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "proposal_id")
@@ -36,12 +36,12 @@ public class Comment {
         this.email = email;
     }
 
-    public String getCommentTxt() {
-        return commentTxt;
+    public String getText() {
+        return text;
     }
 
-    public void setCommentTxt(String commentTxt) {
-        this.commentTxt = commentTxt;
+    public void setText(String commentTxt) {
+        this.text = commentTxt;
     }
 
     public Proposal getProposal() {
