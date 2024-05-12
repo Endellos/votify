@@ -75,18 +75,19 @@ public class FlowServiceImpl implements FlowService {
         return flowRepository.save(flow);
     }
 
-
+    @Transactional
     @Override
-    public Statement addNewStatement(Long id, String statement) {
+    public Statement addNewStatement(Long id, String content) {
         Flow flow = flowRepository.getFlowById(id).orElse(null);
         if (flow == null) {
-            return null;
+            throw new FlowNotFoundException("Flow not found");
         }
-        Statement s = new Statement(statement);
-        flow.setStatement(s);
+        Statement statement = new Statement(content);
+        statement.setFlow(flow);
+        flow.setStatement(statement);
 
         flowRepository.save(flow);
-        return statementRepository.save(s);
+        return statementRepository.save(statement);
 
     }
 

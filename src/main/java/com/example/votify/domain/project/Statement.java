@@ -1,19 +1,17 @@
 package com.example.votify.domain.project;
 
 
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-import jakarta.persistence.Id;
-import jakarta.persistence.OneToOne;
+import jakarta.persistence.*;
 
 
 @Entity
 public class Statement {
     @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
     @Column(name = "statement_content")
     private String statement;
-    @OneToOne
+    @OneToOne(cascade = CascadeType.ALL)
     private Flow flow;
 
 

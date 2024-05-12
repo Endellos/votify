@@ -1,6 +1,6 @@
 package com.example.votify.presentation.dtos.flowDTOs;
 
-public class NewStatementRequestDTO {
+public class StatementRequestDTO {
 
     private String statement;
 

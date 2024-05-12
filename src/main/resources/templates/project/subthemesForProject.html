@@ -8,8 +8,12 @@
     <link rel="stylesheet" th:href="@{/css/components/scroll-bar.css}">
     <link rel="stylesheet" th:href="@{/css/components/header.css}">
     <link rel="stylesheet" th:href="@{/css/components/footer.css}">
+    <link rel="stylesheet" th:href="@{/css/components/add-flow-button.css}">
+    <link rel="stylesheet" th:href="@{/css/components/footer.css}">
+    <link rel="stylesheet" th:href="@{/css/add-statement-to-flow.css}">
     <script th:src="@{/js/allSubthemes.js}" defer></script>
     <script th:src="@{/js/footer.js}" defer></script>
+    <script th:src="@{/js/add-statement-to-flow.js}" defer></script>
 </head>
 <body>
 <div th:replace="~{fragments/logged-header.html :: customLoggedHeader}"></div>
@@ -33,6 +37,12 @@
 
                             <span class="slider"></span>
                         </label>
+                        <span
+                                th:attr="flow-id=${flow.getId()}, project-id=${projectId}"
+                                aria-label="edit"
+                                class="edit-flow-item">📝</span>
+
+
                         <img
                                 th:src="@{/assets/Glyph.svg}"
                                 th:attr="flow-id=${flow.getId()}, project-id=${projectId}"
@@ -40,6 +50,9 @@
                                 class="delete-flow-item">
                     </div>
                 </div>
+
+
+
             </div>
             <div class="subtheme-item-actions">
                 <button
@@ -61,6 +74,31 @@
         </button>
     </div>
 </section>
+
+
+<div class="statement-overlay" id="statement-overlay"></div>
+<div id="statementModal" class="modal">
+    <div class="modal-content">
+        <h3>Add an informative statement to your flow</h3>
+        <textarea id="fullWidthInput" placeholder="Enter your statement here..." class="full-width-input"></textarea>
+    </div>
+    <div class="modal-buttons">
+        <button id="clearButton">Clear</button>
+        <button id="saveButton">Save</button>
+    </div>
+</div>
+
+<div class="overlay" id="warningOverlay"></div>
+<div id="warningModal" class="modal">
+    <div class="modal-content">
+        <h3>This flow already has a statement. You cannot add another one.</h3>
+    </div>
+    <div class="modal-buttons">
+        <button id="okButton">OK</button>
+    </div>
+</div>
+
+
 
 <div th:replace="~{fragments/footer.html :: customFooter}"></div>
 </body>
