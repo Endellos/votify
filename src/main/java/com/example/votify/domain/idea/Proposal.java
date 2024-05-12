@@ -1,6 +1,7 @@
 package com.example.votify.domain.idea;
 
 import com.example.votify.domain.project.Project;
+import com.example.votify.domain.project.Subtheme;
 import jakarta.persistence.*;
 
 import java.time.LocalDateTime;
@@ -25,6 +26,10 @@ public class Proposal {
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "project_id")
     private Project project;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "subtheme_id")
+    private Subtheme subtheme;
 
     private int likeNumber;
 

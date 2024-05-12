@@ -36,23 +36,23 @@ VALUES (2, 'sam@email.com', 'I agree with this idea'),
 INSERT INTO subtheme (name, description, project_id)
 VALUES ('Subtheme Name', 'Subtheme Description', 1);
 
-INSERT INTO flow (name, flow_type, subtheme_id, is_enabeld, is_paused)
-VALUES ('name1', 1, 1, true, false),
-       ('name2', 1, 1, true, false),
-       ('name3', 1, 1, true, false);
+INSERT INTO flow (name, flow_type, subtheme_id, is_active)
+VALUES ('name1', 1, 1, true),
+       ('name2', 1, 1, true),
+       ('name3', 1, 1, true);
 
 -- Insert statements for MultipleChoiceQuestion
-INSERT INTO multiple_choice_question (id, question_content, flow_id)
+INSERT INTO multiple_choice_question (id, question_content, flow_flow_id)
 VALUES (1, 'YOU SHOULD SEE ME ONCE', 1);
 
 -- Insert statements for SingleChoiceQuestion
-INSERT INTO single_choice_question (id, question_content, flow_id)
+INSERT INTO single_choice_question (id, question_content, flow_flow_id)
 VALUES (2, 'Question content for single choice', 1);
-INSERT INTO single_choice_question (id, question_content, flow_id)
+INSERT INTO single_choice_question (id, question_content, flow_flow_id)
 VALUES (4, 'BIPBUP', 1);
 
 -- Insert statements for SingleChoiceQuestion
-INSERT INTO yes_no_question (id, question_content, flow_id)
+INSERT INTO yes_no_question (id, question_content, flow_flow_id)
 VALUES (3, 'Question content for yesno choice', 1);
 
 INSERT INTO Choice (value, question_id)

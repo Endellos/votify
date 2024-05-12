@@ -24,6 +24,9 @@ public class Subtheme {
     @OneToMany(mappedBy = "subtheme", orphanRemoval = true)
     private List<Flow> flows;
 
+    @OneToMany(mappedBy = "subtheme", orphanRemoval = true)
+    private List<Proposal> proposals;
+
 
 
     public void addFlow(Flow flow) {
@@ -75,5 +78,13 @@ public class Subtheme {
 
     public SubthemeViewModel fromDomain() {
         return new SubthemeViewModel(this.id, this.name);
+    }
+
+    public List<Proposal> getProposals() {
+        return proposals;
+    }
+
+    public void setProposals(List<Proposal> proposals) {
+        this.proposals = proposals;
     }
 }
