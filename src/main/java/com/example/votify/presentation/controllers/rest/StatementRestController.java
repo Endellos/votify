@@ -16,6 +16,7 @@ import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.web.bind.annotation.*;
 
+
 @RestController
 @RequestMapping("/api/statement")
 public class StatementRestController {
@@ -73,39 +74,32 @@ public class StatementRestController {
 
     @PatchMapping("/{flowId}")
     @OrgAdminOnly
-    public ResponseEntity<StatementResponseDTO> patchStatement(@AuthenticationPrincipal UserDetails userDetails,
-                                                               @RequestBody StatementRequestDTO requestDTO,
-                                                               @PathVariable("statementId") Long statementId) {
+    public ResponseEntity<StatementResponseDTO> editStatement(@AuthenticationPrincipal UserDetails userDetails,
+                                                              @RequestBody StatementRequestDTO requestDTO,
+                                                              @PathVariable Long flowId) {
         if (userDetails == null) {
             logger.error("User details not found");
             return ResponseEntity.status(HttpStatus.UNAUTHORIZED).build();
         }
 
-        logger.info("Access granted for user: " + userDetails.getUsername());
-        logger.info("Attempting to update statement ID: " + statementId + " with content: " + requestDTO.getStatement());
-
         try {
-            Statement existingStatement = statementService.getStatementById(statementId);
+            Statement existingStatement = statementService.findStatementByFlowId(flowId);
             if (existingStatement == null) {
-                logger.error("Statement not found");
+                logger.error("Statement not found for flow ID: " + flowId);
                 return ResponseEntity.notFound().build();
             }
 
-            // Assuming there's a method in StatementService to update a statement
-            Statement updatedStatement = statementService.updateStatement(statementId, requestDTO.getStatement());
-            StatementResponseDTO responseDTO = modelMapper.map(updatedStatement, StatementResponseDTO.class);
+            existingStatement.setStatement(requestDTO.getStatement());  // Assuming there is a setContent method
+            statementService.updateStatement(existingStatement.getId(),existingStatement.getStatement() );  // Assuming there is an update method taking the whole object
 
-            logger.info("Statement updated successfully");
+            StatementResponseDTO responseDTO = modelMapper.map(existingStatement, StatementResponseDTO.class);
             return ResponseEntity.ok(responseDTO);
-
-        } catch (EntityNotFoundException e) {
-            logger.error(e.getMessage());
-            return ResponseEntity.notFound().build();
         } catch (Exception e) {
             logger.error("Error updating statement: " + e.getMessage());
             return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).build();
         }
     }
+
 
 
     @GetMapping("/{flowId}")

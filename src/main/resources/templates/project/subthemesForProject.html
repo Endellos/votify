@@ -14,6 +14,7 @@
     <script th:src="@{/js/allSubthemes.js}" defer></script>
     <script th:src="@{/js/footer.js}" defer></script>
     <script th:src="@{/js/add-statement-to-flow.js}" defer></script>
+    <script th:src="@{/js/edit-statement.js}" defer></script>
 </head>
 <body>
 <div th:replace="~{fragments/logged-header.html :: customLoggedHeader}"></div>
@@ -39,8 +40,15 @@
                         </label>
                         <span
                                 th:attr="flow-id=${flow.getId()}, project-id=${projectId}"
-                                aria-label="edit"
+                                aria-label="add-statement"
                                 class="edit-flow-item">📝</span>
+
+
+                        <span
+                                th:attr="flow-id=${flow.getId()}, project-id=${projectId}"
+                                aria-label="edit-statement"
+                                id="edit-flow-statement"
+                                class="edit-flow-statement">❓</span>
 
 
                         <img
@@ -98,6 +106,19 @@
     </div>
 </div>
 
+
+
+<div id="editStatementOverlay" class="overlay" style="display: none;"></div>
+<div id="editStatementModal" class="modal" style="display: none;">
+    <div class="modal-content">
+        <h3>Edit Statement</h3>
+        <textarea id="editInput" class="full-width-input"
+                  placeholder="Edit your statement here..." style="min-height: 150px;"></textarea>
+    </div>
+    <div class="modal-buttons">
+        <button id="editButton">Edit</button>
+    </div>
+</div>
 
 
 <div th:replace="~{fragments/footer.html :: customFooter}"></div>
