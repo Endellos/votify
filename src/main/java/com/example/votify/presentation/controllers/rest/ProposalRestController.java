@@ -29,7 +29,6 @@ public class ProposalRestController {
     private final ProposalService proposalService;
 
 
-
     private Logger logger = LoggerFactory.getLogger(ProposalRestController.class);
 
 
@@ -62,7 +61,7 @@ public class ProposalRestController {
     }
 
     @GetMapping("{proposalId}")
-    public ResponseEntity<ProposalResponseDTO> getProposal( @PathVariable Long proposalId) {
+    public ResponseEntity<ProposalResponseDTO> getProposal(@PathVariable Long proposalId) {
 
 
         try {
@@ -198,7 +197,7 @@ public class ProposalRestController {
 
         try {
             proposalService.createContactInfo(newContactInfoDTO.getEmail(), newContactInfoDTO.getSubthemeId());
-
+            proposalService.sendEmailAskingForProposal(newContactInfoDTO.getEmail(), newContactInfoDTO.getSubthemeId());
             return ResponseEntity.ok().build();
         } catch (EntityNotFoundException e) {
             logger.error(e.getMessage());

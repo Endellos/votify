@@ -31,5 +31,5 @@ public interface ProposalService {
 
     void createContactInfo(String email, Long subthemeId);
 
-    void sendEmailAskingForProposal(String email);
+    void sendEmailAskingForProposal(String email, Long subthemeId);
 }
