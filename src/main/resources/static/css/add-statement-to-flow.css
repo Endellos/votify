@@ -1,0 +1,94 @@
+.overlay, .statement-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.3);
+    /*blur*/
+    backdrop-filter: blur(30px);
+    display: none;
+    z-index: 1000;
+}
+
+.modal {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    padding: 20px;
+    background: #aaf5fb;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    z-index: 1010;
+    display: none;
+    width: 90%;
+    max-width: 500px;
+    min-height: 300px;
+}
+
+
+.modal-content {
+    margin-bottom: 20px;
+}
+
+.full-width-input {
+    width: calc(100% - 20px);
+    padding: 10px;
+    margin-top: 10px;
+    box-sizing: border-box;
+    min-height: 250px;
+    resize: none;
+}
+
+.modal-buttons button {
+    padding: 10px 20px;
+    margin-right: 10px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    outline: none;
+}
+
+#saveButton {
+    background-color: #28a745;
+    color: white;
+}
+
+#saveButton:hover {
+    background-color: #218838;
+}
+
+#clearButton {
+    background-color: #f8d568;
+    color: black;
+}
+
+#clearButton:hover {
+    background-color: #e0c052;
+}
+
+.warning-modal .modal-content {
+    text-align: center;
+}
+
+.modal-buttons {
+    text-align: right;
+}
+
+
+.warning-modal .modal-content {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 100%;
+    text-align: center;
+}
+
+
+.warning-modal .modal-content button {
+    margin-top: 20px;
+    width: auto;
+    padding: 10px 20px;
+}

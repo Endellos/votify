@@ -1,7 +1,6 @@
 package com.example.votify.presentation.controllers.rest;
 
 import com.example.votify.domain.project.Flow;
-import com.example.votify.domain.project.Statement;
 import com.example.votify.exceptions.EntityNotFoundException;
 
 import com.example.votify.exceptions.FlowNotFoundException;
@@ -73,32 +72,6 @@ public class FlowRestController {
 
     }
 
-    @PostMapping("/{flowId}/statement")
-    public ResponseEntity<StatementResponseDTO> addFlowStatement(@RequestBody NewStatementRequestDTO requestDTO,
-                                                                 @PathVariable("flowId") Long flowId) {
-
-
-        try {
-            flowService.getFlowById(flowId);
-        } catch (EntityNotFoundException e) {
-            logger.error(e.getMessage());
-            return ResponseEntity.notFound().build();
-        } catch (Exception e) {
-            logger.error(e.getMessage());
-            return ResponseEntity.badRequest().build();
-        }
-        // Here I add a new statement and connect it to the Flow
-        Statement statement = flowService.addNewStatement(flowId, requestDTO.getStatement());
-        if (statement == null) {
-            return ResponseEntity.internalServerError().build();
-        }
-
-        StatementResponseDTO responseDTO = modelMapper.map(statement, StatementResponseDTO.class);
-
-        // Here  I return a response ok with a body of new statement data.
-        return ResponseEntity.ok(responseDTO);
-
-    }
 
     @PostMapping
     public ResponseEntity<FlowResponseDTO> createNewFlow(@RequestBody NewFlowDTO newFlowDTO, @PathVariable("projectId") int projectId) {

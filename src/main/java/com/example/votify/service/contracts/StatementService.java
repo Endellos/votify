@@ -4,7 +4,7 @@ import org.springframework.stereotype.Service;
 
 @Service
 public interface StatementService {
-    void addStatement(Statement statement);
-    void deleteStatement(Long flowId);
-    void getStatement(Long flowId);
+    Statement getStatementById(Long flowId);
+    Statement findStatementByFlowId(Long flowId);
+    Statement updateStatement(Long statementId, String statement);
 }
