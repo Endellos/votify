@@ -131,6 +131,42 @@ function onWindowResize() {
 }
 
 let isQuestionTextVisible = false;
+let startTime;
+let stopwatchInterval;
+let elapsedPausedTime = 0;
+function startStopwatch() {
+    if (!stopwatchInterval) {
+        startTime = new Date().getTime() - elapsedPausedTime;
+        stopwatchInterval = setInterval(updateStopwatch, 1000);
+    }
+}
+
+function stopStopwatch() {
+    clearInterval(stopwatchInterval);
+    elapsedPausedTime = new Date().getTime() - startTime;
+    stopwatchInterval = null;
+}
+
+function resetStopwatch() {
+    stopStopwatch();
+    elapsedPausedTime = 0;
+}
+
+function updateStopwatch() {
+    var currentTime = new Date().getTime();
+    var elapsedTime = currentTime - startTime;
+    var seconds = Math.floor(elapsedTime / 1000) % 60;
+    var minutes = Math.floor(elapsedTime / 1000 / 60) % 60;
+    // TODO: if more than 2 minutes send a request from here
+    // var hours = Math.floor(elapsedTime / 1000 / 60 / 60);
+    // var displayTime = pad(hours) + ":" + pad(minutes) + ":" + pad(seconds);
+    console.log(seconds);
+}
+
+function pad(number) {
+    // add a leading zero if the number is less than 10
+    return (number < 10 ? "0" : "") + number;
+}
 
 const button = document.createElement('button');
 button.classList.add('question-button');
@@ -142,6 +178,7 @@ button.addEventListener('click', () => {
     */
     button.style.display = 'none';
     displayQuestion(questions[0], 0);
+    startStopwatch();
 });
 
 function displayQuestion(questionObj, index) {
@@ -181,16 +218,6 @@ function displayQuestion(questionObj, index) {
 
             choiceItem.appendChild(choiceInput);
             choiceItem.appendChild(choiceText);
-
-            // choiceInput.addEventListener('change', () => {
-            //     const selectedChoice = document.querySelector('.choice-item input:checked').parentNode;
-            //     const choiceItems = document.querySelectorAll('.choice-item');
-            //     choiceItems.forEach(otherItem => {
-            //         otherItem.classList.remove('selected');
-            //     });
-            //
-            //     selectedChoice.classList.add('selected');
-            // });
 
             choiceContainer.appendChild(choiceItem);
         });
@@ -264,11 +291,35 @@ function displayQuestion(questionObj, index) {
         container.appendChild(yesnoContainer);
     }
 
+    let pausebutton = 0;
+    let image = document.getElementById("container-image");
+
+    document.querySelector('.pause-container').addEventListener('click', ()=>{
+        if (pausebutton == 0){
+            resetStopwatch();
+            answerButton.disabled = true;
+            answerButton.style.background = 'linear-gradient(107.93deg, rgba(227, 227, 227, 0.35) 2.63%, rgba(241, 241, 241, 0.4) 101.05%)';
+            pausebutton = 1;
+            image.src = "/assets/container_play.svg";
+        }
+        else{
+            startStopwatch();
+            answerButton.disabled = false;
+            answerButton.style.background = 'linear-gradient(107.93deg, rgb(255, 89, 89) 2.63%, rgb(253, 133, 67) 99.97%)';
+            pausebutton = 0;
+            image.src = "/assets/container.svg";
+        }
+    });
+
+    const button_area = document.createElement('div');
+    button_area.classList.add('button-area');
 
     const answerButton = document.createElement('button');
     answerButton.classList.add('answer-button');
     answerButton.textContent = 'Submit';
     answerButton.addEventListener('click', async () => {
+        resetStopwatch();
+        startStopwatch();
         index++;
         if (questionObj.type === 'Open' || questionObj.type === 'Scale' || questionObj.type === 'YesNo') {
             const answer = container.querySelector('.question-answer')?.value
@@ -300,11 +351,12 @@ function displayQuestion(questionObj, index) {
             container.remove();
         }
         container.remove()
-        isQuestionTextVisible = false;
     });
+    isQuestionTextVisible = false;
+    onClickEvent();
 
-
-    container.appendChild(answerButton);
+    button_area.appendChild(answerButton);
+    container.appendChild(button_area);
 
     document.body.appendChild(container);
 }
