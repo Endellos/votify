@@ -1,7 +1,6 @@
 package com.example.votify.service.contracts;
 
 import com.example.votify.domain.project.Flow;
-import com.example.votify.domain.project.Notes;
 import com.example.votify.domain.project.Statement;
 import com.example.votify.domain.project.Subtheme;
 import com.example.votify.domain.question.Question;

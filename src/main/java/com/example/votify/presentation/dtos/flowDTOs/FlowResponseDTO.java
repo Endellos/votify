@@ -1,10 +1,8 @@
 package com.example.votify.presentation.dtos.flowDTOs;
 
 import com.example.votify.domain.project.Flow;
-import com.example.votify.domain.project.FlowType;
-import com.example.votify.domain.project.Notes;
+import com.example.votify.domain.session.Notes;
 import com.example.votify.domain.project.Statement;
-import jakarta.validation.Valid;
 
 import java.util.List;
 

@@ -1,4 +1,4 @@
-package com.example.votify.domain.project;
+package com.example.votify.domain.session;
 public enum EducationLevel {
     PRIMARY,
     SECONDARY,
@@ -7,5 +7,6 @@ public enum EducationLevel {
     BACHELOR,
     MASTERS,
     CERTIFICATE,
-    PHD;
+    PHD,
+    OTHER;
 }

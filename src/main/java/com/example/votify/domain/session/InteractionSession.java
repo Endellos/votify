@@ -1,9 +1,7 @@
 package com.example.votify.domain.session;
 
 
-import com.example.votify.domain.answer.Answer;
 import com.example.votify.domain.project.Flow;
-import com.example.votify.domain.project.Notes;
 import jakarta.persistence.*;
 
 import java.time.LocalDateTime;

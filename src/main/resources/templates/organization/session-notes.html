@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Notes</title>
+    <link rel="stylesheet" th:href="@{/css/fonts.css}">
+    <link rel="stylesheet" th:href="@{/css/components/header.css}">
+    <link rel="stylesheet" th:href="@{/css/components/scroll-bar.css}">
+    <link rel="stylesheet" th:href="@{/css/notes.css}">
+    <script th:src="@{/js/save-notes.js}" defer></script>
+</head>
+<body>
+
+<header>
+    <div class="right-corner-container">
+        <ul class="new-project-nav">
+            <li class="element">
+                <a th:href="@{/projects}" class="link" id="projects-link">projects</a>
+            </li>
+            <li class="element">
+                <a th:href="@{/organization}" class="link" id="account-link">account</a>
+            </li>
+        </ul>
+    </div>
+</header>
+
+<section class="notes">
+    <form
+            class="notes-form"
+            th:object="${installationNotes}"
+            th:attr="interactionSessionId=${interactionSessionId}">
+        <input type="number" class="notes-field" id="age" placeholder="Age" />
+        <select name='educationLevel' id="educationLevel" class='notes-field' th:field="*{educationLevel}">
+            <option class='education-option' value=\"\" disabled selected>Education Level</option>
+            <option class='education-option' value='PRIMARY'>Primary</option>
+            <option class='education-option' value='SECONDARY'>Secondary</option>
+            <option class='education-option' value='DIPLOMA'>Diploma</option>
+            <option class='education-option' value='GRADUATE'>Graduate</option>
+            <option class='education-option' value='BACHELOR'>Bachelor</option>
+            <option class='education-option' value='MASTERS'>Masters</option>
+            <option class='education-option' value='CERTIFICATE'>Certificate</option>
+            <option class='education-option' value='PHD'>PHD</option>
+            <option class='education-option' value='OTHER'>Other</option>
+        </select>
+
+        <select name='maritalStatus' id="maritalStatus" class='notes-field' th:field="*{martialStatus}">
+            <option class='flow-option' value=\"\" disabled selected>Martial Status</option>
+            <option class='flow-option' value='SINGLE'>Single</option>
+            <option class='flow-option' value='MARRIED'>Married</option>
+            <option class='flow-option' value='IN_A_RELATIONSHIP'>In a relationship</option>
+            <option class='flow-option' value='ENGAGED'>Engaged</option>
+            <option class='flow-option' value='DIVORCED'>Divorced</option>
+            <option class='flow-option' value='OTHER'>Other</option>
+
+        </select>
+
+
+        <textarea th:field="*{text}" id="text" cols="30" rows="4"
+                  class="notes-field" placeholder="Additional notes"></textarea>
+
+        <button class="submit-button" type="submit">Save</button>
+    </form>
+
+</section>
+</body>
+</html>

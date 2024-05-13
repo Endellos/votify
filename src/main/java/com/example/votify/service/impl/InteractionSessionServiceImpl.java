@@ -1,13 +1,20 @@
 package com.example.votify.service.impl;
 
+import com.example.votify.domain.session.EducationLevel;
 import com.example.votify.domain.session.InteractionSession;
+import com.example.votify.domain.session.MartialStatus;
+import com.example.votify.domain.session.Notes;
+import com.example.votify.exceptions.InteractionSessionException;
 import com.example.votify.persistance.FlowRepository;
 import com.example.votify.persistance.InstallationRepository;
 import com.example.votify.persistance.InteractionSessionRepository;
+import com.example.votify.persistance.NotesRepository;
+import com.example.votify.presentation.dtos.sessionDTOs.AddNotesDTO;
 import com.example.votify.service.contracts.InteractionSessionService;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
+import java.util.List;
 
 @Service
 public class InteractionSessionServiceImpl implements InteractionSessionService {
@@ -16,11 +23,13 @@ public class InteractionSessionServiceImpl implements InteractionSessionService 
     private final InstallationRepository installationRepository;
 
     private final FlowRepository flowRepository;
+    private final NotesRepository notesRepository;
 
-    public InteractionSessionServiceImpl(InteractionSessionRepository interactionSessionRepository, InstallationRepository installationRepository, FlowRepository flowRepository) {
+    public InteractionSessionServiceImpl(InteractionSessionRepository interactionSessionRepository, InstallationRepository installationRepository, FlowRepository flowRepository, NotesRepository notesRepository) {
         this.interactionSessionRepository = interactionSessionRepository;
         this.installationRepository = installationRepository;
         this.flowRepository = flowRepository;
+        this.notesRepository = notesRepository;
     }
 
 
@@ -38,6 +47,28 @@ public class InteractionSessionServiceImpl implements InteractionSessionService 
         var flow = flowRepository.findById(flowId);
         session.addFlow(flow.get());
         interactionSessionRepository.save(session);
+    }
+
+    @Override
+    public List<InteractionSession> getActiveSessionsForOrganization(Long organizationId) {
+        return interactionSessionRepository.findByInstallation_Organization_IdAndEndTimeNull(organizationId);
+    }
+
+    @Override
+    public InteractionSession getInteractionSessionById(long interactionSessionId) {
+        return interactionSessionRepository.findById(interactionSessionId).orElseThrow(() -> new InteractionSessionException("Session not found"));
+    }
+
+    @Override
+    public void addNotesToSession(AddNotesDTO addNotesDTO, long interactionSessionId) {
+        final InteractionSession interactionSession = interactionSessionRepository.findById(interactionSessionId).orElseThrow(() -> new InteractionSessionException("Session not found"));
+        final Notes note = notesRepository.save(new Notes(
+                EducationLevel.valueOf(addNotesDTO.getEducationLevel()),
+                MartialStatus.valueOf(addNotesDTO.getMaritalStatus()),
+                addNotesDTO.getAge(),
+                addNotesDTO.getAdditionalInfo()));
+        interactionSession.setNotes(note);
+        interactionSessionRepository.save(interactionSession);
     }
 
     @Override
