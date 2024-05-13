@@ -1,0 +1,94 @@
+export async function getAllQuestionsByFlow(flowId) {
+    try {
+        const response = await fetch(`/api/${flowId}/questions`);
+        if (!response.ok) {
+            throw new Error('Failed to fetch questions');
+        }
+        const data = await response.json();
+        const questions = data.map(question => {
+            const choices = question.possibleChoices ?
+                question.possibleChoices.map(choice => ({
+                    id: choice.id,
+                    value: choice.value
+                })) :
+                [];
+            return {
+                id: question.id,
+                type: question.flag,
+                description: question.questionContent,
+                choices: choices
+            };
+        });
+        console.log(questions)
+        return questions;
+    } catch (e) {
+        console.error(e.message);
+        throw e;
+    }
+}
+
+
+
+export async function answerSimpleQuestion(answerObj) {
+    try {
+        const requestObj = {
+            questionId: answerObj.questionId,
+            answer: answerObj.answer
+        };
+
+        const response = await fetch(`/api/answers/create/${answerObj.questionType.toLowerCase()}`, {
+            headers: {
+                "Content-Type": "application/json"
+            },
+            method: "POST",
+            body: JSON.stringify(requestObj)
+        });
+
+        if (response.status === 200) {
+            console.log("Answer has been saved successfully")
+        } else {
+            throw new Error('Failed to submit answer');
+        }
+    } catch (e) {
+        console.error(e.message);
+        throw e; // Rethrow the error for handling elsewhere
+    }
+}
+
+export async function answerQuestionWithChoices(choicesObj) {
+    try {
+        let requestObj;
+        let questionType;
+        if (choicesObj.type === 'Multiple Choice') {
+            requestObj = {
+                questionId: choicesObj.questionId,
+                selectedChoicesIds: choicesObj.choices.map(choice => choice.id)
+            };
+            questionType = "multiple-choice";
+        } else {
+            requestObj = {
+                questionId: choicesObj.questionId,
+                selectedChoicesIds: [choicesObj.choices[0].id]
+            };
+            questionType = "single-choice";
+        }
+
+        const response = await fetch(`/api/answers/create/${questionType}`, {
+            headers: {
+                "Content-Type": "application/json"
+            },
+            method: "POST",
+            body: JSON.stringify(requestObj)
+        });
+
+        if (response.status === 200) {
+            console.log("Answer has been saved successfully")
+        } else {
+            throw new Error('Failed to submit answer');
+        }
+    } catch (e) {
+        console.error(e.message);
+        throw e; // Rethrow the error for handling elsewhere
+    }
+}
+

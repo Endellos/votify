@@ -52,7 +52,7 @@ flows.forEach(flow => {
     flow.addEventListener("click", (event) => {
         const flowItem = event.target.closest(".flow-item");
         const flowId = flowItem.getAttribute("flow-id");
-        window.location.href = `http://localhost:8080/installation/${installationId}/flow/${flowId}`;
+        window.location.href = `/installation/${installationId}/flow/${flowId}`;
     })
 })
 

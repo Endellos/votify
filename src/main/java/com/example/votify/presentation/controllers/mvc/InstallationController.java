@@ -56,6 +56,11 @@ public class InstallationController {
         return "select-start-flow";
     }
 
+    @GetMapping("/{installationId}/flow/{flowId}")
+    public String showQuestions() {
+        return "/project/questionare";
+    }
+
     @GetMapping("/details/{installationId}")
     public String installationDetails(@PathVariable long installationId, Model model, @AuthenticationPrincipal CustomUser userDetails) {
         List<Flow> allFlowsForOrg = flowService.getAllFlowsForOrg(userDetails.getOrganizationId());
