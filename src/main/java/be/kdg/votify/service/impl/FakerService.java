@@ -6,6 +6,7 @@ import be.kdg.votify.domain.project.Notes;
 import be.kdg.votify.domain.session.Installation;
 import be.kdg.votify.domain.session.InteractionSession;
 import be.kdg.votify.persistance.InteractionSessionRepository;
+import be.kdg.votify.persistance.NotesRepository;
 import net.datafaker.Faker;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.ApplicationArguments;
@@ -14,30 +15,31 @@ import org.springframework.stereotype.Service;
 
 import java.time.Duration;
 import java.time.LocalDateTime;
-import java.util.ArrayList;
-import java.util.List;
 import java.util.Random;
 
 @Service
 public class FakerService implements ApplicationRunner {
     private final Faker dataFaker;
     private final InteractionSessionRepository sessionRepository;
+    private final NotesRepository notesRepository;
 
     @Autowired
     public FakerService(Faker dataFaker,
-                        InteractionSessionRepository sessionRepository) {
+                        InteractionSessionRepository sessionRepository, NotesRepository notesRepository) {
         this.dataFaker = dataFaker;
         this.sessionRepository = sessionRepository;
+        this.notesRepository = notesRepository;
     }
 
     @Override
     public void run(ApplicationArguments args) {
-        generateAndSaveDummyData(20);
+        generateAndSaveDummyData(1000);
     }
     private void generateAndSaveDummyData(int count) {
         for (int i = 0; i < count; i++) {
             // Generate a note
             Notes note = generateNote();
+            notesRepository.save(note);
 
             // Generate an interaction session with the generated note and installation
             InteractionSession session = generateInteractionSession(note);
