@@ -38,6 +38,7 @@ public class WebSecurityConfig {
                             antMatcher("/js/**"),
                             antMatcher("/webjars/**"),
                             antMatcher("/assets/*.mp4"),
+                            antMatcher("/assets/*.svg"),
                             // TODO: Delete these 2 antMatchers later
                             antMatcher("/assets/*.fbx"),
                             antMatcher("/assets/*.hdr")

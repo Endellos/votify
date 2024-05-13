@@ -19,7 +19,7 @@ renderer.setSize(window.innerWidth, window.innerHeight);
 var scene = new THREE.Scene();
 
 let hdrEquirect = new RGBELoader()
-    .setPath('../assets/')
+    .setPath('/assets/')
     .load('gradient_min_01.hdr', function () {
         hdrEquirect.mapping = THREE.EquirectangularReflectionMapping;
     });
@@ -46,7 +46,7 @@ var uni_mat = new THREE.MeshPhysicalMaterial({
 var scale = 0.03;
 
 const loader = new FBXLoader();
-loader.setPath('../assets/');
+loader.setPath('/assets/');
 const body_01 = await loader.loadAsync('body_03.fbx');
 body_01_mixer = new THREE.AnimationMixer(body_01);
 const body_01_action = body_01_mixer.clipAction(body_01.animations[0]);
@@ -106,7 +106,7 @@ let theta2 = 0;
 let theta3 = 0;
 
 const questions = [
-    { question: "Open Question",description: 'Very cool question', type: "open" },
+    { question: "Open Question", type: "open" },
     { question: "Single Choice Question", description: 'Very cool question', type: "single", choices: ["Choice 1", "Choice 2", "Choice 3"] },
     { question: "Multiple Choice Question", description: 'Select multiple options', type: "multiple", choices: ["Choice 1", "Choice 2", "Choice 3", "Choice 4"] },
     { question: "Scale Question", description: 'Very cool question', type: "scale" },
@@ -123,6 +123,43 @@ function onWindowResize() {
 
 let isQuestionTextVisible = false;
 
+var startTime;
+var stopwatchInterval;
+var elapsedPausedTime = 0;
+
+function startStopwatch() {
+    if (!stopwatchInterval) {
+        startTime = new Date().getTime() - elapsedPausedTime;
+        stopwatchInterval = setInterval(updateStopwatch, 1000);
+    }
+}
+
+function stopStopwatch() {
+    clearInterval(stopwatchInterval);
+    elapsedPausedTime = new Date().getTime() - startTime;
+    stopwatchInterval = null;
+}
+
+function resetStopwatch() {
+    stopStopwatch();
+    elapsedPausedTime = 0;
+}
+
+function updateStopwatch() {
+    var currentTime = new Date().getTime();
+    var elapsedTime = currentTime - startTime;
+    var seconds = Math.floor(elapsedTime / 1000) % 60;
+    var minutes = Math.floor(elapsedTime / 1000 / 60) % 60;
+    var hours = Math.floor(elapsedTime / 1000 / 60 / 60);
+    var displayTime = pad(hours) + ":" + pad(minutes) + ":" + pad(seconds);
+    console.log(displayTime);
+}
+
+function pad(number) {
+
+    return (number < 10 ? "0" : "") + number;
+}
+
 const button = document.createElement('button');
 button.classList.add('question-button');
 button.textContent = 'Click me!';
@@ -133,6 +170,7 @@ button.addEventListener('click', () => {
     */
     button.style.display = 'none';
     displayQuestion(questions[0], 0);
+    startStopwatch();
 });
 
 function displayQuestion(questionObj, index){
@@ -158,6 +196,7 @@ function displayQuestion(questionObj, index){
         questionObj.choices.forEach(choice => {
             const choiceItem = document.createElement('li');
             choiceItem.classList.add('choice-item');
+            choiceItem.setAttribute('id', choice.id)
 
             const choiceInput = document.createElement('input');
             choiceInput.type = 'radio';
@@ -171,7 +210,7 @@ function displayQuestion(questionObj, index){
             choiceItem.appendChild(choiceInput);
             choiceItem.appendChild(choiceText);
 
-            choiceInput.addEventListener('change', () => {
+            /*choiceInput.addEventListener('change', () => {
                 const selectedChoice = document.querySelector('.choice-item input:checked').parentNode;
                 const choiceItems = document.querySelectorAll('.choice-item');
                 choiceItems.forEach(otherItem => {
@@ -179,7 +218,7 @@ function displayQuestion(questionObj, index){
                 });
 
                 selectedChoice.classList.add('selected');
-            });
+            });*/
 
             choiceContainer.appendChild(choiceItem);
         });
@@ -251,13 +290,33 @@ function displayQuestion(questionObj, index){
 
         container.appendChild(yesnoContainer);
     }
-
-
+    let pausebutton = 0;
+    let image = document.getElementById("container-image");
+    document.querySelector('.pause-container').addEventListener('click', ()=>{
+        if (pausebutton == 0){
+            resetStopwatch();
+            answerButton.disabled = true;
+            answerButton.style.background = 'linear-gradient(107.93deg, rgba(227, 227, 227, 0.35) 2.63%, rgba(241, 241, 241, 0.4) 101.05%)';
+            pausebutton = 1;
+            image.src = "/assets/container_play.svg";
+        }
+        else{
+            startStopwatch();
+            answerButton.disabled = false;
+            answerButton.style.background = 'linear-gradient(107.93deg, rgb(255, 89, 89) 2.63%, rgb(253, 133, 67) 99.97%)';
+            pausebutton = 0;
+            image.src = "/assets/container.svg";
+        }
+    })
+    const button_area = document.createElement('div');
+    button_area.classList.add('button-area');
 
     const answerButton = document.createElement('button');
     answerButton.classList.add('answer-button');
     answerButton.textContent = 'Submit';
     answerButton.addEventListener('click', ()=> {
+        resetStopwatch();
+        startStopwatch();
         index++;
         if (questionObj.type === 'open' || questionObj.type === 'single' || questionObj.type === 'scale' || questionObj.type === 'yesno') {
             const answer = container.querySelector('.question-answer')?.value
@@ -278,8 +337,8 @@ function displayQuestion(questionObj, index){
         console.log(answers)
     });
 
-
-    container.appendChild(answerButton);
+    button_area.appendChild(answerButton);
+    container.appendChild(button_area);
 
     document.body.appendChild(container);
 }
@@ -343,6 +402,8 @@ var update = function () {
     camera.position.y = 20 * Math.cos(theta1 + 1) + 20 + (theta3);
     camera.lookAt(0, 5, 0);
 }
+
+
 
 function animate() {
     const delta = clock.getDelta();
