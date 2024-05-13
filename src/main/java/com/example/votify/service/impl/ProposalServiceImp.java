@@ -1,16 +1,15 @@
 package com.example.votify.service.impl;
 
 import com.example.votify.domain.idea.Comment;
+import com.example.votify.domain.idea.ContactInfo;
 import com.example.votify.domain.idea.Proposal;
 import com.example.votify.domain.idea.ProposalStatus;
 import com.example.votify.domain.project.Project;
 import com.example.votify.exceptions.CommentNotFoundException;
+import com.example.votify.exceptions.EntityNotFoundException;
 import com.example.votify.exceptions.ProjectNotFoundException;
 import com.example.votify.exceptions.ProposalNotFoundException;
-import com.example.votify.persistance.CommentsRepository;
-import com.example.votify.persistance.ContactInfoRepository;
-import com.example.votify.persistance.ProjectRepository;
-import com.example.votify.persistance.ProposalRepository;
+import com.example.votify.persistance.*;
 import com.example.votify.presentation.dtos.proposalsDTOs.CommentResponseDTO;
 import com.example.votify.presentation.dtos.proposalsDTOs.ProposalResponseDTO;
 import com.example.votify.service.contracts.ProposalService;
@@ -29,14 +28,17 @@ public class ProposalServiceImp implements ProposalService {
     private final ProjectRepository projectRepository;
     private final ContactInfoRepository contactInfoRepository;
     private final CommentsRepository commentsRepository;
+
+    private final SubthemeRepository subthemeRepository;
     private final ModelMapper modelMapper;
 
     @Autowired
-    public ProposalServiceImp(ProposalRepository repository, ProjectRepository projectRepository, ContactInfoRepository contactInfoRepository, CommentsRepository commentsRepository, ModelMapper modelMapper) {
+    public ProposalServiceImp(ProposalRepository repository, ProjectRepository projectRepository, ContactInfoRepository contactInfoRepository, CommentsRepository commentsRepository, SubthemeRepository subthemeRepository, ModelMapper modelMapper) {
         this.proposalRepository = repository;
         this.projectRepository = projectRepository;
         this.contactInfoRepository = contactInfoRepository;
         this.commentsRepository = commentsRepository;
+        this.subthemeRepository = subthemeRepository;
         this.modelMapper = modelMapper;
     }
 
@@ -117,5 +119,13 @@ public class ProposalServiceImp implements ProposalService {
 
         return modelMapper.map(commentsRepository.save(comment), CommentResponseDTO.class);
     }
+
+    @Override
+    public void createContactInfo(String email, Long subthemeId) {
+
+      var subtheme =   subthemeRepository.findById(subthemeId).orElseThrow(() -> new EntityNotFoundException("Subtheme Not Found!"));
+        contactInfoRepository.save(new ContactInfo(email, subtheme));
+    }
+
 
 }

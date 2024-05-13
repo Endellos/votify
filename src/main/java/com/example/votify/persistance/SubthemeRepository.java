@@ -8,7 +8,7 @@ import org.springframework.stereotype.Repository;
 import java.util.List;
 
 @Repository
-public interface SubthemeRepository extends JpaRepository<Subtheme, Integer> {
+public interface SubthemeRepository extends JpaRepository<Subtheme, Long> {
 
     @Query("SELECT s FROM Subtheme s WHERE s.project.id = :projectId AND s.name = :subthemeName")
     Subtheme findByProjectIdAndName(int projectId, String subthemeName);

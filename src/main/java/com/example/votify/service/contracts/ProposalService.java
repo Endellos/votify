@@ -28,4 +28,6 @@ public interface ProposalService {
     void deleteComment(Long email);
 
     CommentResponseDTO addComment(Long proposalId, String email, String commentTxt);
+
+    void createContactInfo(String email, Long subthemeId);
 }
