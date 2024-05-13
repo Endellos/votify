@@ -1,23 +1,39 @@
 document.addEventListener('DOMContentLoaded', function() {
     const overlay = document.getElementById('statement-overlay');
-    const modal = document.getElementById('statementModal');
-    const input = document.getElementById('fullWidthInput');
-    const clearButton = document.getElementById('clearButton');
-    const saveButton = document.getElementById('saveButton');
-    const warningOverlay = document.getElementById('warningOverlay');
-    const warningModal = document.getElementById('warningModal');
-    const okButton = document.getElementById('okButton');
+    const modalToInputTheStatement = document.getElementById('statementModal');
+    const editStatementOverlay = document.getElementById('fullWidthInput');
+    const clearTextButton = document.getElementById('clearButton');
+    const saveStatementButton = document.getElementById('saveButton');
+    const warningOverlayNoStatementCanAdd = document.getElementById('warningOverlay');
+    const warningWindowNoStatementCanAdd = document.getElementById('warningModal');
+    const okButtonInsideTheWarningWindow = document.getElementById('okButton');
 
     // function to show warning overlay
     function showWarning() {
-        warningModal.style.display = 'block';
-        warningOverlay.style.display = 'block';
+        warningWindowNoStatementCanAdd.style.display = 'block';
+        warningOverlayNoStatementCanAdd.style.display = 'block';
     }
 
-    okButton.addEventListener('click', function() {
-        warningOverlay.style.display = 'none';
-        warningModal.style.display = 'none';
+    okButtonInsideTheWarningWindow.addEventListener('click', function() {
+        warningOverlayNoStatementCanAdd.style.display = 'none';
+        warningWindowNoStatementCanAdd.style.display = 'none';
     });
+
+
+    document.addEventListener('keydown', function(event) {
+        const warningOverlay = document.getElementById('warningOverlay');
+        if (event.key === 'Escape') {
+            warningOverlay.style.display = 'none';
+            warningWindowNoStatementCanAdd.style.display = 'none';
+            overlay.style.display = 'none';
+            modalToInputTheStatement.style.display = 'none';
+        }
+    });
+
+    function closeOverlay() {
+        document.getElementById('warningOverlay').style.display = 'none';
+    }
+
 
     document.querySelectorAll('.edit-flow-item').forEach(item => {
         item.addEventListener('click', function() {
@@ -26,8 +42,8 @@ document.addEventListener('DOMContentLoaded', function() {
             const projectId = this.getAttribute('project-id');
 
             // saving flowId and projectId as data attributes on the save button for later use
-            saveButton.setAttribute('data-flow-id', flowId);
-            saveButton.setAttribute('data-project-id', projectId);
+            saveStatementButton.setAttribute('data-flow-id', flowId);
+            saveStatementButton.setAttribute('data-project-id', projectId);
 
             //  checking if a statement already exists for this flow
             fetch(`/api/statement/${flowId}`)
@@ -44,25 +60,25 @@ document.addEventListener('DOMContentLoaded', function() {
                         showWarning();
                     } else {
                         overlay.style.display = 'block';
-                        modal.style.display = 'block';
-                        input.focus();
+                        modalToInputTheStatement.style.display = 'block';
+                        editStatementOverlay.focus();
                     }
                 })
                 .catch(error => {
                     console.error('Error checking for existing statement:', error);
                     overlay.style.display = 'block';
-                    modal.style.display = 'block';
-                    input.focus();
+                    modalToInputTheStatement.style.display = 'block';
+                    editStatementOverlay.focus();
                 });
         });
     });
 
-    clearButton.addEventListener('click', function() {
-        input.value = '';
+    clearTextButton.addEventListener('click', function() {
+        editStatementOverlay.value = '';
     });
 
-    saveButton.addEventListener('click', function() {
-        const statementContent = input.value;
+    saveStatementButton.addEventListener('click', function() {
+        const statementContent = editStatementOverlay.value;
         const flowId = this.getAttribute('data-flow-id');
         const requestData = { statement: statementContent };
 
@@ -83,7 +99,7 @@ document.addEventListener('DOMContentLoaded', function() {
             .then(data => {
                 console.log('Data saved:', data);
                 overlay.style.display = 'none';
-                modal.style.display = 'none';
+                modalToInputTheStatement.style.display = 'none';
             })
             .catch(error => {
                 console.error('Error saving data:', error);
@@ -93,14 +109,14 @@ document.addEventListener('DOMContentLoaded', function() {
     overlay.addEventListener('click', function(e) {
         if (e.target === overlay) {
             overlay.style.display = 'none';
-            modal.style.display = 'none';
+            modalToInputTheStatement.style.display = 'none';
         }
     });
 
-    warningOverlay.addEventListener('click', function(e) {
-        if (e.target === warningOverlay) {
-            warningOverlay.style.display = 'none';
-            warningModal.style.display = 'none';
+    warningOverlayNoStatementCanAdd.addEventListener('click', function(e) {
+        if (e.target === warningOverlayNoStatementCanAdd) {
+            warningOverlayNoStatementCanAdd.style.display = 'none';
+            warningWindowNoStatementCanAdd.style.display = 'none';
         }
     });
 });

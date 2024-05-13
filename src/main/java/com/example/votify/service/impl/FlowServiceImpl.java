@@ -11,6 +11,8 @@ import com.example.votify.persistance.QuestionRepository;
 import com.example.votify.persistance.StatementRepository;
 import com.example.votify.presentation.dtos.flowDTOs.NewFlowDTO;
 import com.example.votify.service.contracts.FlowService;
+import com.example.votify.service.contracts.MultipleChoiceQuestionService;
+import com.example.votify.service.contracts.OpenQuestionService;
 import com.example.votify.service.contracts.SubthemeService;
 import jakarta.transaction.Transactional;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -25,13 +27,21 @@ public class FlowServiceImpl implements FlowService {
     private final StatementRepository statementRepository;
     private final QuestionRepository questionRepository;
     private final SubthemeService subthemeService;
+    private final MultipleChoiceQuestionService multipleChoiceQuestionService;
+
+    private final OpenQuestionService openQuestionService;
 
     @Autowired
-    public FlowServiceImpl(FlowRepository repository, StatementRepository statementRepository, QuestionRepository questionRepository, SubthemeService subthemeService) {
+    public FlowServiceImpl(FlowRepository repository,
+                           StatementRepository statementRepository,
+                           QuestionRepository questionRepository,
+                           SubthemeService subthemeService, MultipleChoiceQuestionService multipleChoiceQuestionService, OpenQuestionService openQuestionService) {
         this.flowRepository = repository;
         this.statementRepository = statementRepository;
         this.questionRepository = questionRepository;
         this.subthemeService = subthemeService;
+        this.multipleChoiceQuestionService = multipleChoiceQuestionService;
+        this.openQuestionService = openQuestionService;
     }
 
     @Override
@@ -124,7 +134,11 @@ public class FlowServiceImpl implements FlowService {
 
 
     @Override
+    @Transactional
     public void deleteFlow(Long id) {
+        multipleChoiceQuestionService.deleteAllByFlowId(id);
+        openQuestionService.deleteAllByFlowId(id);
+
         flowRepository.deleteById(id);
     }
 
