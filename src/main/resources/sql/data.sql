@@ -1014,3 +1014,7 @@ VALUES
 --     (1, 11),
 --     (2, 12),
 --     (3, 13);
+
+INSERT INTO interaction_session (end_time, installation_id, notes_id, start_time)
+VALUES (null, 3, null, '2024-01-03 16:00:00'),
+       (null, 1, null, '2024-01-03 16:00:00');
