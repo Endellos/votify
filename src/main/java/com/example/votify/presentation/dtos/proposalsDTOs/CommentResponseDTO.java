@@ -6,7 +6,7 @@ public class CommentResponseDTO {
 
     private String email;
 
-    private String commentTxt;
+    private String text;
 
 
     public CommentResponseDTO() {
@@ -28,12 +28,12 @@ public class CommentResponseDTO {
         this.email = email;
     }
 
-    public String getCommentTxt() {
-        return commentTxt;
+    public String getText() {
+        return text;
     }
 
-    public void setCommentTxt(String commentTxt) {
-        this.commentTxt = commentTxt;
+    public void setText(String text) {
+        this.text = text;
     }
 
 
@@ -42,7 +42,7 @@ public class CommentResponseDTO {
         return "CommentResponseDTO{" +
                 "id=" + id +
                 ", email='" + email + '\'' +
-                ", commentTxt='" + commentTxt + '\'' +
+                ", commentTxt='" + text + '\'' +
                 '}';
     }
 }

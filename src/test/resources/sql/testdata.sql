@@ -28,7 +28,7 @@ VALUES ('omar@email.com', 'improvement 1', 'PENDING', '2024-05-10 12:00 PM', 1, 
        ('hamed@email.com', 'improvement 1', 'PENDING', '2024-05-10 01:00 PM', 1, 0),
        ('leo@email.com', 'improvement 1', 'PENDING', '2024-05-10 02:00 PM', 2, 0);
 
-INSERT INTO comment(proposal_id, email, comment_txt)
+INSERT INTO comment(proposal_id, email, text)
 VALUES (2, 'sam@email.com', 'I agree with this idea'),
        (2, 'josie@email.com', 'I disagree with this idea'),
        (2, 'margarita@email.com', 'fantastic Idea!!!');

@@ -24,9 +24,6 @@ import java.util.Optional;
 @Service
 public class ProjectServiceImpl implements ProjectService {
     private final ProjectRepository projectRepository;
-    private final StatementService statementService;
-    private final FlowService flowService;
-    private final QuestionService questionService;
 
     private final MultipleChoiceQuestionService multipleChoiceQuestionService;
 
@@ -42,17 +39,15 @@ public class ProjectServiceImpl implements ProjectService {
     private final Logger logger = org.slf4j.LoggerFactory.getLogger(ProjectServiceImpl.class);
 
 
-    public ProjectServiceImpl(ProjectRepository projectRepository, StatementService statementService, FlowService flowService, QuestionService questionService, MultipleChoiceQuestionService multipleChoiceQuestionService, OpenQuestionService openQuestionService, ScaleQuestionService scaleQuestionService, YesNoQuestionService yesNoQuestionService, ChoiceService choiceService) {
+    public ProjectServiceImpl(ProjectRepository projectRepository, MultipleChoiceQuestionService multipleChoiceQuestionService, OpenQuestionService openQuestionService, ScaleQuestionService scaleQuestionService, YesNoQuestionService yesNoQuestionService, ChoiceService choiceService) {
         this.projectRepository = projectRepository;
-        this.statementService = statementService;
-        this.flowService = flowService;
-        this.questionService = questionService;
         this.multipleChoiceQuestionService = multipleChoiceQuestionService;
         this.openQuestionService = openQuestionService;
         this.scaleQuestionService = scaleQuestionService;
         this.yesNoQuestionService = yesNoQuestionService;
         this.choiceService = choiceService;
     }
+
     public Project createNewProject(Project project) {
        return projectRepository.save(project);
     }
@@ -88,6 +83,7 @@ public class ProjectServiceImpl implements ProjectService {
 
     @Transactional
     @Override
+//    TODO: REFACTOR
     public void deleteProjectById(Long id) {
 
         final Project project = projectRepository.findById(id)

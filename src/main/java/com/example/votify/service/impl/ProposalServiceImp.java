@@ -12,10 +12,12 @@ import com.example.votify.exceptions.ProposalNotFoundException;
 import com.example.votify.persistance.*;
 import com.example.votify.presentation.dtos.proposalsDTOs.CommentResponseDTO;
 import com.example.votify.presentation.dtos.proposalsDTOs.ProposalResponseDTO;
+import com.example.votify.service.contracts.EmailService;
 import com.example.votify.service.contracts.ProposalService;
 import jakarta.transaction.Transactional;
 import org.modelmapper.ModelMapper;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
@@ -24,21 +26,24 @@ import java.util.List;
 @Service
 public class ProposalServiceImp implements ProposalService {
 
+    @Value("${domain}")
+    String domain ;
+
     private final ProposalRepository proposalRepository;
-    private final ProjectRepository projectRepository;
+
     private final ContactInfoRepository contactInfoRepository;
     private final CommentsRepository commentsRepository;
 
     private final SubthemeRepository subthemeRepository;
+    private final EmailService emailService;
     private final ModelMapper modelMapper;
 
-    @Autowired
-    public ProposalServiceImp(ProposalRepository repository, ProjectRepository projectRepository, ContactInfoRepository contactInfoRepository, CommentsRepository commentsRepository, SubthemeRepository subthemeRepository, ModelMapper modelMapper) {
-        this.proposalRepository = repository;
-        this.projectRepository = projectRepository;
+    public ProposalServiceImp(ProposalRepository proposalRepository, ContactInfoRepository contactInfoRepository, CommentsRepository commentsRepository, SubthemeRepository subthemeRepository, EmailService emailService, ModelMapper modelMapper) {
+        this.proposalRepository = proposalRepository;
         this.contactInfoRepository = contactInfoRepository;
         this.commentsRepository = commentsRepository;
         this.subthemeRepository = subthemeRepository;
+        this.emailService = emailService;
         this.modelMapper = modelMapper;
     }
 
@@ -63,8 +68,6 @@ public class ProposalServiceImp implements ProposalService {
     @Override
     public ProposalResponseDTO addProposal(Long projectId, String contactEmail, String description) {
 
-        Project project = projectRepository.findById(projectId).orElseThrow(() ->
-                new ProjectNotFoundException("Project Not Found!"));
 
 
         Proposal proposal = new Proposal();
@@ -73,7 +76,7 @@ public class ProposalServiceImp implements ProposalService {
         proposal.setCreationTime(LocalDateTime.now());
         proposal.setLikeNumber(0);
         proposal.setContactEmail(contactEmail);
-        proposal.setProject(project);
+
 
         return modelMapper.map(proposalRepository.save(proposal), ProposalResponseDTO.class);
     }
@@ -125,6 +128,13 @@ public class ProposalServiceImp implements ProposalService {
 
       var subtheme =   subthemeRepository.findById(subthemeId).orElseThrow(() -> new EntityNotFoundException("Subtheme Not Found!"));
         contactInfoRepository.save(new ContactInfo(email, subtheme));
+    }
+
+    @Override
+    public void sendEmailAskingForProposal(String email) {
+        String subject = "Proposal Request";
+        String message = "Thank you for your interest in our project. We want to hear about your ideas. Please submit your proposal to " + domain + "/proposals";
+        emailService.sendEmail(email, subject, message);
     }
 
 

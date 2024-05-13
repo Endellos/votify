@@ -11,11 +11,15 @@ import com.example.votify.service.contracts.EmailService;
 import com.example.votify.service.contracts.RegistrationService;
 import com.example.votify.service.contracts.TokenService;
 import jakarta.transaction.Transactional;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Service;
 
 @Service
 public class RegistrationServiceImpl implements RegistrationService {
+
+    @Value("${domain}")
+    String domain ;
     private final OrganizationRepository organizationRepository;
     private final UserRepository userRepository;
     private final BCryptPasswordEncoder bCryptPasswordEncoder;
@@ -83,7 +87,7 @@ public class RegistrationServiceImpl implements RegistrationService {
 
         // Send email to user
 
-        String domain = "http://localhost:8080";
+
 
         String subject = "Votify Account Activation";
         String link = "%s/set-password?token=%s&facilitatorId=%d".formatted(domain, token.getToken(), user.getId());

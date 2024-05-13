@@ -58,31 +58,32 @@ class ProposalRestControllerTest {
 
     //---------------------------
 
-    @Test
-    @WithUserDetails("orgAdmin")
-    void getProposalOfProjectNotExist() throws Exception {
-        mockMvc.perform(MockMvcRequestBuilders.get("/api/proposals/{proposalId}/project/{projectId}", 1, 10)
-                        .accept(MediaType.APPLICATION_JSON))
-                .andExpect(status().isNotFound());
-    }
+//    @Test
+//    @WithUserDetails("orgAdmin")
+//    void getProposalOfProjectNotExist() throws Exception {
+//        mockMvc.perform(MockMvcRequestBuilders.get("/api/proposals/{proposalId}/project/{projectId}", 1, 10)
+//                        .accept(MediaType.APPLICATION_JSON))
+//                .andExpect(status().isNotFound());
+//    }
 
-    @Test
-    @WithUserDetails("orgAdmin")
-    void getProposalNotExistOfProject() throws Exception {
-        mockMvc.perform(MockMvcRequestBuilders.get("/api/proposals/{proposalId}/project/{projectId}", 10, 1)
-                        .accept(MediaType.APPLICATION_JSON))
-                .andExpect(status().isNotFound());
-    }
+//    @Test
+//    @WithUserDetails("orgAdmin")
+//    void getProposalNotExistOfProject() throws Exception {
+//        mockMvc.perform(MockMvcRequestBuilders.get("/api/proposals/{proposalId}/project/{projectId}", 10, 1)
+//                        .accept(MediaType.APPLICATION_JSON))
+//                .andExpect(status().isNotFound());
+//    }
 
-    @Test
-    @WithUserDetails("orgAdmin")
-    void getProposalOfProject() throws Exception {
-        mockMvc.perform(MockMvcRequestBuilders.get("/api/proposals/{proposalId}/project/{projectId}", 3, 2)
-                        .accept(MediaType.APPLICATION_JSON))
-                .andExpect(status().isOk())
-                .andExpect(content().contentType(MediaType.APPLICATION_JSON))
-                .andExpect(jsonPath("$.id").value(3));
-    }
+//    @Test
+//    @WithUserDetails("orgAdmin")
+//
+//    void getProposalOfProject() throws Exception {
+//        mockMvc.perform(MockMvcRequestBuilders.get("/api/proposals/{proposalId}/project/{projectId}", 3, 2)
+//                        .accept(MediaType.APPLICATION_JSON))
+//                .andExpect(status().isOk())
+//                .andExpect(content().contentType(MediaType.APPLICATION_JSON))
+//                .andExpect(jsonPath("$.id").value(3));
+//    }
 
     // ------------------------------------------------
     @Test

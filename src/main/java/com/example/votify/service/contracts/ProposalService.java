@@ -30,4 +30,6 @@ public interface ProposalService {
     CommentResponseDTO addComment(Long proposalId, String email, String commentTxt);
 
     void createContactInfo(String email, Long subthemeId);
+
+    void sendEmailAskingForProposal(String email);
 }

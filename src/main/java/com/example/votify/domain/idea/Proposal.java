@@ -1,6 +1,6 @@
 package com.example.votify.domain.idea;
 
-import com.example.votify.domain.project.Project;
+
 import com.example.votify.domain.project.Subtheme;
 import jakarta.persistence.*;
 
@@ -18,14 +18,14 @@ public class Proposal {
 
     private String description;
 
+    private String imageUrl;
+
     @Enumerated(EnumType.STRING)
     private ProposalStatus proposalStatus;
 
     private LocalDateTime creationTime;
 
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "project_id")
-    private Project project;
+
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "subtheme_id")
@@ -82,13 +82,6 @@ public class Proposal {
         this.creationTime = proposalStart;
     }
 
-    public Project getProject() {
-        return project;
-    }
-
-    public void setProject(Project project) {
-        this.project = project;
-    }
 
     public int getLikeNumber() {
         return likeNumber;
@@ -114,6 +107,21 @@ public class Proposal {
         this.reports = reports;
     }
 
+    public Subtheme getSubtheme() {
+        return subtheme;
+    }
+
+    public void setSubtheme(Subtheme subtheme) {
+        this.subtheme = subtheme;
+    }
+
+    public String getImageUrl() {
+        return imageUrl;
+    }
+
+    public void setImageUrl(String imageUrl) {
+        this.imageUrl = imageUrl;
+    }
 
     @Override
     public String toString() {
