@@ -10,4 +10,6 @@ import java.util.List;
 @Repository
 public interface ScaleQuestionRepository extends JpaRepository<ScaleQuestion, Long> {
     void deleteAllByFlowId(Long flowId);
+
+    List<ScaleQuestion> findByFlowId(Long flowId);
 }

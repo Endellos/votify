@@ -10,4 +10,6 @@ public interface YesNoQuestionRepository extends JpaRepository<YesNoQuestion, Lo
     List<YesNoQuestion> findAllByFlow_Id(Long flowId);
 
     void deleteAllByFlow_Id(Long flowId);
+
+    List<YesNoQuestion> findByFlowId(Long flowId);
 }

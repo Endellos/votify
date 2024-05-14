@@ -7,5 +7,6 @@ import java.util.List;
 @Service
 public interface SingleChoiceQuestionService {
 
-     List<SingleChoiceQuestion> findByFlowId();
+     List<SingleChoiceQuestion> findByFlowId(Long flowId);
+
 }

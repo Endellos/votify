@@ -17,6 +17,9 @@ public abstract class Question {
     @ManyToOne
     private Flow flow;
 
+    @OneToOne(fetch = FetchType.LAZY)
+    private Answer answer;
+
 
     public Question() {
     }
@@ -50,5 +53,13 @@ public abstract class Question {
     public abstract void addAnswer(Answer answer);
 
     public abstract List<Answer> getGenericAnswers();
+
+    public Answer getAnswer() {
+        return answer;
+    }
+
+    public void setAnswer(Answer answer) {
+        this.answer = answer;
+    }
 }
 

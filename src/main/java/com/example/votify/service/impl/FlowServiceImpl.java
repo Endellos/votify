@@ -1,7 +1,7 @@
 package com.example.votify.service.impl;
 
 import com.example.votify.domain.project.*;
-import com.example.votify.domain.question.Question;
+import com.example.votify.domain.question.*;
 import com.example.votify.exceptions.EntityNotFoundException;
 
 import com.example.votify.exceptions.FlowNotFoundException;
@@ -10,12 +10,10 @@ import com.example.votify.persistance.FlowRepository;
 import com.example.votify.persistance.QuestionRepository;
 import com.example.votify.persistance.StatementRepository;
 import com.example.votify.presentation.dtos.flowDTOs.NewFlowDTO;
-import com.example.votify.service.contracts.FlowService;
-import com.example.votify.service.contracts.SubthemeService;
+import com.example.votify.service.contracts.*;
 import jakarta.transaction.Transactional;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
-
 import java.util.List;
 
 @Service
@@ -26,9 +24,11 @@ public class FlowServiceImpl implements FlowService {
     private final QuestionRepository questionRepository;
     private final SubthemeService subthemeService;
 
+
+
     @Autowired
-    public FlowServiceImpl(FlowRepository repository, StatementRepository statementRepository, QuestionRepository questionRepository, SubthemeService subthemeService) {
-        this.flowRepository = repository;
+    public FlowServiceImpl(FlowRepository flowRepository, StatementRepository statementRepository, QuestionRepository questionRepository, SubthemeService subthemeService) {
+        this.flowRepository = flowRepository;
         this.statementRepository = statementRepository;
         this.questionRepository = questionRepository;
         this.subthemeService = subthemeService;
@@ -141,6 +141,5 @@ public class FlowServiceImpl implements FlowService {
     public List<Flow> getAllFlowsForOrg(Long organizationId) {
         return flowRepository.findAllByOrganizationId(organizationId).orElseThrow(() -> new FlowNotFoundException("Flows were not found"));
     }
-
 
 }
