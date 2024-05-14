@@ -129,7 +129,7 @@ body {
                                 position: absolute;
                                 content: "";
                                 height: 100%;
-                                width: 40%;
+                                width: 50%;
                                 background-color: white;
                                 -webkit-transition: .4s;
                                 transition: .4s;
@@ -137,9 +137,9 @@ body {
                             }
 
                             .switch-input:checked + .slider:before {
-                                -webkit-transform: translateX(120%);
-                                -ms-transform: translateX(120%);
-                                transform: translateX(120%);
+                                -webkit-transform: translateX(90%);
+                                -ms-transform: translateX(90%);
+                                transform: translateX(90%);
                             }
                         }
 
