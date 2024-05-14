@@ -1,22 +1,23 @@
 package com.example.votify.presentation.dtos.proposalsDTOs;
 
-import com.example.votify.domain.idea.ContactInfo;
-import com.example.votify.domain.idea.ProposalStatus;
-
 import java.time.LocalDateTime;
 
 public class ProposalResponseDTO {
+
+
     private Long id;
 
     private String contactEmail;
 
     private String description;
 
-    private ProposalStatus proposalStatus;
+    private String imageUrl;
 
     private LocalDateTime creationTime;
 
-    private int likeNumber;
+    private Long subthemeId;
+
+
 
 
     public ProposalResponseDTO() {
@@ -46,13 +47,6 @@ public class ProposalResponseDTO {
         this.description = description;
     }
 
-    public ProposalStatus getProposalStatus() {
-        return proposalStatus;
-    }
-
-    public void setProposalStatus(ProposalStatus proposalStatus) {
-        this.proposalStatus = proposalStatus;
-    }
 
     public LocalDateTime getCreationTime() {
         return creationTime;
@@ -62,24 +56,32 @@ public class ProposalResponseDTO {
         this.creationTime = creationTime;
     }
 
-    public int getLikeNumber() {
-        return likeNumber;
+
+    public String getImageUrl() {
+        return imageUrl;
     }
 
-    public void setLikeNumber(int likeNumber) {
-        this.likeNumber = likeNumber;
+    public void setImageUrl(String imageUrl) {
+        this.imageUrl = imageUrl;
     }
 
+    public Long getSubthemeId() {
+        return subthemeId;
+    }
+
+    public void setSubthemeId(Long subthemeId) {
+        this.subthemeId = subthemeId;
+    }
 
     @Override
     public String toString() {
         return "ProposalResponseDTO{" +
                 "id=" + id +
-                ", contactInfo=" + contactEmail +
+                ", contactEmail='" + contactEmail + '\'' +
                 ", description='" + description + '\'' +
-                ", proposalStatus=" + proposalStatus +
-                ", proposalStart=" + creationTime +
-                ", likeNumber=" + likeNumber +
+                ", imageUrl='" + imageUrl + '\'' +
+                ", creationTime=" + creationTime +
+                ", subthemeId=" + subthemeId +
                 '}';
     }
 }

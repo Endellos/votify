@@ -3,6 +3,7 @@ package com.example.votify.service.impl;
 import com.example.votify.domain.project.Project;
 import com.example.votify.domain.project.Subtheme;
 import com.example.votify.exceptions.ProjectNotFoundException;
+import com.example.votify.exceptions.SubthemeNotFoundException;
 import com.example.votify.persistance.ProjectRepository;
 import com.example.votify.persistance.SubthemeRepository;
 import com.example.votify.service.contracts.SubthemeService;
@@ -14,12 +15,13 @@ import java.util.Optional;
 @Service
 public class SubthemeServiceImpl implements SubthemeService {
     private final SubthemeRepository subthemeRepository;
-   private final ProjectRepository projectRepository;
+    private final ProjectRepository projectRepository;
 
     public SubthemeServiceImpl(SubthemeRepository subthemeRepository, ProjectRepository projectRepository) {
         this.subthemeRepository = subthemeRepository;
         this.projectRepository = projectRepository;
     }
+
     @Override
     public Subtheme add(String title, String description, Long id) {
         Subtheme subtheme = new Subtheme();
@@ -41,6 +43,11 @@ public class SubthemeServiceImpl implements SubthemeService {
     @Override
     public List<Subtheme> getSubtheme(Long projectId) {
         return projectRepository.getSubthemesByProjectId(projectId).orElse(null);
+    }
+
+    @Override
+    public Subtheme getSubthemeById(Long subthemeId) {
+        return subthemeRepository.findById(subthemeId).orElseThrow(() -> new SubthemeNotFoundException("Subtheme Not Found"));
     }
 
     @Override
