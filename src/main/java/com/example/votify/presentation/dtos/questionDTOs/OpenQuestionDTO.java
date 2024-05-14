@@ -16,6 +16,8 @@ public class OpenQuestionDTO {
         this.questionContent = questionContent;
     }
 
+    public OpenQuestionDTO() {
+    }
 
     public Long getId() {
         return id;

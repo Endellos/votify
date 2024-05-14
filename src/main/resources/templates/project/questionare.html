@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>meow meow</title>
+    <link rel="stylesheet" th:href="@{/css/questionnare.css}">
+    <link rel="stylesheet" th:href="@{/css/fonts.css}">
+    <script type="module" th:src="@{/js/questionnare.js}"></script>
+    <script type="module" th:src="@{/js/questionnaire-functions.js}"></script>
+</head>
+<body>
+<audio id="music" autoplay>
+    <source th:src="music.mp3" type="audio/mpeg">
+</audio>
+<div class="pause-container">
+    <img id="container-image" th:src="@{/assets/container.svg}">
+</div>
+
+<div class="canvas-container">
+    <canvas id="canvas"></canvas>
+</div>
+<div class="more-content">
+</div>
+
+</body>
+</html>

@@ -4,10 +4,11 @@ const down = document.querySelector("#down");
 
 const installationId = document.querySelector(".flow-container").getAttribute("installationId");
 
+
 let mainIndex = 2;
 
 up.addEventListener("click", () => {
-    if(mainIndex - 2 === 0){
+    if (mainIndex - 2 === 0) {
         up.disabled = true;
         return
     }
@@ -19,7 +20,7 @@ up.addEventListener("click", () => {
 });
 
 down.addEventListener("click", () => {
-    if(mainIndex + 2 === flows.length - 1){
+    if (mainIndex + 2 === flows.length - 1) {
         down.disabled = true;
         return
     }
@@ -38,9 +39,9 @@ function updateFlowSizes() {
         } else if (Math.abs(index - mainIndex) === 1) {
             flow.classList.remove("main", "third");
             flow.classList.add("secondary", "visible");
-        } else if (Math.abs(index - mainIndex) === 2){
+        } else if (Math.abs(index - mainIndex) === 2) {
             flow.classList.remove("main", "secondary");
-            flow.classList.add("visible","third");
+            flow.classList.add("visible", "third");
         } else {
             flow.classList.remove("main", "secondary", "third", "visible");
             flow.classList.add("unvisible");
@@ -49,10 +50,10 @@ function updateFlowSizes() {
 }
 
 flows.forEach(flow => {
-    flow.addEventListener("click", (event) => {
+    flow.addEventListener("click", async (event) => {
         const flowItem = event.target.closest(".flow-item");
         const flowId = flowItem.getAttribute("flow-id");
-        window.location.href = `http://localhost:8080/installation/${installationId}/flow/${flowId}`;
+        window.location.href = `/installation/${installationId}/flow/${flowId}`;
     })
 })
 
