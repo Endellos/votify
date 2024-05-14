@@ -28,7 +28,6 @@ export async function getAllQuestionsByFlow(flowId) {
 }
 
 
-
 export async function answerSimpleQuestion(answerObj) {
     try {
         const requestObj = {
@@ -92,3 +91,25 @@ export async function answerQuestionWithChoices(choicesObj) {
     }
 }
 
+
+export async function stopSession(installationId) {
+    try {
+        const response = await fetch('/api/interaction-session/end', {
+            headers: {
+                "Content-Type": "application/json"
+            },
+            method: "POST",
+            body: JSON.stringify(installationId)
+        });
+
+        if (response.status === 200) {
+            console.log("Session has been stopped successfully")
+        } else {
+            throw new Error('Failed to stop session');
+        }
+
+
+    } catch (e) {
+        console.error(e.message);
+    }
+}

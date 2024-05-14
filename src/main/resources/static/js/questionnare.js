@@ -8,9 +8,12 @@ import {FBXLoader} from 'https://cdn.skypack.dev/three@0.136.0/examples/jsm/load
 import TWEEN from 'https://cdn.skypack.dev/@tweenjs/tween.js';
 
 
-import {getAllQuestionsByFlow, answerSimpleQuestion, answerQuestionWithChoices} from './questionnaire-functions.js'
+import {getAllQuestionsByFlow, answerSimpleQuestion, answerQuestionWithChoices, stopSession} from './questionnaire-functions.js'
 
 const flowId = window.location.href.match(/\/flow\/(\d+)/)[1];
+const installationId = window.location.href.match(/\/installation\/(\d+)/)[1];
+let questionIndex = 0;
+
 
 let composer;
 let body_01_mixer, eyes_01_mixer;
@@ -152,7 +155,7 @@ function resetStopwatch() {
     elapsedPausedTime = 0;
 }
 
-function updateStopwatch() {
+async function updateStopwatch() {
     var currentTime = new Date().getTime();
     var elapsedTime = currentTime - startTime;
     var seconds = Math.floor(elapsedTime / 1000) % 60;
@@ -160,6 +163,11 @@ function updateStopwatch() {
     // TODO: if more than 2 minutes send a request from here
     // var hours = Math.floor(elapsedTime / 1000 / 60 / 60);
     // var displayTime = pad(hours) + ":" + pad(minutes) + ":" + pad(seconds);
+    if (seconds === 10 && minutes === 0){
+        await stopSession(installationId);
+        displayQuestion(questions[questionIndex], questionIndex)
+    }
+
     console.log(seconds);
 }
 
@@ -182,7 +190,7 @@ button.addEventListener('click', () => {
 });
 
 function displayQuestion(questionObj, index) {
-    console.log(questionObj)
+    questionIndex = index;
     const container = document.createElement('div');
     container.classList.add('question-container');
 
