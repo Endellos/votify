@@ -1,14 +1,8 @@
 package com.example.votify.presentation.controllers.rest;
 
-import com.example.votify.domain.idea.ProposalStatus;
-import com.example.votify.exceptions.CommentNotFoundException;
-import com.example.votify.exceptions.EntityNotFoundException;
-import com.example.votify.exceptions.ProjectNotFoundException;
-import com.example.votify.exceptions.ProposalNotFoundException;
+import com.example.votify.exceptions.*;
 import com.example.votify.presentation.dtos.proposalsDTOs.*;
-import com.example.votify.service.contracts.EmailService;
-import com.example.votify.service.contracts.ProjectService;
-import com.example.votify.service.contracts.ProposalService;
+import com.example.votify.service.contracts.*;
 import jakarta.validation.Valid;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -22,23 +16,46 @@ import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
 
+import static com.google.cloud.vision.v1.Likelihood.POSSIBLE_VALUE;
+
 @RestController
 @RequestMapping("/api/proposals")
 public class ProposalRestController {
 
     private final ProposalService proposalService;
 
+    private final SubthemeService subthemeService;
 
-    private Logger logger = LoggerFactory.getLogger(ProposalRestController.class);
+
+    private final Logger logger;
 
 
-    private final ProjectService projectService;
-
-    public ProposalRestController(ProposalService proposalService, ProjectService projectService) {
+    public ProposalRestController(ProposalService proposalService, SubthemeService subthemeService) {
         this.proposalService = proposalService;
-        this.projectService = projectService;
+        this.subthemeService = subthemeService;
+        this.logger = LoggerFactory.getLogger(ProposalRestController.class);
     }
 
+    @GetMapping("/subtheme/{subthemeId}")
+    public ResponseEntity<List<ProposalResponseDTO>> getAllProposalsOfSubtheme(@PathVariable Long subthemeId) {
+
+        try {
+
+            subthemeService.getSubthemeById(subthemeId);
+
+            logger.info("Loading Proposals of a subtheme...");
+            List<ProposalResponseDTO> responseDTOS = proposalService.getAllProposalsOfSubtheme(subthemeId);
+            System.out.println("Data:" + responseDTOS);
+            if (responseDTOS.isEmpty())
+                return ResponseEntity.noContent().build();
+            return ResponseEntity.ok(responseDTOS);
+
+        } catch (SubthemeNotFoundException | ProjectNotFoundException e) {
+            return ResponseEntity.notFound().build();
+        } catch (Exception e) {
+            return ResponseEntity.internalServerError().build();
+        }
+    }
 
     @GetMapping("{proposalId}")
     public ResponseEntity<ProposalResponseDTO> getProposal(@PathVariable Long proposalId) {
@@ -58,41 +75,27 @@ public class ProposalRestController {
     }
 
 
-    @PostMapping("")
-    public ResponseEntity<ProposalResponseDTO> addNewProposal(@RequestBody @Valid CreateProposalRequestDTO requestDTO) {
-
+    @PostMapping(consumes = "multipart/form-data")
+    public ResponseEntity<ProposalResponseDTO> addNewProposal(@ModelAttribute @Valid CreateProposalRequestDTO requestDTO) {
 
         try {
-
-            ProposalResponseDTO responseDTO = proposalService.addProposal(requestDTO.getProjectId(),
-                    requestDTO.getEmail(), requestDTO.getDescription());
+            ProposalResponseDTO responseDTO = proposalService.addProposal(
+                    requestDTO.getSubthemeId(),
+                    requestDTO.getEmail(),
+                    requestDTO.getDescription(),
+                    requestDTO.getImage()
+            );
 
             return ResponseEntity.status(HttpStatus.CREATED).body(responseDTO);
 
-
-        } catch (ProjectNotFoundException e) {
+        } catch (SubthemeNotFoundException e) {
             return ResponseEntity.notFound().build();
+        } catch (ProposalContentNotAcceptableException e) {
+            return ResponseEntity.status(HttpStatus.NOT_ACCEPTABLE).build();
         } catch (Exception e) {
             System.out.println("Exception : " + e.getMessage());
             return ResponseEntity.internalServerError().build();
         }
-    }
-
-    @PatchMapping("/{proposalId}")
-    public ResponseEntity<ProposalResponseDTO> updateProposalStatus(@RequestBody UpdateProposalStatusRequestDTO requestDTO, @PathVariable Long proposalId) {
-
-        if (!proposalId.equals(requestDTO.getProposalId()))
-            return ResponseEntity.status(HttpStatus.CONFLICT).build();
-
-        try {
-            ProposalResponseDTO responseDTO = proposalService.updateProposalStatus(proposalId,
-                    ProposalStatus.valueOf(requestDTO.getProposalStatus()));
-
-            return ResponseEntity.ok(responseDTO);
-        } catch (ProposalNotFoundException e) {
-            return ResponseEntity.notFound().build();
-        }
-
     }
 
 

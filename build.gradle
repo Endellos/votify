@@ -35,11 +35,13 @@ dependencies {
     runtimeOnly 'org.postgresql:postgresql'
     implementation 'com.h2database:h2:2.1.214'
     implementation 'com.fasterxml.jackson.datatype:jackson-datatype-jsr310:2.13.0'
-
     testImplementation 'org.springframework.boot:spring-boot-starter-test'
     testImplementation 'org.springframework.security:spring-security-test'
     implementation "org.modelmapper:modelmapper:3.2.0"
     implementation 'org.springframework.boot:spring-boot-starter-validation'
+    implementation 'com.google.cloud:google-cloud-vision:2.0.0'
+    implementation 'com.fasterxml.jackson.core:jackson-databind'
+    implementation 'com.google.code.gson:gson:2.8.9'
 
     implementation group: 'com.google.cloud', name: 'google-cloud-storage', version: '2.37.0'
 

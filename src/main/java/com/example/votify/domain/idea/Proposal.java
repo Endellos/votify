@@ -18,20 +18,15 @@ public class Proposal {
 
     private String description;
 
+    @Column(columnDefinition = "TEXT")
     private String imageUrl;
 
-    @Enumerated(EnumType.STRING)
-    private ProposalStatus proposalStatus;
-
     private LocalDateTime creationTime;
-
 
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "subtheme_id")
     private Subtheme subtheme;
-
-    private int likeNumber;
 
     @OneToMany(mappedBy = "proposal", cascade = CascadeType.ALL)
     private List<Comment> comments;
@@ -66,29 +61,12 @@ public class Proposal {
         this.description = description;
     }
 
-    public ProposalStatus getProposalStatus() {
-        return proposalStatus;
-    }
-
-    public void setProposalStatus(ProposalStatus proposalStatus) {
-        this.proposalStatus = proposalStatus;
-    }
-
     public LocalDateTime getCreationTime() {
         return creationTime;
     }
 
     public void setCreationTime(LocalDateTime proposalStart) {
         this.creationTime = proposalStart;
-    }
-
-
-    public int getLikeNumber() {
-        return likeNumber;
-    }
-
-    public void setLikeNumber(int likeNumber) {
-        this.likeNumber = likeNumber;
     }
 
     public List<Comment> getComments() {
@@ -129,9 +107,7 @@ public class Proposal {
                 "id=" + id +
                 ", contactInfo=" + contactEmail +
                 ", description='" + description + '\'' +
-                ", proposalStatus=" + proposalStatus +
                 ", proposalStart=" + creationTime +
-                ", likeNumber=" + likeNumber +
                 '}';
     }
 }

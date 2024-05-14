@@ -4,10 +4,10 @@ import org.springframework.data.jpa.repository.JpaRepository;
 
 import java.util.List;
 
-public interface ProposalRepository extends JpaRepository<Proposal, Long>{
+public interface ProposalRepository extends JpaRepository<Proposal, Long> {
 
 
-
+    List<Proposal> findAllBySubthemeId(Long subtheme_id);
 
 
 }

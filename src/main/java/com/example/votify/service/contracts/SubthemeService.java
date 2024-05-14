@@ -12,6 +12,7 @@ public interface SubthemeService {
     Subtheme getByNameAndProjectId(String subtheme, int projectId);
 
     List<Subtheme> getSubtheme(Long projectId);
+    Subtheme getSubthemeById(Long subthemeId);
 
     Subtheme updateSubtheme(Subtheme subtheme);
 

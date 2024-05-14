@@ -1,19 +1,22 @@
 package com.example.votify.presentation.controllers.rest;
 
-import com.example.votify.domain.idea.ProposalStatus;
 import com.example.votify.presentation.dtos.proposalsDTOs.CreateCommentRequestDTO;
 import com.example.votify.presentation.dtos.proposalsDTOs.CreateProposalRequestDTO;
-import com.example.votify.presentation.dtos.proposalsDTOs.UpdateProposalStatusRequestDTO;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.core.io.ClassPathResource;
 import org.springframework.http.MediaType;
+import org.springframework.mock.web.MockMultipartFile;
 import org.springframework.security.test.context.support.WithUserDetails;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.request.MockMvcRequestBuilders;
+import org.springframework.util.FileCopyUtils;
 import org.testcontainers.junit.jupiter.Testcontainers;
+
+import java.io.IOException;
 
 import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.csrf;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
@@ -34,22 +37,22 @@ class ProposalRestControllerTest {
 
     @Test
     @WithUserDetails("orgAdmin")
-    void getAllProposalsOfProjectOfProjectNotFound() throws Exception {
-        mockMvc.perform(MockMvcRequestBuilders.get("/api/proposals/project/{projectId}", 10))
+    void getAllProposalsOfSubthemeOfSubthemeNotFound() throws Exception {
+        mockMvc.perform(MockMvcRequestBuilders.get("/api/proposals/subtheme/{subthemeId}", 10))
                 .andExpect(status().isNotFound());
     }
 
     @Test
     @WithUserDetails("orgAdmin")
-    void getAllProposalsOfProjectOfEmptyProposalsList() throws Exception {
-        mockMvc.perform(MockMvcRequestBuilders.get("/api/proposals/project/{projectId}", 3))
+    void getAllProposalsOfSubthemeOfEmptyProposalsList() throws Exception {
+        mockMvc.perform(MockMvcRequestBuilders.get("/api/proposals/subtheme/{subthemeId}", 3))
                 .andExpect(status().isNoContent());
     }
 
     @Test
     @WithUserDetails("orgAdmin")
-    void getAllProposalsOfProjectListWithElements() throws Exception {
-        mockMvc.perform(MockMvcRequestBuilders.get("/api/proposals/project/{projectId}", 1)
+    void getAllProposalsOfSubthemeListWithElements() throws Exception {
+        mockMvc.perform(MockMvcRequestBuilders.get("/api/proposals/subtheme/{subthemeId}", 1)
                         .accept(MediaType.APPLICATION_JSON))
                 .andExpect(status().isOk())
                 .andExpect(content().contentType(MediaType.APPLICATION_JSON))
@@ -58,40 +61,29 @@ class ProposalRestControllerTest {
 
     //---------------------------
 
-//    @Test
-//    @WithUserDetails("orgAdmin")
-//    void getProposalOfProjectNotExist() throws Exception {
-//        mockMvc.perform(MockMvcRequestBuilders.get("/api/proposals/{proposalId}/project/{projectId}", 1, 10)
-//                        .accept(MediaType.APPLICATION_JSON))
-//                .andExpect(status().isNotFound());
-//    }
+    @Test
+    @WithUserDetails("orgAdmin")
+    void getProposalOfSubthemeNotExist() throws Exception {
+        mockMvc.perform(MockMvcRequestBuilders.get("/api/proposals/{proposalId}",10)
+                        .accept(MediaType.APPLICATION_JSON))
+                .andExpect(status().isNotFound());
+    }
 
-//    @Test
-//    @WithUserDetails("orgAdmin")
-//    void getProposalNotExistOfProject() throws Exception {
-//        mockMvc.perform(MockMvcRequestBuilders.get("/api/proposals/{proposalId}/project/{projectId}", 10, 1)
-//                        .accept(MediaType.APPLICATION_JSON))
-//                .andExpect(status().isNotFound());
-//    }
-
-//    @Test
-//    @WithUserDetails("orgAdmin")
-//
-//    void getProposalOfProject() throws Exception {
-//        mockMvc.perform(MockMvcRequestBuilders.get("/api/proposals/{proposalId}/project/{projectId}", 3, 2)
-//                        .accept(MediaType.APPLICATION_JSON))
-//                .andExpect(status().isOk())
-//                .andExpect(content().contentType(MediaType.APPLICATION_JSON))
-//                .andExpect(jsonPath("$.id").value(3));
-//    }
+    @Test
+    @WithUserDetails("orgAdmin")
+    void getProposalNotExistOfSubtheme() throws Exception {
+        mockMvc.perform(MockMvcRequestBuilders.get("/api/proposals/{proposalId}", 1)
+                        .accept(MediaType.APPLICATION_JSON))
+                .andExpect(status().isNotFound());
+    }
 
     // ------------------------------------------------
     @Test
     @WithUserDetails("orgAdmin")
-    void addNewProposalWithProjectNotExists() throws Exception {
+    void addNewProposalWithSubthemeNotExists() throws Exception {
 
         CreateProposalRequestDTO requestDTO = new CreateProposalRequestDTO();
-        requestDTO.setProjectId(10L);
+        requestDTO.setSubthemeId(10L);
         requestDTO.setEmail("margarita@email.com");
         requestDTO.setDescription("Test description!");
         mockMvc.perform(post("/api/proposals/")
@@ -106,103 +98,85 @@ class ProposalRestControllerTest {
     @WithUserDetails("orgAdmin")
     void addNewProposalWithEmailNotProvided() throws Exception {
 
-        CreateProposalRequestDTO requestDTO = new CreateProposalRequestDTO();
-        requestDTO.setProjectId(10L);
-        requestDTO.setEmail(null);
-        requestDTO.setDescription("Test description!");
-        mockMvc.perform(post("/api/proposals")
+        MockMultipartFile image = getImageAsMultipartFile("static/assets/all-subthemes-back.png");
+        mockMvc.perform(multipart("/api/proposals")
+                        .file(image)
+                        .param("subthemeId", "1")
+                        .param("email", "")
+                        .param("description", "I would like to suggests.....")
+                        .contentType(MediaType.MULTIPART_FORM_DATA)
                         .accept(MediaType.APPLICATION_JSON)
-                        .contentType(MediaType.APPLICATION_JSON)
-                        .with(csrf())
-                        .content(objectMapper.writeValueAsString(requestDTO)))
-                .andExpect(status().isBadRequest())
-                .andExpect(content().contentType(MediaType.APPLICATION_JSON))
-                .andExpect(jsonPath("$.email").exists());
+                        .with(csrf()))
+                .andExpect(status().isBadRequest()).
+                andDo(result -> System.out.println(result.getResponse().getContentAsString()));
     }
 
     @Test
     @WithUserDetails("orgAdmin")
     void addNewProposalWithDescriptionNotProvided() throws Exception {
 
-        CreateProposalRequestDTO requestDTO = new CreateProposalRequestDTO();
-        requestDTO.setProjectId(10L);
-        requestDTO.setEmail("haneen@email.com");
-        requestDTO.setDescription("");
-        mockMvc.perform(post("/api/proposals")
+        MockMultipartFile image = getImageAsMultipartFile("static/assets/all-subthemes-back.png");
+        mockMvc.perform(multipart("/api/proposals")
+                        .file(image)
+                        .param("subthemeId", "1")
+                        .param("email", "haneen@email.com")
+                        .param("description", "")
+                        .contentType(MediaType.MULTIPART_FORM_DATA)
                         .accept(MediaType.APPLICATION_JSON)
-                        .contentType(MediaType.APPLICATION_JSON)
-                        .with(csrf())
-                        .content(objectMapper.writeValueAsString(requestDTO)))
-                .andExpect(status().isBadRequest())
-                .andExpect(content().contentType(MediaType.APPLICATION_JSON))
-                .andExpect(jsonPath("$.description").exists());
+                        .with(csrf()))
+                .andExpect(status().isBadRequest()).
+                andDo(result -> System.out.println(result.getResponse().getContentAsString()));
     }
 
 
     @Test
     @WithUserDetails("orgAdmin")
-    void addNewProposalWithAllProvided() throws Exception {
+    void addNewProposalWithContentModerationPassed() throws Exception {
 
-        CreateProposalRequestDTO requestDTO = new CreateProposalRequestDTO();
-        requestDTO.setProjectId(1L);
-        requestDTO.setEmail("rania@email.com");
-        requestDTO.setDescription("Test Description");
-        mockMvc.perform(post("/api/proposals")
+        MockMultipartFile image = getImageAsMultipartFile("static/assets/all-subthemes-back.png");
+        mockMvc.perform(multipart("/api/proposals")
+                        .file(image)
+                        .param("subthemeId", "1")
+                        .param("email", "haneen@email.com")
+                        .param("description", "I would like to suggests.....")
+                        .contentType(MediaType.MULTIPART_FORM_DATA)
                         .accept(MediaType.APPLICATION_JSON)
-                        .contentType(MediaType.APPLICATION_JSON)
-                        .with(csrf())
-                        .content(objectMapper.writeValueAsString(requestDTO)))
-                .andExpect(status().isCreated()).andDo(result -> System.out.println(result.getResponse().getContentAsString()));
+                        .with(csrf()))
+                .andExpect(status().isCreated()).
+                andDo(result -> System.out.println("Response: "+result.getResponse().getContentAsString()));
+    }
+
+
+    @Test
+    @WithUserDetails("orgAdmin")
+    void addNewProposalWithContentModerationFailed() throws Exception {
+
+        MockMultipartFile image = getImageAsMultipartFile("static/assets/all-subthemes-back.png");
+        mockMvc.perform(multipart("/api/proposals")
+                        .file(image)
+                        .param("subthemeId", "1")
+                        .param("email", "haneen@email.com")
+                        .param("description", "shut the fuck up or I'll beat you")
+                        .contentType(MediaType.MULTIPART_FORM_DATA)
+                        .accept(MediaType.APPLICATION_JSON)
+                        .with(csrf()))
+                .andExpect(status().isNotAcceptable());
+    }
+
+
+    public static MockMultipartFile getImageAsMultipartFile(String path) throws IOException {
+        // Load the resource
+        ClassPathResource resource = new ClassPathResource(path);
+
+        // Convert resource to byte array
+        byte[] content = FileCopyUtils.copyToByteArray(resource.getInputStream());
+
+        // Create a MockMultipartFile object
+        return new MockMultipartFile("image", resource.getFilename(), "image/png", content);
     }
 
     // ---------------------------------------------------------
-    @Test
-    @WithUserDetails("orgAdmin")
-    void updateProposalStatusIdsConflict() throws Exception {
 
-        UpdateProposalStatusRequestDTO requestDTO = new UpdateProposalStatusRequestDTO();
-        requestDTO.setProposalId(2L);
-        requestDTO.setProposalStatus(ProposalStatus.ACCEPTED.toString());
-        mockMvc.perform(patch("/api/proposals/{proposalId}", 1)
-                        .accept(MediaType.APPLICATION_JSON)
-                        .contentType(MediaType.APPLICATION_JSON)
-                        .with(csrf())
-                        .content(objectMapper.writeValueAsString(requestDTO)))
-                .andExpect(status().isConflict());
-    }
-
-    @Test
-    @WithUserDetails("orgAdmin")
-    void updateProposalStatusProposalNotExists() throws Exception {
-
-        UpdateProposalStatusRequestDTO requestDTO = new UpdateProposalStatusRequestDTO();
-        requestDTO.setProposalId(10L);
-        requestDTO.setProposalStatus(ProposalStatus.ACCEPTED.toString());
-        mockMvc.perform(patch("/api/proposals/{proposalId}", 10)
-                        .accept(MediaType.APPLICATION_JSON)
-                        .contentType(MediaType.APPLICATION_JSON)
-                        .with(csrf())
-                        .content(objectMapper.writeValueAsString(requestDTO)))
-                .andExpect(status().isNotFound());
-    }
-
-
-    @Test
-    @WithUserDetails("orgAdmin")
-    void updateProposalStatusAllWellProvided() throws Exception {
-
-        UpdateProposalStatusRequestDTO requestDTO = new UpdateProposalStatusRequestDTO();
-        requestDTO.setProposalId(2L);
-        requestDTO.setProposalStatus(ProposalStatus.ACCEPTED.toString());
-        mockMvc.perform(patch("/api/proposals/{proposalId}", 2L)
-                        .accept(MediaType.APPLICATION_JSON)
-                        .contentType(MediaType.APPLICATION_JSON)
-                        .with(csrf())
-                        .content(objectMapper.writeValueAsString(requestDTO)))
-                .andExpect(status().isOk())
-                .andDo(result -> System.out.println("Update ProposalStatus Results: " + result.getResponse().getContentAsString()));
-    }
-//------------------------------------
 
     @Test
     @WithUserDetails("orgAdmin")

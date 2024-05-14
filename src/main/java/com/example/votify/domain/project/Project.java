@@ -33,7 +33,6 @@ public class Project {
     @OneToMany(mappedBy = "project", orphanRemoval = true)
     private List<Subtheme> subthemes;
 
-
     public Project() {
     }
 
@@ -137,6 +136,5 @@ public class Project {
     public void setSubthemes(List<Subtheme> subthemes) {
         this.subthemes = subthemes;
     }
-
 
 }
