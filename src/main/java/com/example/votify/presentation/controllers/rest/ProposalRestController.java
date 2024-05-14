@@ -39,26 +39,6 @@ public class ProposalRestController {
         this.projectService = projectService;
     }
 
-    @GetMapping("/project/{projectId}")
-    public ResponseEntity<List<ProposalResponseDTO>> getAllProposalsOfProject(@PathVariable Long projectId) {
-
-        try {
-
-            projectService.getProjectById(projectId);
-
-            logger.info("Loading Proposals of a project...");
-            List<ProposalResponseDTO> responseDTOS = proposalService.getAllProposalsOfProject(projectId);
-            System.out.println("Data:" + responseDTOS);
-            if (responseDTOS.isEmpty())
-                return ResponseEntity.noContent().build();
-            return ResponseEntity.ok(responseDTOS);
-
-        } catch (ProjectNotFoundException e) {
-            return ResponseEntity.notFound().build();
-        } catch (Exception e) {
-            return ResponseEntity.internalServerError().build();
-        }
-    }
 
     @GetMapping("{proposalId}")
     public ResponseEntity<ProposalResponseDTO> getProposal(@PathVariable Long proposalId) {
@@ -193,15 +173,18 @@ public class ProposalRestController {
 
     @PostMapping("/contact-info")
     public ResponseEntity<Void> createContactInfo(@RequestBody NewContactInfoDTO newContactInfoDTO) {
+        if (newContactInfoDTO.getSubscribeToNewsletter()) {
 
 
-        try {
-            proposalService.createContactInfo(newContactInfoDTO.getEmail(), newContactInfoDTO.getSubthemeId());
-            proposalService.sendEmailAskingForProposal(newContactInfoDTO.getEmail(), newContactInfoDTO.getSubthemeId());
-            return ResponseEntity.ok().build();
-        } catch (EntityNotFoundException e) {
-            logger.error(e.getMessage());
-            return ResponseEntity.badRequest().build();
+            try {
+                proposalService.createContactInfo(newContactInfoDTO.getEmail(), newContactInfoDTO.getSubthemeId());
+
+            } catch (EntityNotFoundException e) {
+                logger.error(e.getMessage());
+                return ResponseEntity.badRequest().build();
+            }
         }
+        proposalService.sendEmailAskingForProposal(newContactInfoDTO.getEmail(), newContactInfoDTO.getSubthemeId());
+        return ResponseEntity.ok().build();
     }
 }

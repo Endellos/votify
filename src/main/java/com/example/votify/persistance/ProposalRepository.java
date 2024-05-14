@@ -7,7 +7,6 @@ import java.util.List;
 public interface ProposalRepository extends JpaRepository<Proposal, Long>{
 
 
-    List<Proposal> findAllByProjectId(Long project_id);
 
 
 

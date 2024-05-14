@@ -12,7 +12,7 @@ public interface ProposalService {
 
     List<ProposalResponseDTO> getAllProposals();
 
-    List<ProposalResponseDTO> getAllProposalsOfProject(Long projectId);
+//    List<ProposalResponseDTO> getAllProposalsOfProject(Long projectId);
 
     ProposalResponseDTO getProposalById(Long id);
 

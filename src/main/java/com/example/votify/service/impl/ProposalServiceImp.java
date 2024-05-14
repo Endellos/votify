@@ -52,12 +52,12 @@ public class ProposalServiceImp implements ProposalService {
         return List.of();
     }
 
-    @Override
-    @Transactional
-    public List<ProposalResponseDTO> getAllProposalsOfProject(Long projectId) {
-        List<Proposal> proposals = proposalRepository.findAllByProjectId(projectId);
-        return proposals.stream().map(proposal -> modelMapper.map(proposal, ProposalResponseDTO.class)).toList();
-    }
+//    @Override
+//    @Transactional
+//    public List<ProposalResponseDTO> getAllProposalsOfProject(Long projectId) {
+//        List<Proposal> proposals = proposalRepository.findAllByProjectId(projectId);
+//        return proposals.stream().map(proposal -> modelMapper.map(proposal, ProposalResponseDTO.class)).toList();
+//    }
 
     @Override
     public ProposalResponseDTO getProposalById(Long id) {
@@ -133,7 +133,7 @@ public class ProposalServiceImp implements ProposalService {
     @Override
     public void sendEmailAskingForProposal(String email, Long subthemeId) {
         String subject = "Proposal Request";
-        String link = String.format("%s/proposal?email=%s&subtheme=%d", domain, email, subthemeId);
+        String link = String.format("%s/proposal?email=%s&subthemeId=%d", domain, email, subthemeId);
         String message = "Thank you for your interest in our project. We want to hear about your ideas. Please submit your proposal to " + link;
 
         emailService.sendEmail(email, subject, message);
