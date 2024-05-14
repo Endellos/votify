@@ -15,11 +15,10 @@
     <script th:src="@{/js/footer.js}" defer></script>
     <script th:src="@{/js/add-statement-to-flow.js}" defer></script>
     <script th:src="@{/js/edit-statement.js}" defer></script>
+    <script th:src="@{/js/export-flow.js}" defer></script>
 </head>
 <body>
 <div th:replace="~{fragments/logged-header.html :: customLoggedHeader}"></div>
-
-
 <section class="subthemes-section">
     <h2 class="title" th:text="${projectName}"></h2>
     <div class="subthemes-container">
@@ -57,11 +56,13 @@
                                 alt="delete bucket"
                                 class="delete-flow-item">
 
+
                         <span
                                 th:attr="flow-id=${flow.getId()}, project-id=${projectId}"
                                 aria-label="edit-statement"
                                 id="export-flow"
-                                class="edit-flow-statement">📤</span>
+                                class="export-flow"
+                                style="cursor: pointer;">📤</span>
 
                     </div>
                 </div>

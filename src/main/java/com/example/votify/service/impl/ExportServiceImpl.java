@@ -16,8 +16,6 @@ import java.util.List;
 @Service
 public class ExportServiceImpl implements ExportService {
 
-
-
     private final FlowRepository flowRepository;
     private final MultipleChoiceQuestionService multipleChoiceQuestionService;
     private final OpenQuestionService openQuestionService;
@@ -26,7 +24,13 @@ public class ExportServiceImpl implements ExportService {
     private final YesNoQuestionService yesNoQuestionService;
     private final AnswerService answerService;
 
-    public ExportServiceImpl(FlowRepository flowRepository, MultipleChoiceQuestionService multipleChoiceQuestionService, OpenQuestionService openQuestionService, ScaleQuestionService scaleQuestionService, SingleChoiceQuestionService singleChoiceQuestionService, YesNoQuestionService yesNoQuestionService, AnswerService answerService) {
+    public ExportServiceImpl(FlowRepository flowRepository,
+         MultipleChoiceQuestionService multipleChoiceQuestionService,
+         OpenQuestionService openQuestionService,
+         ScaleQuestionService scaleQuestionService,
+         SingleChoiceQuestionService singleChoiceQuestionService,
+         YesNoQuestionService yesNoQuestionService,
+         AnswerService answerService) {
         this.flowRepository = flowRepository;
         this.multipleChoiceQuestionService = multipleChoiceQuestionService;
         this.openQuestionService = openQuestionService;
@@ -36,12 +40,11 @@ public class ExportServiceImpl implements ExportService {
         this.answerService = answerService;
     }
 
-
-
     @Override
     public void export(Long flowId) {
+
         Flow flow = flowRepository.findById(flowId).orElseThrow(() -> new RuntimeException("Flow not found"));
-        List<MultipleChoiceQuestion> questions = multipleChoiceQuestionService.findAllByFlowId(flowId);
+        List<MultipleChoiceQuestion> multipleChoiceQuestions = multipleChoiceQuestionService.findAllByFlowId(flowId);
         List<OpenQuestion> openQuestions = openQuestionService.findByFlowId(flowId);
         List<ScaleQuestion> scaleQuestions = scaleQuestionService.findByFlowId(flowId);
         List<SingleChoiceQuestion> singleChoiceQuestions = singleChoiceQuestionService.findByFlowId(flowId);
@@ -51,14 +54,23 @@ public class ExportServiceImpl implements ExportService {
         String fileName = "flow_" + flowBeingExported + ".csv";
 
         try (BufferedWriter writer = Files.newBufferedWriter(Paths.get(fileName));
-             CSVPrinter csvPrinter = new CSVPrinter(writer, CSVFormat.DEFAULT
-                     .withHeader("Question ID", "Question Type", "Question Text", "Answer"))) {
+             CSVPrinter csvPrinter = new CSVPrinter(writer, CSVFormat.DEFAULT.withHeader("Question ID", "Question Type", "Question Text", "Answer"))) {
 
-            processQuestions(questions, "MultipleChoice", csvPrinter);
-            processQuestions(openQuestions, "Open", csvPrinter);
-            processQuestions(scaleQuestions, "Scale", csvPrinter);
-            processQuestions(singleChoiceQuestions, "SingleChoice", csvPrinter);
-            processQuestions(yesNoQuestions, "YesNo", csvPrinter);
+            if (multipleChoiceQuestions != null && !multipleChoiceQuestions.isEmpty()) {
+                processQuestions(multipleChoiceQuestions, "MultipleChoice", csvPrinter);
+            }
+            if (openQuestions != null && !openQuestions.isEmpty()) {
+                processQuestions(openQuestions, "Open", csvPrinter);
+            }
+            if (scaleQuestions != null && !scaleQuestions.isEmpty()) {
+                processQuestions(scaleQuestions, "Scale", csvPrinter);
+            }
+            if (singleChoiceQuestions != null && !singleChoiceQuestions.isEmpty()) {
+                processQuestions(singleChoiceQuestions, "SingleChoice", csvPrinter);
+            }
+            if (yesNoQuestions != null && !yesNoQuestions.isEmpty()) {
+                processQuestions(yesNoQuestions, "YesNo", csvPrinter);
+            }
 
             csvPrinter.flush();
         } catch (IOException e) {

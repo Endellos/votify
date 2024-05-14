@@ -1,3 +1,17 @@
+DROP TABLE IF EXISTS answer CASCADE;
+CREATE TABLE answer (
+                        id SERIAL PRIMARY KEY,
+                        answer_value INTEGER,
+                        is_skipped BOOLEAN,
+                        selected_choice BOOLEAN,
+                        answer_date_time TIMESTAMP,
+                        choice_id INTEGER,
+                        question_id INTEGER,
+                        dtype VARCHAR(255),  -- Discriminator column
+                        text_answer TEXT
+);
+
+
 INSERT INTO "organization" (name, description, organization_type, is_blocked)
 VALUES ('ABC Corporation', 'Technology solutions provider', 'TECHNOLOGY', FALSE),
        ('Green Earth Foundation', 'Environmental conservation organization', 'NONPROFIT', FALSE),
@@ -663,58 +677,27 @@ VALUES (1, 1, 'How does globalization affect local economies?'),
 
 
 
-
-INSERT INTO answer (answer_value, is_skipped, selected_choice, answer_date_time, choice_id, question_id, dtype, text_answer)
-VALUES
-    (8, FALSE, TRUE, CURRENT_TIMESTAMP, NULL, 3, 'text', 'Sustainable agriculture can be promoted by adopting practices like crop rotation, organic farming, and permaculture. Educational outreach and government incentives can also drive adoption.'),
-    (6, FALSE, TRUE, CURRENT_TIMESTAMP, NULL, 4, 'text', 'The future of renewable energy technology is promising, with advances in solar efficiency, battery storage, wind turbine technology, and the integration of these systems into existing grids.'),
-    (5, FALSE, TRUE, CURRENT_TIMESTAMP, NULL, 5, 'text', 'Social media can have profound impacts on mental health, including issues like anxiety and depression, particularly among youths due to cyberbullying and unrealistic life comparisons.'),
-    (10, FALSE, TRUE, CURRENT_TIMESTAMP, NULL, 6, 'text', 'Addressing the digital divide requires ensuring equal access to technology and high-speed internet, improving digital literacy, and implementing policies that support technological inclusion in education.'),
-    (7, FALSE, TRUE, CURRENT_TIMESTAMP, NULL, 7, 'text', 'Culture plays a fundamental role in shaping identity by influencing values, beliefs, and behaviors, and providing a sense of belonging and historical continuity.'),
-    (9, FALSE, TRUE, CURRENT_TIMESTAMP, NULL, 8, 'text', 'Businesses can foster diversity and inclusion by implementing policies that promote equitable treatment, supporting diverse hiring practices, and creating inclusive workplace cultures.'),
-    (8, FALSE, TRUE, CURRENT_TIMESTAMP, NULL, 9, 'text', 'Ethical considerations of genetic engineering include concerns about bioethics, potential health risks, genetic discrimination, and impacts on biodiversity.'),
-    (6, FALSE, TRUE, CURRENT_TIMESTAMP, NULL, 10, 'text', 'Socioeconomic factors influence access to healthcare through disparities in income, education, and social status, which affect affordability, access to quality care, and overall health outcomes.'),
-    (9, FALSE, TRUE, CURRENT_TIMESTAMP, NULL, 11, 'text', 'Refugees face challenges such as cultural integration, language barriers, employment difficulties, and often, discrimination and inadequate access to healthcare and education.'),
-    (7, FALSE, TRUE, CURRENT_TIMESTAMP, NULL, 12, 'text', 'Globalization impacts cultural diversity by promoting intercultural exchange and hybridization, but it can also lead to the erosion of traditional cultures and languages.'),
-    (8, FALSE, TRUE, CURRENT_TIMESTAMP, NULL, 13, 'text', 'Combatting systemic racism requires comprehensive strategies including education reform, fair employment practices, judicial reform, and active community engagement.'),
-    (5, FALSE, TRUE, CURRENT_TIMESTAMP, NULL, 14, 'text', 'Achieving gender equality in the workplace requires enforcing equal pay, eliminating discriminatory practices, and promoting work-life balance initiatives to support all genders equally.'),
-    (6, FALSE, TRUE, CURRENT_TIMESTAMP, NULL, 15, 'text', 'The environmental consequences of deforestation include loss of biodiversity, disruptions in water cycles, soil erosion, and contribution to climate change through released carbon.'),
-    (10, FALSE, TRUE, CURRENT_TIMESTAMP, NULL, 16, 'text', 'Technology can improve disaster response efforts through enhanced communication systems, rapid information dissemination, use of drones for assessment and delivery, and improved resource management.'),
-    (7, FALSE, TRUE, CURRENT_TIMESTAMP, NULL, 17, 'text', 'Governments should regulate AI by ensuring transparency, accountability, and fairness in AI systems, protecting privacy, and managing the societal impacts, such as employment and security.'),
-    (8, FALSE, TRUE, CURRENT_TIMESTAMP, NULL, 18, 'text', 'Urbanization affects public health by increasing pollution, density-related stress, and potential for disease spread, but also by improving access to healthcare and social services when managed effectively.'),
-    (6, FALSE, TRUE, CURRENT_TIMESTAMP, NULL, 19, 'text', 'The economic implications of climate change include impacts on agriculture, increased costs from natural disasters, changes in productivity, and necessary shifts in energy and infrastructure investment.'),
-    (9, FALSE, TRUE, CURRENT_TIMESTAMP, NULL, 20, 'text', 'Promoting mental health awareness in schools can be achieved by implementing comprehensive health education programs, training staff to recognize mental health issues, and providing resources for students.'),
-    (7, FALSE, TRUE, CURRENT_TIMESTAMP, NULL, 21, 'text', 'Challenges of achieving sustainable development include balancing economic growth with environmental preservation, managing resource consumption, and ensuring social equity.'),
-    (8, FALSE, TRUE, CURRENT_TIMESTAMP, NULL, 22, 'text', 'Access to clean water impacts communities by improving health outcomes, enhancing productivity, supporting education, and reducing gender inequality by lessening the burden on women to collect water.'),
-    (6, FALSE, TRUE, CURRENT_TIMESTAMP, NULL, 23, 'text', 'The cultural impacts of globalization include the spread of languages and cultural practices, which can lead to cultural homogenization or a renewed interest in preserving unique cultural identities.'),
-    (9, FALSE, TRUE, CURRENT_TIMESTAMP, NULL, 24, 'text', 'Socioeconomic status affects educational opportunities through disparities in access to quality schooling, resources like tutoring and technology, and differences in social capital.'),
-    (8, FALSE, TRUE, CURRENT_TIMESTAMP, NULL, 25, 'text', 'Technology plays a crucial role in combating climate change through innovations in renewable energy, carbon capture technologies, and efficiency improvements in transportation and industry.'),
-    (5, FALSE, TRUE, CURRENT_TIMESTAMP, NULL, 26, 'text', 'Reducing food waste can be achieved by improving food storage and transportation, educating consumers on food management, and implementing policies that promote food redistribution to those in need.'),
-    (6, FALSE, TRUE, CURRENT_TIMESTAMP, NULL, 27, 'text', 'Ethical considerations of genetic testing include privacy concerns, the potential for genetic discrimination, and the psychological impact of knowing one\s genetic risks.'),
-    (7, FALSE, TRUE, CURRENT_TIMESTAMP, NULL, 28, 'text', 'Social media influences political discourse by shaping public opinion, amplifying political messages, and potentially spreading misinformation, which requires critical media literacy.'),
-    (9, FALSE, TRUE, CURRENT_TIMESTAMP, NULL, 29, 'text', 'The effects of automation on employment include job displacement in some sectors, creation of new job opportunities in others, and the need for retraining workers for the evolving job market.'),
-    (8, FALSE, TRUE, CURRENT_TIMESTAMP, NULL, 30, 'text', 'Promoting peace and conflict resolution globally requires diplomatic efforts, conflict prevention strategies, support for rule of law and human rights, and fostering economic and social development.'),
-    (6, FALSE, TRUE, CURRENT_TIMESTAMP, NULL, 31, 'text', 'Advertising impacts consumer behavior by influencing purchasing decisions through emotional appeal, brand loyalty, and by shaping consumer perceptions of needs and desires.'),
-    (9, FALSE, TRUE, CURRENT_TIMESTAMP, NULL, 32, 'text', 'Improving access to affordable housing can be addressed through policies that encourage the development of low-cost housing, subsidies for low-income individuals, and regulations to control rent increases.'),
-    (7, FALSE, TRUE, CURRENT_TIMESTAMP, NULL, 33, 'text', 'The arts play a critical role in education by enhancing creativity, critical thinking, and cultural awareness, and by providing students with ways to express themselves uniquely.'),
-    (8, FALSE, TRUE, CURRENT_TIMESTAMP, NULL, 34, 'text', 'Transportation systems impact urban development by determining land use patterns, influencing economic opportunities, and shaping the environmental footprint of cities.'),
-    (6, FALSE, TRUE, CURRENT_TIMESTAMP, NULL, 35, 'text', 'Challenges of healthcare delivery in rural areas include lack of medical facilities, shortage of healthcare professionals, and difficulties in accessing specialized care.'),
-    (9, FALSE, TRUE, CURRENT_TIMESTAMP, NULL, 36, 'text', 'Globalization affects cultural identities by exposing individuals to multiple cultural influences, which can lead to hybrid identities or challenges in maintaining traditional cultural practices.'),
-    (8, FALSE, TRUE, CURRENT_TIMESTAMP, NULL, 37, 'text', 'Measures to reduce income inequality include progressive taxation, increased access to quality education and healthcare, and policies aimed at boosting minimum wage levels.'),
-    (5, FALSE, TRUE, CURRENT_TIMESTAMP, NULL, 38, 'text', 'Promoting STEM education for underrepresented groups involves creating inclusive and supportive educational environments, providing scholarships, and engaging community partnerships for mentorship and resources.'),
-    (6, FALSE, TRUE, CURRENT_TIMESTAMP, NULL, 39, 'text', 'The ethical implications of artificial intelligence in warfare include issues around autonomy, accountability, and the potential for unintended consequences, raising significant moral and legal questions.'),
-    (7, FALSE, TRUE, CURRENT_TIMESTAMP, NULL, 40, 'text', 'Globalization affects indigenous communities by challenging their cultural practices, often leading to displacement and marginalization, but also by providing platforms for advocacy and cultural exchange.'),
-    (9, FALSE, TRUE, CURRENT_TIMESTAMP, NULL, 41, 'text', 'Addressing mental health stigma involves education to debunk myths, promoting open discussions about mental health, and supporting mental health initiatives in workplaces and schools.'),
-    (8, FALSE, TRUE, CURRENT_TIMESTAMP, NULL, 42, 'text', 'The government should play a role in regulating the internet to ensure privacy, prevent cybercrimes, and maintain fair access, while balancing these needs with freedom of expression.'),
-    (6, FALSE, TRUE, CURRENT_TIMESTAMP, NULL, 43, 'text', 'Income inequality affects economic growth by limiting the overall consumer spending necessary for growth and by reducing social mobility, potentially leading to economic instability.'),
-    (9, FALSE, TRUE, CURRENT_TIMESTAMP, NULL, 44, 'text', 'Challenges of sustainable waste management include the need for better recycling processes, reducing production of non-recyclable materials, and encouraging consumer behavior towards sustainability.'),
-    (8, FALSE, TRUE, CURRENT_TIMESTAMP, NULL, 45, 'text', 'Improving access to quality education for all requires equitable funding for schools, targeted support for disadvantaged students, and curriculum that prepares students for a diverse and changing world.'),
-    (5, FALSE, TRUE, CURRENT_TIMESTAMP, NULL, 46, 'text', 'Technology impacts human relationships by facilitating communication and connection across distances, but also by potentially decreasing face-to-face interactions and deepening feelings of isolation.'),
-    (6, FALSE, TRUE, CURRENT_TIMESTAMP, NULL, 47, 'text', 'Promoting sustainable tourism practices involves responsible planning and management to minimize environmental impact, respect local cultures, and provide economic benefits to local communities.'),
-    (7, FALSE, TRUE, CURRENT_TIMESTAMP, NULL, 48, 'text', 'Barriers to healthcare access for marginalized communities include systemic discrimination, socioeconomic disparities, lack of culturally competent care, and geographic barriers.'),
-    (9, FALSE, TRUE, CURRENT_TIMESTAMP, NULL, 49, 'text', 'Globalization impacts labor rights by creating a race to the bottom in labor standards due to competition, but also by spreading awareness of and advocacy for better labor practices globally.'),
-    (8, FALSE, TRUE, CURRENT_TIMESTAMP, NULL, 50, 'text', 'Strategies to promote renewable energy adoption include government incentives, support for research and development, public awareness campaigns, and creating market conditions favorable to renewable technologies.');
-
+INSERT INTO answer (answer_value, is_skipped, selected_choice, answer_date_time, choice_id, question_id, dtype, text_answer) VALUES
+(8, FALSE, TRUE, CURRENT_TIMESTAMP, NULL, 3, 'OPEN_ANSWER', 'Sustainable agriculture can be promoted by adopting practices like crop rotation, organic farming, and permaculture. Educational outreach and government incentives can also drive adoption.'),
+(6, FALSE, TRUE, CURRENT_TIMESTAMP, NULL, 4, 'OPEN_ANSWER', 'The future of renewable energy technology is promising, with advances in solar efficiency, battery storage, wind turbine technology, and the integration of these systems into existing grids.'),
+(5, FALSE, TRUE, CURRENT_TIMESTAMP, NULL, 5, 'OPEN_ANSWER', 'Social media can have profound impacts on mental health, including issues like anxiety and depression, particularly among youths due to cyberbullying and unrealistic life comparisons.'),
+(10, FALSE, TRUE, CURRENT_TIMESTAMP, NULL, 6, 'OPEN_ANSWER', 'Addressing the digital divide requires ensuring equal access to technology and high-speed internet, improving digital literacy, and implementing policies that support technological inclusion in education.'),
+(7, FALSE, TRUE, CURRENT_TIMESTAMP, NULL, 7, 'OPEN_ANSWER', 'Culture plays a fundamental role in shaping identity by influencing values, beliefs, and behaviors, and providing a sense of belonging and historical continuity.'),
+(9, FALSE, TRUE, CURRENT_TIMESTAMP, NULL, 8, 'OPEN_ANSWER', 'Businesses can foster diversity and inclusion by implementing policies that promote equitable treatment, supporting diverse hiring practices, and creating inclusive workplace cultures.'),
+(8, FALSE, TRUE, CURRENT_TIMESTAMP, NULL, 9, 'OPEN_ANSWER', 'Ethical considerations of genetic engineering include concerns about bioethics, potential health risks, genetic discrimination, and impacts on biodiversity.'),
+(6, FALSE, TRUE, CURRENT_TIMESTAMP, NULL, 10, 'OPEN_ANSWER', 'Socioeconomic factors influence access to healthcare through disparities in income, education, and social status, which affect affordability, access to quality care, and overall health outcomes.'),
+(9, FALSE, TRUE, CURRENT_TIMESTAMP, NULL, 11, 'OPEN_ANSWER', 'Refugees face challenges such as cultural integration, language barriers, employment difficulties, and often, discrimination and inadequate access to healthcare and education.'),
+(7, FALSE, TRUE, CURRENT_TIMESTAMP, NULL, 12, 'OPEN_ANSWER', 'Globalization impacts cultural diversity by promoting intercultural exchange and hybridization, but it can also lead to the erosion of traditional cultures and languages.'),
+(8, FALSE, TRUE, CURRENT_TIMESTAMP, NULL, 13, 'OPEN_ANSWER', 'Combatting systemic racism requires comprehensive strategies including education reform, fair employment practices, judicial reform, and active community engagement.'),
+(5, FALSE, TRUE, CURRENT_TIMESTAMP, NULL, 14, 'OPEN_ANSWER', 'Achieving gender equality in the workplace requires enforcing equal pay, eliminating discriminatory practices, and promoting work-life balance initiatives to support all genders equally.'),
+(6, FALSE, TRUE, CURRENT_TIMESTAMP, NULL, 15, 'OPEN_ANSWER', 'The environmental consequences of deforestation include loss of biodiversity, disruptions in water cycles, soil erosion, and contribution to climate change through released carbon.'),
+(10, FALSE, TRUE, CURRENT_TIMESTAMP, NULL, 16, 'OPEN_ANSWER', 'Technology can improve disaster response efforts through enhanced communication systems, rapid information dissemination, use of drones for assessment and delivery, and improved resource management.'),
+(7, FALSE, TRUE, CURRENT_TIMESTAMP, NULL, 17, 'OPEN_ANSWER', 'Governments should regulate AI by ensuring transparency, accountability, and fairness in AI systems, protecting privacy, and managing the societal impacts, such as employment and security.'),
+(8, FALSE, TRUE, CURRENT_TIMESTAMP, NULL, 18, 'OPEN_ANSWER', 'Urbanization affects public health by increasing pollution, density-related stress, and potential for disease spread, but also by improving access to healthcare and social services when managed effectively.'),
+(6, FALSE, TRUE, CURRENT_TIMESTAMP, NULL, 19, 'OPEN_ANSWER', 'The economic implications of climate change include impacts on agriculture, increased costs from natural disasters, changes in productivity, and necessary shifts in energy and infrastructure investment.'),
+(9, FALSE, TRUE, CURRENT_TIMESTAMP, NULL, 20, 'OPEN_ANSWER', 'Promoting mental health awareness in schools can be achieved by implementing comprehensive health education programs, training staff to recognize mental health issues, and providing resources for students.'),
+(7, FALSE, TRUE, CURRENT_TIMESTAMP, NULL, 21, 'OPEN_ANSWER', 'Challenges of achieving sustainable development include balancing economic growth with environmental preservation, managing resource consumption, and ensuring social equity.'),
+(8, FALSE, TRUE, CURRENT_TIMESTAMP, NULL, 22, 'OPEN_ANSWER', 'Access to clean water impacts communities by improving health outcomes, enhancing productivity, supporting education, and reducing gender inequality by lessening the burden on women to collect water.');
 
 
 
