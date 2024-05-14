@@ -176,15 +176,18 @@ public class ProposalRestController {
 
     @PostMapping("/contact-info")
     public ResponseEntity<Void> createContactInfo(@RequestBody NewContactInfoDTO newContactInfoDTO) {
+        if (newContactInfoDTO.getSubscribeToNewsletter()) {
 
 
-        try {
-            proposalService.createContactInfo(newContactInfoDTO.getEmail(), newContactInfoDTO.getSubthemeId());
+            try {
+                proposalService.createContactInfo(newContactInfoDTO.getEmail(), newContactInfoDTO.getSubthemeId());
 
-            return ResponseEntity.ok().build();
-        } catch (EntityNotFoundException e) {
-            logger.error(e.getMessage());
-            return ResponseEntity.badRequest().build();
+            } catch (EntityNotFoundException e) {
+                logger.error(e.getMessage());
+                return ResponseEntity.badRequest().build();
+            }
         }
+        proposalService.sendEmailAskingForProposal(newContactInfoDTO.getEmail(), newContactInfoDTO.getSubthemeId());
+        return ResponseEntity.ok().build();
     }
 }

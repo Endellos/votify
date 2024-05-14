@@ -12,6 +12,7 @@ import com.example.votify.persistance.NotesRepository;
 import com.example.votify.presentation.dtos.sessionDTOs.AddNotesDTO;
 import com.example.votify.service.contracts.InteractionSessionService;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDateTime;
 import java.util.List;
@@ -42,6 +43,7 @@ public class InteractionSessionServiceImpl implements InteractionSessionService 
     }
 
     @Override
+    @Transactional
     public void addFlowToSession(Long installationId, Long flowId) {
         var session = interactionSessionRepository.findByInstallation_IdAndEndTimeNull(installationId);
         var flow = flowRepository.findById(flowId);
