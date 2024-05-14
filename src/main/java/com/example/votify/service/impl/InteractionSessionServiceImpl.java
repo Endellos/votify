@@ -6,6 +6,7 @@ import com.example.votify.persistance.InstallationRepository;
 import com.example.votify.persistance.InteractionSessionRepository;
 import com.example.votify.service.contracts.InteractionSessionService;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDateTime;
 
@@ -33,6 +34,7 @@ public class InteractionSessionServiceImpl implements InteractionSessionService 
     }
 
     @Override
+    @Transactional
     public void addFlowToSession(Long installationId, Long flowId) {
         var session = interactionSessionRepository.findByInstallation_IdAndEndTimeNull(installationId);
         var flow = flowRepository.findById(flowId);

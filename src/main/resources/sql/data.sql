@@ -109,30 +109,43 @@ VALUES ('name1', 1, 1, false),
 
 -- Insert statements for MultipleChoiceQuestion
 INSERT INTO multiple_choice_question (id, question_content, flow_id)
-VALUES (1, 'Multiple choice', 1);
+VALUES (1, 'What is the capital of France?', 1);
 
 -- Insert statements for SingleChoiceQuestion
 INSERT INTO single_choice_question (id, question_content, flow_id)
-VALUES  (2,'Question content for single choice', 1);
-INSERT INTO single_choice_question (id, question_content, flow_id)
-VALUES  (4,'BIPBUP', 1);
+VALUES  (2,'Which of the following is a programming language?', 1);
 
--- Insert statements for SingleChoiceQuestion
+-- Insert statements for YesNoQuestion
 INSERT INTO yes_no_question (id, question_content, flow_id)
-VALUES  (3,'Question content for yesno choice', 1);
+VALUES  (3,'Is Python a dynamically typed language?', 1);
 
+-- Insert statements for OpenQuestion
 INSERT INTO open_question (id, question_content, flow_id)
-VALUES  (5,'OPEN question', 1);
+VALUES  (4,'Explain the concept of Object-Oriented Programming (OOP)', 1);
 
+-- Insert statements for ScaleQuestion
 INSERT INTO scale_question (id, question_content, flow_id)
-VALUES  (7,'sCALE question', 1);
-INSERT INTO Choice ( value, question_id)
+VALUES  (5,'On a scale of 1 to 10, how comfortable are you with recursion?', 1);
+
+-- Insert possible choices for multiple choice questions
+INSERT INTO choice (value, question_id)
 VALUES
-    ( 'Option 1 for question 1', 1),
-    ( 'Option 2 for question 1', 1),
-    ( 'Option 3 for question 1', 1),
-    ( 'Option 1 for question 2', 2),
-    ( 'Option 2 for question 2', 2),
-    ( 'Option 3 for question 2', 2);
+    ('Paris', 1),
+    ('Berlin', 1),
+    ('London', 1),
+    ('Java', 2),
+    ('HTML', 2),
+    ('CSS', 2);
+
+-- Insert possible choices for single choice questions
+INSERT INTO choice (value, question_id)
+VALUES
+    ('Yes', 3),
+    ('No', 3);
+
+-- Link possible choices to multiple choice questions
 INSERT INTO multiple_choice_question_possible_choices (multiple_choice_question_id, possible_choices_id)
 VALUES (1, 1), (1, 2), (1, 3);
+-- Link possible choices to multiple choice questions
+INSERT INTO public.single_choice_question_possible_choices(single_choice_question_id, possible_choices_id)
+VALUES (2, 4), (2, 5), (2, 6);

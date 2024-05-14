@@ -51,33 +51,9 @@ function updateFlowSizes() {
 
 flows.forEach(flow => {
     flow.addEventListener("click", async (event) => {
-        try {
-            const flowItem = event.target.closest(".flow-item");
-            const flowId = flowItem.getAttribute("flow-id");
-            const requestBody = {
-                installationId: installationId,
-                flowId: flowId
-            }
-
-            const response = await fetch(`/api/interaction-session/start`, {
-                headers: {
-                    "Content-Type": "application/json",
-                    "Accept": "application/json"
-                },
-                method: "POST",
-                body: JSON.stringify(requestBody)
-            })
-
-            if (response.status === 200) {
-                window.location.href = `/installation/${installationId}/flow/${flowId}`;
-
-            } else {
-                throw new Error("Could not start session")
-            }
-
-        } catch (e) {
-
-        }
+        const flowItem = event.target.closest(".flow-item");
+        const flowId = flowItem.getAttribute("flow-id");
+        window.location.href = `/installation/${installationId}/flow/${flowId}`;
     })
 })
 

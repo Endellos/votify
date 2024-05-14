@@ -8,7 +8,13 @@ import {FBXLoader} from 'https://cdn.skypack.dev/three@0.136.0/examples/jsm/load
 import TWEEN from 'https://cdn.skypack.dev/@tweenjs/tween.js';
 
 
-import {getAllQuestionsByFlow, answerSimpleQuestion, answerQuestionWithChoices, stopSession} from './questionnaire-functions.js'
+import {
+    getAllQuestionsByFlow,
+    answerSimpleQuestion,
+    answerQuestionWithChoices,
+    stopSession,
+    startSession
+} from './questionnaire-functions.js'
 
 const flowId = window.location.href.match(/\/flow\/(\d+)/)[1];
 const installationId = window.location.href.match(/\/installation\/(\d+)/)[1];
@@ -18,6 +24,7 @@ let questionIndex = 0;
 let composer;
 let body_01_mixer, eyes_01_mixer;
 const clock = new THREE.Clock();
+let activityFlag = false;
 
 var renderer = new THREE.WebGLRenderer({canvas: document.getElementById('canvas'), antialias: true});
 renderer.setClearColor(0x11151c);
@@ -137,6 +144,7 @@ let isQuestionTextVisible = false;
 let startTime;
 let stopwatchInterval;
 let elapsedPausedTime = 0;
+
 function startStopwatch() {
     if (!stopwatchInterval) {
         startTime = new Date().getTime() - elapsedPausedTime;
@@ -156,24 +164,17 @@ function resetStopwatch() {
 }
 
 async function updateStopwatch() {
-    var currentTime = new Date().getTime();
-    var elapsedTime = currentTime - startTime;
-    var seconds = Math.floor(elapsedTime / 1000) % 60;
-    var minutes = Math.floor(elapsedTime / 1000 / 60) % 60;
-    // TODO: if more than 2 minutes send a request from here
-    // var hours = Math.floor(elapsedTime / 1000 / 60 / 60);
-    // var displayTime = pad(hours) + ":" + pad(minutes) + ":" + pad(seconds);
-    if (seconds === 10 && minutes === 0){
+    let currentTime = new Date().getTime();
+    let elapsedTime = currentTime - startTime;
+    let seconds = Math.floor(elapsedTime / 1000) % 60;
+    let minutes = Math.floor(elapsedTime / 1000 / 60) % 60;
+    if (seconds === 20 && minutes === 0) {
         await stopSession(installationId);
-        displayQuestion(questions[questionIndex], questionIndex)
+        document.querySelector(".question-container").remove();
+        displayQuestion(questions[questionIndex], questionIndex);
+        resetStopwatch();
+        activityFlag = false;
     }
-
-    console.log(seconds);
-}
-
-function pad(number) {
-    // add a leading zero if the number is less than 10
-    return (number < 10 ? "0" : "") + number;
 }
 
 const button = document.createElement('button');
@@ -181,12 +182,8 @@ button.classList.add('question-button');
 button.textContent = 'Click me!';
 button.addEventListener('click', () => {
     const music = document.getElementById('music');
-    /*
-        music.play();
-    */
     button.style.display = 'none';
     displayQuestion(questions[0], 0);
-    startStopwatch();
 });
 
 function displayQuestion(questionObj, index) {
@@ -299,22 +296,21 @@ function displayQuestion(questionObj, index) {
         container.appendChild(yesnoContainer);
     }
 
-    let pausebutton = 0;
+    let pauseButton = 0;
     let image = document.getElementById("container-image");
 
-    document.querySelector('.pause-container').addEventListener('click', ()=>{
-        if (pausebutton == 0){
+    document.querySelector('.pause-container').addEventListener('click', () => {
+        if (pausebutton === 0) {
             resetStopwatch();
             answerButton.disabled = true;
             answerButton.style.background = 'linear-gradient(107.93deg, rgba(227, 227, 227, 0.35) 2.63%, rgba(241, 241, 241, 0.4) 101.05%)';
-            pausebutton = 1;
+            pauseButton = 1;
             image.src = "/assets/container_play.svg";
-        }
-        else{
+        } else {
             startStopwatch();
             answerButton.disabled = false;
             answerButton.style.background = 'linear-gradient(107.93deg, rgb(255, 89, 89) 2.63%, rgb(253, 133, 67) 99.97%)';
-            pausebutton = 0;
+            pauseButton = 0;
             image.src = "/assets/container.svg";
         }
     });
@@ -326,9 +322,14 @@ function displayQuestion(questionObj, index) {
     answerButton.classList.add('answer-button');
     answerButton.textContent = 'Submit';
     answerButton.addEventListener('click', async () => {
+        if (!activityFlag) {
+            await startSession(installationId, flowId);
+        }
+        activityFlag = true;
         resetStopwatch();
         startStopwatch();
         index++;
+
         if (questionObj.type === 'Open' || questionObj.type === 'Scale' || questionObj.type === 'YesNo') {
             const answer = container.querySelector('.question-answer')?.value
                 || container.querySelector('.scale-input')?.value
@@ -354,12 +355,18 @@ function displayQuestion(questionObj, index) {
             }
             await answerQuestionWithChoices(requestObj);
         }
-        if (questions.length !== index) {
-            displayQuestion(questions[index], index)
+
+        if (questions.length - 1 !== index) {
             container.remove();
+            displayQuestion(questions[index], index);
+        } else {
+            container.remove();
+            displayQuestion(questions[0], 0);
         }
-        container.remove()
+
     });
+
+
     isQuestionTextVisible = false;
     onClickEvent();
 
@@ -367,6 +374,19 @@ function displayQuestion(questionObj, index) {
     container.appendChild(button_area);
 
     document.body.appendChild(container);
+
+    setTimeout(() => {
+        if (!activityFlag) {
+            if (questions.length - 1 !== index) {
+                container.remove()
+                displayQuestion(questions[index + 1], index + 1);
+            } else {
+                container.remove()
+                displayQuestion(questions[0], 0);
+            }
+        }
+    }, 10000);
+
 }
 
 document.body.appendChild(button);

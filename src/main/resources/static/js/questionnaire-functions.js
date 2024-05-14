@@ -19,7 +19,6 @@ export async function getAllQuestionsByFlow(flowId) {
                 choices: choices
             };
         });
-        console.log(questions)
         return questions;
     } catch (e) {
         console.error(e.message);
@@ -65,10 +64,13 @@ export async function answerQuestionWithChoices(choicesObj) {
             };
             questionType = "multiple-choice";
         } else {
+            const selectedChoiceId = parseInt(choicesObj.choices[0].id, 10);
+
             requestObj = {
                 questionId: choicesObj.questionId,
-                selectedChoicesIds: [choicesObj.choices[0].id]
+                selectedChoicesId: selectedChoiceId
             };
+
             questionType = "single-choice";
         }
 
@@ -91,6 +93,33 @@ export async function answerQuestionWithChoices(choicesObj) {
     }
 }
 
+
+export async function startSession(installationId, flowId) {
+    try {
+        const requestBody = {
+            installationId: installationId,
+            flowId: flowId
+        }
+
+        const response = await fetch(`/api/interaction-session/start`, {
+            headers: {
+                "Content-Type": "application/json",
+                "Accept": "application/json"
+            },
+            method: "POST",
+            body: JSON.stringify(requestBody)
+        })
+
+        if (response.status === 200) {
+            console.log("Session has been started")
+        } else {
+            throw new Error("Could not start session")
+        }
+
+    } catch (e) {
+
+    }
+}
 
 export async function stopSession(installationId) {
     try {
