@@ -47,8 +47,13 @@ public class InteractionSessionServiceImpl implements InteractionSessionService 
     public void addFlowToSession(Long installationId, Long flowId) {
         var session = interactionSessionRepository.findByInstallation_IdAndEndTimeNull(installationId);
         var flow = flowRepository.findById(flowId);
-        session.addFlow(flow.get());
-        interactionSessionRepository.save(session);
+        if (flow.isPresent()) {
+            session.addFlow(flow.get());
+            interactionSessionRepository.save(session);
+        } else {
+            // Handle the case where either the session or the flow is not found
+        }
+
     }
 
     @Override
