@@ -87,3 +87,15 @@ Authorization: Basic aGFtZWRBZG1pbjp0ZXN0
   "installationId": 5,
   "flowId": 1
 }
+
+
+###
+POST http://localhost:8080/api/proposals/contact-info
+Content-Type: application/json
+
+{
+  "email": "margi02stoyanova@gmail.com",
+  "subthemeId": 1,
+  "subscribeToNewsletter": true
+
+}

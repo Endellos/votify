@@ -19,9 +19,6 @@ public interface InteractionSessionRepository extends JpaRepository<InteractionS
 
     List<InteractionSession> findByInstallation_Organization_IdAndEndTimeNull(Long id);
 
-    @Transactional
-    @Modifying
-    @Query("update InteractionSession i set i.flows = ?1 where i.id = ?2")
-    int updateFlowsById(Flow flows, Long id);
+
 
 }

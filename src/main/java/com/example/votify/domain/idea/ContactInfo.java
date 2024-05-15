@@ -13,7 +13,7 @@ public class ContactInfo {
 
     private String email;
 
-    @OneToOne
+    @ManyToOne
     private Subtheme subtheme;
 
     public ContactInfo(String email, Subtheme subtheme) {

@@ -162,7 +162,7 @@ public class ProposalServiceImp implements ProposalService {
     public void sendEmailAskingForProposal(String email, Long subthemeId) {
         String subject = "Proposal Request";
         String link = String.format("%s/proposal?email=%s&subthemeId=%d", domain, email, subthemeId);
-        String message = "Thank you for your interest in our project. We want to hear about your ideas. Please submit your proposal to " + link;
+        String message = String.format("Thank you for your interest in our project. We want to hear about your ideas. Please submit your proposal to: \n %s ", link) ;
 
         emailService.sendEmail(email, subject, message);
     }
