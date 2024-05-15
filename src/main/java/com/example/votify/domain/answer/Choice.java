@@ -41,4 +41,13 @@ public class Choice {
     public void setValue(String value) {
         this.value = value;
     }
+
+    @Override
+    public String toString() {
+        return "Choice{" +
+                "id=" + id +
+                ", value='" + value + '\'' +
+                ", question=" + question +
+                '}';
+    }
 }

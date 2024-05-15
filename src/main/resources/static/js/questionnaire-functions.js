@@ -19,6 +19,7 @@ export async function getAllQuestionsByFlow(flowId) {
                 choices: choices
             };
         });
+        console.log(questions)
         return questions;
     } catch (e) {
         console.error(e.message);
@@ -33,6 +34,8 @@ export async function answerSimpleQuestion(answerObj) {
             questionId: answerObj.questionId,
             answer: answerObj.answer
         };
+
+        console.log(requestObj)
 
         const response = await fetch(`/api/answers/create/${answerObj.questionType.toLowerCase()}`, {
             headers: {
@@ -57,10 +60,11 @@ export async function answerQuestionWithChoices(choicesObj) {
     try {
         let requestObj;
         let questionType;
+
         if (choicesObj.type === 'Multiple Choice') {
             requestObj = {
                 questionId: choicesObj.questionId,
-                selectedChoicesIds: choicesObj.choices.map(choice => choice.id)
+                selectedChoicesIds: choicesObj.choices.map(choice => parseInt(choice.id, 10))
             };
             questionType = "multiple-choice";
         } else {
@@ -74,6 +78,8 @@ export async function answerQuestionWithChoices(choicesObj) {
             questionType = "single-choice";
         }
 
+        console.log(requestObj);
+
         const response = await fetch(`/api/answers/create/${questionType}`, {
             headers: {
                 "Content-Type": "application/json"
@@ -83,15 +89,13 @@ export async function answerQuestionWithChoices(choicesObj) {
         });
 
         if (response.status === 200) {
-            console.log("Answer has been saved successfully")
-        } else {
-            throw new Error('Failed to submit answer');
+            console.log("Answer has been saved successfully");
         }
     } catch (e) {
         console.error(e.message);
-        throw e; // Rethrow the error for handling elsewhere
     }
 }
+
 
 
 export async function startSession(installationId, flowId) {

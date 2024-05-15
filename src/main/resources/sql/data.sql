@@ -435,141 +435,141 @@ VALUES ('Customer Survey Flow', 1, 1, true),
 ---- Ensure all required columns exist in the yes_no_question table
 
 
-INSERT INTO Flow (name, flow_type, subtheme_id, is_active)
-VALUES
-    ('Product Feedback Collection Flow', 1, 1, true),
-    ('Industry Trends Analysis Flow', 1, 2, true),
-    ('Community Engagement Flow', 1, 3, true),
-    ('User Interface Optimization Flow', 1, 4, true),
-    ('Newsletter Distribution Flow', 1, 5, true),
-    ('Search Engine Ranking Enhancement Flow', 1, 6, true),
-    ('Interdepartmental Cooperation Flow', 1, 7, true),
-    ('Scrum Project Management Flow', 1, 8, true),
-    ('Customer Support Workflow', 1, 9, true),
-    ('User Experience Assessment Flow', 1, 10, true),
-    ('Market Competitor Evaluation Flow', 1, 11, true),
-    ('Online Marketing Campaign Flow', 1, 12, true),
-    ('Document Organization Flow', 1, 13, true),
-    ('Sales Performance Evaluation Flow', 1, 14, true),
-    ('Split Test Implementation Flow', 1, 15, true),
-    ('Website Traffic Monitoring Flow', 1, 16, true),
-    ('Employee Skill Development Flow', 1, 17, true),
-    ('Supplier Collaboration Management Flow', 1, 18, true),
-    ('Product Roadmap Planning Flow', 1, 19, true),
-    ('User Insight Research Flow', 1, 20, true),
-    ('Prototype Development and Testing Flow', 1, 21, true),
-    ('Data-driven Decision Support System Flow', 1, 22, true),
-    ('Stakeholder Engagement Strategy Flow', 1, 23, true),
-    ('Risk Identification and Management Flow', 1, 24, true),
-    ('Visual Branding Content Creation Flow', 1, 25, true),
-    ('Customer Experience Evaluation Flow', 1, 26, true),
-    ('Market Entry Strategy Development Flow', 1, 27, true),
-    ('Consumer Behavior Analysis Flow', 1, 28, true),
-    ('User Onboarding Optimization Flow', 1, 29, true),
-    ('Usability Testing and Evaluation Flow', 1, 30, true);
-
-
-INSERT INTO Flow (name, flow_type, subtheme_id, is_active)
-VALUES
-    ('Customer Feedback Analysis Flow', 1, 1, true),
-    ('Industry Analysis and Insights Flow', 1, 2, true),
-    ('Social Media Interaction Flow', 1, 3, true),
-    ('User Experience Enhancement Flow', 1, 4, true),
-    ('Email Marketing Flow', 1, 5, true),
-    ('Search Engine Optimization Enhancement Flow', 1, 6, true),
-    ('Interdepartmental Communication Flow', 1, 7, true),
-    ('Agile Development Workflow', 1, 8, true),
-    ('Technical Assistance Workflow', 1, 9, true),
-    ('Usability Evaluation Process Flow', 1, 10, true),
-    ('Competitor Intelligence Flow', 1, 11, true),
-    ('Digital Advertising Optimization Flow', 1, 12, true),
-    ('Document Management System Flow', 1, 13, true),
-    ('Sales Performance Tracking Flow', 1, 14, true),
-    ('A/B Test Implementation Flow', 1, 15, true),
-    ('Web Traffic Analysis Flow', 1, 16, true),
-    ('Employee Training and Growth Flow', 1, 17, true),
-    ('Supplier Relationship Enhancement Flow', 1, 18, true),
-    ('Product Development Strategy Flow', 1, 19, true),
-    ('User Insight Discovery Flow', 1, 20, true),
-    ('Prototype Testing and Refinement Flow', 1, 21, true),
-    ('Data-driven Decision Support Flow', 1, 22, true),
-    ('Stakeholder Engagement and Management Flow', 1, 23, true),
-    ('Risk Mitigation and Prevention Flow', 1, 24, true),
-    ('Visual Content Production Optimization Flow', 1, 25, true),
-    ('Customer Satisfaction Evaluation Flow', 1, 26, true),
-    ('Go-to-Market Plan Development Flow', 1, 27, true),
-    ('Customer Behavior Monitoring Flow', 1, 28, true),
-    ('User Onboarding Enhancement Flow', 1, 29, true),
-    ('Usability Testing and Evaluation Flow', 1, 30, true);
-
-
-INSERT INTO Flow (name, flow_type, subtheme_id, is_active)
-VALUES
-    ('Customer Feedback Analysis Workflow', 1, 1, true),
-    ('Industry Trends Research Flow', 1, 2, true),
-    ('Social Media Interaction and Engagement Flow', 1, 3, true),
-    ('User Interface and Experience Enhancement Flow', 1, 4, true),
-    ('Email Marketing Campaign Flow', 1, 5, true),
-    ('Search Engine Optimization Strategy Flow', 1, 6, true),
-    ('Interdepartmental Collaboration and Communication Flow', 1, 7, true),
-    ('Agile Project Development Flow', 1, 8, true),
-    ('Technical Support and Issue Resolution Flow', 1, 9, true),
-    ('Usability Testing and Evaluation Process Flow', 1, 10, true),
-    ('Competitor Analysis and Intelligence Flow', 1, 11, true),
-    ('Digital Advertising Campaign Optimization Flow', 1, 12, true),
-    ('Document Management and Organization Flow', 1, 13, true),
-    ('Sales Performance Analysis and Tracking Flow', 1, 14, true),
-    ('A/B Testing Implementation and Analysis Flow', 1, 15, true),
-    ('Web Traffic Monitoring and Analysis Flow', 1, 16, true),
-    ('Employee Training and Development Program Flow', 1, 17, true),
-    ('Supplier Relationship Management and Enhancement Flow', 1, 18, true),
-    ('Product Roadmap Planning and Management Flow', 1, 19, true),
-    ('User Research and Insights Generation Flow', 1, 20, true),
-    ('Prototype Testing and Iteration Process Flow', 1, 21, true),
-    ('Data-driven Decision Making and Support Flow', 1, 22, true),
-    ('Stakeholder Relationship Management and Engagement Flow', 1, 23, true),
-    ('Risk Identification and Management Flow', 1, 24, true),
-    ('Visual Content Creation and Optimization Flow', 1, 25, true),
-    ('Customer Satisfaction Monitoring and Analysis Flow', 1, 26, true),
-    ('Go-to-Market Strategy Development and Implementation Flow', 1, 27, true),
-    ('Customer Behavior Analysis and Insights Flow', 1, 28, true),
-    ('User Onboarding Process Enhancement Flow', 1, 29, true),
-    ('Usability Studies and Heuristic Evaluation Process Flow', 1, 30, true);
+-- INSERT INTO Flow (name, flow_type, subtheme_id, is_active)
+-- VALUES
+--     ('Product Feedback Collection Flow', 1, 1, true),
+--     ('Industry Trends Analysis Flow', 1, 2, true),
+--     ('Community Engagement Flow', 1, 3, true),
+--     ('User Interface Optimization Flow', 1, 4, true),
+--     ('Newsletter Distribution Flow', 1, 5, true),
+--     ('Search Engine Ranking Enhancement Flow', 1, 6, true),
+--     ('Interdepartmental Cooperation Flow', 1, 7, true),
+--     ('Scrum Project Management Flow', 1, 8, true),
+--     ('Customer Support Workflow', 1, 9, true),
+--     ('User Experience Assessment Flow', 1, 10, true),
+--     ('Market Competitor Evaluation Flow', 1, 11, true),
+--     ('Online Marketing Campaign Flow', 1, 12, true),
+--     ('Document Organization Flow', 1, 13, true),
+--     ('Sales Performance Evaluation Flow', 1, 14, true),
+--     ('Split Test Implementation Flow', 1, 15, true),
+--     ('Website Traffic Monitoring Flow', 1, 16, true),
+--     ('Employee Skill Development Flow', 1, 17, true),
+--     ('Supplier Collaboration Management Flow', 1, 18, true),
+--     ('Product Roadmap Planning Flow', 1, 19, true),
+--     ('User Insight Research Flow', 1, 20, true),
+--     ('Prototype Development and Testing Flow', 1, 21, true),
+--     ('Data-driven Decision Support System Flow', 1, 22, true),
+--     ('Stakeholder Engagement Strategy Flow', 1, 23, true),
+--     ('Risk Identification and Management Flow', 1, 24, true),
+--     ('Visual Branding Content Creation Flow', 1, 25, true),
+--     ('Customer Experience Evaluation Flow', 1, 26, true),
+--     ('Market Entry Strategy Development Flow', 1, 27, true),
+--     ('Consumer Behavior Analysis Flow', 1, 28, true),
+--     ('User Onboarding Optimization Flow', 1, 29, true),
+--     ('Usability Testing and Evaluation Flow', 1, 30, true);
+--
+--
+-- INSERT INTO Flow (name, flow_type, subtheme_id, is_active)
+-- VALUES
+--     ('Customer Feedback Analysis Flow', 1, 1, true),
+--     ('Industry Analysis and Insights Flow', 1, 2, true),
+--     ('Social Media Interaction Flow', 1, 3, true),
+--     ('User Experience Enhancement Flow', 1, 4, true),
+--     ('Email Marketing Flow', 1, 5, true),
+--     ('Search Engine Optimization Enhancement Flow', 1, 6, true),
+--     ('Interdepartmental Communication Flow', 1, 7, true),
+--     ('Agile Development Workflow', 1, 8, true),
+--     ('Technical Assistance Workflow', 1, 9, true),
+--     ('Usability Evaluation Process Flow', 1, 10, true),
+--     ('Competitor Intelligence Flow', 1, 11, true),
+--     ('Digital Advertising Optimization Flow', 1, 12, true),
+--     ('Document Management System Flow', 1, 13, true),
+--     ('Sales Performance Tracking Flow', 1, 14, true),
+--     ('A/B Test Implementation Flow', 1, 15, true),
+--     ('Web Traffic Analysis Flow', 1, 16, true),
+--     ('Employee Training and Growth Flow', 1, 17, true),
+--     ('Supplier Relationship Enhancement Flow', 1, 18, true),
+--     ('Product Development Strategy Flow', 1, 19, true),
+--     ('User Insight Discovery Flow', 1, 20, true),
+--     ('Prototype Testing and Refinement Flow', 1, 21, true),
+--     ('Data-driven Decision Support Flow', 1, 22, true),
+--     ('Stakeholder Engagement and Management Flow', 1, 23, true),
+--     ('Risk Mitigation and Prevention Flow', 1, 24, true),
+--     ('Visual Content Production Optimization Flow', 1, 25, true),
+--     ('Customer Satisfaction Evaluation Flow', 1, 26, true),
+--     ('Go-to-Market Plan Development Flow', 1, 27, true),
+--     ('Customer Behavior Monitoring Flow', 1, 28, true),
+--     ('User Onboarding Enhancement Flow', 1, 29, true),
+--     ('Usability Testing and Evaluation Flow', 1, 30, true);
+--
+--
+-- INSERT INTO Flow (name, flow_type, subtheme_id, is_active)
+-- VALUES
+--     ('Customer Feedback Analysis Workflow', 1, 1, true),
+--     ('Industry Trends Research Flow', 1, 2, true),
+--     ('Social Media Interaction and Engagement Flow', 1, 3, true),
+--     ('User Interface and Experience Enhancement Flow', 1, 4, true),
+--     ('Email Marketing Campaign Flow', 1, 5, true),
+--     ('Search Engine Optimization Strategy Flow', 1, 6, true),
+--     ('Interdepartmental Collaboration and Communication Flow', 1, 7, true),
+--     ('Agile Project Development Flow', 1, 8, true),
+--     ('Technical Support and Issue Resolution Flow', 1, 9, true),
+--     ('Usability Testing and Evaluation Process Flow', 1, 10, true),
+--     ('Competitor Analysis and Intelligence Flow', 1, 11, true),
+--     ('Digital Advertising Campaign Optimization Flow', 1, 12, true),
+--     ('Document Management and Organization Flow', 1, 13, true),
+--     ('Sales Performance Analysis and Tracking Flow', 1, 14, true),
+--     ('A/B Testing Implementation and Analysis Flow', 1, 15, true),
+--     ('Web Traffic Monitoring and Analysis Flow', 1, 16, true),
+--     ('Employee Training and Development Program Flow', 1, 17, true),
+--     ('Supplier Relationship Management and Enhancement Flow', 1, 18, true),
+--     ('Product Roadmap Planning and Management Flow', 1, 19, true),
+--     ('User Research and Insights Generation Flow', 1, 20, true),
+--     ('Prototype Testing and Iteration Process Flow', 1, 21, true),
+--     ('Data-driven Decision Making and Support Flow', 1, 22, true),
+--     ('Stakeholder Relationship Management and Engagement Flow', 1, 23, true),
+--     ('Risk Identification and Management Flow', 1, 24, true),
+--     ('Visual Content Creation and Optimization Flow', 1, 25, true),
+--     ('Customer Satisfaction Monitoring and Analysis Flow', 1, 26, true),
+--     ('Go-to-Market Strategy Development and Implementation Flow', 1, 27, true),
+--     ('Customer Behavior Analysis and Insights Flow', 1, 28, true),
+--     ('User Onboarding Process Enhancement Flow', 1, 29, true),
+--     ('Usability Studies and Heuristic Evaluation Process Flow', 1, 30, true);
 
 
 
 -- Now insert Yes/No questions
 INSERT INTO yes_no_question (id, flow_flow_id, question_content)
 VALUES (1, 1, 'Is climate change primarily caused by human activities?'),
-       (2, 1, 'Do you agree that electric vehicles are a good alternative to fuel-based cars?'),
-       (3, 1, 'Should governments invest more in renewable energy resources?'),
-       (4, 1, 'Is it important to implement stricter data privacy laws?'),
-       (5, 1, 'Can online education effectively replace traditional classroom learning?'),
-       (6, 1, 'Should plastic straws be banned to reduce pollution?'),
-       (7, 1, 'Do you think remote work improves employee productivity?'),
-       (8, 1, 'Is it necessary for all employees to receive cybersecurity training?'),
-       (9, 1, 'Should healthcare be free for everyone?'),
-       (10, 1, 'Is it ethical to use AI in hiring processes?'),
-       (11, 2, 'Do you believe in the importance of diversity and inclusion in the workplace?'),
-       (12, 2, 'Should companies prioritize sustainability in their business practices?'),
-       (13, 2, 'Is it essential for organizations to promote work-life balance for their employees?'),
-       (14, 2, 'Should companies offer flexible work arrangements, such as telecommuting or flextime?'),
-       (15, 2, 'Is it important for businesses to have a strong online presence in today''s digital age?'),
-       (16, 2, 'Do you support the implementation of a minimum wage increase?'),
-       (17, 2, 'Should companies provide comprehensive training programs for employee skill development?'),
-       (18, 2, 'Is it beneficial for companies to prioritize employee health and wellness programs?'),
-       (19, 2, 'Should organizations adopt more environmentally friendly practices to reduce their carbon footprint?'),
-       (20, 2, 'Do you think companies should be transparent about their diversity and inclusion efforts?'),
-       (21, 3, 'Do you believe that education is the key to reducing poverty?'),
-       (22, 3, 'Should governments provide financial assistance to small businesses during economic downturns?'),
-       (23, 3, 'Is it important for communities to invest in infrastructure development?'),
-       (24, 3, 'Should the government prioritize funding for scientific research and innovation?'),
-       (25, 3, 'Do you support initiatives to promote gender equality and women''s rights?'),
-       (26, 3, 'Should the government provide subsidies for renewable energy adoption?'),
-       (27, 3, 'Is it important to invest in programs that address mental health issues in society?'),
-       (28, 3, 'Should governments implement policies to address income inequality?'),
-       (29, 3, 'Do you believe in the importance of preserving natural habitats and biodiversity?'),
-       (30, 3, 'Should the government provide free access to essential services such as healthcare and education?');
+       (2, 1, 'Do you agree that electric vehicles are a good alternative to fuel-based cars?');
+--        (3, 1, 'Should governments invest more in renewable energy resources?'),
+--        (4, 1, 'Is it important to implement stricter data privacy laws?'),
+--        (5, 1, 'Can online education effectively replace traditional classroom learning?'),
+--        (6, 1, 'Should plastic straws be banned to reduce pollution?'),
+--        (7, 1, 'Do you think remote work improves employee productivity?'),
+--        (8, 1, 'Is it necessary for all employees to receive cybersecurity training?'),
+--        (9, 1, 'Should healthcare be free for everyone?'),
+--        (10, 1, 'Is it ethical to use AI in hiring processes?'),
+--        (11, 2, 'Do you believe in the importance of diversity and inclusion in the workplace?'),
+--        (12, 2, 'Should companies prioritize sustainability in their business practices?'),
+--        (13, 2, 'Is it essential for organizations to promote work-life balance for their employees?'),
+--        (14, 2, 'Should companies offer flexible work arrangements, such as telecommuting or flextime?'),
+--        (15, 2, 'Is it important for businesses to have a strong online presence in today''s digital age?'),
+--        (16, 2, 'Do you support the implementation of a minimum wage increase?'),
+--        (17, 2, 'Should companies provide comprehensive training programs for employee skill development?'),
+--        (18, 2, 'Is it beneficial for companies to prioritize employee health and wellness programs?'),
+--        (19, 2, 'Should organizations adopt more environmentally friendly practices to reduce their carbon footprint?'),
+--        (20, 2, 'Do you think companies should be transparent about their diversity and inclusion efforts?'),
+--        (21, 3, 'Do you believe that education is the key to reducing poverty?'),
+--        (22, 3, 'Should governments provide financial assistance to small businesses during economic downturns?'),
+--        (23, 3, 'Is it important for communities to invest in infrastructure development?'),
+--        (24, 3, 'Should the government prioritize funding for scientific research and innovation?'),
+--        (25, 3, 'Do you support initiatives to promote gender equality and women''s rights?'),
+--        (26, 3, 'Should the government provide subsidies for renewable energy adoption?'),
+--        (27, 3, 'Is it important to invest in programs that address mental health issues in society?'),
+--        (28, 3, 'Should governments implement policies to address income inequality?'),
+--        (29, 3, 'Do you believe in the importance of preserving natural habitats and biodiversity?'),
+--        (30, 3, 'Should the government provide free access to essential services such as healthcare and education?');
 
 
 
@@ -577,143 +577,143 @@ VALUES (1, 1, 'Is climate change primarily caused by human activities?'),
 -- Insert questions into the 'multiple_choice_question' table
 INSERT INTO multiple_choice_question (id, flow_flow_id, question_content)
 VALUES (1, 1, 'What is the largest planet in our solar system?'),
-       (2, 1, 'What does DNA stand for?'),
-       (3, 1, 'Who wrote "Macbeth"?'),
-       (4, 1, 'What year did the Titanic sink?'),
-       (5, 1, 'What is the hardest natural substance on Earth?'),
-       (6, 1, 'How many hearts does an octopus have?'),
-       (7, 1, 'What is the capital of Australia?'),
-       (8, 1, 'Who painted the Mona Lisa?'),
-       (9, 1, 'What temperature does water boil at?'),
-       (10, 1, 'What is the longest river in the world?'),
-       (11, 1, 'What is the chemical symbol for gold?'),
-       (12, 1, 'Who discovered penicillin?'),
-       (13, 1, 'What is the main component of air?'),
-       (14, 1, 'Which planet is known as the Red Planet?'),
-       (15, 1, 'What is the capital of France?'),
-       (16, 1, 'Who wrote "To Kill a Mockingbird"?'),
-       (17, 1, 'What is the square root of 144?'),
-       (18, 1, 'What is the capital of Japan?'),
-       (19, 1, 'What is the chemical symbol for water?'),
-       (20, 1, 'Who was the first person to step on the moon?'),
-       (21, 1, 'What is the largest ocean on Earth?'),
-       (22, 1, 'What is the study of living organisms called?'),
-       (23, 1, 'What is the capital of Brazil?'),
-       (24, 1, 'Who wrote "Romeo and Juliet"?'),
-       (25, 1, 'What is the freezing point of water?'),
-       (26, 1, 'What is the currency of Germany?'),
-       (27, 1, 'What is the chemical symbol for oxygen?'),
-       (28, 1, 'Who is the current president of the United States?'),
-       (29, 1, 'What is the capital of Canada?'),
-       (30, 1, 'Who painted "The Starry Night"?');
+       (2, 1, 'What does DNA stand for?');
+--        (3, 1, 'Who wrote "Macbeth"?'),
+--        (4, 1, 'What year did the Titanic sink?'),
+--        (5, 1, 'What is the hardest natural substance on Earth?'),
+--        (6, 1, 'How many hearts does an octopus have?'),
+--        (7, 1, 'What is the capital of Australia?'),
+--        (8, 1, 'Who painted the Mona Lisa?'),
+--        (9, 1, 'What temperature does water boil at?'),
+--        (10, 1, 'What is the longest river in the world?'),
+--        (11, 1, 'What is the chemical symbol for gold?'),
+--        (12, 1, 'Who discovered penicillin?'),
+--        (13, 1, 'What is the main component of air?'),
+--        (14, 1, 'Which planet is known as the Red Planet?'),
+--        (15, 1, 'What is the capital of France?'),
+--        (16, 1, 'Who wrote "To Kill a Mockingbird"?'),
+--        (17, 1, 'What is the square root of 144?'),
+--        (18, 1, 'What is the capital of Japan?'),
+--        (19, 1, 'What is the chemical symbol for water?'),
+--        (20, 1, 'Who was the first person to step on the moon?'),
+--        (21, 1, 'What is the largest ocean on Earth?'),
+--        (22, 1, 'What is the study of living organisms called?'),
+--        (23, 1, 'What is the capital of Brazil?'),
+--        (24, 1, 'Who wrote "Romeo and Juliet"?'),
+--        (25, 1, 'What is the freezing point of water?'),
+--        (26, 1, 'What is the currency of Germany?'),
+--        (27, 1, 'What is the chemical symbol for oxygen?'),
+--        (28, 1, 'Who is the current president of the United States?'),
+--        (29, 1, 'What is the capital of Canada?'),
+--        (30, 1, 'Who painted "The Starry Night"?');
 
 
 
 INSERT INTO open_question (id, flow_flow_id, question_content)
 VALUES (1, 1, 'How does globalization affect local economies?'),
-       (2, 1, 'What are the social implications of artificial intelligence?'),
-       (3, 1, 'How can we promote sustainable agriculture practices?'),
-       (4, 1, 'What is the future of renewable energy technology?'),
-       (5, 1, 'What impact does social media have on mental health?'),
-       (6, 1, 'How can we address the digital divide in education?'),
-       (7, 1, 'What role does culture play in shaping individual identity?'),
-       (8, 1, 'How can businesses foster diversity and inclusion in the workplace?'),
-       (9, 1, 'What are the ethical considerations of genetic engineering?'),
-       (10, 1, 'How do socioeconomic factors influence access to healthcare?'),
-       (11, 1, 'What challenges do refugees face in integrating into new societies?'),
-       (12, 1, 'How does globalization impact cultural diversity?'),
-       (13, 1, 'What strategies can combat systemic racism in society?'),
-       (14, 1, 'How can we achieve gender equality in the workplace?'),
-       (15, 1, 'What are the environmental consequences of deforestation?'),
-       (16, 1, 'How can technology be used to improve disaster response efforts?'),
-       (17, 1, 'What role should governments play in regulating artificial intelligence?'),
-       (18, 1, 'How does urbanization affect public health?'),
-       (19, 1, 'What are the economic implications of climate change?'),
-       (20, 1, 'How can we promote mental health awareness in schools?'),
-       (21, 1, 'What are the challenges of achieving sustainable development?'),
-       (22, 1, 'How does access to clean water impact communities?'),
-       (23, 1, 'What are the cultural impacts of globalization?'),
-       (24, 1, 'How does socioeconomic status affect educational opportunities?'),
-       (25, 1, 'What role does technology play in combating climate change?'),
-       (26, 1, 'How can we reduce food waste in our communities?'),
-       (27, 1, 'What are the ethical considerations of genetic testing?'),
-       (28, 1, 'How does social media influence political discourse?'),
-       (29, 1, 'What are the effects of automation on employment?'),
-       (30, 1, 'How can we promote peace and conflict resolution globally?'),
-       (31, 1, 'What impact does advertising have on consumer behavior?'),
-       (32, 1, 'How can we improve access to affordable housing?'),
-       (33, 1, 'What role should the arts play in education?'),
-       (34, 1, 'How do transportation systems impact urban development?'),
-       (35, 1, 'What are the challenges of healthcare delivery in rural areas?'),
-       (36, 1, 'How does globalization affect cultural identities?'),
-       (37, 1, 'What measures can be taken to reduce income inequality?'),
-       (38, 1, 'How can we promote STEM education for underrepresented groups?'),
-       (39, 1, 'What are the ethical implications of artificial intelligence in warfare?'),
-       (40, 1, 'How does globalization affect indigenous communities?'),
-       (41, 1, 'How can we address the mental health stigma in society?'),
-       (42, 1, 'What role should the government play in regulating the internet?'),
-       (43, 1, 'How does income inequality affect economic growth?'),
-       (44, 1, 'What are the challenges of sustainable waste management?'),
-       (45, 1, 'How can we improve access to quality education for all?'),
-       (46, 1, 'What impact does technology have on human relationships?'),
-       (47, 1, 'How can we promote sustainable tourism practices?'),
-       (48, 1, 'What are the barriers to healthcare access for marginalized communities?'),
-       (49, 1, 'How does globalization impact labor rights?'),
-       (50, 1, 'What strategies can be implemented to promote renewable energy adoption?');
+       (2, 1, 'What are the social implications of artificial intelligence?');
+--        (3, 1, 'How can we promote sustainable agriculture practices?'),
+--        (4, 1, 'What is the future of renewable energy technology?'),
+--        (5, 1, 'What impact does social media have on mental health?'),
+--        (6, 1, 'How can we address the digital divide in education?'),
+--        (7, 1, 'What role does culture play in shaping individual identity?'),
+--        (8, 1, 'How can businesses foster diversity and inclusion in the workplace?'),
+--        (9, 1, 'What are the ethical considerations of genetic engineering?'),
+--        (10, 1, 'How do socioeconomic factors influence access to healthcare?'),
+--        (11, 1, 'What challenges do refugees face in integrating into new societies?'),
+--        (12, 1, 'How does globalization impact cultural diversity?'),
+--        (13, 1, 'What strategies can combat systemic racism in society?'),
+--        (14, 1, 'How can we achieve gender equality in the workplace?'),
+--        (15, 1, 'What are the environmental consequences of deforestation?'),
+--        (16, 1, 'How can technology be used to improve disaster response efforts?'),
+--        (17, 1, 'What role should governments play in regulating artificial intelligence?'),
+--        (18, 1, 'How does urbanization affect public health?'),
+--        (19, 1, 'What are the economic implications of climate change?'),
+--        (20, 1, 'How can we promote mental health awareness in schools?'),
+--        (21, 1, 'What are the challenges of achieving sustainable development?'),
+--        (22, 1, 'How does access to clean water impact communities?'),
+--        (23, 1, 'What are the cultural impacts of globalization?'),
+--        (24, 1, 'How does socioeconomic status affect educational opportunities?'),
+--        (25, 1, 'What role does technology play in combating climate change?'),
+--        (26, 1, 'How can we reduce food waste in our communities?'),
+--        (27, 1, 'What are the ethical considerations of genetic testing?'),
+--        (28, 1, 'How does social media influence political discourse?'),
+--        (29, 1, 'What are the effects of automation on employment?'),
+--        (30, 1, 'How can we promote peace and conflict resolution globally?'),
+--        (31, 1, 'What impact does advertising have on consumer behavior?'),
+--        (32, 1, 'How can we improve access to affordable housing?'),
+--        (33, 1, 'What role should the arts play in education?'),
+--        (34, 1, 'How do transportation systems impact urban development?'),
+--        (35, 1, 'What are the challenges of healthcare delivery in rural areas?'),
+--        (36, 1, 'How does globalization affect cultural identities?'),
+--        (37, 1, 'What measures can be taken to reduce income inequality?'),
+--        (38, 1, 'How can we promote STEM education for underrepresented groups?'),
+--        (39, 1, 'What are the ethical implications of artificial intelligence in warfare?'),
+--        (40, 1, 'How does globalization affect indigenous communities?'),
+--        (41, 1, 'How can we address the mental health stigma in society?'),
+--        (42, 1, 'What role should the government play in regulating the internet?'),
+--        (43, 1, 'How does income inequality affect economic growth?'),
+--        (44, 1, 'What are the challenges of sustainable waste management?'),
+--        (45, 1, 'How can we improve access to quality education for all?'),
+--        (46, 1, 'What impact does technology have on human relationships?'),
+--        (47, 1, 'How can we promote sustainable tourism practices?'),
+--        (48, 1, 'What are the barriers to healthcare access for marginalized communities?'),
+--        (49, 1, 'How does globalization impact labor rights?'),
+--        (50, 1, 'What strategies can be implemented to promote renewable energy adoption?');
 
 
 
 
-INSERT INTO answer (answer_value, is_skipped, selected_choice, answer_date_time, choice_id, question_id, dtype, text_answer)
-VALUES
-    (8, FALSE, TRUE, CURRENT_TIMESTAMP, NULL, 3, 'text', 'Sustainable agriculture can be promoted by adopting practices like crop rotation, organic farming, and permaculture. Educational outreach and government incentives can also drive adoption.'),
-    (6, FALSE, TRUE, CURRENT_TIMESTAMP, NULL, 4, 'text', 'The future of renewable energy technology is promising, with advances in solar efficiency, battery storage, wind turbine technology, and the integration of these systems into existing grids.'),
-    (5, FALSE, TRUE, CURRENT_TIMESTAMP, NULL, 5, 'text', 'Social media can have profound impacts on mental health, including issues like anxiety and depression, particularly among youths due to cyberbullying and unrealistic life comparisons.'),
-    (10, FALSE, TRUE, CURRENT_TIMESTAMP, NULL, 6, 'text', 'Addressing the digital divide requires ensuring equal access to technology and high-speed internet, improving digital literacy, and implementing policies that support technological inclusion in education.'),
-    (7, FALSE, TRUE, CURRENT_TIMESTAMP, NULL, 7, 'text', 'Culture plays a fundamental role in shaping identity by influencing values, beliefs, and behaviors, and providing a sense of belonging and historical continuity.'),
-    (9, FALSE, TRUE, CURRENT_TIMESTAMP, NULL, 8, 'text', 'Businesses can foster diversity and inclusion by implementing policies that promote equitable treatment, supporting diverse hiring practices, and creating inclusive workplace cultures.'),
-    (8, FALSE, TRUE, CURRENT_TIMESTAMP, NULL, 9, 'text', 'Ethical considerations of genetic engineering include concerns about bioethics, potential health risks, genetic discrimination, and impacts on biodiversity.'),
-    (6, FALSE, TRUE, CURRENT_TIMESTAMP, NULL, 10, 'text', 'Socioeconomic factors influence access to healthcare through disparities in income, education, and social status, which affect affordability, access to quality care, and overall health outcomes.'),
-    (9, FALSE, TRUE, CURRENT_TIMESTAMP, NULL, 11, 'text', 'Refugees face challenges such as cultural integration, language barriers, employment difficulties, and often, discrimination and inadequate access to healthcare and education.'),
-    (7, FALSE, TRUE, CURRENT_TIMESTAMP, NULL, 12, 'text', 'Globalization impacts cultural diversity by promoting intercultural exchange and hybridization, but it can also lead to the erosion of traditional cultures and languages.'),
-    (8, FALSE, TRUE, CURRENT_TIMESTAMP, NULL, 13, 'text', 'Combatting systemic racism requires comprehensive strategies including education reform, fair employment practices, judicial reform, and active community engagement.'),
-    (5, FALSE, TRUE, CURRENT_TIMESTAMP, NULL, 14, 'text', 'Achieving gender equality in the workplace requires enforcing equal pay, eliminating discriminatory practices, and promoting work-life balance initiatives to support all genders equally.'),
-    (6, FALSE, TRUE, CURRENT_TIMESTAMP, NULL, 15, 'text', 'The environmental consequences of deforestation include loss of biodiversity, disruptions in water cycles, soil erosion, and contribution to climate change through released carbon.'),
-    (10, FALSE, TRUE, CURRENT_TIMESTAMP, NULL, 16, 'text', 'Technology can improve disaster response efforts through enhanced communication systems, rapid information dissemination, use of drones for assessment and delivery, and improved resource management.'),
-    (7, FALSE, TRUE, CURRENT_TIMESTAMP, NULL, 17, 'text', 'Governments should regulate AI by ensuring transparency, accountability, and fairness in AI systems, protecting privacy, and managing the societal impacts, such as employment and security.'),
-    (8, FALSE, TRUE, CURRENT_TIMESTAMP, NULL, 18, 'text', 'Urbanization affects public health by increasing pollution, density-related stress, and potential for disease spread, but also by improving access to healthcare and social services when managed effectively.'),
-    (6, FALSE, TRUE, CURRENT_TIMESTAMP, NULL, 19, 'text', 'The economic implications of climate change include impacts on agriculture, increased costs from natural disasters, changes in productivity, and necessary shifts in energy and infrastructure investment.'),
-    (9, FALSE, TRUE, CURRENT_TIMESTAMP, NULL, 20, 'text', 'Promoting mental health awareness in schools can be achieved by implementing comprehensive health education programs, training staff to recognize mental health issues, and providing resources for students.'),
-    (7, FALSE, TRUE, CURRENT_TIMESTAMP, NULL, 21, 'text', 'Challenges of achieving sustainable development include balancing economic growth with environmental preservation, managing resource consumption, and ensuring social equity.'),
-    (8, FALSE, TRUE, CURRENT_TIMESTAMP, NULL, 22, 'text', 'Access to clean water impacts communities by improving health outcomes, enhancing productivity, supporting education, and reducing gender inequality by lessening the burden on women to collect water.'),
-    (6, FALSE, TRUE, CURRENT_TIMESTAMP, NULL, 23, 'text', 'The cultural impacts of globalization include the spread of languages and cultural practices, which can lead to cultural homogenization or a renewed interest in preserving unique cultural identities.'),
-    (9, FALSE, TRUE, CURRENT_TIMESTAMP, NULL, 24, 'text', 'Socioeconomic status affects educational opportunities through disparities in access to quality schooling, resources like tutoring and technology, and differences in social capital.'),
-    (8, FALSE, TRUE, CURRENT_TIMESTAMP, NULL, 25, 'text', 'Technology plays a crucial role in combating climate change through innovations in renewable energy, carbon capture technologies, and efficiency improvements in transportation and industry.'),
-    (5, FALSE, TRUE, CURRENT_TIMESTAMP, NULL, 26, 'text', 'Reducing food waste can be achieved by improving food storage and transportation, educating consumers on food management, and implementing policies that promote food redistribution to those in need.'),
-    (6, FALSE, TRUE, CURRENT_TIMESTAMP, NULL, 27, 'text', 'Ethical considerations of genetic testing include privacy concerns, the potential for genetic discrimination, and the psychological impact of knowing one\s genetic risks.'),
-    (7, FALSE, TRUE, CURRENT_TIMESTAMP, NULL, 28, 'text', 'Social media influences political discourse by shaping public opinion, amplifying political messages, and potentially spreading misinformation, which requires critical media literacy.'),
-    (9, FALSE, TRUE, CURRENT_TIMESTAMP, NULL, 29, 'text', 'The effects of automation on employment include job displacement in some sectors, creation of new job opportunities in others, and the need for retraining workers for the evolving job market.'),
-    (8, FALSE, TRUE, CURRENT_TIMESTAMP, NULL, 30, 'text', 'Promoting peace and conflict resolution globally requires diplomatic efforts, conflict prevention strategies, support for rule of law and human rights, and fostering economic and social development.'),
-    (6, FALSE, TRUE, CURRENT_TIMESTAMP, NULL, 31, 'text', 'Advertising impacts consumer behavior by influencing purchasing decisions through emotional appeal, brand loyalty, and by shaping consumer perceptions of needs and desires.'),
-    (9, FALSE, TRUE, CURRENT_TIMESTAMP, NULL, 32, 'text', 'Improving access to affordable housing can be addressed through policies that encourage the development of low-cost housing, subsidies for low-income individuals, and regulations to control rent increases.'),
-    (7, FALSE, TRUE, CURRENT_TIMESTAMP, NULL, 33, 'text', 'The arts play a critical role in education by enhancing creativity, critical thinking, and cultural awareness, and by providing students with ways to express themselves uniquely.'),
-    (8, FALSE, TRUE, CURRENT_TIMESTAMP, NULL, 34, 'text', 'Transportation systems impact urban development by determining land use patterns, influencing economic opportunities, and shaping the environmental footprint of cities.'),
-    (6, FALSE, TRUE, CURRENT_TIMESTAMP, NULL, 35, 'text', 'Challenges of healthcare delivery in rural areas include lack of medical facilities, shortage of healthcare professionals, and difficulties in accessing specialized care.'),
-    (9, FALSE, TRUE, CURRENT_TIMESTAMP, NULL, 36, 'text', 'Globalization affects cultural identities by exposing individuals to multiple cultural influences, which can lead to hybrid identities or challenges in maintaining traditional cultural practices.'),
-    (8, FALSE, TRUE, CURRENT_TIMESTAMP, NULL, 37, 'text', 'Measures to reduce income inequality include progressive taxation, increased access to quality education and healthcare, and policies aimed at boosting minimum wage levels.'),
-    (5, FALSE, TRUE, CURRENT_TIMESTAMP, NULL, 38, 'text', 'Promoting STEM education for underrepresented groups involves creating inclusive and supportive educational environments, providing scholarships, and engaging community partnerships for mentorship and resources.'),
-    (6, FALSE, TRUE, CURRENT_TIMESTAMP, NULL, 39, 'text', 'The ethical implications of artificial intelligence in warfare include issues around autonomy, accountability, and the potential for unintended consequences, raising significant moral and legal questions.'),
-    (7, FALSE, TRUE, CURRENT_TIMESTAMP, NULL, 40, 'text', 'Globalization affects indigenous communities by challenging their cultural practices, often leading to displacement and marginalization, but also by providing platforms for advocacy and cultural exchange.'),
-    (9, FALSE, TRUE, CURRENT_TIMESTAMP, NULL, 41, 'text', 'Addressing mental health stigma involves education to debunk myths, promoting open discussions about mental health, and supporting mental health initiatives in workplaces and schools.'),
-    (8, FALSE, TRUE, CURRENT_TIMESTAMP, NULL, 42, 'text', 'The government should play a role in regulating the internet to ensure privacy, prevent cybercrimes, and maintain fair access, while balancing these needs with freedom of expression.'),
-    (6, FALSE, TRUE, CURRENT_TIMESTAMP, NULL, 43, 'text', 'Income inequality affects economic growth by limiting the overall consumer spending necessary for growth and by reducing social mobility, potentially leading to economic instability.'),
-    (9, FALSE, TRUE, CURRENT_TIMESTAMP, NULL, 44, 'text', 'Challenges of sustainable waste management include the need for better recycling processes, reducing production of non-recyclable materials, and encouraging consumer behavior towards sustainability.'),
-    (8, FALSE, TRUE, CURRENT_TIMESTAMP, NULL, 45, 'text', 'Improving access to quality education for all requires equitable funding for schools, targeted support for disadvantaged students, and curriculum that prepares students for a diverse and changing world.'),
-    (5, FALSE, TRUE, CURRENT_TIMESTAMP, NULL, 46, 'text', 'Technology impacts human relationships by facilitating communication and connection across distances, but also by potentially decreasing face-to-face interactions and deepening feelings of isolation.'),
-    (6, FALSE, TRUE, CURRENT_TIMESTAMP, NULL, 47, 'text', 'Promoting sustainable tourism practices involves responsible planning and management to minimize environmental impact, respect local cultures, and provide economic benefits to local communities.'),
-    (7, FALSE, TRUE, CURRENT_TIMESTAMP, NULL, 48, 'text', 'Barriers to healthcare access for marginalized communities include systemic discrimination, socioeconomic disparities, lack of culturally competent care, and geographic barriers.'),
-    (9, FALSE, TRUE, CURRENT_TIMESTAMP, NULL, 49, 'text', 'Globalization impacts labor rights by creating a race to the bottom in labor standards due to competition, but also by spreading awareness of and advocacy for better labor practices globally.'),
-    (8, FALSE, TRUE, CURRENT_TIMESTAMP, NULL, 50, 'text', 'Strategies to promote renewable energy adoption include government incentives, support for research and development, public awareness campaigns, and creating market conditions favorable to renewable technologies.');
+-- INSERT INTO answer (answer_value, is_skipped, selected_choice, answer_date_time, choice_id, question_id, dtype, text_answer)
+-- VALUES
+--     (8, FALSE, TRUE, CURRENT_TIMESTAMP, NULL, 3, 'text', 'Sustainable agriculture can be promoted by adopting practices like crop rotation, organic farming, and permaculture. Educational outreach and government incentives can also drive adoption.'),
+--     (6, FALSE, TRUE, CURRENT_TIMESTAMP, NULL, 4, 'text', 'The future of renewable energy technology is promising, with advances in solar efficiency, battery storage, wind turbine technology, and the integration of these systems into existing grids.'),
+--     (5, FALSE, TRUE, CURRENT_TIMESTAMP, NULL, 5, 'text', 'Social media can have profound impacts on mental health, including issues like anxiety and depression, particularly among youths due to cyberbullying and unrealistic life comparisons.'),
+--     (10, FALSE, TRUE, CURRENT_TIMESTAMP, NULL, 6, 'text', 'Addressing the digital divide requires ensuring equal access to technology and high-speed internet, improving digital literacy, and implementing policies that support technological inclusion in education.'),
+--     (7, FALSE, TRUE, CURRENT_TIMESTAMP, NULL, 7, 'text', 'Culture plays a fundamental role in shaping identity by influencing values, beliefs, and behaviors, and providing a sense of belonging and historical continuity.'),
+--     (9, FALSE, TRUE, CURRENT_TIMESTAMP, NULL, 8, 'text', 'Businesses can foster diversity and inclusion by implementing policies that promote equitable treatment, supporting diverse hiring practices, and creating inclusive workplace cultures.'),
+--     (8, FALSE, TRUE, CURRENT_TIMESTAMP, NULL, 9, 'text', 'Ethical considerations of genetic engineering include concerns about bioethics, potential health risks, genetic discrimination, and impacts on biodiversity.'),
+--     (6, FALSE, TRUE, CURRENT_TIMESTAMP, NULL, 10, 'text', 'Socioeconomic factors influence access to healthcare through disparities in income, education, and social status, which affect affordability, access to quality care, and overall health outcomes.'),
+--     (9, FALSE, TRUE, CURRENT_TIMESTAMP, NULL, 11, 'text', 'Refugees face challenges such as cultural integration, language barriers, employment difficulties, and often, discrimination and inadequate access to healthcare and education.'),
+--     (7, FALSE, TRUE, CURRENT_TIMESTAMP, NULL, 12, 'text', 'Globalization impacts cultural diversity by promoting intercultural exchange and hybridization, but it can also lead to the erosion of traditional cultures and languages.'),
+--     (8, FALSE, TRUE, CURRENT_TIMESTAMP, NULL, 13, 'text', 'Combatting systemic racism requires comprehensive strategies including education reform, fair employment practices, judicial reform, and active community engagement.'),
+--     (5, FALSE, TRUE, CURRENT_TIMESTAMP, NULL, 14, 'text', 'Achieving gender equality in the workplace requires enforcing equal pay, eliminating discriminatory practices, and promoting work-life balance initiatives to support all genders equally.'),
+--     (6, FALSE, TRUE, CURRENT_TIMESTAMP, NULL, 15, 'text', 'The environmental consequences of deforestation include loss of biodiversity, disruptions in water cycles, soil erosion, and contribution to climate change through released carbon.'),
+--     (10, FALSE, TRUE, CURRENT_TIMESTAMP, NULL, 16, 'text', 'Technology can improve disaster response efforts through enhanced communication systems, rapid information dissemination, use of drones for assessment and delivery, and improved resource management.'),
+--     (7, FALSE, TRUE, CURRENT_TIMESTAMP, NULL, 17, 'text', 'Governments should regulate AI by ensuring transparency, accountability, and fairness in AI systems, protecting privacy, and managing the societal impacts, such as employment and security.'),
+--     (8, FALSE, TRUE, CURRENT_TIMESTAMP, NULL, 18, 'text', 'Urbanization affects public health by increasing pollution, density-related stress, and potential for disease spread, but also by improving access to healthcare and social services when managed effectively.'),
+--     (6, FALSE, TRUE, CURRENT_TIMESTAMP, NULL, 19, 'text', 'The economic implications of climate change include impacts on agriculture, increased costs from natural disasters, changes in productivity, and necessary shifts in energy and infrastructure investment.'),
+--     (9, FALSE, TRUE, CURRENT_TIMESTAMP, NULL, 20, 'text', 'Promoting mental health awareness in schools can be achieved by implementing comprehensive health education programs, training staff to recognize mental health issues, and providing resources for students.'),
+--     (7, FALSE, TRUE, CURRENT_TIMESTAMP, NULL, 21, 'text', 'Challenges of achieving sustainable development include balancing economic growth with environmental preservation, managing resource consumption, and ensuring social equity.'),
+--     (8, FALSE, TRUE, CURRENT_TIMESTAMP, NULL, 22, 'text', 'Access to clean water impacts communities by improving health outcomes, enhancing productivity, supporting education, and reducing gender inequality by lessening the burden on women to collect water.'),
+--     (6, FALSE, TRUE, CURRENT_TIMESTAMP, NULL, 23, 'text', 'The cultural impacts of globalization include the spread of languages and cultural practices, which can lead to cultural homogenization or a renewed interest in preserving unique cultural identities.'),
+--     (9, FALSE, TRUE, CURRENT_TIMESTAMP, NULL, 24, 'text', 'Socioeconomic status affects educational opportunities through disparities in access to quality schooling, resources like tutoring and technology, and differences in social capital.'),
+--     (8, FALSE, TRUE, CURRENT_TIMESTAMP, NULL, 25, 'text', 'Technology plays a crucial role in combating climate change through innovations in renewable energy, carbon capture technologies, and efficiency improvements in transportation and industry.'),
+--     (5, FALSE, TRUE, CURRENT_TIMESTAMP, NULL, 26, 'text', 'Reducing food waste can be achieved by improving food storage and transportation, educating consumers on food management, and implementing policies that promote food redistribution to those in need.'),
+--     (6, FALSE, TRUE, CURRENT_TIMESTAMP, NULL, 27, 'text', 'Ethical considerations of genetic testing include privacy concerns, the potential for genetic discrimination, and the psychological impact of knowing one\s genetic risks.'),
+--     (7, FALSE, TRUE, CURRENT_TIMESTAMP, NULL, 28, 'text', 'Social media influences political discourse by shaping public opinion, amplifying political messages, and potentially spreading misinformation, which requires critical media literacy.'),
+--     (9, FALSE, TRUE, CURRENT_TIMESTAMP, NULL, 29, 'text', 'The effects of automation on employment include job displacement in some sectors, creation of new job opportunities in others, and the need for retraining workers for the evolving job market.'),
+--     (8, FALSE, TRUE, CURRENT_TIMESTAMP, NULL, 30, 'text', 'Promoting peace and conflict resolution globally requires diplomatic efforts, conflict prevention strategies, support for rule of law and human rights, and fostering economic and social development.'),
+--     (6, FALSE, TRUE, CURRENT_TIMESTAMP, NULL, 31, 'text', 'Advertising impacts consumer behavior by influencing purchasing decisions through emotional appeal, brand loyalty, and by shaping consumer perceptions of needs and desires.'),
+--     (9, FALSE, TRUE, CURRENT_TIMESTAMP, NULL, 32, 'text', 'Improving access to affordable housing can be addressed through policies that encourage the development of low-cost housing, subsidies for low-income individuals, and regulations to control rent increases.'),
+--     (7, FALSE, TRUE, CURRENT_TIMESTAMP, NULL, 33, 'text', 'The arts play a critical role in education by enhancing creativity, critical thinking, and cultural awareness, and by providing students with ways to express themselves uniquely.'),
+--     (8, FALSE, TRUE, CURRENT_TIMESTAMP, NULL, 34, 'text', 'Transportation systems impact urban development by determining land use patterns, influencing economic opportunities, and shaping the environmental footprint of cities.'),
+--     (6, FALSE, TRUE, CURRENT_TIMESTAMP, NULL, 35, 'text', 'Challenges of healthcare delivery in rural areas include lack of medical facilities, shortage of healthcare professionals, and difficulties in accessing specialized care.'),
+--     (9, FALSE, TRUE, CURRENT_TIMESTAMP, NULL, 36, 'text', 'Globalization affects cultural identities by exposing individuals to multiple cultural influences, which can lead to hybrid identities or challenges in maintaining traditional cultural practices.'),
+--     (8, FALSE, TRUE, CURRENT_TIMESTAMP, NULL, 37, 'text', 'Measures to reduce income inequality include progressive taxation, increased access to quality education and healthcare, and policies aimed at boosting minimum wage levels.'),
+--     (5, FALSE, TRUE, CURRENT_TIMESTAMP, NULL, 38, 'text', 'Promoting STEM education for underrepresented groups involves creating inclusive and supportive educational environments, providing scholarships, and engaging community partnerships for mentorship and resources.'),
+--     (6, FALSE, TRUE, CURRENT_TIMESTAMP, NULL, 39, 'text', 'The ethical implications of artificial intelligence in warfare include issues around autonomy, accountability, and the potential for unintended consequences, raising significant moral and legal questions.'),
+--     (7, FALSE, TRUE, CURRENT_TIMESTAMP, NULL, 40, 'text', 'Globalization affects indigenous communities by challenging their cultural practices, often leading to displacement and marginalization, but also by providing platforms for advocacy and cultural exchange.'),
+--     (9, FALSE, TRUE, CURRENT_TIMESTAMP, NULL, 41, 'text', 'Addressing mental health stigma involves education to debunk myths, promoting open discussions about mental health, and supporting mental health initiatives in workplaces and schools.'),
+--     (8, FALSE, TRUE, CURRENT_TIMESTAMP, NULL, 42, 'text', 'The government should play a role in regulating the internet to ensure privacy, prevent cybercrimes, and maintain fair access, while balancing these needs with freedom of expression.'),
+--     (6, FALSE, TRUE, CURRENT_TIMESTAMP, NULL, 43, 'text', 'Income inequality affects economic growth by limiting the overall consumer spending necessary for growth and by reducing social mobility, potentially leading to economic instability.'),
+--     (9, FALSE, TRUE, CURRENT_TIMESTAMP, NULL, 44, 'text', 'Challenges of sustainable waste management include the need for better recycling processes, reducing production of non-recyclable materials, and encouraging consumer behavior towards sustainability.'),
+--     (8, FALSE, TRUE, CURRENT_TIMESTAMP, NULL, 45, 'text', 'Improving access to quality education for all requires equitable funding for schools, targeted support for disadvantaged students, and curriculum that prepares students for a diverse and changing world.'),
+--     (5, FALSE, TRUE, CURRENT_TIMESTAMP, NULL, 46, 'text', 'Technology impacts human relationships by facilitating communication and connection across distances, but also by potentially decreasing face-to-face interactions and deepening feelings of isolation.'),
+--     (6, FALSE, TRUE, CURRENT_TIMESTAMP, NULL, 47, 'text', 'Promoting sustainable tourism practices involves responsible planning and management to minimize environmental impact, respect local cultures, and provide economic benefits to local communities.'),
+--     (7, FALSE, TRUE, CURRENT_TIMESTAMP, NULL, 48, 'text', 'Barriers to healthcare access for marginalized communities include systemic discrimination, socioeconomic disparities, lack of culturally competent care, and geographic barriers.'),
+--     (9, FALSE, TRUE, CURRENT_TIMESTAMP, NULL, 49, 'text', 'Globalization impacts labor rights by creating a race to the bottom in labor standards due to competition, but also by spreading awareness of and advocacy for better labor practices globally.'),
+--     (8, FALSE, TRUE, CURRENT_TIMESTAMP, NULL, 50, 'text', 'Strategies to promote renewable energy adoption include government incentives, support for research and development, public awareness campaigns, and creating market conditions favorable to renewable technologies.');
 
 
 
@@ -721,112 +721,112 @@ VALUES
 INSERT INTO installation_flows (installation_id, flows_id)
 VALUES
     -- Installation 1
-    (1, 1), -- Flow 1
-    (1, 2), -- Flow 2
-    (1, 3), -- Flow 3
-    (1, 4), -- Flow 4
-    (1, 5), -- Flow 5
-    (1, 6), -- Flow 6
-    (2, 1), -- Flow 1
-    (2, 3), -- Flow 3
-    (2, 5), -- Flow 5
-    (3, 2), -- Flow 2
-    (3, 4), -- Flow 4
-    (3, 6), -- Flow 6
-    (4, 1), -- Flow 1
-    (4, 2), -- Flow 2
-    (4, 3), -- Flow 3
-    (4, 4), -- Flow 4
-    (4, 5), -- Flow 5
-    (4, 6), -- Flow 6
-    (5, 1), -- Flow 1
-    (5, 3), -- Flow 3
-    (5, 5), -- Flow 5
-    (6, 2), -- Flow 2
-    (6, 4), -- Flow 4
-    (6, 6), -- Flow 6
-    (7, 1), -- Flow 1
-    (7, 2), -- Flow 2
-    (7, 3), -- Flow 3
-    (7, 4), -- Flow 4
-    (7, 5), -- Flow 5
-    (7, 6);
+    (1, 1); -- Flow 1
+--     (1, 2), -- Flow 2
+--     (1, 3), -- Flow 3
+--     (1, 4), -- Flow 4
+--     (1, 5), -- Flow 5
+--     (1, 6), -- Flow 6
+--     (2, 1), -- Flow 1
+--     (2, 3), -- Flow 3
+--     (2, 5), -- Flow 5
+--     (3, 2), -- Flow 2
+--     (3, 4), -- Flow 4
+--     (3, 6), -- Flow 6
+--     (4, 1), -- Flow 1
+--     (4, 2), -- Flow 2
+--     (4, 3), -- Flow 3
+--     (4, 4), -- Flow 4
+--     (4, 5), -- Flow 5
+--     (4, 6), -- Flow 6
+--     (5, 1), -- Flow 1
+--     (5, 3), -- Flow 3
+--     (5, 5), -- Flow 5
+--     (6, 2), -- Flow 2
+--     (6, 4), -- Flow 4
+--     (6, 6), -- Flow 6
+--     (7, 1), -- Flow 1
+--     (7, 2), -- Flow 2
+--     (7, 3), -- Flow 3
+--     (7, 4), -- Flow 4
+--     (7, 5), -- Flow 5
+--     (7, 6);
 
 
 
 -- -- DELETE FROM yes_no_question_answers;
-INSERT INTO yes_no_question_answers (answers_id, yes_no_question_id) VALUES
-(1, 1), (2, 2), (3, 3), (4, 4), (5, 5), (6, 6), (7, 7), (8, 8), (9, 9), (10, 10);
+-- INSERT INTO yes_no_question_answers (answers_id, yes_no_question_id) VALUES
+-- (1, 1), (2, 2), (3, 3), (4, 4), (5, 5), (6, 6), (7, 7), (8, 8), (9, 9), (10, 10);
 
 
 -- Create and insert choices into the 'choice' table
-INSERT INTO choice (id, question_id, value)
+INSERT INTO choice (id, value)
 VALUES
-    (1, 1, 'Jupiter'), (2, 1, 'Saturn'), (3, 1, 'Mars'), (4, 1, 'Venus'),
-    (5, 2, 'Deoxyribonucleic Acid'), (6, 2, 'Ribonucleic Acid'), (7, 2, 'Acid DNA'), (8, 2, 'Basic DNA'),
-    (9, 3, 'William Shakespeare'), (10, 3, 'Charles Dickens'), (11, 3, 'Virginia Woolf'), (12, 3, 'Edgar Allan Poe'),
-    (13, 4, '1912'), (14, 4, '1905'), (15, 4, '1898'), (16, 4, '1923'),
-    (17, 5, 'Diamond'), (18, 5, 'Gold'), (19, 5, 'Quartz'), (20, 5, 'Ruby'),
-    (21, 6, 'Three'), (22, 6, 'One'), (23, 6, 'Two'), (24, 6, 'Four'),
-    (25, 7, 'Canberra'), (26, 7, 'Sydney'), (27, 7, 'Melbourne'), (28, 7, 'Perth'),
-    (29, 8, 'Leonardo da Vinci'), (30, 8, 'Michelangelo'), (31, 8, 'Raphael'), (32, 8, 'Donatello'),
-    (33, 9, '100°C'), (34, 9, '90°C'), (35, 9, '110°C'), (36, 9, '120°C'),
-    (37, 10, 'Amazon River'), (38, 10, 'Nile River'), (39, 10, 'Yangtze River'), (40, 10, 'Mississippi River'),
-    (41, 11, 'Au'), (42, 11, 'Ag'), (43, 11, 'Fe'), (44, 11, 'O'),
-    (45, 12, 'Alexander Fleming'), (46, 12, 'Marie Curie'), (47, 12, 'Isaac Newton'), (48, 12, 'Albert Einstein'),
-    (49, 13, 'Nitrogen'), (50, 13, 'Oxygen'), (51, 13, 'Hydrogen'), (52, 13, 'Carbon Dioxide'),
-    (53, 14, 'Mars'), (54, 14, 'Jupiter'), (55, 14, 'Saturn'), (56, 14, 'Mercury'),
-    (57, 15, 'Paris'), (58, 15, 'Lyon'), (59, 15, 'Marseille'), (60, 15, 'Nice'),
-    (61, 16, 'Harper Lee'), (62, 16, 'J.D. Salinger'), (63, 16, 'Ernest Hemingway'), (64, 16, 'F. Scott Fitzgerald'),
-    (65, 17, '12'), (66, 17, '14'), (67, 17, '16'), (68, 17, '18'),
-    (69, 18, 'Tokyo'), (70, 18, 'Kyoto'), (71, 18, 'Osaka'), (72, 18, 'Sapporo'),
-    (73, 19, 'H2O'), (74, 19, 'CO2'), (75, 19, 'NaCl'), (76, 19, 'CH4'),
-    (77, 20, 'Neil Armstrong'), (78, 20, 'Buzz Aldrin'), (79, 20, 'Michael Collins'), (80, 20, 'Yuri Gagarin'),
-    (81, 21, 'Pacific Ocean'), (82, 21, 'Atlantic Ocean'), (83, 21, 'Indian Ocean'), (84, 21, 'Arctic Ocean'),
-    (85, 22, 'Biology'), (86, 22, 'Zoology'), (87, 22, 'Ecology'), (88, 22, 'Botany'),
-    (89, 23, 'Brasília'), (90, 23, 'Rio de Janeiro'), (91, 23, 'São Paulo'), (92, 23, 'Salvador'),
-    (93, 24, 'William Shakespeare'), (94, 24, 'Jane Austen'), (95, 24, 'Mark Twain'), (96, 24, 'Agatha Christie'),
-    (97, 25, '0°C'), (98, 25, '32°C'), (99, 25, '100°C'), (100, 25, '-10°C'),
-    (101, 26, 'Euro'), (102, 26, 'Deutsche Mark'), (103, 26, 'Franc'), (104, 26, 'Yen'),
-    (105, 27, 'O'), (106, 27, 'C'), (107, 27, 'N'), (108, 27, 'H'),
-    (109, 28, 'Joe Biden'), (110, 28, 'Donald Trump'), (111, 28, 'Barack Obama'), (112, 28, 'George W. Bush'),
-    (113, 29, 'Ottawa'), (114, 29, 'Toronto'), (115, 29, 'Vancouver'), (116, 29, 'Montreal'),
-    (117, 30, 'Vincent van Gogh'), (118, 30, 'Pablo Picasso'), (119, 30, 'Claude Monet'), (120, 30, 'Salvador Dalí');
+    (1, 'Jupiter'), (2, 'Saturn'), (3, 'Mars'), (4, 'Venus'),
+    (5, 'Deoxyribonucleic Acid'), (6, 'Ribonucleic Acid'), (7, 'Acid DNA'), (8, 'Basic DNA');
+--     (9, 3, 'William Shakespeare'), (10, 3, 'Charles Dickens'), (11, 3, 'Virginia Woolf'), (12, 3, 'Edgar Allan Poe'),
+--     (13, 4, '1912'), (14, 4, '1905'), (15, 4, '1898'), (16, 4, '1923'),
+--     (17, 5, 'Diamond'), (18, 5, 'Gold'), (19, 5, 'Quartz'), (20, 5, 'Ruby'),
+--     (21, 6, 'Three'), (22, 6, 'One'), (23, 6, 'Two'), (24, 6, 'Four'),
+--     (25, 7, 'Canberra'), (26, 7, 'Sydney'), (27, 7, 'Melbourne'), (28, 7, 'Perth'),
+--     (29, 8, 'Leonardo da Vinci'), (30, 8, 'Michelangelo'), (31, 8, 'Raphael'), (32, 8, 'Donatello'),
+--     (33, 9, '100°C'), (34, 9, '90°C'), (35, 9, '110°C'), (36, 9, '120°C'),
+--     (37, 10, 'Amazon River'), (38, 10, 'Nile River'), (39, 10, 'Yangtze River'), (40, 10, 'Mississippi River'),
+--     (41, 11, 'Au'), (42, 11, 'Ag'), (43, 11, 'Fe'), (44, 11, 'O'),
+--     (45, 12, 'Alexander Fleming'), (46, 12, 'Marie Curie'), (47, 12, 'Isaac Newton'), (48, 12, 'Albert Einstein'),
+--     (49, 13, 'Nitrogen'), (50, 13, 'Oxygen'), (51, 13, 'Hydrogen'), (52, 13, 'Carbon Dioxide'),
+--     (53, 14, 'Mars'), (54, 14, 'Jupiter'), (55, 14, 'Saturn'), (56, 14, 'Mercury'),
+--     (57, 15, 'Paris'), (58, 15, 'Lyon'), (59, 15, 'Marseille'), (60, 15, 'Nice'),
+--     (61, 16, 'Harper Lee'), (62, 16, 'J.D. Salinger'), (63, 16, 'Ernest Hemingway'), (64, 16, 'F. Scott Fitzgerald'),
+--     (65, 17, '12'), (66, 17, '14'), (67, 17, '16'), (68, 17, '18'),
+--     (69, 18, 'Tokyo'), (70, 18, 'Kyoto'), (71, 18, 'Osaka'), (72, 18, 'Sapporo'),
+--     (73, 19, 'H2O'), (74, 19, 'CO2'), (75, 19, 'NaCl'), (76, 19, 'CH4'),
+--     (77, 20, 'Neil Armstrong'), (78, 20, 'Buzz Aldrin'), (79, 20, 'Michael Collins'), (80, 20, 'Yuri Gagarin'),
+--     (81, 21, 'Pacific Ocean'), (82, 21, 'Atlantic Ocean'), (83, 21, 'Indian Ocean'), (84, 21, 'Arctic Ocean'),
+--     (85, 22, 'Biology'), (86, 22, 'Zoology'), (87, 22, 'Ecology'), (88, 22, 'Botany'),
+--     (89, 23, 'Brasília'), (90, 23, 'Rio de Janeiro'), (91, 23, 'São Paulo'), (92, 23, 'Salvador'),
+--     (93, 24, 'William Shakespeare'), (94, 24, 'Jane Austen'), (95, 24, 'Mark Twain'), (96, 24, 'Agatha Christie'),
+--     (97, 25, '0°C'), (98, 25, '32°C'), (99, 25, '100°C'), (100, 25, '-10°C'),
+--     (101, 26, 'Euro'), (102, 26, 'Deutsche Mark'), (103, 26, 'Franc'), (104, 26, 'Yen'),
+--     (105, 27, 'O'), (106, 27, 'C'), (107, 27, 'N'), (108, 27, 'H'),
+--     (109, 28, 'Joe Biden'), (110, 28, 'Donald Trump'), (111, 28, 'Barack Obama'), (112, 28, 'George W. Bush'),
+--     (113, 29, 'Ottawa'), (114, 29, 'Toronto'), (115, 29, 'Vancouver'), (116, 29, 'Montreal'),
+--     (117, 30, 'Vincent van Gogh'), (118, 30, 'Pablo Picasso'), (119, 30, 'Claude Monet'), (120, 30, 'Salvador Dalí');
 
 
 -- Insert relationships into 'multiple_choice_question_possible_choices'
 INSERT INTO multiple_choice_question_possible_choices (multiple_choice_question_id, possible_choices_id)
 VALUES
     (1, 1), (1, 2), (1, 3), (1, 4),
-    (2, 5), (2, 6), (2, 7), (2, 8),
-    (3, 9), (3, 10), (3, 11), (3, 12),
-    (4, 13), (4, 14), (4, 15), (4, 16),
-    (5, 17), (5, 18), (5, 19), (5, 20),
-    (6, 21), (6, 22), (6, 23), (6, 24),
-    (7, 25), (7, 26), (7, 27), (7, 28),
-    (8, 29), (8, 30), (8, 31), (8, 32),
-    (9, 33), (9, 34), (9, 35), (9, 36),
-    (10, 37), (10, 38), (10, 39), (10, 40),
-    (11, 41), (11, 42), (11, 43), (11, 44),
-    (12, 45), (12, 46), (12, 47), (12, 48),
-    (13, 49), (13, 50), (13, 51), (13, 52),
-    (14, 53), (14, 54), (14, 55), (14, 56),
-    (15, 57), (15, 58), (15, 59), (15, 60),
-    (16, 61), (16, 62), (16, 63), (16, 64),
-    (17, 65), (17, 66), (17, 67), (17, 68),
-    (18, 69), (18, 70), (18, 71), (18, 72),
-    (19, 73), (19, 74), (19, 75), (19, 76),
-    (20, 77), (20, 78), (20, 79), (20, 80),
-    (21, 81), (21, 82), (21, 83), (21, 84),
-    (22, 85), (22, 86), (22, 87), (22, 88),
-    (23, 89), (23, 90), (23, 91), (23, 92),
-    (24, 93), (24, 94), (24, 95), (24, 96),
-    (25, 97), (25, 98), (25, 99), (25, 100),
-    (26, 101), (26, 102), (26, 103), (26, 104),
-    (27, 105), (27, 106), (27, 107), (27, 108),
-    (28, 109), (28, 110), (28, 111), (28, 112),
-    (29, 113), (29, 114), (29, 115), (29, 116),
-    (30, 117), (30, 118), (30, 119), (30, 120);
+    (2, 5), (2, 6), (2, 7), (2, 8);
+--     (3, 9), (3, 10), (3, 11), (3, 12),
+--     (4, 13), (4, 14), (4, 15), (4, 16),
+--     (5, 17), (5, 18), (5, 19), (5, 20),
+--     (6, 21), (6, 22), (6, 23), (6, 24),
+--     (7, 25), (7, 26), (7, 27), (7, 28),
+--     (8, 29), (8, 30), (8, 31), (8, 32),
+--     (9, 33), (9, 34), (9, 35), (9, 36),
+--     (10, 37), (10, 38), (10, 39), (10, 40),
+--     (11, 41), (11, 42), (11, 43), (11, 44),
+--     (12, 45), (12, 46), (12, 47), (12, 48),
+--     (13, 49), (13, 50), (13, 51), (13, 52),
+--     (14, 53), (14, 54), (14, 55), (14, 56),
+--     (15, 57), (15, 58), (15, 59), (15, 60),
+--     (16, 61), (16, 62), (16, 63), (16, 64),
+--     (17, 65), (17, 66), (17, 67), (17, 68),
+--     (18, 69), (18, 70), (18, 71), (18, 72),
+--     (19, 73), (19, 74), (19, 75), (19, 76),
+--     (20, 77), (20, 78), (20, 79), (20, 80),
+--     (21, 81), (21, 82), (21, 83), (21, 84),
+--     (22, 85), (22, 86), (22, 87), (22, 88),
+--     (23, 89), (23, 90), (23, 91), (23, 92),
+--     (24, 93), (24, 94), (24, 95), (24, 96),
+--     (25, 97), (25, 98), (25, 99), (25, 100),
+--     (26, 101), (26, 102), (26, 103), (26, 104),
+--     (27, 105), (27, 106), (27, 107), (27, 108),
+--     (28, 109), (28, 110), (28, 111), (28, 112),
+--     (29, 113), (29, 114), (29, 115), (29, 116),
+--     (30, 117), (30, 118), (30, 119), (30, 120);
 
 
 
@@ -914,30 +914,30 @@ VALUES
 INSERT INTO scale_question (flow_flow_id, id, question_content)
 VALUES
     (1, 6, 'How satisfied are you with the ease of navigation on our website?'),
-    (1, 7, 'On a scale from 1 to 10, how likely are you to purchase from us again?'),
-    (1, 8, 'How would you rate the speed of our delivery service?'),
-    (1, 9, 'How likely are you to engage with us on social media in the future?'),
-    (1, 10, 'Rate the helpfulness of our customer support team.'),
-    (1, 11, 'How satisfied are you with the variety of products we offer?'),
-    (1, 12, 'On a scale from 1 to 10, how clear is our pricing structure?'),
-    (1, 13, 'How would you rate the accuracy of product descriptions on our website?'),
-    (1, 14, 'How effective do you find our email marketing campaigns?'),
-    (1, 15, 'Rate the ease of use of our mobile app.'),
-    (1, 16, 'How satisfied are you with the selection of payment options available?'),
-    (1, 17, 'On a scale from 1 to 10, how likely are you to participate in our loyalty program?'),
-    (1, 18, 'How would you rate the relevance of our product recommendations?'),
-    (1, 19, 'How likely are you to refer a friend to our company?'),
-    (1, 20, 'Rate the responsiveness of our website on different devices.'),
-    (1, 21, 'How satisfied are you with the frequency of our product updates?'),
-    (1, 22, 'On a scale from 1 to 10, how well do our products meet your needs?'),
-    (1, 23, 'How would you rate the accessibility of our customer service?'),
-    (1, 24, 'How likely are you to provide feedback to us in the future?'),
-    (1, 25, 'Rate the reliability of our product information.'),
-    (1, 26, 'How satisfied are you with the level of customization we offer?'),
-    (1, 27, 'On a scale from 1 to 10, how likely are you to attend our future events?'),
-    (1, 28, 'How would you rate the clarity of our return and refund policy?'),
-    (1, 29, 'How likely are you to explore other products in our catalog?'),
-    (1, 30, 'Rate the value for money of our products.');
+    (1, 7, 'On a scale from 1 to 10, how likely are you to purchase from us again?');
+--     (1, 8, 'How would you rate the speed of our delivery service?'),
+--     (1, 9, 'How likely are you to engage with us on social media in the future?'),
+--     (1, 10, 'Rate the helpfulness of our customer support team.'),
+--     (1, 11, 'How satisfied are you with the variety of products we offer?'),
+--     (1, 12, 'On a scale from 1 to 10, how clear is our pricing structure?'),
+--     (1, 13, 'How would you rate the accuracy of product descriptions on our website?'),
+--     (1, 14, 'How effective do you find our email marketing campaigns?'),
+--     (1, 15, 'Rate the ease of use of our mobile app.'),
+--     (1, 16, 'How satisfied are you with the selection of payment options available?'),
+--     (1, 17, 'On a scale from 1 to 10, how likely are you to participate in our loyalty program?'),
+--     (1, 18, 'How would you rate the relevance of our product recommendations?'),
+--     (1, 19, 'How likely are you to refer a friend to our company?'),
+--     (1, 20, 'Rate the responsiveness of our website on different devices.'),
+--     (1, 21, 'How satisfied are you with the frequency of our product updates?'),
+--     (1, 22, 'On a scale from 1 to 10, how well do our products meet your needs?'),
+--     (1, 23, 'How would you rate the accessibility of our customer service?'),
+--     (1, 24, 'How likely are you to provide feedback to us in the future?'),
+--     (1, 25, 'Rate the reliability of our product information.'),
+--     (1, 26, 'How satisfied are you with the level of customization we offer?'),
+--     (1, 27, 'On a scale from 1 to 10, how likely are you to attend our future events?'),
+--     (1, 28, 'How would you rate the clarity of our return and refund policy?'),
+--     (1, 29, 'How likely are you to explore other products in our catalog?'),
+--     (1, 30, 'Rate the value for money of our products.');
 
 
 -- Insert data into your table (assuming the table is named 'subtheme_emails')
@@ -955,51 +955,51 @@ VALUES
 --     (10, 'user10@example.com');
 
 
-INSERT INTO multiple_choice_question_answers (answers_id, multiple_choice_question_id)
-VALUES
-    (1, 1),  -- Answer ID 1 for Question ID 1
-    (2, 2),  -- Answer ID 2 for Question ID 2
-    (3, 3),  -- Answer ID 3 for Question ID 3
-    (4, 4),  -- Answer ID 4 for Question ID 4
-    (5, 5),  -- Answer ID 5 for Question ID 5
-    (6, 6),  -- Answer ID 6 for Question ID 6
-    (7, 7),  -- Answer ID 7 for Question ID 7
-    (8, 8),  -- Answer ID 8 for Question ID 8
-    (9, 9),  -- Answer ID 9 for Question ID 9
-    (10, 10); -- Answer ID 10 for Question ID 10
+-- INSERT INTO multiple_choice_question_answers (answers_id, multiple_choice_question_id)
+-- VALUES
+--     (1, 1),  -- Answer ID 1 for Question ID 1
+--     (2, 2),  -- Answer ID 2 for Question ID 2
+--     (3, 3),  -- Answer ID 3 for Question ID 3
+--     (4, 4),  -- Answer ID 4 for Question ID 4
+--     (5, 5),  -- Answer ID 5 for Question ID 5
+--     (6, 6),  -- Answer ID 6 for Question ID 6
+--     (7, 7),  -- Answer ID 7 for Question ID 7
+--     (8, 8),  -- Answer ID 8 for Question ID 8
+--     (9, 9),  -- Answer ID 9 for Question ID 9
+--     (10, 10); -- Answer ID 10 for Question ID 10
 
 
 
-INSERT INTO open_question_answers (answers_id, open_question_id)
-VALUES
-    (3, 3),  -- Mapping answer ID 3 to question ID 3
-    (4, 4),  -- Mapping answer ID 4 to question ID 4
-    (5, 5),  -- Mapping answer ID 5 to question ID 5
-    (6, 6),  -- Mapping answer ID 6 to question ID 6
-    (7, 7),  -- Mapping answer ID 7 to question ID 7
-    (8, 8),  -- Mapping answer ID 8 to question ID 8
-    (9, 9),  -- Mapping answer ID 9 to question ID 9
-    (10, 10),  -- Mapping answer ID 10 to question ID 10
-    (11, 11),  -- Mapping answer ID 11 to question ID 11
-    (12, 12),  -- Mapping answer ID 12 to question ID 12
-    (13, 13),  -- Mapping answer ID 13 to question ID 13
-    (14, 14),  -- Mapping answer ID 14 to question ID 14
-    (15, 15),  -- Mapping answer ID 15 to question ID 15
-    (16, 16),  -- Mapping answer ID 16 to question ID 16
-    (17, 17),  -- Mapping answer ID 17 to question ID 17
-    (18, 18),  -- Mapping answer ID 18 to question ID 18
-    (19, 19),  -- Mapping answer ID 19 to question ID 19
-    (20, 20),  -- Mapping answer ID 20 to question ID 20
-    (21, 21),  -- Mapping answer ID 21 to question ID 21
-    (22, 22),  -- Mapping answer ID 22 to question ID 22
-    (23, 23),  -- Mapping answer ID 23 to question ID 23
-    (24, 24),  -- Mapping answer ID 24 to question ID 24
-    (25, 25),  -- Mapping answer ID 25 to question ID 25
-    (26, 26),  -- Mapping answer ID 26 to question ID 26
-    (27, 27),  -- Mapping answer ID 27 to question ID 27
-    (28, 28),  -- Mapping answer ID 28 to question ID 28
-    (29, 29),  -- Mapping answer ID 29 to question ID 29
-    (30, 30);
+-- INSERT INTO open_question_answers (answers_id, open_question_id)
+-- VALUES
+--     (3, 3),  -- Mapping answer ID 3 to question ID 3
+--     (4, 4),  -- Mapping answer ID 4 to question ID 4
+--     (5, 5),  -- Mapping answer ID 5 to question ID 5
+--     (6, 6),  -- Mapping answer ID 6 to question ID 6
+--     (7, 7),  -- Mapping answer ID 7 to question ID 7
+--     (8, 8),  -- Mapping answer ID 8 to question ID 8
+--     (9, 9),  -- Mapping answer ID 9 to question ID 9
+--     (10, 10),  -- Mapping answer ID 10 to question ID 10
+--     (11, 11),  -- Mapping answer ID 11 to question ID 11
+--     (12, 12),  -- Mapping answer ID 12 to question ID 12
+--     (13, 13),  -- Mapping answer ID 13 to question ID 13
+--     (14, 14),  -- Mapping answer ID 14 to question ID 14
+--     (15, 15),  -- Mapping answer ID 15 to question ID 15
+--     (16, 16),  -- Mapping answer ID 16 to question ID 16
+--     (17, 17),  -- Mapping answer ID 17 to question ID 17
+--     (18, 18),  -- Mapping answer ID 18 to question ID 18
+--     (19, 19),  -- Mapping answer ID 19 to question ID 19
+--     (20, 20),  -- Mapping answer ID 20 to question ID 20
+--     (21, 21),  -- Mapping answer ID 21 to question ID 21
+--     (22, 22),  -- Mapping answer ID 22 to question ID 22
+--     (23, 23),  -- Mapping answer ID 23 to question ID 23
+--     (24, 24),  -- Mapping answer ID 24 to question ID 24
+--     (25, 25),  -- Mapping answer ID 25 to question ID 25
+--     (26, 26),  -- Mapping answer ID 26 to question ID 26
+--     (27, 27),  -- Mapping answer ID 27 to question ID 27
+--     (28, 28),  -- Mapping answer ID 28 to question ID 28
+--     (29, 29),  -- Mapping answer ID 29 to question ID 29
+--     (30, 30);
 
 -- INSERT INTO proposal (like_number, proposal_status, date_time, id, subtheme_id, contact_info_email, description, image, video)
 -- VALUES

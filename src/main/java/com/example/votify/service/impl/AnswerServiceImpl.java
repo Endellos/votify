@@ -60,6 +60,7 @@ public class AnswerServiceImpl implements AnswerService {
         return answerRepository.save(answer);
     }
 
+    @Override
     @Transactional
     public void createMultipleChoiceAnswer(NewMultipleChoiceAnswerDTO newDto) {
         // Fetch the necessary data for creating a MultipleChoiceAnswer
@@ -73,8 +74,11 @@ public class AnswerServiceImpl implements AnswerService {
 
         try {
             var question = questionService.getQuestionById(newDto.getQuestionId());
+            System.out.println("QuestionContent: " + question.getQuestionContent());
             multipleChoiceAnswer.setQuestion(question);
             question.addAnswer(multipleChoiceAnswer);
+            System.out.println(multipleChoiceAnswer);
+            System.out.println(question);
 //        questionService.save(question);
             save(multipleChoiceAnswer);
         } catch (EntityNotFoundException e) {

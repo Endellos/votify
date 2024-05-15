@@ -300,7 +300,7 @@ function displayQuestion(questionObj, index) {
     let image = document.getElementById("container-image");
 
     document.querySelector('.pause-container').addEventListener('click', () => {
-        if (pausebutton === 0) {
+        if (pauseButton === 0) {
             resetStopwatch();
             answerButton.disabled = true;
             answerButton.style.background = 'linear-gradient(107.93deg, rgba(227, 227, 227, 0.35) 2.63%, rgba(241, 241, 241, 0.4) 101.05%)';

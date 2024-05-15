@@ -23,5 +23,10 @@ public class MultipleChoiceAnswer extends Answer{
         this.selectedChoices = selectedChoices;
     }
 
-
+    @Override
+    public String toString() {
+        return "MultipleChoiceAnswer{" +
+                "selectedChoices=" + selectedChoices +
+                '}';
+    }
 }

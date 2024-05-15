@@ -22,12 +22,14 @@ public class AnswerRestController {
     @PostMapping("/create/multiple-choice")
     public ResponseEntity<String> createMultipleChoiceAnswer(@RequestBody NewMultipleChoiceAnswerDTO newDto) {
         try {
+            System.out.println("Received DTO: " + newDto.getSelectedChoicesIds());
             answerService.createMultipleChoiceAnswer(newDto);
             return ResponseEntity.ok("Multiple choice answer created successfully!");
         } catch (Exception e) {
-            return ResponseEntity.badRequest().body( e.getMessage());
+            return ResponseEntity.badRequest().body(e.getMessage());
         }
     }
+
 
 
     @PostMapping("/create/single-choice")
