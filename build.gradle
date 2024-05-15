@@ -42,6 +42,9 @@ dependencies {
     implementation 'com.google.cloud:google-cloud-vision:3.41.0'
     implementation 'com.fasterxml.jackson.core:jackson-databind'
     implementation 'com.google.code.gson:gson:2.8.9'
+
+    runtimeOnly "org.webjars:bootstrap:5.3.3"
+
     implementation group: 'com.google.cloud', name: 'google-cloud-storage', version: '2.37.0'
 
 
