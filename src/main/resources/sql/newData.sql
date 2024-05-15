@@ -2,55 +2,71 @@ INSERT INTO "organization" (name, description, organization_type, is_blocked)
 VALUES ('ABC Corporation', 'Technology solutions provider', 'TECHNOLOGY', FALSE);
 
 
-INSERT INTO "users" (first_name, last_name, username, password, is_blocked, block_expiration_time, role, organization_id, dtype)
-VALUES
-    ('hamed', 'mahdavi', 'hamedAdmin', '$2a$10$znGn7kb5N/S4D2bc.veqEOFA5rfbZYNCeDT5CG5MCQ0Nh9hZHaiFa', FALSE, null, 'ORG_ADMIN', 1, 'DISC_ORG_ADMIN');
+INSERT INTO "users" (first_name, last_name, username, password, is_blocked, block_expiration_time, role,
+                     organization_id, dtype)
+VALUES ('hamed', 'mahdavi', 'hamedAdmin', '$2a$10$znGn7kb5N/S4D2bc.veqEOFA5rfbZYNCeDT5CG5MCQ0Nh9hZHaiFa', FALSE, null,
+        'ORG_ADMIN', 1, 'DISC_ORG_ADMIN');
 
 
 INSERT INTO project (deadline, project_status, start_data, organization_id, description, image_url, name)
-VALUES
-    ('2024-06-30', 1, '2024-04-15', 1, 'Developing new AI-driven technology solutions.', 'https://example.com/image1.jpg', 'AI Innovations');
+VALUES ('2024-06-30', 1, '2024-04-15', 1, 'Developing new AI-driven technology solutions.',
+        'https://example.com/image1.jpg', 'AI Innovations');
 
 
 INSERT INTO installation (organization_id, location, city, country)
-VALUES
-    (1, 'SCHOOL', 'Antwerp', 'Belgium');
+VALUES (1, 'SCHOOL', 'Antwerp', 'Belgium');
 
 INSERT INTO subtheme (project_id, description, name)
 VALUES (1, 'Analyze customer feedback to identify areas for improvement in product design.',
-        'Customer Feedback Analysis');
+        'Customer Feedback Analysis'),
+       (1, 'Conduct market research to understand consumer preferences and trends.', 'Market Research');
 
 INSERT INTO Flow (name, flow_type, subtheme_id, is_active)
-VALUES ('Customer Survey Flow', 1, 1, true);
+VALUES ('Customer Survey Flow', 1, 1, true),
+       ('Market Research Flow', 1, 2, true);
 
 
 INSERT INTO multiple_choice_question (id, flow_flow_id, question_content)
-VALUES (1, 1, 'What is the largest planet in our solar system?');
+VALUES (1, 1, 'What is the largest planet in our solar system?'),
+       (2, 2, 'What does DNA stand for?');
 
 
 INSERT INTO yes_no_question (id, flow_flow_id, question_content)
-VALUES (2, 1, 'Is climate change primarily caused by human activities?');
+VALUES (3, 1, 'Is climate change primarily caused by human activities?'),
+       (4, 2, 'Do you agree that electric vehicles are a good alternative to fuel-based cars?');
 
 INSERT INTO open_question (id, flow_flow_id, question_content)
-VALUES (3, 1, 'How does globalization affect local economies?');
+VALUES (5, 1, 'How does globalization affect local economies?'),
+       (6, 2, 'What are the social implications of artificial intelligence?');
 
-INSERT INTO scale_question (id, flow_flow_id,  question_content)
-VALUES
-    (4, 1, 'How satisfied are you with the ease of navigation on our website?');
+INSERT INTO scale_question (id, flow_flow_id, question_content)
+VALUES (7, 1, 'How satisfied are you with the ease of navigation on our website?'),
+       (8, 2, 'On a scale from 1 to 10, how likely are you to purchase from us again?');
 
 
 
 INSERT INTO installation_flows (installation_id, flows_id)
-VALUES
-    -- Installation 1
-    (1, 1); -- Flow 1
+VALUES (1, 1),
+       (1, 2);
 
 
 INSERT INTO choice (id, value)
-VALUES
-    (1, 'Jupiter'), (2, 'Saturn'), (3, 'Mars'), (4, 'Venus');
+VALUES (1, 'Jupiter'),
+       (2, 'Saturn'),
+       (3, 'Mars'),
+       (4, 'Venus'),
+       (5, 'Deoxyribonucleic Acid'),
+       (6, 'Ribonucleic Acid'),
+       (7, 'Acid DNA'),
+       (8, 'Basic DNA');;
 
 INSERT INTO multiple_choice_question_possible_choices (multiple_choice_question_id, possible_choices_id)
-VALUES
-    (1, 1), (1, 2), (1, 3), (1, 4);
+VALUES (1, 1),
+       (1, 2),
+       (1, 3),
+       (1, 4),
+       (2, 5),
+       (2, 6),
+       (2, 7),
+       (2, 8);
 

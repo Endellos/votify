@@ -177,6 +177,11 @@ async function updateStopwatch() {
     }
 }
 
+const changeFlowButton = document.querySelector(".change-flow-button");
+changeFlowButton.addEventListener('click', () => {
+    window.location.href = `/installation/${installationId}`;
+});
+
 const button = document.createElement('button');
 button.classList.add('question-button');
 button.textContent = 'Click me!';
