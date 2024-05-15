@@ -1,5 +1,6 @@
 package com.example.votify.presentation.controllers.mvc;
 
+import com.example.votify.service.contracts.ProposalService;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Controller;
@@ -12,8 +13,10 @@ public class ProposalController {
 
 
     private final Logger logger;
+    private final ProposalService proposalService;
 
-    public ProposalController() {
+    public ProposalController(ProposalService proposalService) {
+        this.proposalService = proposalService;
         this.logger = LoggerFactory.getLogger(ProposalController.class);
     }
 
@@ -27,6 +30,15 @@ public class ProposalController {
         model.addAttribute("subthemeId", subthemeId);
 
         return "proposals/create-proposal";
+    }
+
+    @GetMapping("/subtheme/{subthemeId}")
+    public String loadProposalsOfSubthemePage(Model model, @PathVariable Long subthemeId) {
+        logger.info("Loading proposals of subtheme page...");
+       model.addAttribute("proposals",proposalService.getAllProposalsOfSubtheme(subthemeId)) ;
+
+
+        return "proposals/proposals";
     }
 
 
