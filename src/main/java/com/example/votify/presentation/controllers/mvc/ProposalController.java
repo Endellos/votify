@@ -1,8 +1,10 @@
 package com.example.votify.presentation.controllers.mvc;
 
+import com.example.votify.security.CustomUser;
 import com.example.votify.service.contracts.ProposalService;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
@@ -33,12 +35,21 @@ public class ProposalController {
     }
 
     @GetMapping("/subtheme/{subthemeId}")
-    public String loadProposalsOfSubthemePage(Model model, @PathVariable Long subthemeId) {
+    public String proposalsOfSubthemePage(Model model, @PathVariable Long subthemeId) {
         logger.info("Loading proposals of subtheme page...");
-       model.addAttribute("proposals",proposalService.getAllProposalsOfSubtheme(subthemeId)) ;
+        model.addAttribute("proposals", proposalService.getAllProposalsOfSubtheme(subthemeId));
 
 
         return "proposals/proposals";
+    }
+
+    @GetMapping
+    public String singleProposal(Model model, @RequestParam("proposalId") Long proposalId) {
+        logger.info("Loading single proposal page...");
+
+
+        model.addAttribute("proposal", proposalService.getProposalById(proposalId));
+        return "proposals/one-proposal";
     }
 
 
