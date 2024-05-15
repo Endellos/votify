@@ -77,9 +77,6 @@ public class AnswerServiceImpl implements AnswerService {
             System.out.println("QuestionContent: " + question.getQuestionContent());
             multipleChoiceAnswer.setQuestion(question);
             question.addAnswer(multipleChoiceAnswer);
-            System.out.println(multipleChoiceAnswer);
-            System.out.println(question);
-//        questionService.save(question);
             save(multipleChoiceAnswer);
         } catch (EntityNotFoundException e) {
             logger.error("Failed to create multiple choice answer: " + e.getMessage());

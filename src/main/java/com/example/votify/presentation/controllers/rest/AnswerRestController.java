@@ -2,6 +2,9 @@ package com.example.votify.presentation.controllers.rest;
 
 import com.example.votify.presentation.dtos.answerDTOs.*;
 import com.example.votify.service.contracts.AnswerService;
+import com.example.votify.service.impl.AnswerServiceImpl;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -13,6 +16,7 @@ import org.springframework.web.bind.annotation.RestController;
 public class AnswerRestController {
 
     private final AnswerService answerService;
+    private Logger logger = LoggerFactory.getLogger(AnswerRestController.class);
 
     public AnswerRestController(AnswerService answerService) {
         this.answerService = answerService;
@@ -26,6 +30,7 @@ public class AnswerRestController {
             answerService.createMultipleChoiceAnswer(newDto);
             return ResponseEntity.ok("Multiple choice answer created successfully!");
         } catch (Exception e) {
+            logger.error(e.getMessage());
             return ResponseEntity.badRequest().body(e.getMessage());
         }
     }
