@@ -15,7 +15,6 @@ public class VisionServiceImp implements VisionService {
 
     private final ImageAnnotatorClient imageAnnotatorClient;
 
-    @Autowired
     public VisionServiceImp(ImageAnnotatorClient imageAnnotatorClient) {
         this.imageAnnotatorClient = imageAnnotatorClient;
     }

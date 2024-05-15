@@ -16,7 +16,6 @@ import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
 
-import static com.google.cloud.vision.v1.Likelihood.POSSIBLE_VALUE;
 
 @RestController
 @RequestMapping("/api/proposals")
