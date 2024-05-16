@@ -23,7 +23,7 @@ public class ProposalController {
     }
 
 
-    @GetMapping
+    @GetMapping("/add")
     public String loadAddProposalPage(Model model, @RequestParam(value = "email") String email,
                                       @RequestParam("subthemeId") Long subthemeId) {
         logger.info("Loading add proposal page...");
