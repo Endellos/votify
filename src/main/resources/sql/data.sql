@@ -22,16 +22,16 @@ VALUES
     ('Leonid', 'romaniukha', 'LeonidAdmin', '$2a$10$znGn7kb5N/S4D2bc.veqEOFA5rfbZYNCeDT5CG5MCQ0Nh9hZHaiFa', FALSE, null, 'ORG_ADMIN', 6, 'DISC_ORG_ADMIN'),
     ('Facilitator', '1', 'Facilitator1Admin', '$2a$10$znGn7kb5N/S4D2bc.veqEOFA5rfbZYNCeDT5CG5MCQ0Nh9hZHaiFa', FALSE, null, 'ORG_ADMIN', 6, 'DISC_ORG_ADMIN'),
     ('artem', 'diakunchak', 'artemAdmin', '$2a$10$znGn7kb5N/S4D2bc.veqEOFA5rfbZYNCeDT5CG5MCQ0Nh9hZHaiFa', FALSE, null, 'ORG_ADMIN', 5, 'DISC_ORG_ADMIN'),
-    ('Alice', 'Johnson', 'AliceAdmin', '$2a$10$znGn7kb5N/S4D2bc.veqEOFA5rfbZYNCeDT5CG5MCQ0Nh9hZHaiFa', FALSE, null, 'ORG_ADMIN', 3, 'DISC_ORG_ADMIN'),
-    ('Bob', 'Smith', 'BobAdmin', '$2a$10$znGn7kb5N/S4D2bc.veqEOFA5rfbZYNCeDT5CG5MCQ0Nh9hZHaiFa', FALSE, null, 'ORG_ADMIN', 7, 'DISC_ORG_ADMIN'),
-    ('Carmen', 'Lopez', 'CarmenAdmin', '$2a$10$znGn7kb5N/S4D2bc.veqEOFA5rfbZYNCeDT5CG5MCQ0Nh9hZHaiFa', FALSE, null, 'ORG_ADMIN', 8, 'DISC_ORG_ADMIN'),
-    ('David', 'Nguyen', 'DavidAdmin', '$2a$10$znGn7kb5N/S4D2bc.veqEOFA5rfbZYNCeDT5CG5MCQ0Nh9hZHaiFa', FALSE, null, 'ORG_ADMIN', 9, 'DISC_ORG_ADMIN'),
-    ('Elena', 'Sato', 'ElenaAdmin', '$2a$10$znGn7kb5N/S4D2bc.veqEOFA5rfbZYNCeDT5CG5MCQ0Nh9hZHaiFa', FALSE, null, 'ORG_ADMIN', 10, 'DISC_ORG_ADMIN'),
-    ('Faisal', 'Khan', 'FaisalAdmin', '$2a$10$znGn7kb5N/S4D2bc.veqEOFA5rfbZYNCeDT5CG5MCQ0Nh9hZHaiFa', FALSE, null, 'ORG_ADMIN', 1, 'DISC_ORG_ADMIN'),
-    ('Grace', 'OConnor', 'GraceAdmin', '$2a$10$znGn7kb5N/S4D2bc.veqEOFA5rfbZYNCeDT5CG5MCQ0Nh9hZHaiFa', FALSE, null, 'ORG_ADMIN', 2, 'DISC_ORG_ADMIN'),
-    ('Hiro', 'Tanaka', 'HiroAdmin', '$2a$10$znGn7kb5N/S4D2bc.veqEOFA5rfbZYNCeDT5CG5MCQ0Nh9hZHaiFa', FALSE, null, 'ORG_ADMIN', 3, 'DISC_ORG_ADMIN'),
-    ('Isabella', 'Martinez', 'IsabellaAdmin', '$2a$10$znGn7kb5N/S4D2bc.veqEOFA5rfbZYNCeDT5CG5MCQ0Nh9hZHaiFa', FALSE, null, 'ORG_ADMIN', 4, 'DISC_ORG_ADMIN'),
-    ('Jake', 'Zhang', 'JakeAdmin', '$2a$10$znGn7kb5N/S4D2bc.veqEOFA5rfbZYNCeDT5CG5MCQ0Nh9hZHaiFa', FALSE, null, 'ORG_ADMIN', 5, 'DISC_ORG_ADMIN');
+    ('Alice', 'Johnson', 'AliceAdmin', '$2a$10$znGn7kb5N/S4D2bc.veqEOFA5rfbZYNCeDT5CG5MCQ0Nh9hZHaiFa', FALSE, null, 'ORG_ADMIN', 3, 'DISC_ORG_ADMIN');
+--     ('Bob', 'Smith', 'BobAdmin', '$2a$10$znGn7kb5N/S4D2bc.veqEOFA5rfbZYNCeDT5CG5MCQ0Nh9hZHaiFa', FALSE, null, 'ORG_ADMIN', 7, 'DISC_ORG_ADMIN'),
+--     ('Carmen', 'Lopez', 'CarmenAdmin', '$2a$10$znGn7kb5N/S4D2bc.veqEOFA5rfbZYNCeDT5CG5MCQ0Nh9hZHaiFa', FALSE, null, 'ORG_ADMIN', 8, 'DISC_ORG_ADMIN'),
+--     ('David', 'Nguyen', 'DavidAdmin', '$2a$10$znGn7kb5N/S4D2bc.veqEOFA5rfbZYNCeDT5CG5MCQ0Nh9hZHaiFa', FALSE, null, 'ORG_ADMIN', 9, 'DISC_ORG_ADMIN'),
+--     ('Elena', 'Sato', 'ElenaAdmin', '$2a$10$znGn7kb5N/S4D2bc.veqEOFA5rfbZYNCeDT5CG5MCQ0Nh9hZHaiFa', FALSE, null, 'ORG_ADMIN', 10, 'DISC_ORG_ADMIN'),
+--     ('Faisal', 'Khan', 'FaisalAdmin', '$2a$10$znGn7kb5N/S4D2bc.veqEOFA5rfbZYNCeDT5CG5MCQ0Nh9hZHaiFa', FALSE, null, 'ORG_ADMIN', 1, 'DISC_ORG_ADMIN'),
+--     ('Grace', 'OConnor', 'GraceAdmin', '$2a$10$znGn7kb5N/S4D2bc.veqEOFA5rfbZYNCeDT5CG5MCQ0Nh9hZHaiFa', FALSE, null, 'ORG_ADMIN', 2, 'DISC_ORG_ADMIN'),
+--     ('Hiro', 'Tanaka', 'HiroAdmin', '$2a$10$znGn7kb5N/S4D2bc.veqEOFA5rfbZYNCeDT5CG5MCQ0Nh9hZHaiFa', FALSE, null, 'ORG_ADMIN', 3, 'DISC_ORG_ADMIN'),
+--     ('Isabella', 'Martinez', 'IsabellaAdmin', '$2a$10$znGn7kb5N/S4D2bc.veqEOFA5rfbZYNCeDT5CG5MCQ0Nh9hZHaiFa', FALSE, null, 'ORG_ADMIN', 4, 'DISC_ORG_ADMIN'),
+--     ('Jake', 'Zhang', 'JakeAdmin', '$2a$10$znGn7kb5N/S4D2bc.veqEOFA5rfbZYNCeDT5CG5MCQ0Nh9hZHaiFa', FALSE, null, 'ORG_ADMIN', 5, 'DISC_ORG_ADMIN');
 
 
 

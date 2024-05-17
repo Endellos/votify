@@ -43,13 +43,21 @@ public class ProposalController {
         return "proposals/proposals";
     }
 
-    @GetMapping
-    public String singleProposal(Model model, @RequestParam("proposalId") Long proposalId) {
+    @GetMapping("{proposalId}")
+    public String singleProposal(Model model, @PathVariable("proposalId") Long proposalId, @AuthenticationPrincipal CustomUser customUser) {
         logger.info("Loading single proposal page...");
-
-
-        model.addAttribute("proposal", proposalService.getProposalById(proposalId));
-        return "proposals/one-proposal";
+      if(proposalService.isUsersOrganizationOwnerOfProposal(customUser.getOrganizationId(), proposalId)){
+          var proposal =  proposalService.getProposalById(proposalId);
+          var formatedDate = proposal.getCreationTime().format(java.time.format.DateTimeFormatter.ofPattern("dd-MM-yyyy HH:mm"));
+          model.addAttribute("proposal", proposal);
+            model.addAttribute("formatedDate", formatedDate);
+          return "proposals/one-proposal";
+        }
+       else {
+          model.addAttribute("errorCode", 403);
+          model.addAttribute("errorMessage", "You do not have permission to view this proposal.");
+           return "error";
+       }
     }
 
 

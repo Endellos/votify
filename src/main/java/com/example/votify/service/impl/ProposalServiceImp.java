@@ -9,14 +9,13 @@ import com.example.votify.persistance.*;
 import com.example.votify.presentation.dtos.proposalsDTOs.CommentResponseDTO;
 import com.example.votify.presentation.dtos.proposalsDTOs.ProposalResponseDTO;
 import com.example.votify.service.contracts.*;
-import jakarta.transaction.Transactional;
+
 import org.modelmapper.ModelMapper;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
-import org.springframework.http.HttpStatus;
-import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.multipart.MultipartFile;
 
 import java.io.IOException;
@@ -48,9 +47,12 @@ public class ProposalServiceImp implements ProposalService {
     private final EmailService emailService;
     private final ModelMapper modelMapper;
 
+    private final OrganizationRepository organizationRepository;
+
+
     private final Logger logger;
 
-    public ProposalServiceImp(ProposalRepository proposalRepository, ContactInfoRepository contactInfoRepository, CommentsRepository commentsRepository, VisionService visionService, TextModerateService textModerateService, GoogleCloudStorageBucketRestService storageBucketRestService, SubthemeRepository subthemeRepository, EmailService emailService, ModelMapper modelMapper) {
+    public ProposalServiceImp(ProposalRepository proposalRepository, ContactInfoRepository contactInfoRepository, CommentsRepository commentsRepository, VisionService visionService, TextModerateService textModerateService, GoogleCloudStorageBucketRestService storageBucketRestService, SubthemeRepository subthemeRepository, EmailService emailService, ModelMapper modelMapper, OrganizationRepository organizationRepository) {
         this.proposalRepository = proposalRepository;
         this.contactInfoRepository = contactInfoRepository;
         this.commentsRepository = commentsRepository;
@@ -60,6 +62,8 @@ public class ProposalServiceImp implements ProposalService {
         this.subthemeRepository = subthemeRepository;
         this.emailService = emailService;
         this.modelMapper = modelMapper;
+        this.organizationRepository = organizationRepository;
+
         this.logger = LoggerFactory.getLogger(ProposalServiceImp.class);
     }
 
@@ -162,9 +166,21 @@ public class ProposalServiceImp implements ProposalService {
     public void sendEmailAskingForProposal(String email, Long subthemeId) {
         String subject = "Proposal Request";
         String link = String.format("%s/proposal/add?email=%s&subthemeId=%d", domain, email, subthemeId);
-        String message = String.format("Thank you for your interest in our project. We want to hear about your ideas. Please submit your proposal to: \n %s ", link) ;
+        String message = String.format("Thank you for your interest in our project. We want to hear about your ideas. Please submit your proposal to: \n %s ", link);
 
         emailService.sendEmail(email, subject, message);
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public boolean isUsersOrganizationOwnerOfProposal(Long organizationId, Long proposalId) {
+//      find org
+        var org = organizationRepository.findWithProjectsById(organizationId).orElseThrow(() -> new EntityNotFoundException("Organization Not Found!"));
+        return org.getProjects().stream()
+                .flatMap(project -> project.getSubthemes().stream())
+                .flatMap(subtheme -> subtheme.getProposals().stream())
+                .anyMatch(proposal -> proposal.getId().equals(proposalId));
+
     }
 
 

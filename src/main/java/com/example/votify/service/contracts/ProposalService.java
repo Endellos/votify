@@ -31,4 +31,6 @@ public interface ProposalService {
     void createContactInfo(String email, Long subthemeId);
 
     void sendEmailAskingForProposal(String email, Long subthemeId);
+
+    boolean isUsersOrganizationOwnerOfProposal(Long organizationId, Long proposalId);
 }
