@@ -9,7 +9,7 @@ import com.example.votify.presentation.dtos.flowDTOs.NewFlowDTO;
 import java.util.List;
 
 public interface FlowService {
-    Flow createNewFlow(NewFlowDTO flowDTO, int projectId);
+    Flow createNewFlow(NewFlowDTO flowDTO, Long projectId);
 
     void pauseOrResumeFlow(Long id, boolean isActive);
 

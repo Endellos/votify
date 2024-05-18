@@ -35,7 +35,7 @@ public class SubthemeServiceImpl implements SubthemeService {
 
 
     @Override
-    public Subtheme getByNameAndProjectId(String subtheme, int projectId) {
+    public Subtheme getByNameAndProjectId(String subtheme, Long projectId) {
         return subthemeRepository.findByProjectIdAndName(projectId, subtheme);
     }
 

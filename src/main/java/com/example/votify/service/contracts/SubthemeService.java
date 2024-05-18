@@ -9,7 +9,7 @@ public interface SubthemeService {
 
     Subtheme add(String title, String description, Long id);
 
-    Subtheme getByNameAndProjectId(String subtheme, int projectId);
+    Subtheme getByNameAndProjectId(String subtheme, Long projectId);
 
     List<Subtheme> getSubtheme(Long projectId);
     Subtheme getSubthemeById(Long subthemeId);

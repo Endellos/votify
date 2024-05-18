@@ -24,6 +24,7 @@ import java.util.List;
 import java.util.concurrent.ExecutionException;
 
 import static com.google.cloud.vision.v1.Likelihood.POSSIBLE_VALUE;
+import static com.google.cloud.vision.v1.Likelihood.UNLIKELY_VALUE;
 
 @Service
 public class ProposalServiceImp implements ProposalService {
@@ -90,13 +91,13 @@ public class ProposalServiceImp implements ProposalService {
     public ProposalResponseDTO addProposal(Long subthemeId, String contactEmail, String description, MultipartFile image) throws IOException, ExecutionException, InterruptedException {
 
 
-        int visionResult = image != null ? visionService.detectSafeSearch(image) : 0;
+        double visionResult = image != null ? visionService.detectSafeSearch(image) : 0;
         double avgTextModerationConf = textModerateService.moderateText(description);
 
         logger.info("Vision adults value: {}", visionResult);
         logger.info("Moderate Text conf value: {}", avgTextModerationConf);
 
-        if (visionResult > POSSIBLE_VALUE || avgTextModerationConf > TEXT_MODERATION_THRESHOLD) {
+        if (visionResult > UNLIKELY_VALUE || avgTextModerationConf > TEXT_MODERATION_THRESHOLD) {
 
             throw new ProposalContentNotAcceptableException("Proposal Description or Image violates " +
                     "the terms and conditions of out platform!");

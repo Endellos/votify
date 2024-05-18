@@ -10,6 +10,7 @@ import com.example.votify.domain.project.Statement;
 import com.example.votify.domain.project.Subtheme;
 import com.example.votify.domain.question.MultipleChoiceQuestion;
 import com.example.votify.domain.user.Organization;
+import com.example.votify.exceptions.EntityNotFoundException;
 import com.example.votify.exceptions.ProjectNotFoundException;
 import com.example.votify.persistance.ProjectRepository;
 import com.example.votify.service.contracts.*;
@@ -126,7 +127,7 @@ public class ProjectServiceImpl implements ProjectService {
     @Override
     public Project getProjectById(Long id) {
         Optional<Project> projectOptional = projectRepository.findById(id);
-        return projectOptional.orElseThrow(() -> new ProjectNotFoundException("Project not found with id: " + id));
+        return projectOptional.orElseThrow(() -> new EntityNotFoundException("Project not found with id: " + id));
     }
 
 

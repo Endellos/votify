@@ -11,7 +11,7 @@ import java.util.List;
 public interface SubthemeRepository extends JpaRepository<Subtheme, Long> {
 
     @Query("SELECT s FROM Subtheme s WHERE s.project.id = :projectId AND s.name = :subthemeName")
-    Subtheme findByProjectIdAndName(int projectId, String subthemeName);
+    Subtheme findByProjectIdAndName(Long projectId, String subthemeName);
 
     @Query("SELECT s FROM Subtheme s LEFT JOIN FETCH s.flows WHERE s.project.id = :projectId")
     List<Subtheme> findByProjectIdWithFlows(Long projectId);

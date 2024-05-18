@@ -5,8 +5,10 @@ import com.example.votify.domain.question.Question;
 import com.example.votify.exceptions.EntityNotFoundException;
 
 import com.example.votify.exceptions.FlowNotFoundException;
+import com.example.votify.exceptions.ProjectNotFoundException;
 import com.example.votify.exceptions.SubthemeNotFoundException;
 import com.example.votify.persistance.FlowRepository;
+import com.example.votify.persistance.ProjectRepository;
 import com.example.votify.persistance.QuestionRepository;
 import com.example.votify.persistance.StatementRepository;
 import com.example.votify.presentation.dtos.flowDTOs.NewFlowDTO;
@@ -25,34 +27,38 @@ public class FlowServiceImpl implements FlowService {
     private final StatementRepository statementRepository;
     private final QuestionRepository questionRepository;
     private final SubthemeService subthemeService;
+    private final ProjectRepository projectRepository;
 
     @Autowired
-    public FlowServiceImpl(FlowRepository repository, StatementRepository statementRepository, QuestionRepository questionRepository, SubthemeService subthemeService) {
+    public FlowServiceImpl(FlowRepository repository, StatementRepository statementRepository, QuestionRepository questionRepository, SubthemeService subthemeService, ProjectRepository projectRepository) {
         this.flowRepository = repository;
         this.statementRepository = statementRepository;
         this.questionRepository = questionRepository;
         this.subthemeService = subthemeService;
+        this.projectRepository = projectRepository;
     }
 
     @Override
     @Transactional
-    public Flow createNewFlow(NewFlowDTO newFlowDTO, int projectId) {
+    public Flow createNewFlow(NewFlowDTO newFlowDTO, Long projectId) {
         final Flow flow = new Flow();
+
+        projectRepository.findById(projectId).orElseThrow(() -> new EntityNotFoundException("Project Not Found"));
+
         Subtheme subtheme = subthemeService.getByNameAndProjectId(newFlowDTO.subtheme(), projectId);
         if (subtheme == null) {
-            throw new SubthemeNotFoundException("Subtheme not found");
+            throw new EntityNotFoundException("Subtheme not found");
         }
         flow.setSubtheme(subtheme);
         flow.setName(newFlowDTO.name());
         flow.setFlowType(FlowType.valueOf(newFlowDTO.flowType()));
-        flow.setSubtheme(subtheme);
         return flowRepository.save(flow);
     }
 
 
     @Override
     public void pauseOrResumeFlow(Long id, boolean isActive) {
-        Flow flow = flowRepository.getFlowById(id).orElseThrow(() -> new FlowNotFoundException("Flow not found"));
+        Flow flow = flowRepository.getFlowById(id).orElseThrow(() -> new EntityNotFoundException("Flow not found"));
         flow.setActive(isActive);
         flowRepository.save(flow);
     }

@@ -7,6 +7,7 @@ import com.example.votify.exceptions.FlowNotFoundException;
 import com.example.votify.presentation.dtos.flowDTOs.*;
 
 import com.example.votify.service.contracts.FlowService;
+import com.example.votify.service.contracts.ProjectService;
 import org.modelmapper.ModelMapper;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -23,13 +24,16 @@ import java.util.List;
 public class FlowRestController {
     private final FlowService flowService;
 
+    private final ProjectService projectService;
+
     private final ModelMapper modelMapper;
 
     Logger logger = LoggerFactory.getLogger(this.getClass());
 
     @Autowired
-    public FlowRestController(FlowService flowService, ModelMapper modelMapper) {
+    public FlowRestController(FlowService flowService, ProjectService projectService, ModelMapper modelMapper) {
         this.flowService = flowService;
+        this.projectService = projectService;
         this.modelMapper = modelMapper;
     }
 
@@ -59,10 +63,11 @@ public class FlowRestController {
                                                 @PathVariable("projectId") Long projectId) {
 
         try {
-            System.out.println(changeStateFlowDTO.isActive());
+
+            projectService.getProjectById(projectId);
             flowService.pauseOrResumeFlow(changeStateFlowDTO.flowId(), changeStateFlowDTO.isActive());
             return ResponseEntity.noContent().build();
-        } catch (FlowNotFoundException e) {
+        } catch (EntityNotFoundException e) {
             logger.error(e.getMessage());
             return ResponseEntity.notFound().build();
         } catch (Exception e) {
@@ -74,18 +79,20 @@ public class FlowRestController {
 
 
     @PostMapping
-    public ResponseEntity<FlowResponseDTO> createNewFlow(@RequestBody NewFlowDTO newFlowDTO, @PathVariable("projectId") int projectId) {
+    public ResponseEntity<FlowResponseDTO> createNewFlow(@RequestBody NewFlowDTO newFlowDTO, @PathVariable("projectId") Long projectId) {
 
         try {
+
             Flow flow = flowService.createNewFlow(newFlowDTO, projectId);
             FlowResponseDTO responseDTO = modelMapper.map(flow, FlowResponseDTO.class);
             return ResponseEntity.status(HttpStatus.CREATED).body(responseDTO);
+
         } catch (EntityNotFoundException e) {
-            logger.error(e.getMessage());
-            return ResponseEntity.status(HttpStatus.NOT_FOUND).body(null);
+            logger.error("EntityNotFoundException: {}", e.getMessage());
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).build();
         } catch (Exception e) {
-            logger.error(e.getMessage());
-            return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(null);
+            logger.error("General Exception: {}", e.getMessage());
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).build();
         }
 
 

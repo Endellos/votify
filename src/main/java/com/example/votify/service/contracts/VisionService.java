@@ -5,5 +5,5 @@ import org.springframework.web.multipart.MultipartFile;
 import java.io.IOException;
 
 public interface VisionService {
-    int detectSafeSearch(MultipartFile file) throws IOException;
+    double detectSafeSearch(MultipartFile file) throws IOException;
 }
