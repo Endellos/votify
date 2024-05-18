@@ -1,19 +1,19 @@
 package com.example.votify.domain.idea;
 
 import com.example.votify.domain.project.Subtheme;
-import jakarta.persistence.Entity;
-import jakarta.persistence.Id;
-import jakarta.persistence.ManyToMany;
-import jakarta.persistence.OneToOne;
+import jakarta.persistence.*;
 
 import java.util.List;
 
 @Entity
 public class ContactInfo {
     @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
     private String email;
 
-    @OneToOne
+    @ManyToOne
     private Subtheme subtheme;
 
     public ContactInfo(String email, Subtheme subtheme) {

@@ -33,9 +33,6 @@ public class Project {
     @OneToMany(mappedBy = "project", orphanRemoval = true)
     private List<Subtheme> subthemes;
 
-    @OneToMany(mappedBy = "project", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
-    private List<Proposal> proposals;
-
     public Project() {
     }
 
@@ -140,11 +137,4 @@ public class Project {
         this.subthemes = subthemes;
     }
 
-    public List<Proposal> getProposals() {
-        return proposals;
-    }
-
-    public void setProposals(List<Proposal> proposals) {
-        this.proposals = proposals;
-    }
 }

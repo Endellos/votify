@@ -22,16 +22,16 @@ VALUES
     ('Leonid', 'romaniukha', 'LeonidAdmin', '$2a$10$znGn7kb5N/S4D2bc.veqEOFA5rfbZYNCeDT5CG5MCQ0Nh9hZHaiFa', FALSE, null, 'ORG_ADMIN', 6, 'DISC_ORG_ADMIN'),
     ('Facilitator', '1', 'Facilitator1Admin', '$2a$10$znGn7kb5N/S4D2bc.veqEOFA5rfbZYNCeDT5CG5MCQ0Nh9hZHaiFa', FALSE, null, 'ORG_ADMIN', 6, 'DISC_ORG_ADMIN'),
     ('artem', 'diakunchak', 'artemAdmin', '$2a$10$znGn7kb5N/S4D2bc.veqEOFA5rfbZYNCeDT5CG5MCQ0Nh9hZHaiFa', FALSE, null, 'ORG_ADMIN', 5, 'DISC_ORG_ADMIN'),
-    ('Alice', 'Johnson', 'AliceAdmin', '$2a$10$znGn7kb5N/S4D2bc.veqEOFA5rfbZYNCeDT5CG5MCQ0Nh9hZHaiFa', FALSE, null, 'ORG_ADMIN', 3, 'DISC_ORG_ADMIN'),
-    ('Bob', 'Smith', 'BobAdmin', '$2a$10$znGn7kb5N/S4D2bc.veqEOFA5rfbZYNCeDT5CG5MCQ0Nh9hZHaiFa', FALSE, null, 'ORG_ADMIN', 7, 'DISC_ORG_ADMIN'),
-    ('Carmen', 'Lopez', 'CarmenAdmin', '$2a$10$znGn7kb5N/S4D2bc.veqEOFA5rfbZYNCeDT5CG5MCQ0Nh9hZHaiFa', FALSE, null, 'ORG_ADMIN', 8, 'DISC_ORG_ADMIN'),
-    ('David', 'Nguyen', 'DavidAdmin', '$2a$10$znGn7kb5N/S4D2bc.veqEOFA5rfbZYNCeDT5CG5MCQ0Nh9hZHaiFa', FALSE, null, 'ORG_ADMIN', 9, 'DISC_ORG_ADMIN'),
-    ('Elena', 'Sato', 'ElenaAdmin', '$2a$10$znGn7kb5N/S4D2bc.veqEOFA5rfbZYNCeDT5CG5MCQ0Nh9hZHaiFa', FALSE, null, 'ORG_ADMIN', 10, 'DISC_ORG_ADMIN'),
-    ('Faisal', 'Khan', 'FaisalAdmin', '$2a$10$znGn7kb5N/S4D2bc.veqEOFA5rfbZYNCeDT5CG5MCQ0Nh9hZHaiFa', FALSE, null, 'ORG_ADMIN', 1, 'DISC_ORG_ADMIN'),
-    ('Grace', 'OConnor', 'GraceAdmin', '$2a$10$znGn7kb5N/S4D2bc.veqEOFA5rfbZYNCeDT5CG5MCQ0Nh9hZHaiFa', FALSE, null, 'ORG_ADMIN', 2, 'DISC_ORG_ADMIN'),
-    ('Hiro', 'Tanaka', 'HiroAdmin', '$2a$10$znGn7kb5N/S4D2bc.veqEOFA5rfbZYNCeDT5CG5MCQ0Nh9hZHaiFa', FALSE, null, 'ORG_ADMIN', 3, 'DISC_ORG_ADMIN'),
-    ('Isabella', 'Martinez', 'IsabellaAdmin', '$2a$10$znGn7kb5N/S4D2bc.veqEOFA5rfbZYNCeDT5CG5MCQ0Nh9hZHaiFa', FALSE, null, 'ORG_ADMIN', 4, 'DISC_ORG_ADMIN'),
-    ('Jake', 'Zhang', 'JakeAdmin', '$2a$10$znGn7kb5N/S4D2bc.veqEOFA5rfbZYNCeDT5CG5MCQ0Nh9hZHaiFa', FALSE, null, 'ORG_ADMIN', 5, 'DISC_ORG_ADMIN');
+    ('Alice', 'Johnson', 'AliceAdmin', '$2a$10$znGn7kb5N/S4D2bc.veqEOFA5rfbZYNCeDT5CG5MCQ0Nh9hZHaiFa', FALSE, null, 'ORG_ADMIN', 3, 'DISC_ORG_ADMIN');
+--     ('Bob', 'Smith', 'BobAdmin', '$2a$10$znGn7kb5N/S4D2bc.veqEOFA5rfbZYNCeDT5CG5MCQ0Nh9hZHaiFa', FALSE, null, 'ORG_ADMIN', 7, 'DISC_ORG_ADMIN'),
+--     ('Carmen', 'Lopez', 'CarmenAdmin', '$2a$10$znGn7kb5N/S4D2bc.veqEOFA5rfbZYNCeDT5CG5MCQ0Nh9hZHaiFa', FALSE, null, 'ORG_ADMIN', 8, 'DISC_ORG_ADMIN'),
+--     ('David', 'Nguyen', 'DavidAdmin', '$2a$10$znGn7kb5N/S4D2bc.veqEOFA5rfbZYNCeDT5CG5MCQ0Nh9hZHaiFa', FALSE, null, 'ORG_ADMIN', 9, 'DISC_ORG_ADMIN'),
+--     ('Elena', 'Sato', 'ElenaAdmin', '$2a$10$znGn7kb5N/S4D2bc.veqEOFA5rfbZYNCeDT5CG5MCQ0Nh9hZHaiFa', FALSE, null, 'ORG_ADMIN', 10, 'DISC_ORG_ADMIN'),
+--     ('Faisal', 'Khan', 'FaisalAdmin', '$2a$10$znGn7kb5N/S4D2bc.veqEOFA5rfbZYNCeDT5CG5MCQ0Nh9hZHaiFa', FALSE, null, 'ORG_ADMIN', 1, 'DISC_ORG_ADMIN'),
+--     ('Grace', 'OConnor', 'GraceAdmin', '$2a$10$znGn7kb5N/S4D2bc.veqEOFA5rfbZYNCeDT5CG5MCQ0Nh9hZHaiFa', FALSE, null, 'ORG_ADMIN', 2, 'DISC_ORG_ADMIN'),
+--     ('Hiro', 'Tanaka', 'HiroAdmin', '$2a$10$znGn7kb5N/S4D2bc.veqEOFA5rfbZYNCeDT5CG5MCQ0Nh9hZHaiFa', FALSE, null, 'ORG_ADMIN', 3, 'DISC_ORG_ADMIN'),
+--     ('Isabella', 'Martinez', 'IsabellaAdmin', '$2a$10$znGn7kb5N/S4D2bc.veqEOFA5rfbZYNCeDT5CG5MCQ0Nh9hZHaiFa', FALSE, null, 'ORG_ADMIN', 4, 'DISC_ORG_ADMIN'),
+--     ('Jake', 'Zhang', 'JakeAdmin', '$2a$10$znGn7kb5N/S4D2bc.veqEOFA5rfbZYNCeDT5CG5MCQ0Nh9hZHaiFa', FALSE, null, 'ORG_ADMIN', 5, 'DISC_ORG_ADMIN');
 
 
 
@@ -1001,13 +1001,19 @@ VALUES
 --     (29, 29),  -- Mapping answer ID 29 to question ID 29
 --     (30, 30);
 
--- INSERT INTO proposal (like_number, proposal_status, date_time, id, subtheme_id, contact_info_email, description, image, video)
+-- INSERT INTO proposal (like_number, proposal_status, date_time,  subtheme_id, contact_info_email, description, image, video)
 -- VALUES
---     (45, 'DECLINED', CURRENT_TIMESTAMP, 11, 1, 'user1@example.com', 'Project aimed at providing clean drinking water access to remote rural communities using sustainable technologies.', NULL, NULL),
---     (120, 'PENDING', CURRENT_TIMESTAMP, 12, 2, 'user2@example.com', 'Initiative to establish mentorship programs for underprivileged youth to enhance their career prospects.', NULL, NULL),
---     (30, 'DECLINED', CURRENT_TIMESTAMP, 13, 3, 'user3@example.com', 'Proposal for developing an app to facilitate waste management and recycling efforts in urban areas.', NULL, NULL);
---
+--     (45, 'DECLINED', CURRENT_TIMESTAMP, 1, 'user1@example.com', 'Project aimed at providing clean drinking water access to remote rural communities using sustainable technologies.', NULL, NULL),
+--     (120, 'PENDING', CURRENT_TIMESTAMP, 2, 'user2@example.com', 'Initiative to establish mentorship programs for underprivileged youth to enhance their career prospects.', NULL, NULL),
+--     (30, 'DECLINED', CURRENT_TIMESTAMP, 3, 'user3@example.com', 'Proposal for developing an app to facilitate waste management and recycling efforts in urban areas.', NULL, NULL);
 
+
+INSERT INTO proposal (contact_email, description, image_url, creation_time, subtheme_id)
+VALUES
+    ('contact1@example.com', 'This is the first proposal.', 'https://sportshub.cbsistatic.com/i/2023/08/30/396140fc-1692-4a2a-9a76-3d4707980773/adventure-time.jpg', NOW(), 1),
+    ('contact2@example.com', 'This is the second proposal.', 'https://static1.cbrimages.com/wordpress/wp-content/uploads/2018/08/jake-the-dog-pure-css-adventure-time-wallpaper-by-sangreprimitiva-d5vs51f.jpg', NOW(), 1),
+    ('contact3@example.com', 'This is the third proposal.', 'https://www.syfy.com/sites/syfy/files/2020/04/marceline-jam.jpg', NOW(), 1),
+    ('contact3@example.com', 'This is the third proposal.', 'https://cdn.vox-cdn.com/thumbor/yD9wAvCqDc-QaAz7IJ9nN_Z5wPo=/0x0:1280x720/1200x0/filters:focal(0x0:1280x720):no_upscale()/cdn.vox-cdn.com/uploads/chorus_asset/file/12786965/maxresdefault.jpg', NOW(), 1);
 
 -- INSERT INTO proposal_comments (comments_id, proposal_id)
 -- VALUES

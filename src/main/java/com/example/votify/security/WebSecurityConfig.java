@@ -31,7 +31,11 @@ public class WebSecurityConfig {
                     .requestMatchers(
                             antMatcher("/register"),
                             antMatcher("/set-password"),
-                            antMatcher("/api/answers/create/**")
+                            antMatcher("/api/answers/create/**"),
+                            antMatcher("/api/interaction-session/**"),
+                            antMatcher("/api/proposals/contact-info"),
+                            antMatcher("/proposal"),
+                            antMatcher("/api/proposals/**")
                     ).permitAll()
                     .requestMatchers(
                             antMatcher("/css/**/**"),

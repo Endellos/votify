@@ -23,18 +23,24 @@ VALUES ('omar@email.com'),
        ('leo@email.com');
 
 
-INSERT INTO proposal(contact_email, description, proposal_status, creation_time, project_id, like_number)
-VALUES ('omar@email.com', 'improvement 1', 'PENDING', '2024-05-10 12:00 PM', 1, 0),
-       ('hamed@email.com', 'improvement 1', 'PENDING', '2024-05-10 01:00 PM', 1, 0),
-       ('leo@email.com', 'improvement 1', 'PENDING', '2024-05-10 02:00 PM', 2, 0);
 
-INSERT INTO comment(proposal_id, email, comment_txt)
+INSERT INTO subtheme (name, description, project_id)
+VALUES ('Subtheme Name 1', 'Subtheme Description 1', 1),
+       ('Subtheme Name 2', 'Subtheme Description 2', 2),
+       ('Subtheme Name 3', 'Subtheme Description 3', 3),
+       ('Subtheme Name 4', 'Subtheme Description 4', 3);
+
+
+INSERT INTO proposal(contact_email, description, creation_time, subtheme_id)
+VALUES ('omar@email.com', 'improvement 1', '2024-05-10 12:00 PM', 1),
+       ('hamed@email.com', 'improvement 1', '2024-05-10 01:00 PM', 1),
+       ('leo@email.com', 'improvement 1', '2024-05-10 02:00 PM', 1);
+
+INSERT INTO comment(proposal_id, email, text)
 VALUES (2, 'sam@email.com', 'I agree with this idea'),
        (2, 'josie@email.com', 'I disagree with this idea'),
        (2, 'margarita@email.com', 'fantastic Idea!!!');
 
-INSERT INTO subtheme (name, description, project_id)
-VALUES ('Subtheme Name', 'Subtheme Description', 1);
 
 INSERT INTO flow (name, flow_type, subtheme_id, is_active)
 VALUES ('name1', 1, 1, true),

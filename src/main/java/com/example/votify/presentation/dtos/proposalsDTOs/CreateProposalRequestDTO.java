@@ -3,23 +3,22 @@ package com.example.votify.presentation.dtos.proposalsDTOs;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
-
-import java.time.LocalDateTime;
+import org.springframework.web.multipart.MultipartFile;
 
 public class CreateProposalRequestDTO {
 
-    private Long projectId;
+    private Long subthemeId;
 
     @NotNull(message = "Email must be provided!")
-    @NotBlank(message = "Email can't be empty")
+    @NotBlank(message = "Email can't be blank")
     @Email(message = "Email format is wrong e.g: example@email.com")
     private String email;
 
     @NotNull(message = "Description must be provided!")
-    @NotBlank(message = "Description can't be empty")
+    @NotBlank(message = "Description can't be blank")
     private String description;
 
-
+    private MultipartFile image;
 
     public CreateProposalRequestDTO() {
     }
@@ -41,11 +40,29 @@ public class CreateProposalRequestDTO {
     }
 
 
-    public Long getProjectId() {
-        return projectId;
+    public Long getSubthemeId() {
+        return subthemeId;
     }
 
-    public void setProjectId(Long projectId) {
-        this.projectId = projectId;
+    public void setSubthemeId(Long subthemeId) {
+        this.subthemeId = subthemeId;
+    }
+
+    public MultipartFile getImage() {
+        return image;
+    }
+
+    public void setImage(MultipartFile image) {
+        this.image = image;
+    }
+
+    @Override
+    public String toString() {
+        return "CreateProposalRequestDTO{" +
+                "subthemeId=" + subthemeId +
+                ", email='" + email + '\'' +
+                ", description='" + description + '\'' +
+                ", image=" + image +
+                '}';
     }
 }

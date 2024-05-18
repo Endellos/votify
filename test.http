@@ -77,3 +77,25 @@ Authorization: Basic aGFtZWRBZG1pbjp0ZXN0
   "questionId": 7,
   "answer": 1
 }
+
+###
+POST  http://localhost:8080/api/interaction-session/start
+Content-Type: application/json
+Authorization: Basic aGFtZWRBZG1pbjp0ZXN0
+
+{
+  "installationId": 5,
+  "flowId": 1
+}
+
+
+###
+POST http://localhost:8080/api/proposals/contact-info
+Content-Type: application/json
+
+{
+  "email": "margi02stoyanova@gmail.com",
+  "subthemeId": 1,
+  "subscribeToNewsletter": true
+
+}

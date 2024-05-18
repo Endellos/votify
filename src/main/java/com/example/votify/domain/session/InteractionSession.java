@@ -23,7 +23,13 @@ public class InteractionSession {
     @OneToOne
     private Notes notes;
 
-    @OneToMany
+
+    @ManyToMany
+    @JoinTable(
+            name = "interaction_session_flow",
+            joinColumns = @JoinColumn(name = "interaction_session_id"),
+            inverseJoinColumns = @JoinColumn(name = "flow_id")
+    )
     private List<Flow> flows;
 
 
@@ -78,7 +84,7 @@ public class InteractionSession {
     }
 
     public void addFlow(Flow flow) {
-        this.flows.add(flow);
+        flows.add(flow);
     }
 
 }

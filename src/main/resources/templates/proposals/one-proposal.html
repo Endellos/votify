@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Single Proposal Page</title>
+    <link rel="stylesheet" th:href="@{/webjars/bootstrap/5.3.3/css/bootstrap.min.css}">
+    <script defer th:src="@{/webjars/bootstrap/5.3.3/js/bootstrap.bundle.min.js}"></script>
+
+</head>
+<body class="pt-2">
+<div class="container">
+    <div class="row">
+        <div class="col-md-8 mx-auto">
+
+            <img th:src="${proposal.getImageUrl()}" class="img-fluid mb-4" alt="Proposal Image">
+            <p class="lead mb-4" th:text="${proposal.getDescription()}"></p>
+
+            <p class="font-italic" th:text="${proposal.getContactEmail()}"}></p>
+            <p class="font-italic" th:text="${formatedDate}"></p>
+        </div>
+    </div>
+</div>
+</body>
+</html>
