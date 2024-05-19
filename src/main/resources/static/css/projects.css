@@ -105,7 +105,7 @@ body{
                 height: 15rem;
 
                 .single-project-delete-button{
-                    background: linear-gradient(107.93deg, rgba(255, 255, 255, 0.48) 2.63%, rgba(255, 255, 255, 0.55) 101.05%);
+                    background: linear-gradient(107.93deg, rgba(255, 136, 0, 0.48) 2.63%, rgb(252, 0, 0) 101.05%);
                     box-shadow:var(--shadow);
                     border: none;
                     border-radius: 15px;
@@ -113,7 +113,7 @@ body{
                     height: 3rem;
                     font-size: 1.2rem;
                     backdrop-filter: blur(100px);
-                    color: white;
+                    color: #ffffff;
                     align-self: flex-end;
                     margin-top:-1rem;
                     margin-bottom:-1rem;
