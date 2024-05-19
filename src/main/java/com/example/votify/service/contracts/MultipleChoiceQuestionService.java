@@ -12,4 +12,6 @@ public interface MultipleChoiceQuestionService {
     void deleteAllByFlowId(Long flowId);
 
     List<MultipleChoiceQuestion> findAllByFlowId(Long flowId);
+
+    void deleteById(Long id);
 }

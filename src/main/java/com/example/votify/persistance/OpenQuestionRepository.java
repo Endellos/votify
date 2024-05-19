@@ -13,4 +13,6 @@ public interface OpenQuestionRepository extends JpaRepository<OpenQuestion, Long
     List<OpenQuestion> findByFlowId(Long flowId);
 
     void deleteAllByFlowId(Long flowId);
+
+    List<OpenQuestion> findAllByFlowId(Long id);
 }

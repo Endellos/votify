@@ -4,8 +4,11 @@ import org.springframework.stereotype.Service;
 
 import java.util.List;
 
-@Service
 public interface SingleChoiceQuestionService {
 
-     List<SingleChoiceQuestion> findByFlowId();
+     List<SingleChoiceQuestion> findByFlowId(Long flowId);
+
+    List<SingleChoiceQuestion> findAllByFlowId(Long id);
+
+    void deleteById(Long id);
 }

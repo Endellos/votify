@@ -1,13 +1,14 @@
 package com.example.votify.presentation.controllers.rest;
 
 import com.example.votify.domain.project.Flow;
+import com.example.votify.domain.question.MultipleChoiceQuestion;
+import com.example.votify.domain.question.Question;
 import com.example.votify.exceptions.EntityNotFoundException;
 
 import com.example.votify.exceptions.FlowNotFoundException;
 import com.example.votify.presentation.dtos.flowDTOs.*;
 
-import com.example.votify.service.contracts.FlowService;
-import com.example.votify.service.contracts.ProjectService;
+import com.example.votify.service.contracts.*;
 import org.modelmapper.ModelMapper;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -28,18 +29,35 @@ public class FlowRestController {
 
     private final ModelMapper modelMapper;
 
+    private final MultipleChoiceQuestionService multipleChoiceQuestionService;
+    private final OpenQuestionService openQuestionService;
+    private final ScaleQuestionService scaleQuestionService;
+    private final SingleChoiceQuestionService singleChoiceQuestionService;
+    private final YesNoQuestionService yesNoQuestionService;
+
     Logger logger = LoggerFactory.getLogger(this.getClass());
 
     @Autowired
-    public FlowRestController(FlowService flowService, ProjectService projectService, ModelMapper modelMapper) {
+    public FlowRestController(FlowService flowService,
+                              ProjectService projectService,
+                              ModelMapper modelMapper,
+                              MultipleChoiceQuestionService multipleChoiceQuestionService,
+                              ScaleQuestionService scaleQuestionService,
+                              OpenQuestionService openQuestionService,
+                              SingleChoiceQuestionService singleChoiceQuestionService,
+                              YesNoQuestionService yesNoQuestionService) {
         this.flowService = flowService;
         this.projectService = projectService;
         this.modelMapper = modelMapper;
+        this.multipleChoiceQuestionService = multipleChoiceQuestionService;
+        this.scaleQuestionService = scaleQuestionService;
+        this.openQuestionService = openQuestionService;
+        this.singleChoiceQuestionService = singleChoiceQuestionService;
+        this.yesNoQuestionService = yesNoQuestionService;
     }
 
     @GetMapping("/{flowId}")
     public ResponseEntity<FlowResponseDTO> getFlow(@PathVariable("flowId") Long flowId) {
-
 
         // I return the flow by id
         try {

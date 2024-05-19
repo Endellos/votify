@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <title>Subthemes</title>
+
     <link rel="stylesheet" th:href="@{/css/all-subthemes.css}">
     <link rel="stylesheet" th:href="@{/css/fonts.css}">
     <link rel="stylesheet" th:href="@{/css/components/scroll-bar.css}">
@@ -11,14 +12,16 @@
     <link rel="stylesheet" th:href="@{/css/components/add-flow-button.css}">
     <link rel="stylesheet" th:href="@{/css/components/footer.css}">
     <link rel="stylesheet" th:href="@{/css/add-statement-to-flow.css}">
+
     <script th:src="@{/js/allSubthemes.js}" defer></script>
     <script th:src="@{/js/footer.js}" defer></script>
     <script th:src="@{/js/add-statement-to-flow.js}" defer></script>
     <script th:src="@{/js/edit-statement.js}" defer></script>
+
 </head>
 <body>
-<div th:replace="~{fragments/logged-header.html :: customLoggedHeader}"></div>
 
+<div th:replace="~{fragments/logged-header.html :: customLoggedHeader}"></div>
 
 <section class="subthemes-section">
     <h2 class="title" th:text="${projectName}"></h2>

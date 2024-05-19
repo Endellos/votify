@@ -1,20 +1,18 @@
 package com.example.votify.service.impl;
 
 import com.example.votify.domain.project.*;
-import com.example.votify.domain.question.Question;
+import com.example.votify.domain.question.*;
 import com.example.votify.exceptions.EntityNotFoundException;
 
 import com.example.votify.exceptions.FlowNotFoundException;
-import com.example.votify.exceptions.ProjectNotFoundException;
-import com.example.votify.exceptions.SubthemeNotFoundException;
 import com.example.votify.persistance.FlowRepository;
 import com.example.votify.persistance.ProjectRepository;
 import com.example.votify.persistance.QuestionRepository;
 import com.example.votify.persistance.StatementRepository;
 import com.example.votify.presentation.dtos.flowDTOs.NewFlowDTO;
-import com.example.votify.service.contracts.FlowService;
-import com.example.votify.service.contracts.SubthemeService;
+import com.example.votify.service.contracts.*;
 import jakarta.transaction.Transactional;
+import org.slf4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -28,14 +26,28 @@ public class FlowServiceImpl implements FlowService {
     private final QuestionRepository questionRepository;
     private final SubthemeService subthemeService;
     private final ProjectRepository projectRepository;
+    private final OpenQuestionService openQuestionService;
+    private final ScaleQuestionService scaleQuestionService;
+    private final MultipleChoiceQuestionService multipleChoiceQuestionService;
+    private final YesNoQuestionService yesNoQuestionService;
+
+    private final SingleChoiceQuestionService singleChoiceQuestionService;
+
+
+    Logger logger = org.slf4j.LoggerFactory.getLogger(this.getClass());
 
     @Autowired
-    public FlowServiceImpl(FlowRepository repository, StatementRepository statementRepository, QuestionRepository questionRepository, SubthemeService subthemeService, ProjectRepository projectRepository) {
+    public FlowServiceImpl(FlowRepository repository, StatementRepository statementRepository, QuestionRepository questionRepository, SubthemeService subthemeService, ProjectRepository projectRepository, OpenQuestionService openQuestionService, ScaleQuestionService scaleQuestionService, MultipleChoiceQuestionService multipleChoiceQuestionService, YesNoQuestionService yesNoQuestionService, SingleChoiceQuestionService singleChoiceQuestionService) {
         this.flowRepository = repository;
         this.statementRepository = statementRepository;
         this.questionRepository = questionRepository;
         this.subthemeService = subthemeService;
         this.projectRepository = projectRepository;
+        this.openQuestionService = openQuestionService;
+        this.scaleQuestionService = scaleQuestionService;
+        this.multipleChoiceQuestionService = multipleChoiceQuestionService;
+        this.yesNoQuestionService = yesNoQuestionService;
+        this.singleChoiceQuestionService = singleChoiceQuestionService;
     }
 
     @Override
@@ -131,6 +143,42 @@ public class FlowServiceImpl implements FlowService {
 
     @Override
     public void deleteFlow(Long id) {
+
+        List<MultipleChoiceQuestion> multipleChoiceQuestions = multipleChoiceQuestionService.findAllByFlowId(id);
+        multipleChoiceQuestions.forEach(multipleChoiceQuestion -> {
+            multipleChoiceQuestionService.deleteById(multipleChoiceQuestion.getId());
+            logger.info("Deleted multiple choice question with id: " + multipleChoiceQuestion.getId());
+        });
+
+        List<OpenQuestion> openQuestions = openQuestionService.findAllByFlowId(id);
+        openQuestions.forEach(openQuestion -> {
+            openQuestionService.deleteById(openQuestion.getId());
+            logger.info("Deleted open question with id: " + openQuestion.getId());
+        });
+
+        List<ScaleQuestion> scaleQuestions = scaleQuestionService.findAllByFlowId(id);
+        scaleQuestions.forEach(scaleQuestion -> {
+            scaleQuestionService.deleteById(scaleQuestion.getId());
+            logger.info("Deleted scale question with id: " + scaleQuestion.getId());
+        });
+
+        List<YesNoQuestion> yesNoQuestions = yesNoQuestionService.findAllByFlowId(id);
+        yesNoQuestions.forEach(yesNoQuestion -> {
+            yesNoQuestionService.deleteById(yesNoQuestion.getId());
+            logger.info("Deleted yes/no question with id: " + yesNoQuestion.getId());
+        });
+
+        List<SingleChoiceQuestion> singleChoiceQuestions = singleChoiceQuestionService.findAllByFlowId(id);
+        singleChoiceQuestions.forEach(singleChoiceQuestion -> {
+            singleChoiceQuestionService.deleteById(singleChoiceQuestion.getId());
+            logger.info("Deleted single choice question with id: " + singleChoiceQuestion.getId());
+        });
+
+        Statement statement = statementRepository.findByFlowId(id);
+        if (statement != null) {
+            statementRepository.deleteById(statement.getId());
+        }
+
         flowRepository.deleteById(id);
     }
 

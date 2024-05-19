@@ -21,5 +21,15 @@ public class OpenQuestionServiceImpl implements OpenQuestionService {
         openQuestionRepository.deleteAllByFlowId(flowId);
     }
 
+    @Override
+    public List<OpenQuestion> findAllByFlowId(Long id) {
+        return openQuestionRepository.findAllByFlowId(id);
+    }
+
+    @Override
+    public void deleteById(Long id) {
+        openQuestionRepository.deleteById(id);
+    }
+
 
 }

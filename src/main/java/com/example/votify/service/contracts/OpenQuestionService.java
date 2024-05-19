@@ -9,4 +9,8 @@ import java.util.List;
 public interface OpenQuestionService {
 
     void deleteAllByFlowId(Long flowId);
+
+    List<OpenQuestion> findAllByFlowId(Long id);
+
+    void deleteById(Long id);
 }
