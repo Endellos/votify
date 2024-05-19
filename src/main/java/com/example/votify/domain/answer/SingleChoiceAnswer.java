@@ -1,12 +1,10 @@
 package com.example.votify.domain.answer;
 
 import com.example.votify.domain.question.SingleChoiceQuestion;
-import jakarta.persistence.Entity;
-import jakarta.persistence.JoinColumn;
-import jakarta.persistence.ManyToOne;
-import jakarta.persistence.OneToOne;
+import jakarta.persistence.*;
 
 @Entity
+@DiscriminatorValue("SINGLE_CHOICE_ANSWER")
 public class SingleChoiceAnswer extends Answer{
 
     @ManyToOne

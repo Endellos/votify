@@ -14,4 +14,9 @@ public interface AnswerRepository extends JpaRepository<Answer, Long> {
     Optional<List<Answer>> getAnswersByQuestionId(Long questionId);
 
 
+//     find answer by question id
+    @Query("SELECT a FROM Answer a WHERE a.question.id = :questionId")
+    Optional<Answer> findAnswerByQuestionId(Long questionId);
+
+    List<Answer> findAnswersByQuestionId(Long id);
 }

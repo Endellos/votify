@@ -5,7 +5,6 @@ import com.example.votify.exceptions.OrganizationNotFoundException;
 import com.example.votify.exceptions.UserNotFoundException;
 import com.example.votify.presentation.dtos.FacilitatorDeleteDTO;
 import com.example.votify.presentation.dtos.organizationsDTOs.BlockOrganizationRequestDTO;
-import com.example.votify.presentation.dtos.organizationsDTOs.ChangePasswordRequestDTO;
 import com.example.votify.presentation.dtos.organizationsDTOs.ChangeUserPassword;
 import com.example.votify.presentation.dtos.organizationsDTOs.UpdateOrganizationDTO;
 import com.example.votify.security.CustomUser;
@@ -13,26 +12,20 @@ import com.example.votify.service.contracts.OrganizationService;
 import com.example.votify.service.contracts.UserService;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
 
-
 @RestController
 @RequestMapping("/api/organizations")
 public class OrganizationRestController {
-
-
     private final OrganizationService organizationService;
     private final UserService userService;
     private final Logger logger;
-
     public OrganizationRestController(OrganizationService organizationService, UserService userService) {
         this.organizationService = organizationService;
         this.userService = userService;
         this.logger = LoggerFactory.getLogger(OrganizationRestController.class);
-
     }
 
 
@@ -43,7 +36,6 @@ public class OrganizationRestController {
         if (organization == null) {
             return ResponseEntity.notFound().build();
         }
-
 
         organizationService.blockOrganization(id, requestDTO.getBlocked(), requestDTO.getDaysBlocked());
         return ResponseEntity.noContent().build();

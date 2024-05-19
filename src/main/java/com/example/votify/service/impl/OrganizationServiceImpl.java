@@ -6,6 +6,7 @@ import com.example.votify.persistance.UserRepository;
 import com.example.votify.service.contracts.OrganizationService;
 import org.springframework.stereotype.Service;
 import java.time.LocalDateTime;
+import java.util.List;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
@@ -49,5 +50,10 @@ public class OrganizationServiceImpl implements OrganizationService {
     @Override
     public void updateOrganization(Organization organization, String description, String orgType) {
 
+    }
+
+    @Override
+    public List<Organization> getAllOrganizations() {
+        return organizationRepository.findAll();
     }
 }
