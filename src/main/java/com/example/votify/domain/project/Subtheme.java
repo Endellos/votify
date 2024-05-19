@@ -4,7 +4,13 @@ import com.example.votify.presentation.viewModels.SubthemeViewModel;
 import jakarta.persistence.*;
 import java.util.List;
 
-
+/**
+ * The Subtheme class represents a subtheme entity within the Votify application.
+ * It includes attributes such as the subtheme's name, description, and its relationships with
+ * other entities like projects, flows, and proposals.
+ * the subthem is a subtopic like sport politics etc...
+ * each subtheme has many flows that are questions about the subtheme
+ */
 @Entity
 public class Subtheme {
 

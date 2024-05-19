@@ -2,7 +2,12 @@ package com.example.votify.domain.project;
 
 
 import jakarta.persistence.*;
-
+/**
+ * The Statement class represents a statement entity within the Votify application.
+ * It includes attributes such as the statement's content and its relationship with a flow.
+ * a statemtn is an optional informative piece of information that user will see between the questions as s pop up
+ * it provides more information about the subtheme or the flow
+ */
 
 @Entity
 public class Statement {

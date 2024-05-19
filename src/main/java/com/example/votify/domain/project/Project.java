@@ -1,11 +1,19 @@
 package com.example.votify.domain.project;
 
-import com.example.votify.domain.idea.Proposal;
 import com.example.votify.domain.user.Organization;
 import jakarta.persistence.*;
 
 import java.time.LocalDate;
 import java.util.List;
+
+/**
+ * The Project class represents a project entity in the Votify application.
+ * It includes attributes such as the project's name, description, start date,
+ * deadline, image URL, and project status. The class also establishes relationships
+ * with other entities, including an organization and a list of subthemes associated
+ * with the project. It uses JPA annotations to map these attributes to corresponding
+ * database columns and relationships, allowing for ORM .
+ */
 
 @Entity
 public class Project {
@@ -36,7 +44,13 @@ public class Project {
     public Project() {
     }
 
-    public Project(Long id, String name, String description, LocalDate startData, LocalDate deadline, ProjectStatus projectStatus, List<Subtheme> subthemes) {
+    public Project(Long id,
+                   String name,
+                   String description,
+                   LocalDate startData,
+                   LocalDate deadline,
+                   ProjectStatus projectStatus,
+                   List<Subtheme> subthemes) {
         this.id = id;
         this.name = name;
         this.description = description;
@@ -46,7 +60,13 @@ public class Project {
         this.subthemes = subthemes;
     }
 
-    public Project(String name, String description, LocalDate startData, LocalDate deadline, ProjectStatus projectStatus, Organization organization, String imageUrl) {
+    public Project(String name,
+                   String description,
+                   LocalDate startData,
+                   LocalDate deadline,
+                   ProjectStatus projectStatus,
+                   Organization organization,
+                   String imageUrl) {
         this.name = name;
         this.description = description;
         this.startData = startData;
@@ -56,7 +76,12 @@ public class Project {
         this.imageUrl = imageUrl;
     }
 
-    public Project(String name, String description, LocalDate startData, LocalDate deadline, ProjectStatus projectStatus, Organization organization) {
+    public Project(String name,
+                   String description,
+                   LocalDate startData,
+                   LocalDate deadline,
+                   ProjectStatus projectStatus,
+                   Organization organization) {
         this.name = name;
         this.description = description;
         this.startData = startData;

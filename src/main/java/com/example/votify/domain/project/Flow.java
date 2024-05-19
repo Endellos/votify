@@ -1,13 +1,20 @@
 package com.example.votify.domain.project;
 
 import com.example.votify.domain.question.Question;
-import com.example.votify.domain.session.Installation;
 import com.example.votify.domain.session.InstallationFlow;
 import com.example.votify.presentation.viewModels.FlowViewModel;
 import jakarta.persistence.*;
 
 import java.util.List;
 import java.util.Objects;
+
+/**
+ * The Flow class represents a flow entity within the Votify application. It includes
+ * attributes such as the flow's name, type, and status (active or inactive). The class
+ * establishes relationships with other entities including a list of questions, a statement,
+ * a subtheme, and a list of installations associated with the flow. it is one of the most
+ *  important parts of the application because it holds the question that the user is going to answer
+ */
 
 @Entity
 public class Flow {
@@ -113,7 +120,6 @@ public class Flow {
     }
 
 
-
     @Override
     public boolean equals(Object o) {
         if (this == o) return true;
@@ -136,7 +142,8 @@ public class Flow {
                 ", isActive=" + isActive +
                 '}';
     }
-    public FlowViewModel fromDomain(){
+
+    public FlowViewModel fromDomain() {
         return new FlowViewModel(this.id, this.flowType, this.name, this.isActive);
     }
 }
