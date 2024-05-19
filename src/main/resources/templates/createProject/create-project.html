@@ -1,21 +1,21 @@
 <!DOCTYPE html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
+    <title>Create Project</title>
     <meta charset="UTF-8">
+
     <link rel="stylesheet" th:href="@{/css/create-project.css}">
     <link rel="stylesheet" th:href="@{/css/fonts.css}">
     <link rel="stylesheet" th:href="@{/css/components/header.css}">
     <link rel="stylesheet" th:href="@{/css/components/footer.css}">
-    <script th:src="@{/js/create-project.js}" defer></script>
+
     <script th:src="@{/js/uploadImage.js}" defer></script>
     <script th:src="@{/js/footer.js}" defer></script>
 
-    <title>Create Project</title>
 </head>
 <body>
 
 <div th:replace="~{fragments/logged-header.html :: customLoggedHeader}"></div>
-
 
 <section class="create-new-project">
     <h2 class="title">New Project</h2>
@@ -30,14 +30,17 @@
                 <div th:if="${#fields.hasErrors('name')}" class="error-container">
                     <p class="error-message">Title cannot be empty!</p>
                 </div>
+
                 <input th:field="*{name}" type="text" class="project-title" placeholder="Title"/>
                 <div th:if="${#fields.hasErrors('deadline')}" class="error-container">
                     <p class="error-message">You have to set a deadline date!</p>
                 </div>
+
                 <div class="deadline-part">
                     <label class="label">Deadline:</label>
                     <input th:field="*{deadline}" type="date" class="deadline" placeholder="Deadline"/>
                 </div>
+
                 <div th:if="${#fields.hasErrors('description')}" class="error-container">
                     <p class="error-message">Please provide description for your project</p>
                 </div>
@@ -50,16 +53,20 @@
                 <img src="/assets/projectBackground.png" class="backgroundImage" alt="Upload Image"/>
                 <input type="file" id="file-upload" th:field="*{image}" accept="image/*" style="display: none;"/>
             </div>
+
         </div>
+
         <div class="project-actions">
-            <button type="button" class="project-button" id="cancel-button">Cancel</button>
+            <button type="button" class="project-button" id="cancel-button"
+                    onclick="window.location.href='/projects'">Cancel</button>
             <button type="submit" class="project-button" id="create-button">Create</button>
         </div>
+
     </form>
 
 </section>
+
 <div th:replace="~{fragments/footer.html :: customFooter}"></div>
+
 </body>
-
-
 </html>
