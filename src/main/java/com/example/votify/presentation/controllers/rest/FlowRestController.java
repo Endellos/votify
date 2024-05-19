@@ -23,37 +23,21 @@ import java.util.List;
 @RestController
 @RequestMapping("/api/{projectId}/flows")
 public class FlowRestController {
+
     private final FlowService flowService;
-
     private final ProjectService projectService;
-
     private final ModelMapper modelMapper;
-
-    private final MultipleChoiceQuestionService multipleChoiceQuestionService;
-    private final OpenQuestionService openQuestionService;
-    private final ScaleQuestionService scaleQuestionService;
-    private final SingleChoiceQuestionService singleChoiceQuestionService;
-    private final YesNoQuestionService yesNoQuestionService;
 
     Logger logger = LoggerFactory.getLogger(this.getClass());
 
     @Autowired
     public FlowRestController(FlowService flowService,
                               ProjectService projectService,
-                              ModelMapper modelMapper,
-                              MultipleChoiceQuestionService multipleChoiceQuestionService,
-                              ScaleQuestionService scaleQuestionService,
-                              OpenQuestionService openQuestionService,
-                              SingleChoiceQuestionService singleChoiceQuestionService,
-                              YesNoQuestionService yesNoQuestionService) {
+                              ModelMapper modelMapper) {
         this.flowService = flowService;
         this.projectService = projectService;
         this.modelMapper = modelMapper;
-        this.multipleChoiceQuestionService = multipleChoiceQuestionService;
-        this.scaleQuestionService = scaleQuestionService;
-        this.openQuestionService = openQuestionService;
-        this.singleChoiceQuestionService = singleChoiceQuestionService;
-        this.yesNoQuestionService = yesNoQuestionService;
+
     }
 
     @GetMapping("/{flowId}")
