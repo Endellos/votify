@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>Votify</title>
+
+    <link rel="stylesheet" th:href="@{/css/fonts.css}">
+    <link rel="stylesheet" th:href="@{/css/index.css}">
+    <link rel="stylesheet" th:href="@{/css/components/header.css}">
+    <link rel="stylesheet" th:href="@{/css/components/scroll-bar.css}">
+    <link rel="stylesheet" th:href="@{/css/components/footer.css}">
+    <script th:src="@{/js/footer.js}" defer></script>
+    <style>
+        video {
+            width: 100vw;
+            height: 100vh;
+            object-fit: cover;
+            position: fixed;
+            left: 0;
+            right: 0;
+            top: 0;
+            bottom: 0;
+        }
+    </style>
+</head>
+<body>
+<div th:replace="~{fragments/header.html :: customHeader}"></div>
+
+<video autoplay muted loop>
+    <source th:src="@{/assets/bg_video.mp4}" type="video/mp4">
+</video>
+
+<main class="main-section">
+    <section class="text">
+        <h1 class="heading">Votify</h1>
+        <p class="description">
+            Welcome to our vibrant voting hub!
+            Dive into interactive surveys where your voice truly shines.
+            Let's make every vote an adventure together!
+        </p>
+    </section>
+
+    <img th:src="@{/assets/rotatingPicture.svg}" alt="" class="rotatingImage">
+</main>
+</body>
+</html>
