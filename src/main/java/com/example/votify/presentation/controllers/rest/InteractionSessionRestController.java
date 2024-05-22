@@ -32,7 +32,7 @@ public class InteractionSessionRestController {
 //        check if there is an active session on the installation
         if (!interactionSessionService.isSessionActiveOnInstallation(installationId)) {
             interactionSessionService.startSession(installationId);
-        }
+    }
         interactionSessionService.addFlowToSession(installationId, flowId);
         return ResponseEntity.ok().build();
 
