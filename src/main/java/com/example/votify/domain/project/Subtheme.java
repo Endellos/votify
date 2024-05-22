@@ -22,8 +22,6 @@ public class Subtheme {
 
     private String description;
 
-//    Does statement go here?
-//    Can a subtheme have more than one flow??
     @ManyToOne
     private Project project;
 
@@ -33,13 +31,9 @@ public class Subtheme {
     @OneToMany(mappedBy = "subtheme", orphanRemoval = true)
     private List<Proposal> proposals;
 
-
-
     public void addFlow(Flow flow) {
         flows.add(flow);
     }
-
-
 
     public Project getProject() {
         return project;
@@ -48,7 +42,6 @@ public class Subtheme {
     public void setProject(Project project) {
         this.project = project;
     }
-
 
     public Long getId() {
         return id;
