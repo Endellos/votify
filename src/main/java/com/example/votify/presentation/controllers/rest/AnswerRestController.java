@@ -26,7 +26,7 @@ public class AnswerRestController {
     @PostMapping("/create/multiple-choice")
     public ResponseEntity<String> createMultipleChoiceAnswer(@RequestBody NewMultipleChoiceAnswerDTO newDto) {
         try {
-            System.out.println("Received DTO: " + newDto.getSelectedChoicesIds());
+            System.out.println(newDto);
             answerService.createMultipleChoiceAnswer(newDto);
             return ResponseEntity.ok("Multiple choice answer created successfully!");
         } catch (Exception e) {

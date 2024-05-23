@@ -4,8 +4,16 @@ import jakarta.validation.constraints.NotNull;
 
 public class NewOpenAnswerDTO {
     private Long questionId;
-    @NotNull
     private String answer;
+    private int isSkipped;
+
+    public int getIsSkipped() {
+        return isSkipped;
+    }
+
+    public void setIsSkipped(int isSkipped) {
+        this.isSkipped = isSkipped;
+    }
 
     public Long getQuestionId() {
         return questionId;

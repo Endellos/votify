@@ -325,7 +325,8 @@ function displayQuestion(questionObj, index) {
 
     const answerButton = document.createElement('button');
     answerButton.classList.add('answer-button');
-    answerButton.textContent = 'Submit';
+    answerButton.textContent = 'Submit/Skip';
+
     answerButton.addEventListener('click', async () => {
         if (!activityFlag) {
             await startSession(installationId, flowId);
@@ -336,13 +337,24 @@ function displayQuestion(questionObj, index) {
         index++;
 
         if (questionObj.type === 'Open' || questionObj.type === 'Scale' || questionObj.type === 'YesNo') {
+            let isSkipped = false;
             const answer = container.querySelector('.question-answer')?.value
                 || container.querySelector('.scale-input')?.value
                 || container.querySelector('.yesno-choice-container input:checked')?.value;
-            const requestObj = {
-                questionId: questionObj.id,
-                answer: answer,
-                questionType: questionObj.type
+            let requestObj;
+            if(answer === undefined){
+                requestObj = {
+                    questionId: questionObj.id,
+                    questionType: questionObj.type,
+                    isSkipped: true
+                }
+            }else{
+                requestObj = {
+                    questionId: questionObj.id,
+                    answer: answer,
+                    questionType: questionObj.type,
+                    isSkipped: false
+                }
             }
             await answerSimpleQuestion(requestObj);
         } else if (questionObj.type === 'Multiple Choice' || questionObj.type === 'Single Choice') {
@@ -353,11 +365,23 @@ function displayQuestion(questionObj, index) {
                 }
             });
 
-            const requestObj = {
-                questionId: questionObj.id,
-                choices: selectedChoices,
-                type: questionObj.type
+            let requestObj;
+
+            if(selectedChoices.length === 0){
+                requestObj = {
+                    questionId: questionObj.id,
+                    type: questionObj.type,
+                    isSkipped: true
+                }
+            }else{
+                requestObj = {
+                    questionId: questionObj.id,
+                    choices: selectedChoices,
+                    type: questionObj.type,
+                    isSkipped: false
+                }
             }
+
             await answerQuestionWithChoices(requestObj);
         }
 

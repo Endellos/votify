@@ -6,8 +6,16 @@ public class NewScaleAnswerDTO {
 
     private Long questionId;
 
-    @NotNull
     private Integer answer;
+    private int isSkipped;
+
+    public int getIsSkipped() {
+        return isSkipped;
+    }
+
+    public void setIsSkipped(int isSkipped) {
+        this.isSkipped = isSkipped;
+    }
 
     public Long getQuestionId() {
         return questionId;

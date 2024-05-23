@@ -66,10 +66,17 @@ public class AnswerServiceImpl implements AnswerService {
         // Fetch the necessary data for creating a MultipleChoiceAnswer
         MultipleChoiceAnswer multipleChoiceAnswer = new MultipleChoiceAnswer();
         multipleChoiceAnswer.setAnswerDateTime(LocalDateTime.now());
-        multipleChoiceAnswer.setSkipped(false);
-        multipleChoiceAnswer.setSelectedChoices(newDto.getSelectedChoicesIds().stream()
-                .map(choiceId -> choiceService.findById(choiceId))
-                .toList());
+        System.out.println(newDto);
+        if (newDto.getIsSkipped() == 1) {
+            System.out.println("I am here");
+            multipleChoiceAnswer.setSkipped(true);
+        } else {
+            System.out.println("No i am here");
+            multipleChoiceAnswer.setSkipped(false);
+            multipleChoiceAnswer.setSelectedChoices(newDto.getSelectedChoicesIds().stream()
+                    .map(choiceId -> choiceService.findById(choiceId))
+                    .toList());
+        }
 
 
         try {
@@ -90,8 +97,12 @@ public class AnswerServiceImpl implements AnswerService {
         // Fetch the necessary data for creating a SingleChoiceAnswer
         SingleChoiceAnswer singleChoiceAnswer = new SingleChoiceAnswer();
         singleChoiceAnswer.setAnswerDateTime(LocalDateTime.now());
-        singleChoiceAnswer.setSkipped(false);
-        singleChoiceAnswer.setSelectedChoice(choiceService.findById(newDto.getSelectedChoicesId()));
+        if (newDto.getIsSkipped() == 1) {
+            singleChoiceAnswer.setSkipped(true);
+        } else {
+            singleChoiceAnswer.setSkipped(false);
+            singleChoiceAnswer.setSelectedChoice(choiceService.findById(newDto.getSelectedChoicesId()));
+        }
 
         try {
             var question = questionService.getQuestionById(newDto.getQuestionId());
@@ -110,8 +121,12 @@ public class AnswerServiceImpl implements AnswerService {
         // Fetch the necessary data for creating a SingleChoiceAnswer
         OpenAnswer openAnswer = new OpenAnswer();
         openAnswer.setAnswerDateTime(LocalDateTime.now());
-        openAnswer.setSkipped(false);
-        openAnswer.setTextAnswer(newDto.getAnswer());
+        if (newDto.getIsSkipped() == 1) {
+            openAnswer.setSkipped(true);
+        } else {
+            openAnswer.setSkipped(false);
+            openAnswer.setTextAnswer(newDto.getAnswer());
+        }
 
         try {
             var question = questionService.getQuestionById(newDto.getQuestionId());
@@ -130,8 +145,12 @@ public class AnswerServiceImpl implements AnswerService {
 
         YesNoAnswer yesNoAnswer = new YesNoAnswer();
         yesNoAnswer.setAnswerDateTime(LocalDateTime.now());
-        yesNoAnswer.setSkipped(false);
-        yesNoAnswer.setSelectedChoice(newDto.getAnswer());
+        if (newDto.getIsSkipped() == 1) {
+            yesNoAnswer.setSkipped(true);
+        } else {
+            yesNoAnswer.setSkipped(false);
+            yesNoAnswer.setSelectedChoice(newDto.getAnswer());
+        }
 
         try {
             var question = questionService.getQuestionById(newDto.getQuestionId());
@@ -149,8 +168,12 @@ public class AnswerServiceImpl implements AnswerService {
     public void createScaleAnswer(NewScaleAnswerDTO newDto) {
         ScaleAnswer scaleAnswer = new ScaleAnswer();
         scaleAnswer.setAnswerDateTime(LocalDateTime.now());
-        scaleAnswer.setSkipped(false);
-        scaleAnswer.setAnswerValue(newDto.getAnswer());
+        if (newDto.getIsSkipped() == 1) {
+            scaleAnswer.setSkipped(true);
+        } else {
+            scaleAnswer.setSkipped(false);
+            scaleAnswer.setAnswerValue(newDto.getAnswer());
+        }
 
         try {
             var question = questionService.getQuestionById(newDto.getQuestionId());
@@ -162,7 +185,6 @@ public class AnswerServiceImpl implements AnswerService {
             throw new RuntimeException("Failed to create scale answer: " + e.getMessage());
         }
     }
-
 
 
 }

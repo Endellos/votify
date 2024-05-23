@@ -7,6 +7,15 @@ public class NewSingleChoiceAnswerDTO {
     private Long questionId;
 
     private Long selectedChoicesId;
+    private int isSkipped;
+
+    public int getIsSkipped() {
+        return isSkipped;
+    }
+
+    public void setIsSkipped(int isSkipped) {
+        this.isSkipped = isSkipped;
+    }
 
 
     public Long getQuestionId() {

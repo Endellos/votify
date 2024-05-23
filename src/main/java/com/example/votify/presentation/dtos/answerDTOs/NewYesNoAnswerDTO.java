@@ -5,10 +5,15 @@ import jakarta.validation.constraints.NotNull;
 public class NewYesNoAnswerDTO {
     private Long questionId;
 
-    @NotNull
     private Boolean answer;
+    private int isSkipped;
 
-    public NewYesNoAnswerDTO() {
+    public int getIsSkipped() {
+        return isSkipped;
+    }
+
+    public void setIsSkipped(int isSkipped) {
+        this.isSkipped = isSkipped;
     }
 
 
