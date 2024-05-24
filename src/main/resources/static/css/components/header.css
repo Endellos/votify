@@ -13,17 +13,19 @@ header{
             margin: 0;
             .element{
                 list-style: none;
-
+                transition: transform 0.2s;
                 .link{
                     text-decoration: none;
                     font-size: 2em;
                     color: white;
                     font-family: var(--base-font);
                 }
-
                 #projects-link{
                     margin-right: 1rem;
                 }
+            }
+            .element:hover{
+                transform: scale(1.05);
             }
         }
     }
