@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <title>Organization Details</title>
+  <link rel="stylesheet" type="text/css" href="/css/styles.css" />
+</head>
+<body>
+<h1>Organization Details</h1>
+
+  <tr>
+    <th>Name</th>
+    <td th:text="${organization.name}"></td>
+  </tr>
+  <tr>
+    <th>Description</th>
+    <td th:text="${organization.description}"></td>
+  </tr>
+  <tr>
+    <th>Type</th>
+    <td th:text="${organization.organizationType}"></td>
+  </tr>
+  <tr>
+    <th>Is Blocked</th>
+    <td th:text="${organization.getBlockStatus() ? 'Yes' : 'No'}"></td>
+  </tr>
+
+</table>
+<a href="/organization/all-organizations">Back to List</a>
+</body>
+</html>

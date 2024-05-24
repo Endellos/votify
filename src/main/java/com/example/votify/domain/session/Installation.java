@@ -4,6 +4,8 @@ import com.example.votify.domain.project.Flow;
 import com.example.votify.domain.user.Organization;
 import com.example.votify.presentation.viewModels.InstallationViewModel;
 import jakarta.persistence.*;
+import org.hibernate.annotations.OnDelete;
+import org.hibernate.annotations.OnDeleteAction;
 
 import java.util.List;
 
@@ -29,6 +31,7 @@ public class Installation {
     private InstallationLocation location;
 
     @OneToMany(mappedBy = "installation", orphanRemoval = true)
+    @OnDelete(action = OnDeleteAction.CASCADE)
     private List<InstallationFlow> installationFlows;
 
     public List<InstallationFlow> getInstallationFlows() {

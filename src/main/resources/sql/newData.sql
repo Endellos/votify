@@ -1,5 +1,6 @@
 INSERT INTO "organization" (name, description, organization_type, is_blocked)
-VALUES ('ABC Corporation', 'Technology solutions provider', 'TECHNOLOGY', FALSE);
+VALUES ('ABC Corporation', 'Technology solutions provider', 'TECHNOLOGY', FALSE),
+       ('Green Earth Foundation', 'Environmental conservation organization', 'NONPROFIT', FALSE);
 
 
 INSERT INTO "users" (first_name, last_name, username, password, is_blocked, block_expiration_time, role,

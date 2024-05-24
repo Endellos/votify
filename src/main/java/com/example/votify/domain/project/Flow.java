@@ -29,7 +29,7 @@ public class Flow {
     private FlowType flowType;
 
 
-    @OneToMany(fetch = FetchType.LAZY, orphanRemoval = true)
+    @OneToMany(fetch = FetchType.LAZY, orphanRemoval = true, mappedBy = "flow")
     private List<Question> questionList;
 
     @OneToOne(fetch = FetchType.LAZY)

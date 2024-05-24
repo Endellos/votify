@@ -1,22 +1,30 @@
 package com.example.votify.service.impl;
 import com.example.votify.domain.user.OrganizationAdministrator;
 import com.example.votify.domain.user.Organization;
+import com.example.votify.exceptions.EntityNotFoundException;
+import com.example.votify.persistance.InstallationRepository;
 import com.example.votify.persistance.OrganizationRepository;
 import com.example.votify.persistance.UserRepository;
 import com.example.votify.service.contracts.OrganizationService;
+
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
 import java.time.LocalDateTime;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
+import java.util.List;
 
 @Service
 public class OrganizationServiceImpl implements OrganizationService {
 
     private final OrganizationRepository organizationRepository;
+
+    private final InstallationRepository installationRepository;
+
     private final UserRepository userRepository;
 
-    public OrganizationServiceImpl(OrganizationRepository organizationRepository, UserRepository userRepository) {
+    public OrganizationServiceImpl(OrganizationRepository organizationRepository, InstallationRepository installationRepository, UserRepository userRepository) {
         this.organizationRepository = organizationRepository;
+        this.installationRepository = installationRepository;
         this.userRepository = userRepository;
     }
 
@@ -49,5 +57,18 @@ public class OrganizationServiceImpl implements OrganizationService {
     @Override
     public void updateOrganization(Organization organization, String description, String orgType) {
 
+    }
+
+    @Override
+    public List<Organization> getAllOrganizations() {
+        return organizationRepository.findAll();
+    }
+
+    @Override
+    @Transactional
+    public void deleteOrganization(Long id) {
+        var organization = organizationRepository.findById(id).orElseThrow(() -> new EntityNotFoundException("Organization not found!"));
+//        installationRepository.deleteByOrganization(organization);
+        organizationRepository.deleteById(id);
     }
 }

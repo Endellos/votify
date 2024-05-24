@@ -5,6 +5,8 @@ package com.example.votify.domain.user;
 import com.example.votify.domain.project.Project;
 import com.example.votify.domain.session.Installation;
 import jakarta.persistence.*;
+import org.hibernate.annotations.OnDelete;
+import org.hibernate.annotations.OnDeleteAction;
 
 import java.time.LocalDateTime;
 import java.util.List;
@@ -24,16 +26,16 @@ public class Organization {
 
     private Boolean isBlocked;
     private LocalDateTime blockExpirationTime;
-    @OneToMany(cascade = CascadeType.PERSIST, mappedBy = "organization")
+    @OneToMany(cascade = CascadeType.PERSIST, mappedBy = "organization", orphanRemoval = true)
     private List<Project> projects;
 
-    @OneToOne(mappedBy = "organization")
+    @OneToOne(mappedBy = "organization", orphanRemoval = true)
     private OrganizationAdministrator organizationAdministrator;
 
-    @OneToMany(mappedBy = "organization")
+    @OneToMany(mappedBy = "organization",orphanRemoval = true)
     private List<Facilitator> facilitators;
 
-    @OneToMany
+    @OneToMany(orphanRemoval = true, mappedBy = "organization")
     private List<Installation> installations;
 
     public Organization() {

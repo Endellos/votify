@@ -17,6 +17,7 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 
@@ -80,6 +81,16 @@ public class OrganizationController {
         return "/organization/organization-register";
     }
 
+//    Votify Admin view
+    @GetMapping("/all-organizations")
+    public String allOrgs(Model model) {
+        model.addAttribute("organizations", organizationService.getAllOrganizations());
+        return "organization/all-organizations.html";
+    }
 
-
+    @GetMapping("/all-organizations/{id}")
+    public String oneOrg(Model model,@PathVariable Long id) {
+        model.addAttribute("organization", organizationService.getOrganizationById(id));
+        return "organization/one-organization.html";
+    }
 }

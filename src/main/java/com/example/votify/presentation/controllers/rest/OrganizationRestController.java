@@ -1,6 +1,7 @@
 package com.example.votify.presentation.controllers.rest;
 import com.example.votify.domain.user.Organization;
 import com.example.votify.domain.user.User;
+import com.example.votify.exceptions.EntityNotFoundException;
 import com.example.votify.exceptions.OrganizationNotFoundException;
 import com.example.votify.exceptions.UserNotFoundException;
 import com.example.votify.presentation.dtos.FacilitatorDeleteDTO;
@@ -85,6 +86,16 @@ public class OrganizationRestController {
             userService.deleteFacilitator(customUser.getOrganizationId(), facilitatorDeleteDTO.username());
             return ResponseEntity.noContent().build();
         }catch (UserNotFoundException e){
+            return ResponseEntity.notFound().build();
+        }
+    }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> deleteOrganization(@PathVariable Long id){
+        try{
+            organizationService.deleteOrganization(id);
+            return ResponseEntity.noContent().build();
+        }catch(EntityNotFoundException e){
             return ResponseEntity.notFound().build();
         }
     }
