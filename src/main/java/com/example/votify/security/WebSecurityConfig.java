@@ -4,6 +4,7 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.http.HttpMethod;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
@@ -35,8 +36,7 @@ public class WebSecurityConfig {
                             antMatcher("/api/interaction-session/**"),
                             antMatcher("/api/proposals/contact-info"),
                             antMatcher("/proposal"),
-                            antMatcher("/api/proposals/**"),
-                            antMatcher("/api/organizations/**")
+                            antMatcher("/api/proposals/**")
                     ).permitAll()
                     .requestMatchers(
                             antMatcher("/css/**/**"),
@@ -51,6 +51,8 @@ public class WebSecurityConfig {
 //                            ,antMatcher("/api/**")
 //                           , antMatcher("/api/answers/create/multiple-choice")
                     ).permitAll()
+                    .requestMatchers((antMatcher(HttpMethod.DELETE,"/api/organizations/**")),
+                            antMatcher("/organization/all-organizations/**")).hasRole("PLATFORM_ADMIN")
                     .anyRequest().authenticated();
         });
 

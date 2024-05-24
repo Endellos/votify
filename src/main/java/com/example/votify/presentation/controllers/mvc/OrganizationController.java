@@ -90,6 +90,13 @@ public class OrganizationController {
 
     @GetMapping("/all-organizations/{id}")
     public String oneOrg(Model model,@PathVariable Long id) {
+       var org = organizationService.getOrganizationById(id);
+       if (org == null) {
+           model.addAttribute("errorCode", "404");
+           model.addAttribute("errorMessage", "Organization not found!");
+
+           return "error";
+       }
         model.addAttribute("organization", organizationService.getOrganizationById(id));
         return "organization/one-organization.html";
     }

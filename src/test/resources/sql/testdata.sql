@@ -7,7 +7,9 @@ INSERT INTO "users" (first_name, last_name, username, password, is_blocked, role
 VALUES ('Bob', 'Mob', 'orgAdmin', '$2a$12$.Ezsj7vfgmCpqA5Lq6CkBuHS0Q3qHrQY6rmu/P9m2VF0H2WerhPci', FALSE, 'ORG_ADMIN', 1,
         'DISC_ORG_ADMIN'),
        ('FLex', 'Bom', 'facilitator', '$2a$12$.Ezsj7vfgmCpqA5Lq6CkBuHS0Q3qHrQY6rmu/P9m2VF0H2WerhPci', FALSE,
-        'FACILITATOR', 1, 'ROLE_ORG_FACILITATOR');
+        'FACILITATOR', 1, 'ROLE_ORG_FACILITATOR'),
+       ('Mister', 'Proper', 'platformAdmin', '$2a$12$.Ezsj7vfgmCpqA5Lq6CkBuHS0Q3qHrQY6rmu/P9m2VF0H2WerhPci', FALSE,
+        'PLATFORM_ADMIN', 1, 'ROLE_PLATFORM_ADMIN');
 
 -- insert with id 1 so i can use it in tests
 INSERT INTO project (name, description, start_data, deadline, project_status, organization_id)

@@ -1,5 +1,6 @@
 package com.example.votify.security;
 
+import com.example.votify.domain.user.UserRole;
 import com.example.votify.exceptions.UserBlockedException;
 import com.example.votify.persistance.UserRepository;
 import com.example.votify.service.contracts.UserService;
@@ -51,13 +52,23 @@ public class CustomUserDetailsServiceImpl implements UserDetailsService {
             authorities.add(
                     new SimpleGrantedAuthority(applicationUser.getRole().getRoleCodeAsString())
             );
+            if (applicationUser.getRole() == UserRole.PLATFORM_ADMIN) {
+                return new CustomUser(
+                        applicationUser.getUsername(),
+                        applicationUser.getPassword(),
+                        authorities,
+                        applicationUser.getId(),
+                        null
+                );
+            }
+            else {
             return new CustomUser(
                     applicationUser.getUsername(),
                     applicationUser.getPassword(),
                     authorities,
                     applicationUser.getId(),
                     applicationUser.getOrganization().getId()
-            );
+            );}
         }
         throw new UsernameNotFoundException("User '" + username + "' doesn't exist");
     }

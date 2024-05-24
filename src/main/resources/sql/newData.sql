@@ -6,7 +6,9 @@ VALUES ('ABC Corporation', 'Technology solutions provider', 'TECHNOLOGY', FALSE)
 INSERT INTO "users" (first_name, last_name, username, password, is_blocked, block_expiration_time, role,
                      organization_id, dtype)
 VALUES ('hamed', 'mahdavi', 'hamedAdmin', '$2a$10$znGn7kb5N/S4D2bc.veqEOFA5rfbZYNCeDT5CG5MCQ0Nh9hZHaiFa', FALSE, null,
-        'ORG_ADMIN', 1, 'DISC_ORG_ADMIN');
+        'ORG_ADMIN', 1, 'DISC_ORG_ADMIN'),
+       ('hamed', 'mahdavi', 'votify', '$2a$10$znGn7kb5N/S4D2bc.veqEOFA5rfbZYNCeDT5CG5MCQ0Nh9hZHaiFa', FALSE, null,
+        'PLATFORM_ADMIN', 1, 'ROLE_PLATFORM_ADMIN');
 
 
 INSERT INTO project (deadline, project_status, start_data, organization_id, description, image_url, name)
