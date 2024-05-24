@@ -29,23 +29,19 @@ public class OrganizationRestControllerIntegrationTest {
 
     @Autowired
     private OrganizationRepository organizationRepository;
-    private Organization org; // Declare org as a field
-
-    @Before
-    public void setUp() {
-        // Insert a test organization into the database
-        Organization organization = new Organization();
-        organization.setName("Test Organization");
-        organization.setDescription("Test Description");
-       org = organizationRepository.save(organization);
-    }
 
     @Test
     @WithUserDetails("platformAdmin")
     public void testDeleteOrganization_ValidId_ReturnsNoContent() throws Exception {
+//        Set up
+        Organization organization = new Organization();
+        organization.setName("Test Organization");
+        organization.setDescription("Test Description");
+        var org = organizationRepository.save(organization);
+
         Long orgId = org.getId();
 
-        mockMvc.perform(delete("/" + orgId))
+        mockMvc.perform(delete("/api/organizations/" + orgId))
                 .andExpect(status().isNoContent());
 
         // Verify that the organization is deleted from the repository
@@ -59,7 +55,7 @@ public class OrganizationRestControllerIntegrationTest {
         int orgCountBefore= (int) organizationRepository.count();
         Long orgId = Long.MAX_VALUE; // Assuming an invalid organization ID
 
-        mockMvc.perform(delete("/" + orgId))
+        mockMvc.perform(delete("/api/organizations/" + orgId))
                 .andExpect(status().isNotFound());
 
 
