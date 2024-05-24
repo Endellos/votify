@@ -36,7 +36,7 @@
     top: 50%;
     left: 50%;
     transform: translate(-50%, -50%);
-    background-color: #acf9ff;
+    background: linear-gradient(107.93deg, rgba(255, 255, 255, 0.48) 2.63%, rgba(255, 255, 255, 0.55) 101.05%);
     padding: 20px;
     border: 1px solid #ccc;
     border-radius: 15px;
@@ -52,6 +52,7 @@
 .privacy-text{
     font-size: var(--base-font-size);
     font-family: var(--base-font);
+    color: #857f7f;
 }
 
 

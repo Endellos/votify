@@ -1,0 +1,38 @@
+:root{
+    --base-font: 'NeueHaasMedium', sans-serif;
+    --shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+}
+
+body{
+    background-image: url("../assets/projectsBackground.png");
+    background-repeat: no-repeat;
+    background-size: cover;
+}
+
+.proposal-container{
+    width: 100%;
+    height: 80vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top:1rem;
+    .card{
+        width: 50%;
+        height: 100%;
+        border-radius: 16px;
+        .row{
+            .col-md-8{
+                .img-fluid{
+                    border-radius:16px;
+                    border: none;
+                    margin-top: 2rem;
+                }
+                .lead {
+
+                    font-family: var(--base-font);
+                    font-size: 1.8rem;
+                }
+            }
+        }
+    }
+}
