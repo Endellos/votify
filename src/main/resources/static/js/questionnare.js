@@ -168,7 +168,7 @@ async function updateStopwatch() {
     let elapsedTime = currentTime - startTime;
     let seconds = Math.floor(elapsedTime / 1000) % 60;
     let minutes = Math.floor(elapsedTime / 1000 / 60) % 60;
-    if (seconds === 20 && minutes === 0) {
+    if (seconds === 59 && minutes === 0) {
         await stopSession(installationId);
         document.querySelector(".question-container").remove();
         displayQuestion(questions[questionIndex], questionIndex);
@@ -325,8 +325,10 @@ function displayQuestion(questionObj, index) {
 
     const answerButton = document.createElement('button');
     answerButton.classList.add('answer-button');
-    answerButton.textContent = 'Submit/Skip';
-
+    answerButton.textContent = 'Submit';
+    const skipButton = document.createElement('button');
+    skipButton.classList.add('skip-button')
+    skipButton.textContent = 'Skip'
     answerButton.addEventListener('click', async () => {
         if (!activityFlag) {
             await startSession(installationId, flowId);
@@ -398,7 +400,7 @@ function displayQuestion(questionObj, index) {
 
     isQuestionTextVisible = false;
     onClickEvent();
-
+    button_area.appendChild(skipButton);
     button_area.appendChild(answerButton);
     container.appendChild(button_area);
 

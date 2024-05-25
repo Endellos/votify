@@ -2,30 +2,35 @@
 <html xmlns:th="http://www.thymeleaf.org">
 <head>
     <title>Organizations</title>
-
+    <link rel="stylesheet" th:href="@{/css/bootstrap.min.css}">
+    <link rel="stylesheet" th:href="@{/css/all-organizations.css}">
+    <link rel="stylesheet" th:href="@{/css/fonts.css}">
+    <link rel="stylesheet" th:href="@{/css/components/scroll-bar.css}">
+    <script th:src="@{https://code.jquery.com/jquery-3.2.1.slim.min.js}"></script>
+    <script th:src="@{https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.12.9/umd/popper.min.js}"></script>
+    <script th:src="@{https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/js/bootstrap.min.js}"></script>
 </head>
 <body>
-<h1>Organizations</h1>
-<table>
-    <thead>
-    <tr>
-        <th>Name</th>
-        <th>Description</th>
-        <th>Type</th>
-        <th>Is Blocked</th>
-
-    </tr>
-    </thead>
-    <tbody>
-    <tr th:each="organization : ${organizations}">
-        <td th:text="${organization.name}"></td>
-        <td th:text="${organization.description}"></td>
-        <td th:text="${organization.organizationType}"></td>
-        <td th:text="${organization.getBlockStatus() ? 'Yes' : 'No'}"></td>
-
-    </tr>
-    </tbody>
-</table>
+<div class="container">
+    <h1>Organizations</h1>
+    <div class="row">
+        <div th:each="organization : ${organizations}" class="col-md-4">
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h5 class="card-title" th:text="${organization.name}"></h5>
+                </div>
+                <div class="card-body">
+                    <p><strong>Description:</strong> <span th:text="${organization.description}"></span></p>
+                    <p><strong>Type:</strong> <span th:text="${organization.organizationType}"></span></p>
+                    <p><strong>Is Blocked:</strong> <span th:text="${organization.getBlockStatus() ? 'Yes' : 'No'}"></span></p>
+                </div>
+                <div class="card-footer">
+                    <a th:href="@{'/organization/all-organizations/' + ${organization.id}}" class="text-decoration-none btn btn-secondary">View Organization</a>
+                    <button type="button" class="btn btn-primary">Block</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
 </body>
 </html>
-
