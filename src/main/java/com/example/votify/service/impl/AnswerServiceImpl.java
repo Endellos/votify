@@ -1,9 +1,7 @@
 package com.example.votify.service.impl;
 
 import com.example.votify.domain.answer.*;
-import com.example.votify.domain.question.MultipleChoiceQuestion;
-import com.example.votify.domain.question.Question;
-import com.example.votify.domain.question.YesNoQuestion;
+import com.example.votify.domain.question.*;
 import com.example.votify.exceptions.EntityNotFoundException;
 import com.example.votify.persistance.AnswerRepository;
 import com.example.votify.presentation.dtos.answerDTOs.*;
@@ -66,17 +64,10 @@ public class AnswerServiceImpl implements AnswerService {
         // Fetch the necessary data for creating a MultipleChoiceAnswer
         MultipleChoiceAnswer multipleChoiceAnswer = new MultipleChoiceAnswer();
         multipleChoiceAnswer.setAnswerDateTime(LocalDateTime.now());
-        System.out.println(newDto);
-        if (newDto.getIsSkipped() == 1) {
-            System.out.println("I am here");
-            multipleChoiceAnswer.setSkipped(true);
-        } else {
-            System.out.println("No i am here");
-            multipleChoiceAnswer.setSkipped(false);
-            multipleChoiceAnswer.setSelectedChoices(newDto.getSelectedChoicesIds().stream()
-                    .map(choiceId -> choiceService.findById(choiceId))
-                    .toList());
-        }
+        multipleChoiceAnswer.setSkipped(false);
+        multipleChoiceAnswer.setSelectedChoices(newDto.getSelectedChoicesIds().stream()
+                .map(choiceId -> choiceService.findById(choiceId))
+                .toList());
 
 
         try {
@@ -97,12 +88,8 @@ public class AnswerServiceImpl implements AnswerService {
         // Fetch the necessary data for creating a SingleChoiceAnswer
         SingleChoiceAnswer singleChoiceAnswer = new SingleChoiceAnswer();
         singleChoiceAnswer.setAnswerDateTime(LocalDateTime.now());
-        if (newDto.getIsSkipped() == 1) {
-            singleChoiceAnswer.setSkipped(true);
-        } else {
-            singleChoiceAnswer.setSkipped(false);
-            singleChoiceAnswer.setSelectedChoice(choiceService.findById(newDto.getSelectedChoicesId()));
-        }
+        singleChoiceAnswer.setSkipped(false);
+        singleChoiceAnswer.setSelectedChoice(choiceService.findById(newDto.getSelectedChoicesId()));
 
         try {
             var question = questionService.getQuestionById(newDto.getQuestionId());
@@ -121,12 +108,8 @@ public class AnswerServiceImpl implements AnswerService {
         // Fetch the necessary data for creating a SingleChoiceAnswer
         OpenAnswer openAnswer = new OpenAnswer();
         openAnswer.setAnswerDateTime(LocalDateTime.now());
-        if (newDto.getIsSkipped() == 1) {
-            openAnswer.setSkipped(true);
-        } else {
-            openAnswer.setSkipped(false);
-            openAnswer.setTextAnswer(newDto.getAnswer());
-        }
+        openAnswer.setSkipped(false);
+        openAnswer.setTextAnswer(newDto.getAnswer());
 
         try {
             var question = questionService.getQuestionById(newDto.getQuestionId());
@@ -145,12 +128,8 @@ public class AnswerServiceImpl implements AnswerService {
 
         YesNoAnswer yesNoAnswer = new YesNoAnswer();
         yesNoAnswer.setAnswerDateTime(LocalDateTime.now());
-        if (newDto.getIsSkipped() == 1) {
-            yesNoAnswer.setSkipped(true);
-        } else {
-            yesNoAnswer.setSkipped(false);
-            yesNoAnswer.setSelectedChoice(newDto.getAnswer());
-        }
+        yesNoAnswer.setSkipped(false);
+        yesNoAnswer.setSelectedChoice(newDto.getAnswer());
 
         try {
             var question = questionService.getQuestionById(newDto.getQuestionId());
@@ -168,12 +147,8 @@ public class AnswerServiceImpl implements AnswerService {
     public void createScaleAnswer(NewScaleAnswerDTO newDto) {
         ScaleAnswer scaleAnswer = new ScaleAnswer();
         scaleAnswer.setAnswerDateTime(LocalDateTime.now());
-        if (newDto.getIsSkipped() == 1) {
-            scaleAnswer.setSkipped(true);
-        } else {
-            scaleAnswer.setSkipped(false);
-            scaleAnswer.setAnswerValue(newDto.getAnswer());
-        }
+        scaleAnswer.setSkipped(false);
+        scaleAnswer.setAnswerValue(newDto.getAnswer());
 
         try {
             var question = questionService.getQuestionById(newDto.getQuestionId());
@@ -183,6 +158,41 @@ public class AnswerServiceImpl implements AnswerService {
         } catch (EntityNotFoundException e) {
             logger.error("Failed to create scale answer: " + e.getMessage());
             throw new RuntimeException("Failed to create scale answer: " + e.getMessage());
+        }
+    }
+
+    @Override
+    @Transactional
+    public void skipQuestion(Long questionId) {
+        try {
+            var question = questionService.getQuestionById(questionId);
+          var answer =  createAnswerForQuestion(question);
+          answer.setSkipped(true);
+          answer.setAnswerDateTime(LocalDateTime.now());
+          answer.setQuestion(question);
+            question.addAnswer(answer);
+            save(answer);
+        } catch (EntityNotFoundException e) {
+            logger.error("Failed to skip question: " + e.getMessage());
+            throw new RuntimeException("Failed to skip question: " + e.getMessage());
+        }
+
+    }
+
+    private Answer createAnswerForQuestion(Question question) {
+        if (question instanceof MultipleChoiceQuestion) {
+            return new MultipleChoiceAnswer();
+        } else if (question instanceof SingleChoiceQuestion) {
+            return new SingleChoiceAnswer();
+        } else if (question instanceof ScaleQuestion) {
+            return new ScaleAnswer();
+        } else if (question instanceof YesNoQuestion) {
+            return new YesNoAnswer();
+        } else if (question instanceof OpenQuestion) {
+            return new OpenAnswer();
+        } else {
+            // Return a generic answer if no specific type is required
+            return new Answer() {};
         }
     }
 

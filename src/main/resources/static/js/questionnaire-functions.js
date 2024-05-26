@@ -30,20 +30,11 @@ export async function getAllQuestionsByFlow(flowId) {
 
 export async function answerSimpleQuestion(answerObj) {
     try {
+        const requestObj = {
+            questionId: answerObj.questionId,
+            answer: answerObj.answer
+        };
 
-        let requestObj;
-        if (answerObj.isSkipped) {
-            requestObj = {
-                questionId: answerObj.questionId,
-                isSkipped: 1,
-            };
-        } else {
-            requestObj = {
-                questionId: answerObj.questionId,
-                answer: answerObj.answer,
-                isSkipped: 0
-            };
-        }
         console.log(requestObj)
 
         const response = await fetch(`/api/answers/create/${answerObj.questionType.toLowerCase()}`, {
@@ -71,41 +62,23 @@ export async function answerQuestionWithChoices(choicesObj) {
         let questionType;
 
         if (choicesObj.type === 'Multiple Choice') {
-            if(choicesObj.isSkipped){
-                requestObj = {
-                    questionId: choicesObj.questionId,
-                    isSkipped: 1,
-                };
-            }else{
-                requestObj = {
-                    questionId: choicesObj.questionId,
-                    selectedChoicesIds: choicesObj.choices.map(choice => parseInt(choice.id, 10)),
-                    isSkipped: 0,
-                };
-            }
-
+            requestObj = {
+                questionId: choicesObj.questionId,
+                selectedChoicesIds: choicesObj.choices.map(choice => parseInt(choice.id, 10))
+            };
             questionType = "multiple-choice";
         } else {
-            if(choicesObj.isSkipped){
-                requestObj = {
-                    questionId: choicesObj.questionId,
-                    isSkipped: 1
-                };
-            }else{
-                const selectedChoiceId = parseInt(choicesObj.choices[0].id, 10);
+            const selectedChoiceId = parseInt(choicesObj.choices[0].id, 10);
 
-                requestObj = {
-                    questionId: choicesObj.questionId,
-                    selectedChoicesId: selectedChoiceId,
-                    isSkipped: 0,
-                };
-            }
-
+            requestObj = {
+                questionId: choicesObj.questionId,
+                selectedChoicesId: selectedChoiceId
+            };
 
             questionType = "single-choice";
         }
 
-        console.log(JSON.stringify(requestObj));
+        console.log(requestObj);
 
         const response = await fetch(`/api/answers/create/${questionType}`, {
             headers: {
@@ -118,10 +91,15 @@ export async function answerQuestionWithChoices(choicesObj) {
         if (response.status === 200) {
             console.log("Answer has been saved successfully");
         }
+        else {
+            throw new Error('Failed to submit answer');
+        }
     } catch (e) {
-        console.error(e.message);
+        // console.error(e.message);
+        throw e;
     }
 }
+
 
 
 export async function startSession(installationId, flowId) {
@@ -170,5 +148,25 @@ export async function stopSession(installationId) {
 
     } catch (e) {
         console.error(e.message);
+    }
+}
+
+export async function skipQuestion(questionId) {
+    try {
+        const response = await fetch(`/api/answers/skip/${questionId}`, {
+            headers: {
+                "Content-Type": "application/json"
+            },
+            method: "POST"
+        });
+
+        if (response.status === 200) {
+            console.log("Question has been skipped successfully");
+        } else {
+            throw new Error('Failed to skip question');
+        }
+    } catch (e) {
+        console.error(e.message);
+        throw e;
     }
 }
