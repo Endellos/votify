@@ -1,7 +1,9 @@
 package com.example.votify.security;
 
+import com.example.votify.domain.user.Organization;
 import com.example.votify.domain.user.UserRole;
-import com.example.votify.exceptions.UserBlockedException;
+import com.example.votify.exceptions.OrganizationBlockedException;
+import com.example.votify.persistance.OrganizationRepository;
 import com.example.votify.persistance.UserRepository;
 import com.example.votify.service.contracts.UserService;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
@@ -17,12 +19,12 @@ import java.util.ArrayList;
 @Service
 public class CustomUserDetailsServiceImpl implements UserDetailsService {
     private final UserService userService;
-    private final UserRepository userRepository;
+    private final OrganizationRepository organizationRepository;
 
 
-    public CustomUserDetailsServiceImpl(UserService userService, UserRepository userRepository) {
+    public CustomUserDetailsServiceImpl(UserService userService, OrganizationRepository organizationRepository) {
         this.userService = userService;
-        this.userRepository = userRepository;
+        this.organizationRepository = organizationRepository;
     }
 
     @Override
@@ -31,18 +33,18 @@ public class CustomUserDetailsServiceImpl implements UserDetailsService {
 
         final var applicationUser = userService.getUserByUserName(username);
         if (applicationUser != null) {
-
-            if (applicationUser.getBlocked()) {
+            Organization userOrg = applicationUser.getOrganization();
+            if (userOrg != null && userOrg.getBlockStatus()) {
                 // Checking if the Organization blockExpirationTime is passed or not
-                if (applicationUser.getBlockExpirationTime().isAfter(LocalDateTime.now())) {
+                if (userOrg.getBlockExpirationTime() != null && userOrg.getBlockExpirationTime().isAfter(LocalDateTime.now())) {
                     // Here if in case block is not expired, yet then I'll throw an exception with a msg showing to the user he is blocked
-                    LocalDateTime expirationTime = applicationUser.getBlockExpirationTime();
-                    throw new UserBlockedException(String.format("You are Blocked until %s", expirationTime.format(DateTimeFormatter.ofPattern("yyyy/MM/dd hh:mm a"))));
+                    LocalDateTime expirationTime = userOrg.getBlockExpirationTime();
+                    throw new OrganizationBlockedException(String.format("You are Blocked until %s", expirationTime.format(DateTimeFormatter.ofPattern("yyyy/MM/dd hh:mm a"))));
                 } else {
                     // Here if in case block is expired then I'll unblock the user and the organization then he can sign In again normally
-                    applicationUser.setBlocked(false);
-                    applicationUser.setBlockExpirationTime(null);
-                    userRepository.save(applicationUser);
+                    userOrg.setBlockStatus(false);
+                    userOrg.setBlockExpirationTime(null);
+                    organizationRepository.save(userOrg);
                 }
             }
 
@@ -60,15 +62,15 @@ public class CustomUserDetailsServiceImpl implements UserDetailsService {
                         applicationUser.getId(),
                         null
                 );
+            } else {
+                return new CustomUser(
+                        applicationUser.getUsername(),
+                        applicationUser.getPassword(),
+                        authorities,
+                        applicationUser.getId(),
+                        applicationUser.getOrganization().getId()
+                );
             }
-            else {
-            return new CustomUser(
-                    applicationUser.getUsername(),
-                    applicationUser.getPassword(),
-                    authorities,
-                    applicationUser.getId(),
-                    applicationUser.getOrganization().getId()
-            );}
         }
         throw new UsernameNotFoundException("User '" + username + "' doesn't exist");
     }

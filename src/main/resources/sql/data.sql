@@ -17,7 +17,7 @@ INSERT INTO "users" (first_name, last_name, username, password, is_blocked, bloc
 VALUES
     ('hamed', 'mahdavi', 'hamedAdmin', '$2a$10$znGn7kb5N/S4D2bc.veqEOFA5rfbZYNCeDT5CG5MCQ0Nh9hZHaiFa', FALSE, null, 'ORG_ADMIN', 1, 'DISC_ORG_ADMIN'),
     ('Margarita', 'Stoyanova', 'MargaritaAdmin', '$2a$10$znGn7kb5N/S4D2bc.veqEOFA5rfbZYNCeDT5CG5MCQ0Nh9hZHaiFa', FALSE, null, 'ORG_ADMIN', 2, 'DISC_ORG_ADMIN'),
-    ('omar', 'hammad', 'omarAdmin', '$2a$10$znGn7kb5N/S4D2bc.veqEOFA5rfbZYNCeDT5CG5MCQ0Nh9hZHaiFa', TRUE, '2024/04/15 3:45 PM', 'ORG_ADMIN', 3, 'DISC_ORG_ADMIN'),
+    ('omar', 'hammad', 'omarAdmin', '$2a$10$znGn7kb5N/S4D2bc.veqEOFA5rfbZYNCeDT5CG5MCQ0Nh9hZHaiFa', TRUE, '2024/10/15 3:45 PM', 'ORG_ADMIN', 3, 'DISC_ORG_ADMIN'),
     ('josiane', 'popa', 'josianeAdmin', '$2a$10$znGn7kb5N/S4D2bc.veqEOFA5rfbZYNCeDT5CG5MCQ0Nh9hZHaiFa', FALSE, null, 'ORG_ADMIN', 4, 'DISC_ORG_ADMIN'),
     ('Leonid', 'romaniukha', 'LeonidAdmin', '$2a$10$znGn7kb5N/S4D2bc.veqEOFA5rfbZYNCeDT5CG5MCQ0Nh9hZHaiFa', FALSE, null, 'ORG_ADMIN', 6, 'DISC_ORG_ADMIN'),
     ('Facilitator', '1', 'Facilitator1Admin', '$2a$10$znGn7kb5N/S4D2bc.veqEOFA5rfbZYNCeDT5CG5MCQ0Nh9hZHaiFa', FALSE, null, 'ORG_ADMIN', 6, 'DISC_ORG_ADMIN'),

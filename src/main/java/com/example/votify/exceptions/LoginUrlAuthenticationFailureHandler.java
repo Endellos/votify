@@ -1,6 +1,5 @@
 package com.example.votify.exceptions;
 
-import com.example.votify.exceptions.UserBlockedException;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
@@ -13,7 +12,7 @@ public class LoginUrlAuthenticationFailureHandler extends SimpleUrlAuthenticatio
     @Override
     public void onAuthenticationFailure(HttpServletRequest request, HttpServletResponse response, AuthenticationException exception) throws IOException, ServletException {
         Throwable cause = exception.getCause();
-        if (cause instanceof UserBlockedException) {
+        if (cause instanceof OrganizationBlockedException) {
             request.getSession().setAttribute("blockedMsg", cause.getMessage());
             getRedirectStrategy().sendRedirect(request, response, "/login");
         } else {

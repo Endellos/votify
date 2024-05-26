@@ -3,10 +3,9 @@ import org.springframework.security.core.AuthenticationException;
 
 
 
-public class UserBlockedException extends AuthenticationException {
+public class OrganizationBlockedException extends AuthenticationException {
 
-
-    public UserBlockedException(String s) {
+    public OrganizationBlockedException(String s) {
         super(s);
     }
 }

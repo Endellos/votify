@@ -63,7 +63,7 @@ class ContentModerationServicesTest {
     @Test
     public void textIsLikelyHarmful() throws IOException {
 
-        double likelyValue = textModerateService.moderateText("Shut up or I'll jail you");
+        double likelyValue = textModerateService.moderateText("Shut up or I'll put you in jail");
         logger.info("text moderation result (Harmful): {}", likelyValue);
 
         assertTrue(likelyValue > TEXT_MODERATION_THRESHOLD,
