@@ -74,6 +74,11 @@ test:
     SPRING_DATASOURCE_URL: "jdbc:postgresql://db:5432/votify_db"
   script:
     - ./gradlew $GRADLE_ARGS_CI -g $GRADLE_USER_HOME test --info
+  artifacts:
+    when: always
+    reports:
+      junit: build/test-results/test/**/TEST-*.xml
+
 #  when: manual
 
 deploy:
