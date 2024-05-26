@@ -48,3 +48,36 @@ body{
         }
     }
 }
+
+.modal{
+    .modal-dialog{
+        .modal-content{
+            .modal-header{
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                .close{
+                    color: white;
+                    border: none;
+                    background: none;
+                    font-size: 2rem;
+                }
+            }
+            .modal-footer{
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                .btn-primary{
+                    background:linear-gradient(107.93deg, rgba(255, 0, 0, 0.29) 2.63%, rgba(255, 0, 0, 0.89) 101.05%) ;
+                    border: none;
+                    transition: transform 0.2s;
+                }
+                .btn-primary:hover{
+                    background:linear-gradient(107.93deg, rgba(255, 0, 0, 0.29) 2.63%, rgba(255, 0, 0, 0.89) 101.05%) ;
+                    border: none;
+                    transform: scale(1.05);
+                }
+            }
+        }
+    }
+}

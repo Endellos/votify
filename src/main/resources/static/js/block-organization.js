@@ -1,39 +1,50 @@
 let selectedOrganizationId = null;
 
-function openBlockModal(organizationId) {
+export function openBlockModal(organizationId) {
     selectedOrganizationId = organizationId;
     $('#blockModal').modal('show');
 }
 
-function blockOrganization() {
+export async function blockOrganization() {
     const daysBlocked = $('#daysBlocked').val();
     const blockData = {
         id: selectedOrganizationId,
         blocked: true,
         daysBlocked: parseInt(daysBlocked, 10)
     };
+
     console.log(selectedOrganizationId);
-
-    const xhr = new XMLHttpRequest();
-    xhr.open('PATCH', `/api/organizations/${selectedOrganizationId}/block`, true);
-    xhr.setRequestHeader('Content-Type', 'application/json');
-
-    xhr.onreadystatechange = function () {
-        if (xhr.readyState === 4) {
-            if (xhr.status === 200) {
-                $('#blockModal').modal('hide');
-                alert('Organization blocked successfully');
-                location.reload();
-            } else {
-                alert('Failed to block organization');
-            }
-        }
-    };
     console.log(blockData);
-    xhr.onerror = function () {
-        console.error('Error:', xhr.statusText);
-        alert('An error occurred');
-    };
 
-    xhr.send(JSON.stringify(blockData));
+    try {
+        const response = await fetch(`/api/organizations/${selectedOrganizationId}/block`, {
+            method: 'PATCH',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify(blockData)
+        });
+
+        if (response.ok) {
+            $('#blockModal').modal('hide');
+            alert('Organization blocked successfully');
+            location.reload();
+        } else {
+            throw new Error('Failed to block organization');
+        }
+    } catch (e) {
+        console.error('Error:', e.message);
+        alert('An error occurred');
+    }
 }
+
+document.addEventListener('DOMContentLoaded', () => {
+    document.querySelectorAll('.btn-primary[data-organization-id]').forEach(button => {
+        button.addEventListener('click', () => {
+            const organizationId = button.getAttribute('data-organization-id');
+            openBlockModal(organizationId);
+        });
+    });
+
+    document.querySelector('#blockOrganizationButton').addEventListener('click', blockOrganization);
+});
