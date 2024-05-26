@@ -35,11 +35,11 @@ public class InteractionSessionServiceImpl implements InteractionSessionService 
 
 
     public boolean isSessionActiveOnInstallation(Long installationId) {
-     if (interactionSessionRepository.findByInstallation_IdAndEndTimeNull(installationId) != null) {
-         return true;
-     }  else {
-         return false;
-     }
+        if (interactionSessionRepository.findByInstallation_IdAndEndTimeNull(installationId) != null) {
+            return true;
+        } else {
+            return false;
+        }
     }
 
     @Override
@@ -80,9 +80,9 @@ public class InteractionSessionServiceImpl implements InteractionSessionService 
 
     @Override
     public void startSession(Long installationId) {
-       var session =  new InteractionSession();
-       session.setStartTime(LocalDateTime.now());
-       session.setInstallation(installationRepository.findById(installationId).get());
+        var session = new InteractionSession();
+        session.setStartTime(LocalDateTime.now());
+        session.setInstallation(installationRepository.findById(installationId).get());
 
         interactionSessionRepository.save(session);
     }
@@ -91,8 +91,7 @@ public class InteractionSessionServiceImpl implements InteractionSessionService 
 
     public void endSession(Long installationId) {
         var session = interactionSessionRepository.findByInstallation_IdAndEndTimeNull(installationId);
-        //    TODO: localdatetime.now - timeout time
-        session.setEndTime(LocalDateTime.now());
+        session.setEndTime(LocalDateTime.now().minusMinutes(1));
         interactionSessionRepository.save(session);
     }
 }
