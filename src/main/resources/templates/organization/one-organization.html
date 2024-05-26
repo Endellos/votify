@@ -2,29 +2,32 @@
 <html xmlns:th="http://www.thymeleaf.org">
 <head>
   <title>Organization Details</title>
-  <link rel="stylesheet" type="text/css" href="/css/styles.css" />
+  <link rel="stylesheet" th:href="@{/css/bootstrap.min.css}">
+  <link rel="stylesheet" th:href="@{/css/one-organization.css}">
+  <script defer th:src="@{/webjars/bootstrap/5.3.3/js/bootstrap.bundle.min.js}"></script>
+  <link rel="stylesheet" th:href="@{/css/fonts.css}">
 </head>
 <body>
-<h1>Organization Details</h1>
-
-  <tr>
-    <th>Name</th>
-    <td th:text="${organization.name}"></td>
-  </tr>
-  <tr>
-    <th>Description</th>
-    <td th:text="${organization.description}"></td>
-  </tr>
-  <tr>
-    <th>Type</th>
-    <td th:text="${organization.organizationType}"></td>
-  </tr>
-  <tr>
-    <th>Is Blocked</th>
-    <td th:text="${organization.getBlockStatus() ? 'Yes' : 'No'}"></td>
-  </tr>
-
-</table>
-<a href="/organization/all-organizations">Back to List</a>
+<div class="one-organization-container">
+  <div class="organization-name-container">
+    <h1 class="organization-name">Organization Details</h1>
+  </div>
+  <div class="col-md-4">
+    <div class="card mb-4">
+      <div class="card-header">
+        <h5 class="card-title" th:text="${organization.name}"></h5>
+      </div>
+      <div class="card-body">
+        <p><strong>Description:</strong> <span th:text="${organization.description}"></span></p>
+        <p><strong>Type:</strong> <span th:text="${organization.organizationType}"></span></p>
+        <p><strong>Is Blocked:</strong> <span th:text="${organization.getBlockStatus() ? 'Yes' : 'No'}"></span></p>
+      </div>
+      <div class="card-footer">
+        <a th:href="@{'/organization/all-organizations'}" class="text-decoration-none btn btn-secondary">Back to list</a>
+        <button type="button" class="btn btn-primary">Delete organization</button>
+      </div>
+    </div>
+  </div>
+</div>
 </body>
 </html>
