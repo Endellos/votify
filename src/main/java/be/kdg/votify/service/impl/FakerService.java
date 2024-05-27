@@ -63,14 +63,16 @@ public class FakerService implements ApplicationRunner {
                     MultipleChoiceAnswer multipleChoiceAnswer = new MultipleChoiceAnswer();
                     boolean isSkipped = dataFaker.random().nextBoolean();
                     multipleChoiceAnswer.setSkipped(isSkipped);
-                    List<Choice> choices = ((MultipleChoiceQuestion) question).getPossibleChoices();
-                    int pickedChoices = dataFaker.random().nextInt(1, choices.size());
-                    List<Choice> selectedChoices = new ArrayList<>();
-                    for (int i = 1; i < pickedChoices; i++) {
-                        int choice = dataFaker.random().nextInt(1, choices.size());
-                        selectedChoices.add(choices.get(choice));
+                    if (!isSkipped) {
+                        List<Choice> choices = ((MultipleChoiceQuestion) question).getPossibleChoices();
+                        int pickedChoices = dataFaker.random().nextInt(1, choices.size());
+                        List<Choice> selectedChoices = new ArrayList<>();
+                        for (int i = 0; i < pickedChoices; i++) {
+                            int choice = dataFaker.random().nextInt(1, choices.size() - 1);
+                            selectedChoices.add(choices.get(choice));
+                        }
+                        multipleChoiceAnswer.setSelectedChoices(selectedChoices);
                     }
-                    multipleChoiceAnswer.setSelectedChoices(selectedChoices);
                     multipleChoiceAnswer.setQuestion(question);
                     question.addAnswer(multipleChoiceAnswer);
                     answerRepository.save(multipleChoiceAnswer);
@@ -80,7 +82,9 @@ public class FakerService implements ApplicationRunner {
                     OpenAnswer openAnswer = new OpenAnswer();
                     boolean isSkipped = dataFaker.random().nextBoolean();
                     openAnswer.setSkipped(isSkipped);
-                    openAnswer.setTextAnswer(String.valueOf(dataFaker.lorem()));
+                    if (!isSkipped) {
+                        openAnswer.setTextAnswer(dataFaker.lorem().sentence());
+                    }
                     openAnswer.setQuestion(question);
                     question.addAnswer(openAnswer);
                     answerRepository.save(openAnswer);
@@ -89,8 +93,10 @@ public class FakerService implements ApplicationRunner {
                     ScaleAnswer scaleAnswer = new ScaleAnswer();
                     boolean isSkipped = dataFaker.random().nextBoolean();
                     scaleAnswer.setSkipped(isSkipped);
-                    int scale = dataFaker.random().nextInt(1, 6);
-                    scaleAnswer.setAnswerValue(scale);
+                    if (!isSkipped) {
+                        int scale = dataFaker.random().nextInt(1, 6);
+                        scaleAnswer.setAnswerValue(scale);
+                    }
                     scaleAnswer.setQuestion(question);
                     question.addAnswer(scaleAnswer);
                     answerRepository.save(scaleAnswer);
@@ -99,9 +105,11 @@ public class FakerService implements ApplicationRunner {
                     SingleChoiceAnswer singleChoiceAnswer = new SingleChoiceAnswer();
                     boolean isSkipped = dataFaker.random().nextBoolean();
                     singleChoiceAnswer.setSkipped(isSkipped);
-                    List<Choice> choices = ((SingleChoiceQuestion) question).getPossibleChoices();
-                    int randomChoice = dataFaker.random().nextInt(1, choices.size());
-                    singleChoiceAnswer.setSelectedChoice(choices.get(randomChoice));
+                    if (!isSkipped) {
+                        List<Choice> choices = ((SingleChoiceQuestion) question).getPossibleChoices();
+                        int randomChoice = dataFaker.random().nextInt(1, choices.size());
+                        singleChoiceAnswer.setSelectedChoice(choices.get(randomChoice));
+                    }
                     singleChoiceAnswer.setQuestion(question);
                     question.addAnswer(singleChoiceAnswer);
                     answerRepository.save(singleChoiceAnswer);
@@ -110,8 +118,10 @@ public class FakerService implements ApplicationRunner {
                     YesNoAnswer yesNoAnswer = new YesNoAnswer();
                     boolean isSkipped = dataFaker.random().nextBoolean();
                     yesNoAnswer.setSkipped(isSkipped);
-                    boolean selectedChoice = dataFaker.random().nextBoolean();
-                    yesNoAnswer.setSelectedChoice(selectedChoice);
+                    if (!isSkipped) {
+                        boolean selectedChoice = dataFaker.random().nextBoolean();
+                        yesNoAnswer.setSelectedChoice(selectedChoice);
+                    }
                     yesNoAnswer.setQuestion(question);
                     question.addAnswer(yesNoAnswer);
                     answerRepository.save(yesNoAnswer);

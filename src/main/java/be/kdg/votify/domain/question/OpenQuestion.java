@@ -2,6 +2,7 @@ package be.kdg.votify.domain.question;
 import be.kdg.votify.domain.answer.Answer;
 import be.kdg.votify.domain.answer.OpenAnswer;
 import jakarta.persistence.Entity;
+import jakarta.persistence.FetchType;
 import jakarta.persistence.OneToMany;
 
 import java.util.List;
@@ -9,7 +10,7 @@ import java.util.List;
 @Entity
 public class OpenQuestion extends Question{
 
-    @OneToMany
+    @OneToMany(fetch = FetchType.EAGER)
     private List<OpenAnswer> answers;
 
     public List<OpenAnswer> getAnswers() {

@@ -20,7 +20,7 @@ public class ScaleQuestion extends Question{
     @MapKeyColumn(name = "option_number")
     @Column(name = "option_text")
     private Map<Integer, String> scale;
-    @OneToMany
+    @OneToMany(fetch = FetchType.EAGER)
     private List<ScaleAnswer> answers;
 
 

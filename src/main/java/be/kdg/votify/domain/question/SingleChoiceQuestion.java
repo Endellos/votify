@@ -4,6 +4,7 @@ import be.kdg.votify.domain.answer.Answer;
 import be.kdg.votify.domain.answer.Choice;
 import be.kdg.votify.domain.answer.SingleChoiceAnswer;
 import jakarta.persistence.Entity;
+import jakarta.persistence.FetchType;
 import jakarta.persistence.OneToMany;
 
 import java.util.List;
@@ -13,9 +14,9 @@ import java.util.List;
 public class SingleChoiceQuestion extends Question{
 
 
-    @OneToMany(fetch = jakarta.persistence.FetchType.EAGER)
+    @OneToMany(fetch = FetchType.EAGER)
     private List<Choice> possibleChoices;
-    @OneToMany
+    @OneToMany(fetch = FetchType.EAGER)
     private List<SingleChoiceAnswer> answers;
 
     public List<SingleChoiceAnswer> getAnswers() {

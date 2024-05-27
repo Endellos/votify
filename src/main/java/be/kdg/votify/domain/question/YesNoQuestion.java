@@ -2,6 +2,7 @@ package be.kdg.votify.domain.question;
 import be.kdg.votify.domain.answer.Answer;
 import be.kdg.votify.domain.answer.YesNoAnswer;
 import jakarta.persistence.Entity;
+import jakarta.persistence.FetchType;
 import jakarta.persistence.OneToMany;
 
 import java.util.List;
@@ -9,7 +10,7 @@ import java.util.List;
 @Entity
 public class YesNoQuestion extends Question{
 
-    @OneToMany(orphanRemoval=true)
+    @OneToMany(orphanRemoval=true, fetch = FetchType.EAGER)
     private List<YesNoAnswer> answers;
     public YesNoQuestion() {
         super();

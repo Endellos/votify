@@ -3,6 +3,7 @@ import be.kdg.votify.domain.answer.Answer;
 import be.kdg.votify.domain.answer.Choice;
 import be.kdg.votify.domain.answer.MultipleChoiceAnswer;
 import jakarta.persistence.Entity;
+import jakarta.persistence.FetchType;
 import jakarta.persistence.OneToMany;
 
 import java.util.ArrayList;
@@ -12,12 +13,11 @@ import java.util.List;
 //Choose one or more
 public class MultipleChoiceQuestion extends Question{
 
-    @OneToMany(fetch = jakarta.persistence.FetchType.EAGER)
-
+    @OneToMany(fetch = FetchType.EAGER)
     private List<Choice> possibleChoices;
 
-    @OneToMany
-    private List<MultipleChoiceAnswer> answers;
+    @OneToMany(fetch = FetchType.EAGER)
+    private List<MultipleChoiceAnswer> answers = new ArrayList<>();
 
     public MultipleChoiceQuestion() {
         super();
