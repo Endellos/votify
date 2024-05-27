@@ -22,7 +22,7 @@ public class Project {
     @Column(columnDefinition = "TEXT")
     private String imageUrl;
 
-    @Enumerated
+    @Enumerated(EnumType.STRING)
     private ProjectStatus projectStatus;
 
     @ManyToOne

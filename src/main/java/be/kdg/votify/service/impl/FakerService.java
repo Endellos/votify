@@ -1,20 +1,25 @@
 package be.kdg.votify.service.impl;
 
+import be.kdg.votify.domain.answer.*;
 import be.kdg.votify.domain.project.EducationLevel;
+import be.kdg.votify.domain.project.Flow;
 import be.kdg.votify.domain.project.MaritalStatus;
 import be.kdg.votify.domain.project.Notes;
+import be.kdg.votify.domain.question.*;
 import be.kdg.votify.domain.session.Installation;
 import be.kdg.votify.domain.session.InteractionSession;
-import be.kdg.votify.persistance.InteractionSessionRepository;
-import be.kdg.votify.persistance.NotesRepository;
+import be.kdg.votify.persistance.*;
 import net.datafaker.Faker;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.ApplicationArguments;
 import org.springframework.boot.ApplicationRunner;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.time.Duration;
 import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Random;
 
 @Service
@@ -22,41 +27,128 @@ public class FakerService implements ApplicationRunner {
     private final Faker dataFaker;
     private final InteractionSessionRepository sessionRepository;
     private final NotesRepository notesRepository;
+    private final FlowRepository flowRepository;
+    private final QuestionRepository questionRepository;
+    private final AnswerRepository answerRepository;
 
     @Autowired
     public FakerService(Faker dataFaker,
-                        InteractionSessionRepository sessionRepository, NotesRepository notesRepository) {
+                        InteractionSessionRepository sessionRepository, NotesRepository notesRepository, FlowRepository flowRepository,
+                        QuestionRepository questionRepository,
+                        AnswerRepository answerRepository) {
         this.dataFaker = dataFaker;
         this.sessionRepository = sessionRepository;
         this.notesRepository = notesRepository;
+        this.flowRepository = flowRepository;
+        this.questionRepository = questionRepository;
+        this.answerRepository = answerRepository;
     }
 
     @Override
     public void run(ApplicationArguments args) {
         generateAndSaveDummyData(1000);
+        answerQuestions(10);
     }
+
+
+    @Transactional
+    public void answerQuestions(int count) {
+        for (int j = 0; j < count; j++) {
+            var questionList = questionRepository.findAll();
+
+
+            for (Question question : questionList) {
+
+                if (question instanceof MultipleChoiceQuestion) {
+                    MultipleChoiceAnswer multipleChoiceAnswer = new MultipleChoiceAnswer();
+                    boolean isSkipped = dataFaker.random().nextBoolean();
+                    multipleChoiceAnswer.setSkipped(isSkipped);
+                    List<Choice> choices = ((MultipleChoiceQuestion) question).getPossibleChoices();
+                    int pickedChoices = dataFaker.random().nextInt(1, choices.size());
+                    List<Choice> selectedChoices = new ArrayList<>();
+                    for (int i = 1; i < pickedChoices; i++) {
+                        int choice = dataFaker.random().nextInt(1, choices.size());
+                        selectedChoices.add(choices.get(choice));
+                    }
+                    multipleChoiceAnswer.setSelectedChoices(selectedChoices);
+                    multipleChoiceAnswer.setQuestion(question);
+                    question.addAnswer(multipleChoiceAnswer);
+                    answerRepository.save(multipleChoiceAnswer);
+
+
+                } else if (question instanceof OpenQuestion) {
+                    OpenAnswer openAnswer = new OpenAnswer();
+                    boolean isSkipped = dataFaker.random().nextBoolean();
+                    openAnswer.setSkipped(isSkipped);
+                    openAnswer.setTextAnswer(String.valueOf(dataFaker.lorem()));
+                    openAnswer.setQuestion(question);
+                    question.addAnswer(openAnswer);
+                    answerRepository.save(openAnswer);
+
+                } else if (question instanceof ScaleQuestion) {
+                    ScaleAnswer scaleAnswer = new ScaleAnswer();
+                    boolean isSkipped = dataFaker.random().nextBoolean();
+                    scaleAnswer.setSkipped(isSkipped);
+                    int scale = dataFaker.random().nextInt(1, 6);
+                    scaleAnswer.setAnswerValue(scale);
+                    scaleAnswer.setQuestion(question);
+                    question.addAnswer(scaleAnswer);
+                    answerRepository.save(scaleAnswer);
+
+                } else if (question instanceof SingleChoiceQuestion) {
+                    SingleChoiceAnswer singleChoiceAnswer = new SingleChoiceAnswer();
+                    boolean isSkipped = dataFaker.random().nextBoolean();
+                    singleChoiceAnswer.setSkipped(isSkipped);
+                    List<Choice> choices = ((SingleChoiceQuestion) question).getPossibleChoices();
+                    int randomChoice = dataFaker.random().nextInt(1, choices.size());
+                    singleChoiceAnswer.setSelectedChoice(choices.get(randomChoice));
+                    singleChoiceAnswer.setQuestion(question);
+                    question.addAnswer(singleChoiceAnswer);
+                    answerRepository.save(singleChoiceAnswer);
+
+                } else if (question instanceof YesNoQuestion) {
+                    YesNoAnswer yesNoAnswer = new YesNoAnswer();
+                    boolean isSkipped = dataFaker.random().nextBoolean();
+                    yesNoAnswer.setSkipped(isSkipped);
+                    boolean selectedChoice = dataFaker.random().nextBoolean();
+                    yesNoAnswer.setSelectedChoice(selectedChoice);
+                    yesNoAnswer.setQuestion(question);
+                    question.addAnswer(yesNoAnswer);
+                    answerRepository.save(yesNoAnswer);
+                }
+
+            }
+        }
+
+    }
+
+
     private void generateAndSaveDummyData(int count) {
         for (int i = 0; i < count; i++) {
-            // Generate a note
             Notes note = generateNote();
             notesRepository.save(note);
 
-            // Generate an interaction session with the generated note and installation
             InteractionSession session = generateInteractionSession(note);
-
-            // Save the interaction session
+            List<Flow> flows = flowRepository.findAll();
+            if (!flows.isEmpty()) {
+                int randomIndex = dataFaker.number().numberBetween(0, flows.size());
+                Flow randomFlow = flows.get(randomIndex);
+                session.addFlow(randomFlow);
+            }
             sessionRepository.save(session);
         }
     }
+
 
     private Notes generateNote() {
         Notes note = new Notes();
         note.setEducationLevel(getRandomEnumValue(EducationLevel.class));
         note.setMaritalStatus(getRandomEnumValue(MaritalStatus.class));
-        note.setAge(dataFaker.number().numberBetween(18, 25));
+        note.setAge(dataFaker.number().numberBetween(15, 65));
         note.setText(dataFaker.lorem().sentence());
         return note;
     }
+
     private InteractionSession generateInteractionSession(Notes note) {
         InteractionSession session = new InteractionSession();
         LocalDateTime startTime = generateRandomStartTime();
@@ -65,11 +157,9 @@ public class FakerService implements ApplicationRunner {
         session.setStartTime(startTime);
         session.setEndTime(endTime);
 
-        // Set the generated note
         session.setNotes(note);
 
-        // Generate a random installation ID between 1 and 50
-        int installationId = dataFaker.number().numberBetween(1,50);
+        int installationId = dataFaker.number().numberBetween(1, 4);
         Installation installation = new Installation();
         installation.setId((long) installationId);
         session.setInstallation(installation);
@@ -78,12 +168,12 @@ public class FakerService implements ApplicationRunner {
     }
 
     private LocalDateTime generateRandomStartTime() {
-        int randomDays = dataFaker.number().numberBetween(1,29); // Generate random number of days between 0 and 29
+        int randomDays = dataFaker.number().numberBetween(1, 29); // Generate random number of days between 0 and 29
         return LocalDateTime.now().minusDays(randomDays);
     }
 
     private Duration generateRandomDuration() {
-        long minutes = dataFaker.number().numberBetween(1,60);
+        long minutes = dataFaker.number().numberBetween(1, 60);
         return Duration.ofMinutes(minutes);
     }
 

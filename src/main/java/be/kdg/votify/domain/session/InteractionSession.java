@@ -6,6 +6,7 @@ import be.kdg.votify.domain.project.Notes;
 import jakarta.persistence.*;
 
 import java.time.LocalDateTime;
+import java.util.ArrayList;
 import java.util.List;
 
 @Entity
@@ -25,7 +26,7 @@ public class InteractionSession {
     private Notes notes;
 
     @OneToMany
-    private List<Flow> flows;
+    private List<Flow> flows = new ArrayList<>();
 
 
 
@@ -79,7 +80,8 @@ public class InteractionSession {
     }
 
     public void addFlow(Flow flow) {
-        this.flows.add(flow);
+        if (!flows.contains(flow)) {
+            flows.add(flow);
+        }
     }
-
 }
