@@ -25,10 +25,14 @@ public class InteractionSession {
     @OneToOne
     private Notes notes;
 
-    @OneToMany
+    @ManyToMany
+    @JoinTable(
+            name = "interaction_session_flow",
+            joinColumns = @JoinColumn(name = "interaction_session_id"),
+            inverseJoinColumns = @JoinColumn(name = "flow_id")
+    )
+
     private List<Flow> flows = new ArrayList<>();
-
-
 
 
     public Long getId() {
