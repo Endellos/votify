@@ -134,8 +134,8 @@ VALUES (1, 1, 'Not informed at all'),
 
 
 INSERT INTO "single_choice_question" (id, flow_flow_id, question_content)
-values (1, 1, 'Where do you primarily get information about the upcoming elections?'),
-       (2, 2, 'Where do you primarily get information about the upcoming elections?');
+values (98, 1, 'Where do you primarily get information about the upcoming elections?'),
+       (99, 2, 'Where do you primarily get information about the upcoming elections?');
 
 INSERT INTO "choice" (value)
 VALUES ('Social media'),
@@ -180,14 +180,14 @@ VALUES ('Social media'),
        ('Social justice and equality issues'); -- 40
 
 INSERT INTO "single_choice_question_possible_choices" (possible_choices_id, single_choice_question_id)
-VALUES (1, 1),
-       (2, 1),
-       (3, 1),
-       (4, 1),
-       (16, 2),
-       (17, 2),
-       (18, 2),
-       (19, 2);
+VALUES (1, 98),
+       (2, 98),
+       (3, 98),
+       (4, 98),
+       (16, 99),
+       (17, 99),
+       (18, 99),
+       (19, 99);
 
 
 INSERT INTO "multiple_choice_question" (id, flow_flow_id, question_content)

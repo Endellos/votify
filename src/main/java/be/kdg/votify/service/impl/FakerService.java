@@ -54,79 +54,82 @@ public class FakerService implements ApplicationRunner {
     @Transactional
     public void answerQuestions(int count) {
         for (int j = 0; j < count; j++) {
-            var questionList = questionRepository.findAll();
+            var flows = flowRepository.findAll();
+            for (int o = 0; o < flows.size(); o++) {
+                var questionList = questionRepository.findByFlow_Id(flows.get(o).getId());
 
 
-            for (Question question : questionList) {
+                for (Question question : questionList) {
 
-                if (question instanceof MultipleChoiceQuestion) {
-                    MultipleChoiceAnswer multipleChoiceAnswer = new MultipleChoiceAnswer();
-                    boolean isSkipped = dataFaker.random().nextBoolean();
-                    multipleChoiceAnswer.setSkipped(isSkipped);
-                    if (!isSkipped) {
-                        List<Choice> choices = ((MultipleChoiceQuestion) question).getPossibleChoices();
-                        int pickedChoices = dataFaker.random().nextInt(1, choices.size());
-                        List<Choice> selectedChoices = new ArrayList<>();
-                        for (int i = 0; i < pickedChoices; i++) {
-                            int choice = dataFaker.random().nextInt(1, choices.size() - 1);
-                            selectedChoices.add(choices.get(choice));
+                    if (question instanceof MultipleChoiceQuestion) {
+                        MultipleChoiceAnswer multipleChoiceAnswer = new MultipleChoiceAnswer();
+                        boolean isSkipped = dataFaker.random().nextBoolean();
+                        multipleChoiceAnswer.setSkipped(isSkipped);
+                        if (!isSkipped) {
+                            List<Choice> choices = ((MultipleChoiceQuestion) question).getPossibleChoices();
+                            int pickedChoices = dataFaker.random().nextInt(1, choices.size());
+                            List<Choice> selectedChoices = new ArrayList<>();
+                            for (int i = 0; i < pickedChoices; i++) {
+                                int choice = dataFaker.random().nextInt(1, choices.size() - 1);
+                                selectedChoices.add(choices.get(choice));
+                            }
+                            multipleChoiceAnswer.setSelectedChoices(selectedChoices);
                         }
-                        multipleChoiceAnswer.setSelectedChoices(selectedChoices);
-                    }
-                    multipleChoiceAnswer.setQuestion(question);
-                    question.addAnswer(multipleChoiceAnswer);
-                    answerRepository.save(multipleChoiceAnswer);
+                        multipleChoiceAnswer.setQuestion(question);
+                        question.addAnswer(multipleChoiceAnswer);
+                        answerRepository.save(multipleChoiceAnswer);
 
 
-                } else if (question instanceof OpenQuestion) {
-                    OpenAnswer openAnswer = new OpenAnswer();
-                    boolean isSkipped = dataFaker.random().nextBoolean();
-                    openAnswer.setSkipped(isSkipped);
-                    if (!isSkipped) {
-                        openAnswer.setTextAnswer(dataFaker.lorem().sentence());
-                    }
-                    openAnswer.setQuestion(question);
-                    question.addAnswer(openAnswer);
-                    answerRepository.save(openAnswer);
+                    } else if (question instanceof OpenQuestion) {
+                        OpenAnswer openAnswer = new OpenAnswer();
+                        boolean isSkipped = dataFaker.random().nextBoolean();
+                        openAnswer.setSkipped(isSkipped);
+                        if (!isSkipped) {
+                            openAnswer.setTextAnswer(dataFaker.lorem().sentence());
+                        }
+                        openAnswer.setQuestion(question);
+                        question.addAnswer(openAnswer);
+                        answerRepository.save(openAnswer);
 
-                } else if (question instanceof ScaleQuestion) {
-                    ScaleAnswer scaleAnswer = new ScaleAnswer();
-                    boolean isSkipped = dataFaker.random().nextBoolean();
-                    scaleAnswer.setSkipped(isSkipped);
-                    if (!isSkipped) {
-                        int scale = dataFaker.random().nextInt(1, 6);
-                        scaleAnswer.setAnswerValue(scale);
-                    }
-                    scaleAnswer.setQuestion(question);
-                    question.addAnswer(scaleAnswer);
-                    answerRepository.save(scaleAnswer);
+                    } else if (question instanceof ScaleQuestion) {
+                        ScaleAnswer scaleAnswer = new ScaleAnswer();
+                        boolean isSkipped = dataFaker.random().nextBoolean();
+                        scaleAnswer.setSkipped(isSkipped);
+                        if (!isSkipped) {
+                            int scale = dataFaker.random().nextInt(1, 6);
+                            scaleAnswer.setAnswerValue(scale);
+                        }
+                        scaleAnswer.setQuestion(question);
+                        question.addAnswer(scaleAnswer);
+                        answerRepository.save(scaleAnswer);
 
-                } else if (question instanceof SingleChoiceQuestion) {
-                    SingleChoiceAnswer singleChoiceAnswer = new SingleChoiceAnswer();
-                    boolean isSkipped = dataFaker.random().nextBoolean();
-                    singleChoiceAnswer.setSkipped(isSkipped);
-                    if (!isSkipped) {
-                        List<Choice> choices = ((SingleChoiceQuestion) question).getPossibleChoices();
-                        int randomChoice = dataFaker.random().nextInt(1, choices.size());
-                        singleChoiceAnswer.setSelectedChoice(choices.get(randomChoice));
-                    }
-                    singleChoiceAnswer.setQuestion(question);
-                    question.addAnswer(singleChoiceAnswer);
-                    answerRepository.save(singleChoiceAnswer);
+                    } else if (question instanceof SingleChoiceQuestion) {
+                        SingleChoiceAnswer singleChoiceAnswer = new SingleChoiceAnswer();
+                        boolean isSkipped = dataFaker.random().nextBoolean();
+                        singleChoiceAnswer.setSkipped(isSkipped);
+                        if (!isSkipped) {
+                            List<Choice> choices = ((SingleChoiceQuestion) question).getPossibleChoices();
+                            int randomChoice = dataFaker.random().nextInt(1, choices.size() - 1);
+                            singleChoiceAnswer.setSelectedChoice(choices.get(randomChoice));
+                        }
+                        singleChoiceAnswer.setQuestion(question);
+                        question.addAnswer(singleChoiceAnswer);
+                        answerRepository.save(singleChoiceAnswer);
 
-                } else if (question instanceof YesNoQuestion) {
-                    YesNoAnswer yesNoAnswer = new YesNoAnswer();
-                    boolean isSkipped = dataFaker.random().nextBoolean();
-                    yesNoAnswer.setSkipped(isSkipped);
-                    if (!isSkipped) {
-                        boolean selectedChoice = dataFaker.random().nextBoolean();
-                        yesNoAnswer.setSelectedChoice(selectedChoice);
+                    } else if (question instanceof YesNoQuestion) {
+                        YesNoAnswer yesNoAnswer = new YesNoAnswer();
+                        boolean isSkipped = dataFaker.random().nextBoolean();
+                        yesNoAnswer.setSkipped(isSkipped);
+                        if (!isSkipped) {
+                            boolean selectedChoice = dataFaker.random().nextBoolean();
+                            yesNoAnswer.setSelectedChoice(selectedChoice);
+                        }
+                        yesNoAnswer.setQuestion(question);
+                        question.addAnswer(yesNoAnswer);
+                        answerRepository.save(yesNoAnswer);
                     }
-                    yesNoAnswer.setQuestion(question);
-                    question.addAnswer(yesNoAnswer);
-                    answerRepository.save(yesNoAnswer);
+
                 }
-
             }
         }
 
