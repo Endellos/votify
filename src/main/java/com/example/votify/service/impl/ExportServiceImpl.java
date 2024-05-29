@@ -57,9 +57,9 @@ public class ExportServiceImpl implements ExportService {
         try (BufferedWriter writer = Files.newBufferedWriter(Paths.get(fileName));
              CSVPrinter csvPrinter = new CSVPrinter(writer, CSVFormat.DEFAULT.withHeader("Question ID", "Question Type", "Question Text", "Answer"))) {
 
-            if (multipleChoiceQuestions != null && !multipleChoiceQuestions.isEmpty()) {
-                processQuestions(multipleChoiceQuestions, "MultipleChoice", csvPrinter);
-            }
+//            if (multipleChoiceQuestions != null && !multipleChoiceQuestions.isEmpty()) {
+//                processQuestions(multipleChoiceQuestions, "MultipleChoice", csvPrinter);
+//            }
             if (openQuestions != null && !openQuestions.isEmpty()) {
                 processQuestions(openQuestions, "Open", csvPrinter);
             }
