@@ -2,13 +2,11 @@ version: '3.8'
 services:
   db_proxy:
     image: gcr.io/cloudsql-docker/gce-proxy:1.17
-    command: /cloud_sql_proxy -instances=valid-dragon-388714:europe-west1:votify-dwh=tcp:0.0.0.0:5432 -credential_file=/config/sql_proxy.json
+    command: /cloud_sql_proxy -instances=valid-dragon-388714:europe-west1:votify-dwh=tcp:0.0.0.0:5555 -credential_file=/config/sql_proxy.json
     volumes:
       - ./sql_proxy.json:/config/sql_proxy.json
     environment:
       - POSTGRES_DB=votify_dwh
       - POSTGRES_USER=spring
       - POSTGRES_PASSWORD=spring
-    ports:
-      - '5555:5432'
     network_mode: host
