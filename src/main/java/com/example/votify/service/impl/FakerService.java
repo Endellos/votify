@@ -42,8 +42,8 @@ public class FakerService implements ApplicationRunner {
 
     @Override
     public void run(ApplicationArguments args) {
-        generateAndSaveDummyData(1000);
-        answerQuestions(100);
+        generateAndSaveDummyData(100);
+        answerQuestions(5);
     }
 
 
