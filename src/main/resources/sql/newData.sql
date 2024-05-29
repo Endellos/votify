@@ -14,9 +14,15 @@ VALUES ('hamed', 'mahdavi', 'votify', '$2a$10$znGn7kb5N/S4D2bc.veqEOFA5rfbZYNCeD
         'PLATFORM_ADMIN', 'ROLE_PLATFORM_ADMIN');
 
 
-INSERT INTO project (deadline, project_status, start_data, organization_id, description, image_url, name)
-VALUES ('2024-06-30', 1, '2024-04-15', 1, 'Developing new AI-driven technology solutions.',
-        'https://example.com/image1.jpg', 'AI Innovations');
+INSERT INTO "project" (deadline, project_status, start_data, organization_id, description, image_url, name)
+VALUES ('2024-06-30', 'ONGOING', '2024-05-23', 1,
+        'The Elections project aims to increase voter awareness and participation in the upcoming elections in Antwerp.',
+        'https://example.com/image1.jpg', 'Elections');
+
+INSERT INTO "statement" (statement)
+VALUES ('Antwerp will hold several important elections in 2024, including regional, federal, and European ones. Belgian nationals must vote, while EU and non-EU citizens must register.'),
+       ('The European elections on June 9, 2024, will elect representatives to the European Parliament. Belgian nationals and resident EU citizens aged 16+ can vote, with non-Belgian EU citizens needing to register.');
+
 
 
 INSERT INTO installation (organization_id, location, city, country)
@@ -27,9 +33,9 @@ VALUES (1, 'Analyze customer feedback to identify areas for improvement in produ
         'Customer Feedback Analysis'),
        (1, 'Conduct market research to understand consumer preferences and trends.', 'Market Research');
 
-INSERT INTO Flow (name, flow_type, subtheme_id, is_active)
-VALUES ('Customer Survey Flow', 1, 1, true),
-       ('Market Research Flow', 1, 2, true);
+INSERT INTO "flow" (flow_type, is_active, statement_id, subtheme_id, name)
+VALUES ('CIRCULAR', TRUE, 1, 1, '2024 Elections Circular Flow'),
+       ('CIRCULAR', TRUE, 2, 2, 'European Elections Circular Flow');
 
 
 INSERT INTO multiple_choice_question (id, flow_flow_id, question_content)

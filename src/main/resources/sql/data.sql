@@ -12,7 +12,13 @@ INSERT INTO "users" (first_name, last_name, username, password, is_blocked, role
 VALUES ('Hamed', 'Mahdavi', 'hamedAdmin', '$2a$10$znGn7kb5N/S4D2bc.veqEOFA5rfbZYNCeDT5CG5MCQ0Nh9hZHaiFa', FALSE,
         'ORG_ADMIN', 1, 'DISC_ORG_ADMIN'),
        ('Josiane', 'Popa', 'josie', '$2a$10$znGn7kb5N/S4D2bc.veqEOFA5rfbZYNCeDT5CG5MCQ0Nh9hZHaiFa', FALSE,
-        'FACILITATOR', 1, 'DISC_ORG_ADMIN');
+        'FACILITATOR', 1, 'ROLE_ORG_FACILITATOR');
+
+
+INSERT INTO "users" (first_name, last_name, username, password, is_blocked, block_expiration_time, role,
+                     dtype)
+VALUES ('hamed', 'mahdavi', 'votify', '$2a$10$znGn7kb5N/S4D2bc.veqEOFA5rfbZYNCeDT5CG5MCQ0Nh9hZHaiFa', FALSE, null,
+        'PLATFORM_ADMIN', 'ROLE_PLATFORM_ADMIN');
 
 INSERT INTO "project" (deadline, project_status, start_data, organization_id, description, image_url, name)
 VALUES ('2024-06-30', 'ONGOING', '2024-05-23', 1,
