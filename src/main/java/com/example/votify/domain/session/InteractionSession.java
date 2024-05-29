@@ -5,6 +5,7 @@ import com.example.votify.domain.project.Flow;
 import jakarta.persistence.*;
 
 import java.time.LocalDateTime;
+import java.util.ArrayList;
 import java.util.List;
 
 @Entity
@@ -30,7 +31,7 @@ public class InteractionSession {
             joinColumns = @JoinColumn(name = "interaction_session_id"),
             inverseJoinColumns = @JoinColumn(name = "flow_id")
     )
-    private List<Flow> flows;
+    private List<Flow> flows = new ArrayList<>();
 
 
 
@@ -84,7 +85,9 @@ public class InteractionSession {
     }
 
     public void addFlow(Flow flow) {
-        flows.add(flow);
+        if(!flows.contains(flow)) {
+            flows.add(flow);
+        }
     }
 
 }

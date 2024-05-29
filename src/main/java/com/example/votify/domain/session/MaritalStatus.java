@@ -1,4 +1,4 @@
-package com.example.votify.domain.project;
+package com.example.votify.domain.session;
 
 public enum MaritalStatus {
     SINGLE,

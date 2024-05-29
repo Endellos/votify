@@ -11,16 +11,16 @@ public class Notes {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
    private EducationLevel educationLevel;
-    private MartialStatus martialStatus;
+    private MaritalStatus maritalStatus;
 
     private int age;
 
     @Column(columnDefinition = "TEXT")
     private String text;
 
-    public Notes(EducationLevel educationLevel, MartialStatus martialStatus, int age, String text) {
+    public Notes(EducationLevel educationLevel, MaritalStatus maritalStatus, int age, String text) {
         this.educationLevel = educationLevel;
-        this.martialStatus = martialStatus;
+        this.maritalStatus = maritalStatus;
         this.age = age;
         this.text = text;
     }
@@ -44,12 +44,12 @@ public class Notes {
         this.educationLevel = educationLevel;
     }
 
-    public MartialStatus getMartialStatus() {
-        return martialStatus;
+    public MaritalStatus getMaritalStatus() {
+        return maritalStatus;
     }
 
-    public void setMartialStatus(MartialStatus martialStatus) {
-        this.martialStatus = martialStatus;
+    public void setMaritalStatus(MaritalStatus maritalStatus) {
+        this.maritalStatus = maritalStatus;
     }
 
     public int getAge() {

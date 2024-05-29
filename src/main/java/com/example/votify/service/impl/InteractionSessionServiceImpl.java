@@ -2,7 +2,7 @@ package com.example.votify.service.impl;
 
 import com.example.votify.domain.session.EducationLevel;
 import com.example.votify.domain.session.InteractionSession;
-import com.example.votify.domain.session.MartialStatus;
+import com.example.votify.domain.session.MaritalStatus;
 import com.example.votify.domain.session.Notes;
 import com.example.votify.exceptions.InteractionSessionException;
 import com.example.votify.persistance.FlowRepository;
@@ -71,7 +71,7 @@ public class InteractionSessionServiceImpl implements InteractionSessionService 
         final InteractionSession interactionSession = interactionSessionRepository.findById(interactionSessionId).orElseThrow(() -> new InteractionSessionException("Session not found"));
         final Notes note = notesRepository.save(new Notes(
                 EducationLevel.valueOf(addNotesDTO.getEducationLevel()),
-                MartialStatus.valueOf(addNotesDTO.getMaritalStatus()),
+                MaritalStatus.valueOf(addNotesDTO.getMaritalStatus()),
                 addNotesDTO.getAge(),
                 addNotesDTO.getAdditionalInfo()));
         interactionSession.setNotes(note);

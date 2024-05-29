@@ -1,13 +1,9 @@
 package com.example.votify.service.impl;
 
 import com.example.votify.domain.answer.*;
-import com.example.votify.domain.project.EducationLevel;
 import com.example.votify.domain.project.Flow;
-import com.example.votify.domain.project.MaritalStatus;
-import com.example.votify.domain.project.Notes;
 import com.example.votify.domain.question.*;
-import com.example.votify.domain.session.Installation;
-import com.example.votify.domain.session.InteractionSession;
+import com.example.votify.domain.session.*;
 import com.example.votify.persistance.*;
 import net.datafaker.Faker;
 import org.springframework.beans.factory.annotation.Autowired;

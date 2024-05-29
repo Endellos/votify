@@ -14,7 +14,7 @@ public class Statement {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
-    @Column(name = "statement_content")
+    @Column
     private String statement;
     @OneToOne(cascade = CascadeType.ALL)
     private Flow flow;
