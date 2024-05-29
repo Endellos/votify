@@ -3,7 +3,9 @@ package com.example.votify.domain.question;
 import com.example.votify.domain.answer.Answer;
 import com.example.votify.domain.project.Flow;
 import jakarta.persistence.*;
+
 import java.util.List;
+import java.util.Objects;
 
 @Entity
 @Inheritance(strategy = InheritanceType.TABLE_PER_CLASS)
@@ -14,6 +16,9 @@ public abstract class Question {
     private String questionContent;
     @ManyToOne
     private Flow flow;
+
+    @OneToOne(fetch = FetchType.LAZY)
+    private Answer answer;
 
 
     public Question() {
@@ -49,13 +54,12 @@ public abstract class Question {
 
     public abstract List<Answer> getGenericAnswers();
 
-    @Override
-    public String toString() {
-        return "Question{" +
-                "id=" + id +
-                ", questionContent='" + questionContent + '\'' +
-                ", flow=" + flow +
-                '}';
+    public Answer getAnswer() {
+        return answer;
+    }
+
+    public void setAnswer(Answer answer) {
+        this.answer = answer;
     }
 }
 

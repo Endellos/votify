@@ -17,21 +17,16 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
 
-
 @RestController
 @RequestMapping("/api/organizations")
 public class OrganizationRestController {
-
-
     private final OrganizationService organizationService;
     private final UserService userService;
     private final Logger logger;
-
     public OrganizationRestController(OrganizationService organizationService, UserService userService) {
         this.organizationService = organizationService;
         this.userService = userService;
         this.logger = LoggerFactory.getLogger(OrganizationRestController.class);
-
     }
 
 
@@ -42,7 +37,6 @@ public class OrganizationRestController {
         if (organization == null) {
             return ResponseEntity.notFound().build();
         }
-
 
         organizationService.blockOrganization(id, requestDTO.getBlocked(), requestDTO.getDaysBlocked());
         return ResponseEntity.noContent().build();

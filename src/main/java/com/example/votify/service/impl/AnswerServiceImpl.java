@@ -183,5 +183,9 @@ public class AnswerServiceImpl implements AnswerService {
         }
     }
 
+    @Override
+    public List<Answer> findAnswersByQuestionId(Long id) {
+        return answerRepository.findAnswersByQuestionId(id);
+    }
 
 }

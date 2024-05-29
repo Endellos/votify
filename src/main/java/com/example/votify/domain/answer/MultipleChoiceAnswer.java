@@ -1,11 +1,12 @@
 package com.example.votify.domain.answer;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.ManyToMany;
+import com.example.votify.domain.question.MultipleChoiceQuestion;
+import jakarta.persistence.*;
 
 import java.util.List;
 
 @Entity
+@DiscriminatorValue("MULTIPLE_CHOICE")
 public class MultipleChoiceAnswer extends Answer{
 
 
@@ -21,10 +22,5 @@ public class MultipleChoiceAnswer extends Answer{
         this.selectedChoices = selectedChoices;
     }
 
-    @Override
-    public String toString() {
-        return "MultipleChoiceAnswer{" +
-                "selectedChoices=" + selectedChoices +
-                '}';
-    }
+
 }
