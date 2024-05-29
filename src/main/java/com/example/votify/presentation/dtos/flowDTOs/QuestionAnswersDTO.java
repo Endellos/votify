@@ -1,4 +1,5 @@
 package com.example.votify.presentation.dtos.flowDTOs;
+import com.example.votify.domain.answer.Answer;
 import com.example.votify.domain.question.Question;
 import java.util.List;
 

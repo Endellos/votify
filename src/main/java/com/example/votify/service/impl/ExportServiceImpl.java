@@ -45,10 +45,10 @@ public class ExportServiceImpl implements ExportService {
 
         Flow flow = flowRepository.findById(flowId).orElseThrow(() -> new RuntimeException("Flow not found"));
         List<MultipleChoiceQuestion> multipleChoiceQuestions = multipleChoiceQuestionService.findAllByFlowId(flowId);
-        List<OpenQuestion> openQuestions = openQuestionService.findByFlowId(flowId);
-        List<ScaleQuestion> scaleQuestions = scaleQuestionService.findByFlowId(flowId);
+        List<OpenQuestion> openQuestions = openQuestionService.findAllByFlowId(flowId);
+        List<ScaleQuestion> scaleQuestions = scaleQuestionService.findAllByFlowId(flowId);
         List<SingleChoiceQuestion> singleChoiceQuestions = singleChoiceQuestionService.findByFlowId(flowId);
-        List<YesNoQuestion> yesNoQuestions = yesNoQuestionService.findByFlowId(flowId);
+        List<YesNoQuestion> yesNoQuestions = yesNoQuestionService.findAllByFlowId(flowId);
 
         String flowBeingExported = flow.getName();
         String fileName = "flow_" + flowBeingExported + ".csv";
