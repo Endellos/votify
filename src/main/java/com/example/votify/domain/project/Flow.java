@@ -2,6 +2,7 @@ package com.example.votify.domain.project;
 
 import com.example.votify.domain.question.Question;
 import com.example.votify.domain.session.InstallationFlow;
+import com.example.votify.domain.session.InteractionSession;
 import com.example.votify.presentation.viewModels.FlowViewModel;
 import jakarta.persistence.*;
 
@@ -40,6 +41,9 @@ public class Flow {
 
     @OneToMany(mappedBy = "flow", orphanRemoval = true)
     private List<InstallationFlow> installations;
+
+    @ManyToMany(mappedBy = "flows", fetch = FetchType.EAGER, cascade = CascadeType.ALL)
+    private List<InteractionSession> interactionSessions;
 
     private boolean isActive;
 
@@ -145,5 +149,23 @@ public class Flow {
 
     public FlowViewModel fromDomain() {
         return new FlowViewModel(this.id, this.flowType, this.name, this.isActive);
+    }
+
+    public List<InteractionSession> getInteractionSessions() {
+        return interactionSessions;
+    }
+
+    public void setInteractionSessions(List<InteractionSession> interactionSessions) {
+        this.interactionSessions = interactionSessions;
+    }
+
+    public void addInteractionSession(InteractionSession interactionSession) {
+        if(!interactionSessions.contains(interactionSession)) {
+            interactionSessions.add(interactionSession);
+        }
+    }
+
+    public void removeInteractionSession() {
+        interactionSessions.clear();
     }
 }
