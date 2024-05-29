@@ -46,6 +46,11 @@ public class MultipleChoiceQuestion extends Question{
         return getAnswers().stream().map(answer -> (Answer) answer).toList();
     }
 
+    @Override
+    public String getQuestionType() {
+        return "Multiple Choice";
+    }
+
     public List<MultipleChoiceAnswer> getAnswers() {
         return answers;
     }

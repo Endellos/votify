@@ -20,7 +20,7 @@ import java.util.List;
 import java.util.Random;
 
 @Service
-@Profile("testing")
+@Profile("seeding")
 public class FakerService implements ApplicationRunner {
     private final Faker dataFaker;
     private final InteractionSessionRepository sessionRepository;
@@ -44,7 +44,7 @@ public class FakerService implements ApplicationRunner {
 
     @Override
     public void run(ApplicationArguments args) {
-        generateAndSaveDummyData(1000);
+//        generateAndSaveDummyData(1000);
         answerQuestions(100);
     }
 

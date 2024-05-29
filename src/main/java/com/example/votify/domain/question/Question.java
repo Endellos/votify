@@ -61,5 +61,6 @@ public abstract class Question {
     public void setAnswer(Answer answer) {
         this.answer = answer;
     }
+    public abstract String getQuestionType();
 }
 

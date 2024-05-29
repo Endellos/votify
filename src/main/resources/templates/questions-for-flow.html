@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Questions</title>
+    <link rel="stylesheet" th:href="@{/webjars/bootstrap/5.3.3/css/bootstrap.min.css}">
+    <script defer th:src="@{/webjars/bootstrap/5.3.3/js/bootstrap.bundle.min.js}"></script></thymeleaf>
+
+</head>
+<body>
+<div class="container mt-5">
+    <h2 class="mb-4">Questions</h2>
+    <table class="table table-hover">
+        <thead>
+        <tr>
+            <th scope="col">Question Content</th>
+            <th scope="col">Type</th>
+            <th scope="col"></th>
+        </tr>
+        </thead>
+        <tbody>
+        <!-- Iterate over questions -->
+        <tr th:each="question : ${questions}" th:href="@{/question/{questionId}(questionId=${question.id})}">
+            <td th:text="${question.questionContent}">Question Content</td>
+            <td th:text="${question.questionType}">Type</td>
+            <td>
+                <a th:href="@{/question/{questionId}/answers(questionId=${question.id})}" class="btn btn-primary">See Results</a>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+</body>
+</html>
