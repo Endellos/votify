@@ -71,4 +71,12 @@ public class OrganizationServiceImpl implements OrganizationService {
 //        installationRepository.deleteByOrganization(organization);
         organizationRepository.deleteById(id);
     }
+
+    @Override
+    public void unblockOrganization(Long id) {
+        Organization organization = organizationRepository.findById(id).orElseThrow(() -> new EntityNotFoundException("Organization not found!"));
+        organization.setBlockStatus(false);
+        organization.setBlockExpirationTime(null);
+        organizationRepository.save(organization);
+    }
 }

@@ -49,6 +49,16 @@ public class OrganizationRestController {
         organizationService.blockOrganization(id, requestDTO.getBlocked(), requestDTO.getDaysBlocked());
         return ResponseEntity.noContent().build();
     }
+    @PatchMapping("/{id}/unblock")
+    public ResponseEntity<Void> unblockOrganization(@PathVariable Long id) {
+
+        try{
+            organizationService.unblockOrganization(id);
+        } catch (EntityNotFoundException e) {
+            return ResponseEntity.notFound().build();
+        }
+        return ResponseEntity.noContent().build();
+    }
 
     @PatchMapping
     public ResponseEntity<Void> updateOrganization(@RequestBody UpdateOrganizationDTO updateOrganizationDTO, @AuthenticationPrincipal CustomUser customUser) {

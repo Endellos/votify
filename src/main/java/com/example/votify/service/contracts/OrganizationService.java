@@ -18,4 +18,6 @@ public interface OrganizationService {
     List<Organization> getAllOrganizations();
 
     void deleteOrganization(Long id);
+
+    void unblockOrganization(Long id);
 }
