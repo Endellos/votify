@@ -4,22 +4,32 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Single Proposal Page</title>
-    <link rel="stylesheet" th:href="@{/webjars/bootstrap/5.3.3/css/bootstrap.min.css}">
+    <link rel="stylesheet" th:href="@{/css/bootstrap.min.css}">
+    <link rel="stylesheet" th:href="@{/css/one-proposal.css}">
     <script defer th:src="@{/webjars/bootstrap/5.3.3/js/bootstrap.bundle.min.js}"></script>
+    <link rel="stylesheet" th:href="@{/css/fonts.css}">
+    <link rel="stylesheet" th:href="@{/css/components/header.css}">
+    <link rel="stylesheet" th:href="@{/css/components/scroll-bar.css}">
+    <link rel="stylesheet" th:href="@{/css/components/footer.css}">
+    <script th:src="@{/js/footer.js}" defer></script>
 
 </head>
-<body class="pt-2">
-<div class="container">
-    <div class="row">
-        <div class="col-md-8 mx-auto">
+<body>
+<div th:replace="~{fragments/logged-header.html :: customLoggedHeader}"></div>
+<div class="proposal-container">
+    <div class="card border-success mb-3">
+        <div class="row">
+            <div class="col-md-8 mx-auto">
 
-            <img th:src="${proposal.getImageUrl()}" class="img-fluid mb-4" alt="Proposal Image">
-            <p class="lead mb-4" th:text="${proposal.getDescription()}"></p>
+                <img th:src="${proposal.getImageUrl()}" class="img-fluid mb-4" alt="Proposal Image">
+                <p class="lead mb-1" th:text="${proposal.getDescription()}"></p>
 
-            <p class="font-italic" th:text="${proposal.getContactEmail()}"}></p>
-            <p class="font-italic" th:text="${formatedDate}"></p>
+                <p class="font-italic" th:text="${proposal.getContactEmail()}"}></p>
+                <p class="font-italic" th:text="${formatedDate}"></p>
+            </div>
         </div>
     </div>
 </div>
+<div th:replace="~{fragments/footer.html :: customFooter}"></div>
 </body>
 </html>

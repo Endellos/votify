@@ -1,0 +1,83 @@
+:root{
+    --base-font: 'NeueHaasMedium', sans-serif;
+    --input-gradient: linear-gradient(107.93deg, rgba(255, 255, 255, 0.30) 2.63%, rgba(255, 255, 255, 0.40) 101.05%);
+    --shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+    --button-gradient: linear-gradient(107.93deg, rgba(255, 228, 92, 0.32) 2.63%, rgba(255, 167, 65, 0.59) 36.48%, rgba(255, 77, 77, 0.44) 64.04%, rgba(54, 131, 255, 0.67) 99.97%);
+    --base-font-size: 1.2rem;
+}
+
+body{
+    margin: 0;
+    padding: 0;
+    background-image: url("../assets/projectsBackground.png");
+    background-repeat: no-repeat;
+    background-size: cover;
+}
+.container{
+    margin-top: 5%;
+    .row{
+        margin-top: 2rem;
+
+        .col-md-4{
+            .card{
+                border-radius: 1rem;
+                .card-header{
+                    display: flex;
+                    justify-content: center;
+                    align-items: center;
+                    .card-title{
+                        margin: 0;
+                    }
+                }
+                .card-footer{
+                    display: flex;
+                    flex-direction: row;
+                    justify-content: space-between;
+                    .btn-primary{
+                        background:linear-gradient(107.93deg, rgba(255, 0, 0, 0.29) 2.63%, rgba(255, 0, 0, 0.89) 101.05%) ;
+                        border: none;
+                        transition: transform 0.2s;
+                    }
+                    .btn-primary:hover{
+                        background:linear-gradient(107.93deg, rgba(255, 0, 0, 0.29) 2.63%, rgba(255, 0, 0, 0.89) 101.05%) ;
+                        border: none;
+                        transform: scale(1.05);
+                    }
+                }
+            }
+        }
+    }
+}
+
+.modal{
+    .modal-dialog{
+        .modal-content{
+            .modal-header{
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                .close{
+                    color: white;
+                    border: none;
+                    background: none;
+                    font-size: 2rem;
+                }
+            }
+            .modal-footer{
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                .btn-primary{
+                    background:linear-gradient(107.93deg, rgba(255, 0, 0, 0.29) 2.63%, rgba(255, 0, 0, 0.89) 101.05%) ;
+                    border: none;
+                    transition: transform 0.2s;
+                }
+                .btn-primary:hover{
+                    background:linear-gradient(107.93deg, rgba(255, 0, 0, 0.29) 2.63%, rgba(255, 0, 0, 0.89) 101.05%) ;
+                    border: none;
+                    transform: scale(1.05);
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,36 @@
+:root{
+    --base-font: 'NeueHaasMedium', sans-serif;
+    --input-gradient: linear-gradient(107.93deg, rgba(255, 255, 255, 0.30) 2.63%, rgba(255, 255, 255, 0.40) 101.05%);
+    --shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+}
+
+
+body{
+    margin: 0;
+    padding: 0;
+    background-image: url("../assets/projectsBackground.png");
+    background-repeat: no-repeat;
+    background-size: cover;
+}
+.container-custom{
+    width: 25%;
+    margin-bottom: 1rem;
+}
+.card{
+    border-radius: 16px;
+    transition: transform 0.2s;
+}
+.card:hover{
+    transform: scale(1.05);
+}
+.card-img-top{
+    width: 80%;
+    height: 50%;
+    border-radius: 12px;
+    margin-left: 10%;
+    margin-top: 10%;
+    box-shadow: var(--shadow);
+}
+.card-title{
+    font-size: 1rem;
+}

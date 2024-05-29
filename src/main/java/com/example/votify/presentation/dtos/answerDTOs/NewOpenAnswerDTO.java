@@ -1,19 +1,14 @@
 package com.example.votify.presentation.dtos.answerDTOs;
 
+import jakarta.validation.constraints.NotEmpty;
 import jakarta.validation.constraints.NotNull;
 
 public class NewOpenAnswerDTO {
     private Long questionId;
+
+    @NotEmpty(message = "Answer cannot be empty")
     private String answer;
-    private int isSkipped;
 
-    public int getIsSkipped() {
-        return isSkipped;
-    }
-
-    public void setIsSkipped(int isSkipped) {
-        this.isSkipped = isSkipped;
-    }
 
     public Long getQuestionId() {
         return questionId;

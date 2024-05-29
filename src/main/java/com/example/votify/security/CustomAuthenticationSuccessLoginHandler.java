@@ -26,7 +26,7 @@ public class CustomAuthenticationSuccessLoginHandler implements AuthenticationSu
                     return;
                 }
                 case "ROLE_PLATFORM_ADMIN" -> {
-                    response.sendRedirect("/organizations");
+                    response.sendRedirect("/organization/all-organizations");
                     return;
                 }
             }

@@ -6,9 +6,12 @@ VALUES ('ABC Corporation', 'Technology solutions provider', 'TECHNOLOGY', TRUE,'
 INSERT INTO "users" (first_name, last_name, username, password, is_blocked, block_expiration_time, role,
                      organization_id, dtype)
 VALUES ('hamed', 'mahdavi', 'hamedAdmin', '$2a$10$znGn7kb5N/S4D2bc.veqEOFA5rfbZYNCeDT5CG5MCQ0Nh9hZHaiFa', FALSE, null,
-        'ORG_ADMIN', 1, 'DISC_ORG_ADMIN'),
-       ('hamed', 'mahdavi', 'votify', '$2a$10$znGn7kb5N/S4D2bc.veqEOFA5rfbZYNCeDT5CG5MCQ0Nh9hZHaiFa', FALSE, null,
-        'PLATFORM_ADMIN', 1, 'ROLE_PLATFORM_ADMIN');
+        'ORG_ADMIN', 1, 'DISC_ORG_ADMIN');
+
+INSERT INTO "users" (first_name, last_name, username, password, is_blocked, block_expiration_time, role,
+                     dtype)
+VALUES ('hamed', 'mahdavi', 'votify', '$2a$10$znGn7kb5N/S4D2bc.veqEOFA5rfbZYNCeDT5CG5MCQ0Nh9hZHaiFa', FALSE, null,
+        'PLATFORM_ADMIN', 'ROLE_PLATFORM_ADMIN');
 
 
 INSERT INTO project (deadline, project_status, start_data, organization_id, description, image_url, name)
@@ -73,3 +76,15 @@ VALUES (1, 1),
        (2, 7),
        (2, 8);
 
+INSERT INTO proposal (contact_email, description, image_url, creation_time, subtheme_id)
+VALUES ('contact1@example.com', 'This is the first proposal.',
+        'https://sportshub.cbsistatic.com/i/2023/08/30/396140fc-1692-4a2a-9a76-3d4707980773/adventure-time.jpg', NOW(),
+        1),
+       ('contact2@example.com', 'This is the second proposal.',
+        'https://static1.cbrimages.com/wordpress/wp-content/uploads/2018/08/jake-the-dog-pure-css-adventure-time-wallpaper-by-sangreprimitiva-d5vs51f.jpg',
+        NOW(), 1),
+       ('contact3@example.com', 'This is the third proposal.',
+        'https://www.syfy.com/sites/syfy/files/2020/04/marceline-jam.jpg', NOW(), 1),
+       ('contact3@example.com', 'This is the third proposal.',
+        'https://cdn.vox-cdn.com/thumbor/yD9wAvCqDc-QaAz7IJ9nN_Z5wPo=/0x0:1280x720/1200x0/filters:focal(0x0:1280x720):no_upscale()/cdn.vox-cdn.com/uploads/chorus_asset/file/12786965/maxresdefault.jpg',
+        NOW(), 1);
