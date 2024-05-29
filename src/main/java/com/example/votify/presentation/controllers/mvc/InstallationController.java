@@ -49,7 +49,6 @@ public class InstallationController {
         final List<Flow> flows = installationService.getFlowsByInstallationId(installationId);
         model.addAttribute("flows", flows);
         model.addAttribute("installationId", installationId);
-        logger.info(flows.toString());
         return "select-start-flow";
     }
 
