@@ -1,16 +1,15 @@
 package com.example.votify.service.impl;
 
-import com.example.votify.domain.project.Project;
-import com.example.votify.domain.project.Subtheme;
 import com.example.votify.exceptions.ProjectNotFoundException;
 import com.example.votify.exceptions.SubthemeNotFoundException;
 import com.example.votify.persistance.ProjectRepository;
 import com.example.votify.persistance.SubthemeRepository;
 import com.example.votify.service.contracts.SubthemeService;
+import com.example.votify.domain.project.Project;
+import com.example.votify.domain.project.Subtheme;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
-import java.util.Optional;
 
 @Service
 public class SubthemeServiceImpl implements SubthemeService {

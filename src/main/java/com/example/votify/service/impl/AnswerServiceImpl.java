@@ -1,9 +1,6 @@
 package com.example.votify.service.impl;
 
 import com.example.votify.domain.answer.*;
-import com.example.votify.domain.question.MultipleChoiceQuestion;
-import com.example.votify.domain.question.Question;
-import com.example.votify.domain.question.YesNoQuestion;
 import com.example.votify.exceptions.EntityNotFoundException;
 import com.example.votify.persistance.AnswerRepository;
 import com.example.votify.presentation.dtos.answerDTOs.*;

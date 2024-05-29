@@ -2,10 +2,9 @@ package com.example.votify.domain.question;
 import com.example.votify.domain.answer.Answer;
 import com.example.votify.domain.answer.Choice;
 import com.example.votify.domain.answer.MultipleChoiceAnswer;
-import com.example.votify.domain.answer.YesNoAnswer;
 import jakarta.persistence.Entity;
+import jakarta.persistence.FetchType;
 import jakarta.persistence.OneToMany;
-import org.hibernate.annotations.Fetch;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -14,12 +13,11 @@ import java.util.List;
 //Choose one or more
 public class MultipleChoiceQuestion extends Question{
 
-    @OneToMany(fetch = jakarta.persistence.FetchType.EAGER)
-
+    @OneToMany(fetch = FetchType.EAGER)
     private List<Choice> possibleChoices;
 
-    @OneToMany
-    private List<MultipleChoiceAnswer> answers;
+    @OneToMany(fetch = FetchType.EAGER)
+    private List<MultipleChoiceAnswer> answers = new ArrayList<>();
 
     public MultipleChoiceQuestion() {
         super();

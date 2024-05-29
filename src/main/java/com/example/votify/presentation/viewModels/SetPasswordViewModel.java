@@ -1,7 +1,6 @@
 package com.example.votify.presentation.viewModels;
 
 import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.NotNull;
 
 
 public class SetPasswordViewModel {

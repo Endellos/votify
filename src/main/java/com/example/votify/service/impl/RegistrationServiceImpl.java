@@ -1,15 +1,15 @@
 package com.example.votify.service.impl;
 
-import com.example.votify.domain.user.Facilitator;
-import com.example.votify.domain.user.Organization;
-import com.example.votify.domain.user.OrganizationAdministrator;
-import com.example.votify.domain.user.UserRole;
 import com.example.votify.exceptions.EntityNotFoundException;
 import com.example.votify.persistance.OrganizationRepository;
 import com.example.votify.persistance.UserRepository;
 import com.example.votify.service.contracts.EmailService;
 import com.example.votify.service.contracts.RegistrationService;
 import com.example.votify.service.contracts.TokenService;
+import com.example.votify.domain.user.Facilitator;
+import com.example.votify.domain.user.Organization;
+import com.example.votify.domain.user.OrganizationAdministrator;
+import com.example.votify.domain.user.UserRole;
 import jakarta.transaction.Transactional;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;

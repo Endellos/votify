@@ -1,6 +1,5 @@
 package com.example.votify.service.impl;
 
-import com.example.votify.domain.session.InstallationFlow;
 import com.example.votify.exceptions.FlowIsInInstallationException;
 import com.example.votify.exceptions.FlowNotFoundException;
 import com.example.votify.exceptions.InstallationNotFoundException;
@@ -8,7 +7,7 @@ import com.example.votify.persistance.FlowRepository;
 import com.example.votify.persistance.InstallationFlowRepository;
 import com.example.votify.persistance.InstallationRepository;
 import com.example.votify.service.contracts.InstallationFlowService;
-import com.example.votify.service.contracts.InstallationService;
+import com.example.votify.domain.session.InstallationFlow;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 

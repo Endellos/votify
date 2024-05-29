@@ -1,6 +1,5 @@
 package com.example.votify.presentation.controllers.rest;
 
-import com.example.votify.domain.session.Installation;
 import com.example.votify.domain.session.InstallationFlow;
 import com.example.votify.exceptions.FlowIsInInstallationException;
 import com.example.votify.exceptions.FlowNotFoundException;

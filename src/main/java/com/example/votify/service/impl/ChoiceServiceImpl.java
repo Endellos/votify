@@ -1,8 +1,8 @@
 package com.example.votify.service.impl;
 
-import com.example.votify.domain.answer.Choice;
 import com.example.votify.persistance.ChoiceRepository;
 import com.example.votify.service.contracts.ChoiceService;
+import com.example.votify.domain.answer.Choice;
 import org.springframework.stereotype.Service;
 
 import java.util.List;

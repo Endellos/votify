@@ -1,9 +1,8 @@
 package com.example.votify.service.impl;
 
-import com.example.votify.domain.user.Token;
-import com.example.votify.exceptions.EntityNotFoundException;
 import com.example.votify.persistance.TokenRepository;
 import com.example.votify.service.contracts.TokenService;
+import com.example.votify.domain.user.Token;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import java.util.UUID;

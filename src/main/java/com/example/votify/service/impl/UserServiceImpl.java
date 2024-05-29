@@ -1,10 +1,10 @@
 package com.example.votify.service.impl;
 
-import com.example.votify.domain.user.User;
-import com.example.votify.domain.user.UserRole;
 import com.example.votify.exceptions.UserNotFoundException;
 import com.example.votify.persistance.UserRepository;
 import com.example.votify.service.contracts.UserService;
+import com.example.votify.domain.user.User;
+import com.example.votify.domain.user.UserRole;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Service;
 

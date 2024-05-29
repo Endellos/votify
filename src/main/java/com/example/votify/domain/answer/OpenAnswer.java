@@ -1,7 +1,5 @@
 package com.example.votify.domain.answer;
-import com.example.votify.domain.question.OpenQuestion;
 import jakarta.persistence.Entity;
-import jakarta.persistence.ManyToOne;
 
 @Entity
 public class OpenAnswer extends Answer{

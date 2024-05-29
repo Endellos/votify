@@ -25,7 +25,7 @@ public class Flow {
     private Long id;
 
     private String name;
-    @Enumerated
+    @Enumerated(EnumType.STRING)
     private FlowType flowType;
 
 

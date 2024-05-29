@@ -1,11 +1,6 @@
 package com.example.votify.service.impl;
 
-import com.example.votify.domain.answer.Answer;
-import com.example.votify.domain.answer.Choice;
-import com.example.votify.domain.project.Flow;
 import com.example.votify.domain.question.*;
-
-import com.example.votify.domain.question.Question;
 import com.example.votify.exceptions.EntityNotFoundException;
 import com.example.votify.exceptions.QuestionCreationException;
 import com.example.votify.persistance.QuestionRepository;
@@ -14,6 +9,10 @@ import com.example.votify.presentation.dtos.questionDTOs.UpdateQuestionDTO;
 import com.example.votify.service.contracts.ChoiceService;
 import com.example.votify.service.contracts.FlowService;
 import com.example.votify.service.contracts.QuestionService;
+import com.example.votify.domain.answer.Answer;
+import com.example.votify.domain.answer.Choice;
+import com.example.votify.domain.project.Flow;
+
 import jakarta.transaction.Transactional;
 import org.modelmapper.ModelMapper;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -25,7 +24,7 @@ import java.util.List;
 @Service
 public class QuestionServiceImpl implements QuestionService {
     private final QuestionRepository questionRepository;
-   private final FlowService flowService;
+    private final FlowService flowService;
     private final ModelMapper modelMapper;
     private final ChoiceService choiceService;
 
@@ -53,11 +52,11 @@ public class QuestionServiceImpl implements QuestionService {
             Flow flow = flowService.getFlowById(flowId);
             question.setFlow(flow);
 
-            if (question instanceof SingleChoiceQuestion){
+            if (question instanceof SingleChoiceQuestion) {
                 List<Choice> choices = mapChoices(questionDTO.getPossibleAnswerChoices());
                 ((SingleChoiceQuestion) question).setPossibleChoices(choices);
                 choiceService.saveAll(choices);
-            }else if (question instanceof MultipleChoiceQuestion){
+            } else if (question instanceof MultipleChoiceQuestion) {
                 List<Choice> choices = mapChoices(questionDTO.getPossibleAnswerChoices());
                 ((MultipleChoiceQuestion) question).setPossibleChoices(choices);
                 choiceService.saveAll(choices);
@@ -72,7 +71,7 @@ public class QuestionServiceImpl implements QuestionService {
 
     private List<Choice> mapChoices(List<String> choiceValues) {
         List<Choice> choices = new ArrayList<>();
-        for(String value: choiceValues){
+        for (String value : choiceValues) {
             Choice choice = new Choice();
             choice.setValue(value);
             choices.add(choice);

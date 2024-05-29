@@ -1,7 +1,5 @@
 package com.example.votify.presentation.dtos.answerDTOs;
 
-import java.util.List;
-
 public class NewSingleChoiceAnswerDTO {
 
     private Long questionId;

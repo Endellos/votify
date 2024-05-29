@@ -1,7 +1,5 @@
 package com.example.votify.presentation.dtos.organizationsDTOs;
 
-import java.time.LocalDateTime;
-
 public class BlockOrganizationRequestDTO {
 
 

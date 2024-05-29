@@ -1,6 +1,5 @@
 package com.example.votify.presentation.dtos.questionDTOs;
 
-import com.example.votify.domain.answer.Choice;
 import com.example.votify.presentation.dtos.answerDTOs.ChoiceDTO;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;

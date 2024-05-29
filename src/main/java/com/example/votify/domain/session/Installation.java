@@ -1,8 +1,7 @@
 package com.example.votify.domain.session;
 
-import com.example.votify.domain.project.Flow;
-import com.example.votify.domain.user.Organization;
 import com.example.votify.presentation.viewModels.InstallationViewModel;
+import com.example.votify.domain.user.Organization;
 import jakarta.persistence.*;
 import org.hibernate.annotations.OnDelete;
 import org.hibernate.annotations.OnDeleteAction;

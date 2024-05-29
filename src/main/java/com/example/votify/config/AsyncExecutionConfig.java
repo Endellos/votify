@@ -1,4 +1,4 @@
-package com.example;
+package com.example.votify.config;
 // Imports necessary classes from the Spring framework
 import org.springframework.context.annotation.Configuration;
 import org.springframework.scheduling.annotation.AsyncConfigurer;

@@ -1,7 +1,6 @@
 package com.example.votify.service.contracts;
 import com.example.votify.domain.user.Organization;
 import com.example.votify.domain.user.OrganizationAdministrator;
-import com.example.votify.presentation.viewModels.OrganizationRegisterViewModel;
 
 import java.util.List;
 

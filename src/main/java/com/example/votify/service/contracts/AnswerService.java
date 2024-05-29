@@ -1,7 +1,6 @@
 package com.example.votify.service.contracts;
 
 import com.example.votify.domain.answer.Answer;
-import com.example.votify.domain.question.Question;
 import com.example.votify.presentation.dtos.answerDTOs.*;
 
 import java.util.List;

@@ -2,9 +2,9 @@ package com.example.votify.domain.question;
 
 import com.example.votify.domain.answer.Answer;
 import com.example.votify.domain.answer.Choice;
-import com.example.votify.domain.answer.MultipleChoiceAnswer;
 import com.example.votify.domain.answer.SingleChoiceAnswer;
 import jakarta.persistence.Entity;
+import jakarta.persistence.FetchType;
 import jakarta.persistence.OneToMany;
 
 import java.util.List;
@@ -14,9 +14,9 @@ import java.util.List;
 public class SingleChoiceQuestion extends Question{
 
 
-    @OneToMany(fetch = jakarta.persistence.FetchType.EAGER)
+    @OneToMany(fetch = FetchType.EAGER)
     private List<Choice> possibleChoices;
-    @OneToMany
+    @OneToMany(fetch = FetchType.EAGER)
     private List<SingleChoiceAnswer> answers;
 
     public List<SingleChoiceAnswer> getAnswers() {
