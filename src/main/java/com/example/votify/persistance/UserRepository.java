@@ -1,5 +1,4 @@
 package com.example.votify.persistance;
-import com.example.votify.domain.user.Facilitator;
 import com.example.votify.domain.user.User;
 import com.example.votify.domain.user.UserRole;
 import org.springframework.data.jpa.repository.JpaRepository;
@@ -23,6 +22,7 @@ public interface UserRepository extends JpaRepository<User, Long>{
 
     @Query("SELECT u FROM User u WHERE u.organization.id = :organizationId AND u.role = 'FACILITATOR'")
     List<User> getFacilitatorsByOrganization(@Param("organizationId") Long organizationId);
+
 
 
 

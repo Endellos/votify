@@ -6,7 +6,7 @@ import jakarta.persistence.*;
 @DiscriminatorValue("DISC_ORG_ADMIN")
 public class OrganizationAdministrator extends User {
     @OneToOne
-    @JoinColumn(name = "organization_id", unique = false, foreignKey = @ForeignKey)
+    @JoinColumn(name = "organization_id")
     private Organization organization;
 
     public OrganizationAdministrator() {}
