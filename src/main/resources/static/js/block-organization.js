@@ -28,6 +28,7 @@ export async function blockOrganization() {
         if (response.ok) {
             $('#blockModal').modal('hide');
             alert('Organization blocked successfully');
+
             location.reload();
         } else {
             throw new Error('Failed to block organization');
