@@ -12,8 +12,7 @@ import com.example.votify.service.contracts.QuestionService;
 import com.example.votify.domain.answer.Answer;
 import com.example.votify.domain.answer.Choice;
 import com.example.votify.domain.project.Flow;
-
-import jakarta.transaction.Transactional;
+import org.springframework.transaction.annotation.Transactional;
 import org.modelmapper.ModelMapper;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -120,11 +119,7 @@ public class QuestionServiceImpl implements QuestionService {
         }
     }
 
-    @Override
-    public Question getQuestionWithAnswers(Long id) {
-//        return questionRepository.findQuestionByIdWithAnswers(id);
-        return null;
-    }
+
 
 
     //edit question in case of a mistake in the content of the question
