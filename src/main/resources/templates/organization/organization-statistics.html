@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" xmlns:th="http://www.thymeleaf.org">
+    <title>Statistics</title>
+    <link rel="stylesheet" th:href="@{/css/fonts.css}">
+    <link rel="stylesheet" th:href="@{/css/components/header.css}">
+    <link rel="stylesheet" th:href="@{/css/components/scroll-bar.css}">
+    <link rel="stylesheet" th:href="@{/css/components/footer.css}">
+    <link rel="stylesheet" th:href="@{/css/organization-statistics.css}">
+    <script th:src="@{/js/footer.js}" defer></script>
+    <script th:src="@{/js/tableau-organization.js}" defer></script>
+</head>
+<body>
+
+<div th:replace="~{fragments/logged-header.html :: customLoggedHeader}"></div>
+<main class="main-section">
+    <div th:replace="~{fragments/organization-navigation.html :: organizationNavigation}"></div>
+    <div class="main-info-container">
+        <div class='tableauPlaceholder' id='viz1717071107287' style='position: relative'>
+            <noscript><a href='#'><img alt='Organization Dashboard '
+                                       src='https:&#47;&#47;public.tableau.com&#47;static&#47;images&#47;ad&#47;admin-dashboard&#47;OrganizationDashboard&#47;1_rss.png'
+                                       style='border: none'/></a></noscript>
+            <object class='tableauViz' style='display:none;'>
+                <param name='host_url' value='https%3A%2F%2Fpublic.tableau.com%2F'/>
+                <param name='embed_code_version' value='3'/>
+                <param name='site_root' value=''/>
+                <param name='name' value='admin-dashboard&#47;OrganizationDashboard'/>
+                <param name='tabs' value='no'/>
+                <param name='toolbar' value='yes'/>
+                <param name='static_image'
+                       value='https:&#47;&#47;public.tableau.com&#47;static&#47;images&#47;ad&#47;admin-dashboard&#47;OrganizationDashboard&#47;1.png'/>
+                <param name='animate_transition' value='yes'/>
+                <param name='display_static_image' value='yes'/>
+                <param name='display_spinner' value='yes'/>
+                <param name='display_overlay' value='yes'/>
+                <param name='display_count' value='yes'/>
+                <param name='language' value='en-US'/>
+            </object>
+        </div>
+
+
+    </div>
+</main>
+<div th:replace="~{fragments/footer.html :: customFooter}"></div>
+<script type='text/javascript'>
+    var divElement = document.getElementById('viz1717071107287');
+    var vizElement = divElement.getElementsByTagName('object')[0];
+    if (divElement.offsetWidth > 800) {
+        vizElement.style.width = '1050px';
+        vizElement.style.height = '627px';
+    } else if (divElement.offsetWidth > 500) {
+        vizElement.style.width = '1050px';
+        vizElement.style.height = '627px';
+    } else {
+        vizElement.style.width = '100%';
+        vizElement.style.height = '1927px';
+    }
+    var scriptElement = document.createElement('script');
+    scriptElement.src = 'https://public.tableau.com/javascripts/api/viz_v1.js';
+    vizElement.parentNode.insertBefore(scriptElement, vizElement);
+</script>
+</body>
+</html>

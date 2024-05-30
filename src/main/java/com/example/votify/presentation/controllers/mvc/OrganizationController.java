@@ -35,6 +35,10 @@ public class OrganizationController {
         this.userService = userService;
     }
 
+    @GetMapping("/statistics")
+    public String getStatistics(){
+        return "/organization/organization-statistics";
+    }
 
     @GetMapping
     public String getOrganization(Model model, @AuthenticationPrincipal CustomUser user) {
