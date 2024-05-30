@@ -1,5 +1,6 @@
 package com.example.votify.presentation.controllers.rest;
 
+import com.example.votify.domain.idea.Proposal;
 import com.example.votify.domain.project.Subtheme;
 import com.example.votify.persistance.ProposalRepository;
 import com.example.votify.persistance.SubthemeRepository;
@@ -49,6 +50,7 @@ class ProposalRestControllerTest {
         List<Subtheme> subthemes = subthemeRepository.findAll();
         subthemeWithProposalsId = subthemes.get(0).getId();
         subthemeWithoutProposalsId = subthemes.get(1).getId();
+        Proposal proposal = new Proposal();
     }
 
 

@@ -1,9 +1,16 @@
 package com.example.votify.presentation.controllers.rest;
 
+import com.example.votify.domain.answer.Choice;
+import com.example.votify.domain.project.Flow;
+import com.example.votify.domain.question.MultipleChoiceQuestion;
+import com.example.votify.domain.question.Question;
+import com.example.votify.persistance.FlowRepository;
+import com.example.votify.persistance.SubthemeRepository;
 import com.example.votify.presentation.dtos.questionDTOs.NewQuestionDTO;
 import com.example.votify.service.contracts.QuestionService;
 import com.fasterxml.jackson.databind.ObjectMapper;
 
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
@@ -31,13 +38,24 @@ public class QuestionRestControllerIntegrationTest {
 
     @Autowired
     private QuestionService questionService;
+    @Autowired
+    private SubthemeRepository subthemeRepository;
+    @Autowired
+    private FlowRepository flowRepository;
+    private Long flowId;
 
+    @BeforeEach
+    void setup(){
+        Flow flow = new Flow();
+        flow.setSubtheme(subthemeRepository.findById(1L).orElse(null));
+
+
+        flowId = flowRepository.save(flow).getId();
+    }
 
     @Test
     @WithUserDetails("orgAdmin")
     public void testCreateSingleQuestion_Success() throws Exception {
-
-        int flowId = 1;
 
         int questionCount = questionService.getAllQuestions().size();
 
@@ -88,8 +106,6 @@ public class QuestionRestControllerIntegrationTest {
 
     @WithUserDetails("orgAdmin")
     public void testCreateSingleQuestion_WrongRequest() throws Exception {
-        int flowId = 1;
-
         int questionCount = questionService.getAllQuestions().size();
 
         // Prepare input data
