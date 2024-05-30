@@ -40,6 +40,7 @@ public class ExportServiceImpl implements ExportService {
         this.answerService = answerService;
     }
 
+
     @Override
     public void export(Long flowId) {
 
@@ -47,8 +48,8 @@ public class ExportServiceImpl implements ExportService {
         List<MultipleChoiceQuestion> multipleChoiceQuestions = multipleChoiceQuestionService.findAllByFlowId(flowId);
         List<OpenQuestion> openQuestions = openQuestionService.findAllByFlowId(flowId);
         List<ScaleQuestion> scaleQuestions = scaleQuestionService.findAllByFlowId(flowId);
-        List<SingleChoiceQuestion> singleChoiceQuestions = singleChoiceQuestionService.findByFlowId(flowId);
-        List<YesNoQuestion> yesNoQuestions = yesNoQuestionService.findAllByFlowId(flowId);
+//        List<SingleChoiceQuestion> singleChoiceQuestions = singleChoiceQuestionService.findByFlowId(flowId);
+//        List<YesNoQuestion> yesNoQuestions = yesNoQuestionService.findAllByFlowId(flowId);
 
         String flowBeingExported = flow.getName();
         String fileName = "flow_" + flowBeingExported + ".csv";
@@ -56,21 +57,21 @@ public class ExportServiceImpl implements ExportService {
         try (BufferedWriter writer = Files.newBufferedWriter(Paths.get(fileName));
              CSVPrinter csvPrinter = new CSVPrinter(writer, CSVFormat.DEFAULT.withHeader("Question ID", "Question Type", "Question Text", "Answer"))) {
 
-            if (multipleChoiceQuestions != null && !multipleChoiceQuestions.isEmpty()) {
-                processQuestions(multipleChoiceQuestions, "MultipleChoice", csvPrinter);
-            }
+//            if (multipleChoiceQuestions != null && !multipleChoiceQuestions.isEmpty()) {
+//                processQuestions(multipleChoiceQuestions, "MultipleChoice", csvPrinter);
+//            }
             if (openQuestions != null && !openQuestions.isEmpty()) {
                 processQuestions(openQuestions, "Open", csvPrinter);
             }
             if (scaleQuestions != null && !scaleQuestions.isEmpty()) {
                 processQuestions(scaleQuestions, "Scale", csvPrinter);
             }
-            if (singleChoiceQuestions != null && !singleChoiceQuestions.isEmpty()) {
-                processQuestions(singleChoiceQuestions, "SingleChoice", csvPrinter);
-            }
-            if (yesNoQuestions != null && !yesNoQuestions.isEmpty()) {
-                processQuestions(yesNoQuestions, "YesNo", csvPrinter);
-            }
+//            if (singleChoiceQuestions != null && !singleChoiceQuestions.isEmpty()) {
+//                processQuestions(singleChoiceQuestions, "SingleChoice", csvPrinter);
+//            }
+//            if (yesNoQuestions != null && !yesNoQuestions.isEmpty()) {
+//                processQuestions(yesNoQuestions, "YesNo", csvPrinter);
+//            }
 
             csvPrinter.flush();
         } catch (IOException e) {
@@ -82,7 +83,7 @@ public class ExportServiceImpl implements ExportService {
         for (T question : questions) {
             List<Answer> answers = answerService.findAnswersByQuestionId(question.getId());
             for (Answer answer : answers) {
-                if (answer instanceof MultipleChoiceAnswer multipleChoiceAnswer) {
+                if (answer != null && answer instanceof MultipleChoiceAnswer multipleChoiceAnswer) {
                     String selectedChoices = multipleChoiceAnswer.getSelectedChoices().stream()
                             .map(Choice::getValue)
                             .reduce((a, b) -> a + ", " + b)

@@ -27,7 +27,5 @@ public class BlockOrganizationRequestDTO {
         this.daysBlocked = daysBlocked;
     }
 
-    public void setDaysBlocked(int daysBlocked) {
-        this.daysBlocked = daysBlocked;
-    }
+
 }

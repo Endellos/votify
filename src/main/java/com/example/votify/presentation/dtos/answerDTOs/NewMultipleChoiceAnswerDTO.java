@@ -1,21 +1,17 @@
 package com.example.votify.presentation.dtos.answerDTOs;
 
+import jakarta.validation.constraints.NotEmpty;
+import jakarta.validation.constraints.NotNull;
+
 import java.util.List;
 
 public class NewMultipleChoiceAnswerDTO {
 
     private Long questionId;
 
+    @NotEmpty(message = "Selected choices cannot be empty")
     private List<Long> selectedChoicesIds;
-    private int isSkipped;
 
-    public int getIsSkipped() {
-        return isSkipped;
-    }
-
-    public void setIsSkipped(int isSkipped) {
-        this.isSkipped = isSkipped;
-    }
 
     public Long getQuestionId() {
         return questionId;
@@ -38,7 +34,7 @@ public class NewMultipleChoiceAnswerDTO {
         return "NewMultipleChoiceAnswerDTO{" +
                 "questionId=" + questionId +
                 ", selectedChoicesIds=" + selectedChoicesIds +
-                ", isSkipped=" + isSkipped +
+
                 '}';
     }
 }

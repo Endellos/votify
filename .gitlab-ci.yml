@@ -75,7 +75,7 @@ test:
   script:
     - ./gradlew $GRADLE_ARGS_CI -g $GRADLE_USER_HOME test --info
   artifacts:
-    when: always
+    when: manual
     reports:
       junit: build/test-results/test/**/TEST-*.xml
 

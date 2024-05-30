@@ -13,7 +13,7 @@ import {
     answerSimpleQuestion,
     answerQuestionWithChoices,
     stopSession,
-    startSession
+    startSession, skipQuestion
 } from './questionnaire-functions.js'
 
 const flowId = window.location.href.match(/\/flow\/(\d+)/)[1];
@@ -168,7 +168,7 @@ async function updateStopwatch() {
     let elapsedTime = currentTime - startTime;
     let seconds = Math.floor(elapsedTime / 1000) % 60;
     let minutes = Math.floor(elapsedTime / 1000 / 60) % 60;
-    if (seconds === 20 && minutes === 0) {
+    if (seconds === 59 && minutes === 0) {
         await stopSession(installationId);
         document.querySelector(".question-container").remove();
         displayQuestion(questions[questionIndex], questionIndex);
@@ -325,7 +325,11 @@ function displayQuestion(questionObj, index) {
 
     const answerButton = document.createElement('button');
     answerButton.classList.add('answer-button');
-    answerButton.textContent = 'Submit/Skip';
+    answerButton.textContent = 'Submit';
+
+    const skipButton = document.createElement('button');
+    skipButton.classList.add('skip-button')
+    skipButton.textContent = 'Skip'
 
     answerButton.addEventListener('click', async () => {
         if (!activityFlag) {
@@ -334,29 +338,26 @@ function displayQuestion(questionObj, index) {
         activityFlag = true;
         resetStopwatch();
         startStopwatch();
-        index++;
+        let requestSuccessful = true;
 
         if (questionObj.type === 'Open' || questionObj.type === 'Scale' || questionObj.type === 'YesNo') {
-            let isSkipped = false;
             const answer = container.querySelector('.question-answer')?.value
                 || container.querySelector('.scale-input')?.value
                 || container.querySelector('.yesno-choice-container input:checked')?.value;
-            let requestObj;
-            if(answer === undefined){
-                requestObj = {
-                    questionId: questionObj.id,
-                    questionType: questionObj.type,
-                    isSkipped: true
-                }
-            }else{
-                requestObj = {
-                    questionId: questionObj.id,
-                    answer: answer,
-                    questionType: questionObj.type,
-                    isSkipped: false
-                }
+            const requestObj = {
+                questionId: questionObj.id,
+                answer: answer,
+                questionType: questionObj.type
             }
-            await answerSimpleQuestion(requestObj);
+
+            try {
+                await answerSimpleQuestion(requestObj);
+            } catch (e) {
+                console.error('Error during request:', e);
+                requestSuccessful = false;
+            }
+
+
         } else if (questionObj.type === 'Multiple Choice' || questionObj.type === 'Single Choice') {
 
             const selectedChoices = Array.from(container.querySelectorAll('.choice-item input:checked')).map(input => {
@@ -365,32 +366,83 @@ function displayQuestion(questionObj, index) {
                 }
             });
 
-            let requestObj;
-
-            if(selectedChoices.length === 0){
-                requestObj = {
-                    questionId: questionObj.id,
-                    type: questionObj.type,
-                    isSkipped: true
-                }
-            }else{
-                requestObj = {
-                    questionId: questionObj.id,
-                    choices: selectedChoices,
-                    type: questionObj.type,
-                    isSkipped: false
-                }
+            const requestObj = {
+                questionId: questionObj.id,
+                choices: selectedChoices,
+                type: questionObj.type
             }
 
-            await answerQuestionWithChoices(requestObj);
+            try {
+                await answerQuestionWithChoices(requestObj);
+                console.log("True")
+            } catch (e) {
+
+                console.error('Error during request:', e);
+                requestSuccessful = false;
+            }
         }
 
-        if (questions.length - 1 !== index) {
-            container.remove();
-            displayQuestion(questions[index], index);
+
+        if (requestSuccessful) {
+            index++;
+            if (questions.length - 1 !== index) {
+                container.remove();
+                displayQuestion(questions[index], index);
+            } else {
+                container.remove();
+                displayQuestion(questions[0], 0);
+            }
         } else {
-            container.remove();
-            displayQuestion(questions[0], 0);
+            // Display error message to the user
+            const errorMessage = document.createElement('div');
+            errorMessage.classList.add('error-message');
+            errorMessage.textContent = 'There was an error submitting your answer. Please try again.';
+            container.appendChild(errorMessage);
+            // Set a timeout to remove the error message after 2 seconds
+            setTimeout(() => {
+                errorMessage.remove();
+            }, 2000);
+        }
+
+    });
+
+
+    skipButton.addEventListener('click', async () => {
+        if (!activityFlag) {
+            await startSession(installationId, flowId);
+        }
+        activityFlag = true;
+        resetStopwatch();
+        startStopwatch();
+        let requestSuccessful = true;
+
+        try {
+            await skipQuestion(questionObj.id);
+
+        } catch (e) {
+
+            console.error('Error during request:', e);
+            requestSuccessful = false;
+        }
+
+        if (requestSuccessful) {
+            index++;
+            if (questions.length - 1 !== index) {
+                container.remove();
+                displayQuestion(questions[index], index);
+            } else {
+                container.remove();
+                displayQuestion(questions[0], 0);
+            }
+        } else {
+            // Display error message to the user
+            const errorMessage = document.createElement('div');
+            errorMessage.classList.add('error-message');
+            errorMessage.textContent = 'There was an error submitting your answer. Please try again.';
+            container.appendChild(errorMessage);
+            setTimeout(() => {
+                errorMessage.remove();
+            }, 2000);
         }
 
     });
@@ -398,7 +450,7 @@ function displayQuestion(questionObj, index) {
 
     isQuestionTextVisible = false;
     onClickEvent();
-
+    button_area.appendChild(skipButton);
     button_area.appendChild(answerButton);
     container.appendChild(button_area);
 

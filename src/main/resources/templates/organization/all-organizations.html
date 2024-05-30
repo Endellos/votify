@@ -2,30 +2,86 @@
 <html xmlns:th="http://www.thymeleaf.org">
 <head>
     <title>Organizations</title>
-
+    <link rel="stylesheet" th:href="@{/css/bootstrap.min.css}">
+    <link rel="stylesheet" th:href="@{/css/all-organizations.css}">
+    <link rel="stylesheet" th:href="@{/css/fonts.css}">
+    <link rel="stylesheet" th:href="@{/css/components/header.css}">
+    <link rel="stylesheet" th:href="@{/css/components/scroll-bar.css}">
+    <script th:src="@{https://code.jquery.com/jquery-3.2.1.slim.min.js}"></script>
+    <script th:src="@{https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.12.9/umd/popper.min.js}"></script>
+    <script th:src="@{https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/js/bootstrap.min.js}"></script>
+    <script type="module" th:src="@{/js/block-organization.js}" defer></script>
 </head>
 <body>
-<h1>Organizations</h1>
-<table>
-    <thead>
-    <tr>
-        <th>Name</th>
-        <th>Description</th>
-        <th>Type</th>
-        <th>Is Blocked</th>
 
-    </tr>
-    </thead>
-    <tbody>
-    <tr th:each="organization : ${organizations}">
-        <td th:text="${organization.name}"></td>
-        <td th:text="${organization.description}"></td>
-        <td th:text="${organization.organizationType}"></td>
-        <td th:text="${organization.getBlockStatus() ? 'Yes' : 'No'}"></td>
+<div class="container">
+    <h1>Organizations</h1>
+    <div class="row">
+        <div th:each="organization : ${organizations}" class="col-md-4">
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h5 class="card-title" th:text="${organization.name}"></h5>
+                </div>
+                <div class="card-body">
+                    <p><strong>Description:</strong> <span th:text="${organization.description}"></span></p>
+                    <p><strong>Type:</strong> <span th:text="${organization.organizationType}"></span></p>
+                    <p><strong>Is Blocked:</strong> <span th:text="${organization.blockStatus ? 'Yes' : 'No'}"></span></p>
+                </div>
+                <div class="card-footer">
+                    <a th:href="@{'/organization/all-organizations/' + ${organization.id}}" class="text-decoration-none btn btn-secondary">View Organization</a>
+                    <button type="button" class="btn btn-primary"
+                            th:classappend="${organization.blockStatus} ? 'unblock' : 'block'"
+                            th:text="${organization.blockStatus} ? 'Unblock' : 'Block'"
+                            th:attr="data-organization-id=${organization.id}"></button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
 
-    </tr>
-    </tbody>
-</table>
+<div class="modal fade" id="blockModal" tabindex="-1" role="dialog" aria-labelledby="blockModalLabel" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="blockModalLabel">Block Organization</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="blockForm">
+                    <div class="form-group">
+                        <label for="daysBlocked">For how many days to block</label>
+                        <input type="number" class="form-control" id="daysBlocked" name="daysBlocked" required>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
+                <button type="button" class="btn btn-primary" id="blockOrganizationButton">Block</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="unblockModal" tabindex="-1" role="dialog" aria-labelledby="unblockModalLabel" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="unblockModalLabel">Unblock Organization</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <p>Are you sure you want to unblock this organization?</p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">No</button>
+                <button type="button" class="btn btn-primary" id="unblockOrganizationButton">Yes</button>
+            </div>
+        </div>
+    </div>
+</div>
 </body>
 </html>
-

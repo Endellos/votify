@@ -6,14 +6,23 @@ VALUES ('ABC Corporation', 'Technology solutions provider', 'TECHNOLOGY', TRUE,'
 INSERT INTO "users" (first_name, last_name, username, password, is_blocked, block_expiration_time, role,
                      organization_id, dtype)
 VALUES ('hamed', 'mahdavi', 'hamedAdmin', '$2a$10$znGn7kb5N/S4D2bc.veqEOFA5rfbZYNCeDT5CG5MCQ0Nh9hZHaiFa', FALSE, null,
-        'ORG_ADMIN', 1, 'DISC_ORG_ADMIN'),
-       ('hamed', 'mahdavi', 'votify', '$2a$10$znGn7kb5N/S4D2bc.veqEOFA5rfbZYNCeDT5CG5MCQ0Nh9hZHaiFa', FALSE, null,
-        'PLATFORM_ADMIN', 1, 'ROLE_PLATFORM_ADMIN');
+        'ORG_ADMIN', 1, 'DISC_ORG_ADMIN');
+
+INSERT INTO "users" (first_name, last_name, username, password, is_blocked, block_expiration_time, role,
+                     dtype)
+VALUES ('hamed', 'mahdavi', 'votify', '$2a$10$znGn7kb5N/S4D2bc.veqEOFA5rfbZYNCeDT5CG5MCQ0Nh9hZHaiFa', FALSE, null,
+        'PLATFORM_ADMIN', 'ROLE_PLATFORM_ADMIN');
 
 
-INSERT INTO project (deadline, project_status, start_data, organization_id, description, image_url, name)
-VALUES ('2024-06-30', 1, '2024-04-15', 1, 'Developing new AI-driven technology solutions.',
-        'https://example.com/image1.jpg', 'AI Innovations');
+INSERT INTO "project" (deadline, project_status, start_data, organization_id, description, image_url, name)
+VALUES ('2024-06-30', 'ONGOING', '2024-05-23', 1,
+        'The Elections project aims to increase voter awareness and participation in the upcoming elections in Antwerp.',
+        'https://example.com/image1.jpg', 'Elections');
+
+INSERT INTO "statement" (statement)
+VALUES ('Antwerp will hold several important elections in 2024, including regional, federal, and European ones. Belgian nationals must vote, while EU and non-EU citizens must register.'),
+       ('The European elections on June 9, 2024, will elect representatives to the European Parliament. Belgian nationals and resident EU citizens aged 16+ can vote, with non-Belgian EU citizens needing to register.');
+
 
 
 INSERT INTO installation (organization_id, location, city, country)
@@ -24,9 +33,9 @@ VALUES (1, 'Analyze customer feedback to identify areas for improvement in produ
         'Customer Feedback Analysis'),
        (1, 'Conduct market research to understand consumer preferences and trends.', 'Market Research');
 
-INSERT INTO Flow (name, flow_type, subtheme_id, is_active)
-VALUES ('Customer Survey Flow', 1, 1, true),
-       ('Market Research Flow', 1, 2, true);
+INSERT INTO "flow" (flow_type, is_active, statement_id, subtheme_id, name)
+VALUES ('CIRCULAR', TRUE, 1, 1, '2024 Elections Circular Flow'),
+       ('CIRCULAR', TRUE, 2, 2, 'European Elections Circular Flow');
 
 
 INSERT INTO multiple_choice_question (id, flow_flow_id, question_content)
@@ -73,3 +82,15 @@ VALUES (1, 1),
        (2, 7),
        (2, 8);
 
+INSERT INTO proposal (contact_email, description, image_url, creation_time, subtheme_id)
+VALUES ('contact1@example.com', 'This is the first proposal.',
+        'https://sportshub.cbsistatic.com/i/2023/08/30/396140fc-1692-4a2a-9a76-3d4707980773/adventure-time.jpg', NOW(),
+        1),
+       ('contact2@example.com', 'This is the second proposal.',
+        'https://static1.cbrimages.com/wordpress/wp-content/uploads/2018/08/jake-the-dog-pure-css-adventure-time-wallpaper-by-sangreprimitiva-d5vs51f.jpg',
+        NOW(), 1),
+       ('contact3@example.com', 'This is the third proposal.',
+        'https://www.syfy.com/sites/syfy/files/2020/04/marceline-jam.jpg', NOW(), 1),
+       ('contact3@example.com', 'This is the third proposal.',
+        'https://cdn.vox-cdn.com/thumbor/yD9wAvCqDc-QaAz7IJ9nN_Z5wPo=/0x0:1280x720/1200x0/filters:focal(0x0:1280x720):no_upscale()/cdn.vox-cdn.com/uploads/chorus_asset/file/12786965/maxresdefault.jpg',
+        NOW(), 1);

@@ -1,12 +1,17 @@
 package com.example.votify.service.impl;
+
 import com.example.votify.domain.user.OrganizationAdministrator;
 import com.example.votify.domain.user.Organization;
+import com.example.votify.domain.user.User;
 import com.example.votify.exceptions.EntityNotFoundException;
 import com.example.votify.persistance.InstallationRepository;
 import com.example.votify.persistance.OrganizationRepository;
 import com.example.votify.persistance.UserRepository;
 import com.example.votify.service.contracts.OrganizationService;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -18,20 +23,22 @@ public class OrganizationServiceImpl implements OrganizationService {
 
     private final OrganizationRepository organizationRepository;
 
-    private final InstallationRepository installationRepository;
+    private Logger logger= LoggerFactory.getLogger(OrganizationServiceImpl.class);
 
+
+    @Autowired
     private final UserRepository userRepository;
 
-    public OrganizationServiceImpl(OrganizationRepository organizationRepository, InstallationRepository installationRepository, UserRepository userRepository) {
+
+    public OrganizationServiceImpl(OrganizationRepository organizationRepository,  UserRepository userRepository) {
         this.organizationRepository = organizationRepository;
-        this.installationRepository = installationRepository;
+
         this.userRepository = userRepository;
     }
 
 
-
     @Override
-    public void registerOrganizationWithAdministrator(Organization org,  OrganizationAdministrator orgAdmin) {
+    public void registerOrganizationWithAdministrator(Organization org, OrganizationAdministrator orgAdmin) {
         // seperation of concerns
         org.setOrganisationAdministrator(orgAdmin);
         orgAdmin.setOrganization(org);
@@ -67,8 +74,21 @@ public class OrganizationServiceImpl implements OrganizationService {
     @Override
     @Transactional
     public void deleteOrganization(Long id) {
-        var organization = organizationRepository.findById(id).orElseThrow(() -> new EntityNotFoundException("Organization not found!"));
-//        installationRepository.deleteByOrganization(organization);
+
+        // Find the organization
+        Organization organization = organizationRepository.findById(id)
+                .orElseThrow(() -> new EntityNotFoundException("Organization not found!"));
+        // Now delete the organization
         organizationRepository.deleteById(id);
+    }
+
+
+
+    @Override
+    public void unblockOrganization(Long id) {
+        Organization organization = organizationRepository.findById(id).orElseThrow(() -> new EntityNotFoundException("Organization not found!"));
+        organization.setBlockStatus(false);
+        organization.setBlockExpirationTime(null);
+        organizationRepository.save(organization);
     }
 }
