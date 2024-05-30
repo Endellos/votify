@@ -1,13 +1,14 @@
 package com.example.votify.presentation.dtos.answerDTOs;
 
 import jakarta.validation.constraints.NotEmpty;
+import jakarta.validation.constraints.NotNull;
 
 import java.util.List;
 
 public class NewSingleChoiceAnswerDTO {
 
     private Long questionId;
-    @NotEmpty(message = "Answer cannot be empty")
+    @NotNull(message = "Answer cannot be empty")
     private Long selectedChoicesId;
 
 

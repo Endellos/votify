@@ -270,7 +270,7 @@ function displayQuestion(questionObj, index) {
         const yesRadio = document.createElement('input');
         yesRadio.type = 'radio';
         yesRadio.name = 'yesno-option';
-        yesRadio.value = 'Yes';
+        yesRadio.value = true;
         yesRadio.id = 'yes-option';
         yesItem.classList.add('choice-item');
 
@@ -285,7 +285,7 @@ function displayQuestion(questionObj, index) {
         const noRadio = document.createElement('input');
         noRadio.type = 'radio';
         noRadio.name = 'yesno-option';
-        noRadio.value = 'No';
+        noRadio.value = false;
         noRadio.id = 'no-option';
         noItem.classList.add('choice-item')
         const noLabel = document.createElement('label');
@@ -384,14 +384,7 @@ function displayQuestion(questionObj, index) {
 
 
         if (requestSuccessful) {
-            index++;
-            if (questions.length - 1 !== index) {
-                container.remove();
-                displayQuestion(questions[index], index);
-            } else {
-                container.remove();
-                displayQuestion(questions[0], 0);
-            }
+            handleNextQuestion(questions, index,container)
         } else {
             // Display error message to the user
             const errorMessage = document.createElement('div');
@@ -426,14 +419,7 @@ function displayQuestion(questionObj, index) {
         }
 
         if (requestSuccessful) {
-            index++;
-            if (questions.length - 1 !== index) {
-                container.remove();
-                displayQuestion(questions[index], index);
-            } else {
-                container.remove();
-                displayQuestion(questions[0], 0);
-            }
+            handleNextQuestion(questions, index,container)
         } else {
             // Display error message to the user
             const errorMessage = document.createElement('div');
@@ -468,6 +454,18 @@ function displayQuestion(questionObj, index) {
         }
     }, 10000);
 
+}
+
+function handleNextQuestion(questions, index,container) {
+    if (index < questions.length - 1) { // Check if not the last question
+        index++; // Move to the next question
+        console.log(index)
+    } else {
+        index = 0; // Loop back to the first question
+    }
+
+    container.remove();
+    displayQuestion(questions[index], index);
 }
 
 document.body.appendChild(button);
