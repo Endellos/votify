@@ -6,6 +6,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.security.test.context.support.WithUserDetails;
+import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.request.MockMvcRequestBuilders;
 import org.testcontainers.junit.jupiter.Testcontainers;
@@ -14,7 +15,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 
 @SpringBootTest
 @AutoConfigureMockMvc
-@Testcontainers
+@ActiveProfiles("test")
 public class OrganizationControllerIntegrationTest {
 
     @Autowired
@@ -24,7 +25,7 @@ public class OrganizationControllerIntegrationTest {
     private OrganizationService organizationService;
 
     @Test
-    @WithUserDetails("platformAdmin")
+    @WithUserDetails(value = "platformAdmin")
     public void testOneOrg_ValidId_ReturnsOrganizationPage() throws Exception {
 
 
@@ -35,7 +36,7 @@ public class OrganizationControllerIntegrationTest {
 
     }
     @Test
-    @WithUserDetails("platformAdmin")
+    @WithUserDetails(value = "platformAdmin")
     public void testOneOrg_InvalidId_ReturnsErrorPage() throws Exception {
 
 

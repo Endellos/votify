@@ -13,10 +13,10 @@ import java.util.List;
 //Choose one or more
 public class MultipleChoiceQuestion extends Question{
 
-    @OneToMany(fetch = FetchType.EAGER)
+    @OneToMany(fetch = FetchType.EAGER, orphanRemoval = true)
     private List<Choice> possibleChoices;
 
-    @OneToMany(fetch = FetchType.EAGER)
+    @OneToMany(fetch = FetchType.EAGER, orphanRemoval = true)
     private List<MultipleChoiceAnswer> answers = new ArrayList<>();
 
     public MultipleChoiceQuestion() {

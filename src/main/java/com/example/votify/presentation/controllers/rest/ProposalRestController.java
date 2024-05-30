@@ -44,7 +44,6 @@ public class ProposalRestController {
 
             logger.info("Loading Proposals of a subtheme...");
             List<ProposalResponseDTO> responseDTOS = proposalService.getAllProposalsOfSubtheme(subthemeId);
-            System.out.println("Data:" + responseDTOS);
             if (responseDTOS.isEmpty())
                 return ResponseEntity.noContent().build();
             return ResponseEntity.ok(responseDTOS);

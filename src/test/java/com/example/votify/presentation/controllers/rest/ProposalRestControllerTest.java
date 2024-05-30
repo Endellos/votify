@@ -1,8 +1,12 @@
 package com.example.votify.presentation.controllers.rest;
 
+import com.example.votify.domain.project.Subtheme;
+import com.example.votify.persistance.ProposalRepository;
+import com.example.votify.persistance.SubthemeRepository;
 import com.example.votify.presentation.dtos.proposalsDTOs.CreateCommentRequestDTO;
 import com.example.votify.presentation.dtos.proposalsDTOs.CreateProposalRequestDTO;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
@@ -11,12 +15,14 @@ import org.springframework.core.io.ClassPathResource;
 import org.springframework.http.MediaType;
 import org.springframework.mock.web.MockMultipartFile;
 import org.springframework.security.test.context.support.WithUserDetails;
+import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.request.MockMvcRequestBuilders;
 import org.springframework.util.FileCopyUtils;
 import org.testcontainers.junit.jupiter.Testcontainers;
 
 import java.io.IOException;
+import java.util.List;
 
 import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.csrf;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
@@ -24,7 +30,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 
 @SpringBootTest
 @AutoConfigureMockMvc
-@Testcontainers
+@ActiveProfiles("test")
 class ProposalRestControllerTest {
 
 
@@ -33,6 +39,17 @@ class ProposalRestControllerTest {
 
     @Autowired
     private ObjectMapper objectMapper;
+    @Autowired
+    private SubthemeRepository subthemeRepository;
+    private Long subthemeWithProposalsId;
+    private Long subthemeWithoutProposalsId;
+
+    @BeforeEach
+    void setUp(){
+        List<Subtheme> subthemes = subthemeRepository.findAll();
+        subthemeWithProposalsId = subthemes.get(0).getId();
+        subthemeWithoutProposalsId = subthemes.get(1).getId();
+    }
 
 
     @Test
@@ -45,14 +62,14 @@ class ProposalRestControllerTest {
     @Test
     @WithUserDetails("orgAdmin")
     void getAllProposalsOfSubthemeOfEmptyProposalsList() throws Exception {
-        mockMvc.perform(MockMvcRequestBuilders.get("/api/proposals/subtheme/{subthemeId}", 3))
+        mockMvc.perform(MockMvcRequestBuilders.get("/api/proposals/subtheme/{subthemeId}", subthemeWithoutProposalsId))
                 .andExpect(status().isNoContent());
     }
 
     @Test
     @WithUserDetails("orgAdmin")
     void getAllProposalsOfSubthemeListWithElements() throws Exception {
-        mockMvc.perform(MockMvcRequestBuilders.get("/api/proposals/subtheme/{subthemeId}", 1)
+        mockMvc.perform(MockMvcRequestBuilders.get("/api/proposals/subtheme/{subthemeId}", subthemeWithProposalsId)
                         .accept(MediaType.APPLICATION_JSON))
                 .andExpect(status().isOk())
                 .andExpect(content().contentType(MediaType.APPLICATION_JSON))

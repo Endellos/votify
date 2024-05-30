@@ -11,4 +11,13 @@ services:
 
     ports:
       - '5435:5432'
+  test-db:
+    image: postgres:16.1-alpine
+    restart: always
+    environment:
+      POSTGRES_DB: 'votify-test'
+      POSTGRES_USER: 'votify-test'
+      POSTGRES_PASSWORD: 'votify-test'
+    ports:
+      - '12223:5432'
 

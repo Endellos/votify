@@ -1,15 +1,19 @@
 package com.example.votify.presentation.controllers.rest;
 
+import com.example.votify.domain.project.Flow;
+import com.example.votify.persistance.SubthemeRepository;
 import com.example.votify.presentation.dtos.flowDTOs.ChangeStateFlowDTO;
 import com.example.votify.presentation.dtos.flowDTOs.NewFlowDTO;
 import com.example.votify.service.contracts.FlowService;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.http.MediaType;
 import org.springframework.security.test.context.support.WithUserDetails;
+import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.request.MockMvcRequestBuilders;
 import org.springframework.transaction.annotation.Transactional;
@@ -22,7 +26,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 
 @SpringBootTest
 @AutoConfigureMockMvc
-@Testcontainers
+@ActiveProfiles("test")
 class FlowRestControllerTest {
 
     @Autowired
@@ -33,6 +37,16 @@ class FlowRestControllerTest {
 
     @Autowired
     ObjectMapper objectMapper;
+    @Autowired
+    SubthemeRepository subthemeRepository;
+    private Long flowId;
+
+    @BeforeEach
+    void setUp(){
+        Flow flow = new Flow();
+        flow.setSubtheme(subthemeRepository.findById(1L).orElse(null));
+        flowId = flowService.saveFlow(flow).getId();
+    }
 
 
     @Test
@@ -118,7 +132,7 @@ class FlowRestControllerTest {
     @WithUserDetails("facilitator")
     void disableAFlowSuccess() throws Exception {
 
-        ChangeStateFlowDTO requestDto = new ChangeStateFlowDTO(1L, false);
+        ChangeStateFlowDTO requestDto = new ChangeStateFlowDTO(flowId, false);
 
         String requestBody = objectMapper.writeValueAsString(requestDto);
         mockMvc.perform(patch("/api/{projectId}/flows", 1)
@@ -150,7 +164,7 @@ class FlowRestControllerTest {
     @WithUserDetails("facilitator")
     void disableAFlowProjectNotFound() throws Exception {
 
-        ChangeStateFlowDTO requestDto = new ChangeStateFlowDTO(1L, false);
+        ChangeStateFlowDTO requestDto = new ChangeStateFlowDTO(100L, false);
 
         String requestBody = objectMapper.writeValueAsString(requestDto);
         mockMvc.perform(patch("/api/{projectId}/flows", 100)
@@ -167,7 +181,7 @@ class FlowRestControllerTest {
     @Test
     @WithUserDetails("facilitator")
     void enableAFlowSuccess() throws Exception {
-        ChangeStateFlowDTO requestDto = new ChangeStateFlowDTO(1L, true);
+        ChangeStateFlowDTO requestDto = new ChangeStateFlowDTO(flowId, true);
 
         String requestBody = objectMapper.writeValueAsString(requestDto);
         mockMvc.perform(patch("/api/{projectId}/flows", 1)

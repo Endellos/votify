@@ -1,6 +1,8 @@
 package com.example.votify.presentation.controllers.rest;
 
+import com.example.votify.domain.session.Installation;
 import com.example.votify.exceptions.InstallationNotFoundException;
+import com.example.votify.persistance.InstallationRepository;
 import com.example.votify.service.contracts.InstallationFlowService;
 import com.example.votify.service.contracts.InstallationService;
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -10,6 +12,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.security.test.context.support.WithUserDetails;
+import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.web.servlet.MockMvc;
 import org.testcontainers.junit.jupiter.Testcontainers;
 
@@ -19,7 +22,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 
 @SpringBootTest
 @AutoConfigureMockMvc
-@Testcontainers
+@ActiveProfiles("test")
 class InstallationRestControllerIntegrationTest {
 
 
@@ -34,10 +37,12 @@ class InstallationRestControllerIntegrationTest {
     private ObjectMapper objectMapper;
 
     private Long installationId;
+    @Autowired
+    private InstallationRepository installationRepository;
 
     @BeforeEach
     void setup() {
-        installationId = installationService.getInstallationById(1L).getId();
+        installationId = installationRepository.findAll().get(0).getId();
     }
 
     @Test
