@@ -61,6 +61,12 @@ build:
     - echo "Building application"
   script:
     - ./gradlew --build-cache assemble  # Use Gradle to compile the project and use the build cache
+  cache:
+    key: "$CI_COMMIT_REF_NAME"
+    policy: push
+    paths:
+      - build
+      - .gradle
   artifacts:
     expire_in: 1 hours
     paths:
@@ -69,15 +75,24 @@ build:
 
 test:
   stage: test
-  before_script:
-    - echo "Running tests"
+  services:
+    - postgres:16.1-alpine
   variables:
-    SPRING_DATASOURCE_URL: "jdbc:postgresql://db:5432/votify_db"
-  script:
-    - ./gradlew $GRADLE_ARGS_CI -g $GRADLE_USER_HOME test --info
+    POSTGRES_DB: 'votify-test'
+    POSTGRES_USER: 'votify-test'
+    POSTGRES_PASSWORD: 'votify-test'
+    CI_DB_HOST_PORT: 'postgres:5432'
+  script: ./gradlew $GRADLE_ARGS_CI -g $GRADLE_USER_HOME check --info
   artifacts:
+    when: always
     reports:
       junit: build/test-results/test/**/TEST-*.xml
+  cache:
+    key: "$CI_COMMIT_REF_NAME"
+    policy: pull
+    paths:
+      - build
+      - .gradle
 
 deploy:
   stage: deploy
