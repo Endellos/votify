@@ -5,7 +5,6 @@ import com.example.votify.domain.answer.MultipleChoiceAnswer;
 import jakarta.persistence.Entity;
 import jakarta.persistence.FetchType;
 import jakarta.persistence.OneToMany;
-
 import java.util.ArrayList;
 import java.util.List;
 
@@ -54,7 +53,11 @@ public class MultipleChoiceQuestion extends Question{
         this.answers = answers;
     }
 
-    public void addAnswer(MultipleChoiceAnswer answer){
-
+    @Override
+    public String toString() {
+        return "MultipleChoiceQuestion{" +
+                "possibleChoices=" + possibleChoices +
+                ", answers=" + answers +
+                '}';
     }
 }

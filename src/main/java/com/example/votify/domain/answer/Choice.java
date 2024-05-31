@@ -45,9 +45,7 @@ public class Choice {
     @Override
     public String toString() {
         return "Choice{" +
-                "id=" + id +
                 ", value='" + value + '\'' +
-                ", question=" + question +
                 '}';
     }
 }

@@ -10,7 +10,7 @@ import java.util.List;
 public class MultipleChoiceAnswer extends Answer{
 
 
-    @ManyToMany
+    @ManyToMany(fetch = FetchType.EAGER)
     private List<Choice> selectedChoices;
 
 
@@ -22,5 +22,10 @@ public class MultipleChoiceAnswer extends Answer{
         this.selectedChoices = selectedChoices;
     }
 
-
+    @Override
+    public String toString() {
+        return "MultipleChoiceAnswer{" +
+                "selectedChoices=" + selectedChoices +
+                '}';
+    }
 }
