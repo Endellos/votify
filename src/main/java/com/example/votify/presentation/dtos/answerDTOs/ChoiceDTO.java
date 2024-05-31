@@ -6,8 +6,8 @@ import jakarta.validation.constraints.Size;
 public class ChoiceDTO {
 
     private Long id;
-    @NotNull
-    @Size(min = 1, max = 100)
+
+
     private String value;
 
     public ChoiceDTO() {

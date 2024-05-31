@@ -79,6 +79,7 @@ public class QuestionServiceImpl implements QuestionService {
     }
 
     @Override
+
     public Question getQuestionById(Long id) {
         return questionRepository.findById(id).orElseThrow(() -> new EntityNotFoundException("Question not found"));
 

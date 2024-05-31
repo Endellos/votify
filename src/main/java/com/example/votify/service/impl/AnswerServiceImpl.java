@@ -197,6 +197,7 @@ public class AnswerServiceImpl implements AnswerService {
     }
 
     @Override
+    @Transactional
     public List<Answer> findAnswersByQuestionId(Long id) {
         return answerRepository.findAnswersByQuestionId(id);
     }

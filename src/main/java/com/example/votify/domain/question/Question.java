@@ -14,11 +14,10 @@ public abstract class Question {
     @GeneratedValue(strategy = GenerationType.TABLE)
     private Long id;
     private String questionContent;
-    @ManyToOne
+    @ManyToOne()
     private Flow flow;
 
-    @OneToOne(fetch = FetchType.LAZY)
-    private Answer answer;
+
 
 
     public Question() {
@@ -54,13 +53,7 @@ public abstract class Question {
 
     public abstract List<Answer> getGenericAnswers();
 
-    public Answer getAnswer() {
-        return answer;
-    }
 
-    public void setAnswer(Answer answer) {
-        this.answer = answer;
-    }
     public abstract String getQuestionType();
 }
 
