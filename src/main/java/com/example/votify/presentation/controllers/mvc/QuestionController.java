@@ -31,14 +31,17 @@ public class QuestionController {
 
             model.addAttribute("question", question);
 
-//
+
+
         } catch (EntityNotFoundException e) {
             model.addAttribute("errorCode", 404);
             model.addAttribute("errorMessage", e.getMessage());
             return "/error";
         }
 
-        return "/question";
+
+
+        return "question";
     }
 
 }
