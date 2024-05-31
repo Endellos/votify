@@ -89,7 +89,7 @@ public class OrganizationController {
     @GetMapping("/all-organizations")
     public String allOrgs(Model model) {
         model.addAttribute("organizations", organizationService.getAllOrganizations());
-        return "organization/all-organizations.html";
+        return "organization/all-organizations";
     }
 
     @GetMapping("/all-organizations/{id}")
@@ -103,4 +103,10 @@ public class OrganizationController {
         model.addAttribute("organization", org);  // Pass the retrieved organization to the view
         return "organization/one-organization.html";
     }
+
+    @GetMapping("/statistics-admin")
+    public String getStatisticsAdmin(){
+        return "/statistics";
+    }
+
 }
