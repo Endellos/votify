@@ -1,0 +1,60 @@
+:root {
+    --base-font: 'NeueHaasMedium', sans-serif;
+    --input-gradient: linear-gradient(107.93deg, rgba(255, 255, 255, 0.30) 2.63%, rgba(255, 255, 255, 0.40) 101.05%);
+    --shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+    --button-gradient: linear-gradient(107.93deg, rgba(255, 228, 92, 0.32) 2.63%, rgba(255, 167, 65, 0.59) 36.48%, rgba(255, 77, 77, 0.44) 64.04%, rgba(54, 131, 255, 0.67) 99.97%);
+    --base-font-size: 1.2rem;
+    --delete-button-gradient: linear-gradient(107.93deg, rgba(255, 0, 0, 0.29) 2.63%, rgba(255, 0, 0, 0.89) 101.05%);
+    --thin-font: 'NeueHaasRoman', sans-serif;
+    --light-font: 'NeueHaasLight', sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-image: url("../assets/projectsBackground.png");
+    background-repeat: no-repeat;
+    background-size: cover;
+}
+
+.confirmation-container {
+    display: none;
+    position: fixed;
+    background: rgba(20, 213, 18, 0.35);
+    color: black;
+    padding: 1rem;
+    border-radius: 10px;
+    width: 50%;
+    margin-left: 25%;
+
+    .confirmation-text {
+        font-family: var(--base-font);
+        font-size: var(--base-font-size);
+        color: white;
+        text-align: center;
+    }
+}
+
+.main-section {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: row;
+    width: 90%;
+    margin-top: 2rem;
+
+
+    .tableauPlaceholder {
+        width: 100%;
+        height: 100%;
+    }
+
+
+}
+
+
+
+
