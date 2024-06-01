@@ -178,14 +178,14 @@ public class ProposalRestController {
 
 
             try {
-                proposalService.createContactInfo(newContactInfoDTO.getEmail(), newContactInfoDTO.getSubthemeId());
+                proposalService.createContactInfo(newContactInfoDTO.getEmail(), newContactInfoDTO.getFlowId());
 
             } catch (EntityNotFoundException e) {
                 logger.error(e.getMessage());
                 return ResponseEntity.badRequest().build();
             }
         }
-        proposalService.sendEmailAskingForProposal(newContactInfoDTO.getEmail(), newContactInfoDTO.getSubthemeId());
+        proposalService.sendEmailAskingForProposal(newContactInfoDTO.getEmail(), newContactInfoDTO.getFlowId());
         return ResponseEntity.ok().build();
     }
 }

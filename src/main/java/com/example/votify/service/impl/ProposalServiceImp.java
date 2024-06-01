@@ -157,16 +157,16 @@ public class ProposalServiceImp implements ProposalService {
     }
 
     @Override
-    public void createContactInfo(String email, Long subthemeId) {
-
-        var subtheme = subthemeRepository.findById(subthemeId).orElseThrow(() -> new EntityNotFoundException("Subtheme Not Found!"));
+    public void createContactInfo(String email, Long flowId) {
+        var subtheme = subthemeRepository.findByFlowId(flowId).orElseThrow(() -> new EntityNotFoundException("Subtheme Not Found!"));
         contactInfoRepository.save(new ContactInfo(email, subtheme));
     }
 
     @Override
-    public void sendEmailAskingForProposal(String email, Long subthemeId) {
+    public void sendEmailAskingForProposal(String email, Long flowId) {
+        final Subtheme subtheme = subthemeRepository.findByFlowId(flowId).orElseThrow(() -> new SubthemeNotFoundException("Subtheme not found"));
         String subject = "Proposal Request";
-        String link = String.format("%s/proposal/add?email=%s&subthemeId=%d", domain, email, subthemeId);
+        String link = String.format("%s/proposal/add?email=%s&subthemeId=%d", domain, email, subtheme.getId());
         String message = String.format("Thank you for your interest in our project. We want to hear about your ideas. Please submit your proposal to: \n %s ", link);
 
         emailService.sendEmail(email, subject, message);

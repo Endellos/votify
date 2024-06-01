@@ -28,9 +28,9 @@ public interface ProposalService {
 
     CommentResponseDTO addComment(Long proposalId, String email, String commentTxt);
 
-    void createContactInfo(String email, Long subthemeId);
+    void createContactInfo(String email, Long flowId);
 
-    void sendEmailAskingForProposal(String email, Long subthemeId);
+    void sendEmailAskingForProposal(String email, Long flowId);
 
     boolean isUsersOrganizationOwnerOfProposal(Long organizationId, Long proposalId);
 }
