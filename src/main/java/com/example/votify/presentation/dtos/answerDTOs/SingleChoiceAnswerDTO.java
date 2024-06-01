@@ -1,30 +1,37 @@
 package com.example.votify.presentation.dtos.answerDTOs;
 
-import jakarta.validation.constraints.NotNull;
-
-import java.awt.*;
-
 public class SingleChoiceAnswerDTO {
 
-    @NotNull
-    private Choice answer;
+    private Long id;
 
-    public SingleChoiceAnswerDTO(Choice answer) {
-        this.answer = answer;
+    private boolean isSkipped;
+
+
+    private ChoiceDTO selectedChoice;
+
+    public Long getId() {
+        return id;
     }
 
-    public Choice getAnswer() {
-        return answer;
+    public void setId(Long id) {
+        this.id = id;
     }
 
-    public void setAnswer(Choice answer) {
-        this.answer = answer;
+    public boolean isSkipped() {
+        return isSkipped;
     }
 
-    @Override
-    public String toString() {
-        return "SingleChoiceAnswerDTO{" +
-                "answer=" + answer +
-                '}';
+    public void setSkipped(boolean skipped) {
+        isSkipped = skipped;
     }
+
+    public ChoiceDTO getSelectedChoice() {
+        return selectedChoice;
+    }
+
+    public void setSelectedChoice(ChoiceDTO selectedChoice) {
+        this.selectedChoice = selectedChoice;
+    }
+
+
 }

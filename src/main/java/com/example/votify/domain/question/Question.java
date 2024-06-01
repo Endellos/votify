@@ -17,6 +17,9 @@ public abstract class Question {
     @ManyToOne
     private Flow flow;
 
+
+
+
     public Question() {
     }
 
@@ -50,5 +53,7 @@ public abstract class Question {
 
     public abstract List<Answer> getGenericAnswers();
 
+
+    public abstract String getQuestionType();
 }
 

@@ -20,7 +20,7 @@ import java.util.List;
 import java.util.Random;
 
 @Service
-@Profile("development")
+@Profile("seeding")
 public class FakerService implements ApplicationRunner {
     private final Faker dataFaker;
     private final InteractionSessionRepository sessionRepository;
@@ -44,8 +44,8 @@ public class FakerService implements ApplicationRunner {
 
     @Override
     public void run(ApplicationArguments args) {
-//        generateAndSaveDummyData(100);
-//        answerQuestions(5);
+//        generateAndSaveDummyData(1000);
+        answerQuestions(20);
     }
 
 
@@ -76,6 +76,8 @@ public class FakerService implements ApplicationRunner {
                         multipleChoiceAnswer.setQuestion(question);
                         question.addAnswer(multipleChoiceAnswer);
                         answerRepository.save(multipleChoiceAnswer);
+                        questionRepository.save(question);
+
 
 
                     } else if (question instanceof OpenQuestion) {
@@ -87,7 +89,9 @@ public class FakerService implements ApplicationRunner {
                         }
                         openAnswer.setQuestion(question);
                         question.addAnswer(openAnswer);
+
                         answerRepository.save(openAnswer);
+                        questionRepository.save(question);
 
                     } else if (question instanceof ScaleQuestion) {
                         ScaleAnswer scaleAnswer = new ScaleAnswer();
@@ -99,7 +103,9 @@ public class FakerService implements ApplicationRunner {
                         }
                         scaleAnswer.setQuestion(question);
                         question.addAnswer(scaleAnswer);
+
                         answerRepository.save(scaleAnswer);
+                        questionRepository.save(question);
 
                     } else if (question instanceof SingleChoiceQuestion) {
                         SingleChoiceAnswer singleChoiceAnswer = new SingleChoiceAnswer();
@@ -112,7 +118,9 @@ public class FakerService implements ApplicationRunner {
                         }
                         singleChoiceAnswer.setQuestion(question);
                         question.addAnswer(singleChoiceAnswer);
+
                         answerRepository.save(singleChoiceAnswer);
+                        questionRepository.save(question);
 
                     } else if (question instanceof YesNoQuestion) {
                         YesNoAnswer yesNoAnswer = new YesNoAnswer();
@@ -124,7 +132,9 @@ public class FakerService implements ApplicationRunner {
                         }
                         yesNoAnswer.setQuestion(question);
                         question.addAnswer(yesNoAnswer);
+
                         answerRepository.save(yesNoAnswer);
+                        questionRepository.save(question);
                     }
 
                 }

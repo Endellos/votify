@@ -55,6 +55,9 @@ INSERT INTO scale_question (id, flow_flow_id, question_content)
 VALUES (7, 1, 'How satisfied are you with the ease of navigation on our website?'),
        (8, 2, 'On a scale from 1 to 10, how likely are you to purchase from us again?');
 
+INSERT Into single_choice_question (id, flow_flow_id, question_content)
+Values (9, 1, 'Which of the following is a greenhouse gas?'),
+       (10, 2, 'Which of the following is a moon of Saturn?');
 
 
 INSERT INTO installation_flows (installation_id, flows_id)
@@ -70,7 +73,13 @@ VALUES (1, 'Jupiter'),
        (5, 'Deoxyribonucleic Acid'),
        (6, 'Ribonucleic Acid'),
        (7, 'Acid DNA'),
-       (8, 'Basic DNA');;
+       (8, 'Basic DNA'),
+       (9, 'Carbon Dioxide'),
+       (10, 'Oxygen'),
+       (11, 'Titan'),
+       (12, 'Europa'),
+       (13, 'Ganymede'),
+       (14, 'Callisto');
 
 INSERT INTO multiple_choice_question_possible_choices (multiple_choice_question_id, possible_choices_id)
 VALUES (1, 1),
@@ -81,6 +90,14 @@ VALUES (1, 1),
        (2, 6),
        (2, 7),
        (2, 8);
+
+INSERT INTO single_choice_question_possible_choices (single_choice_question_id, possible_choices_id)
+VALUES (9, 9),
+       (9, 10),
+       (9, 11),
+       (9, 12),
+       (10, 13),
+       (10, 14);
 
 INSERT INTO proposal (contact_email, description, image_url, creation_time, subtheme_id)
 VALUES ('contact1@example.com', 'This is the first proposal.',
