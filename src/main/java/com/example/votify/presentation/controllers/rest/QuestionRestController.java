@@ -1,5 +1,6 @@
 package com.example.votify.presentation.controllers.rest;
 
+import com.example.votify.domain.answer.Answer;
 import com.example.votify.domain.question.*;
 import com.example.votify.presentation.dtos.questionDTOs.*;
 import com.example.votify.exceptions.EntityNotFoundException;
@@ -21,7 +22,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 @RestController
-@RequestMapping("/api/{flowId}/questions")
+@RequestMapping("/api")
 public class QuestionRestController {
     private final QuestionService questionService;
 
@@ -36,7 +37,7 @@ public class QuestionRestController {
         this.flowService = flowService;
     }
 
-    @GetMapping
+    @GetMapping("/{flowId}/questions")
     public ResponseEntity<?> getAllQuestionsForFlow(@PathVariable("flowId") Long flowId) {
 
         var questionList = questionService.getQuestionsPerFlowId(flowId);
@@ -89,7 +90,7 @@ public class QuestionRestController {
     }
 
 
-    @PostMapping
+    @PostMapping("/{flowId}/questions")
     public ResponseEntity<Void> createSingleQuestion(@RequestBody @Valid NewQuestionDTO newQuestionDTO, @PathVariable("flowId") Long flowId) {
 
         // Check if the flow exists
@@ -113,7 +114,7 @@ public class QuestionRestController {
     }
 
 
-    @DeleteMapping("/{id}")
+    @DeleteMapping("/{flowId}/questions/{id}")
     public ResponseEntity<Void> deleteQuestion(@PathVariable Long id) {
 
         questionService.deleteQuestionById(id);
@@ -122,7 +123,7 @@ public class QuestionRestController {
     }
 
 
-    @PutMapping("/{id}")
+    @PutMapping("/{flowId}/questions/{id}")
     public ResponseEntity<Void> updateQuestion(@RequestBody @Valid UpdateQuestionDTO updateQuestionDTO, @PathVariable Long id) {
 
         if (!updateQuestionDTO.getId().equals(id)) {
@@ -140,4 +141,48 @@ public class QuestionRestController {
     }
 
 
+    @GetMapping("questions/{questionId}")
+    public ResponseEntity<?> getQuestionById(@PathVariable("questionId") Long questionId) {
+        Question question = questionService.getQuestionById(questionId);
+        ModelMapper modelMapper = new ModelMapper();
+        Object dto = null;
+
+        if (question instanceof MultipleChoiceQuestion) {
+
+            // Map MultipleChoiceQuestion to MultipleChoiceQuestionDTO
+            MultipleChoiceQuestionDTO multipleChoiceQuestionDTO = modelMapper.map(question, MultipleChoiceQuestionDTO.class);
+
+            // Map List<Choice> to List<ChoiceDTO> for possibleChoices
+            List<ChoiceDTO> choiceDTOs = modelMapper.map(((MultipleChoiceQuestion) question).getPossibleChoices(), new TypeToken<List<ChoiceDTO>>() {
+            }.getType());
+            multipleChoiceQuestionDTO.setPossibleChoices(choiceDTOs);
+
+            dto = multipleChoiceQuestionDTO;
+
+        } else if (question instanceof OpenQuestion) {
+            // Map OpenQuestion to its corresponding DTO
+            dto = modelMapper.map(question, OpenQuestionDTO.class);
+        } else if (question instanceof ScaleQuestion) {
+            // Map ScaleQuestion to its corresponding DTO
+            dto = modelMapper.map(question, ScaleQuestionDTO.class);
+        } else if (question instanceof SingleChoiceQuestion) {
+            // Map SingleChoiceQuestion to SingleChoiceQuestionDTO
+            SingleChoiceQuestionDTO singleChoiceQuestionDTO = modelMapper.map(question, SingleChoiceQuestionDTO.class);
+
+            // Map List<Choice> to List<ChoiceDTO> for possibleChoices
+            List<ChoiceDTO> choiceDTOs = modelMapper.map(((SingleChoiceQuestion) question).getPossibleChoices(), new TypeToken<List<ChoiceDTO>>() {
+            }.getType());
+            singleChoiceQuestionDTO.setPossibleChoices(choiceDTOs);
+
+            dto = singleChoiceQuestionDTO;
+        } else if (question instanceof YesNoQuestion) {
+            dto = modelMapper.map(question, YesNoQuestionDTO.class);
+        }
+        if (dto != null) {
+            return ResponseEntity.ok(dto);
+        } else {
+            return ResponseEntity.notFound().build();
+        }
+
+    }
 }

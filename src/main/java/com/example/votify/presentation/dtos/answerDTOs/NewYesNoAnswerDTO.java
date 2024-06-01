@@ -10,9 +10,7 @@ public class NewYesNoAnswerDTO {
 
 
 
-    public NewYesNoAnswerDTO(Boolean answer) {
-        this.answer = answer;
-    }
+
 
     public Long getQuestionId() {
         return questionId;

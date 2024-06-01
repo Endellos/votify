@@ -49,4 +49,9 @@ public class SingleChoiceQuestion extends Question{
     public List<Answer> getGenericAnswers() {
         return getAnswers().stream().map(answer -> (Answer) answer).toList();
     }
+
+    @Override
+    public String getQuestionType() {
+        return "Single Choice";
+    }
 }
