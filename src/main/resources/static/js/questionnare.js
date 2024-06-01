@@ -168,7 +168,7 @@ async function updateStopwatch() {
     let elapsedTime = currentTime - startTime;
     let seconds = Math.floor(elapsedTime / 1000) % 60;
     let minutes = Math.floor(elapsedTime / 1000 / 60) % 60;
-    if (seconds === 59 && minutes === 0) {
+    if (seconds === 10 && minutes === 0) {
         await stopSession(installationId);
         document.querySelector(".question-container").remove();
         displayQuestion(questions[questionIndex], questionIndex);
@@ -190,6 +190,56 @@ button.addEventListener('click', () => {
     button.style.display = 'none';
     displayQuestion(questions[0], 0);
 });
+
+function displayEmail(container){
+
+
+        const emailContainer = document.createElement('div');
+        emailContainer.classList.add('question-container');
+
+        const emailText = document.createElement('div');
+        emailText.classList.add('question-text');
+        emailText.textContent = 'Enter your email:';
+
+        const emailInput = document.createElement('input');
+        emailInput.classList.add('question-answer');
+        emailInput.setAttribute('type', 'email');
+
+        emailContainer.appendChild(emailText);
+        emailContainer.appendChild(emailInput);
+
+        const button_area = document.createElement('div');
+        button_area.classList.add('button-area');
+
+        const submitButton = document.createElement('button');
+        submitButton.classList.add('answer-button');
+        submitButton.textContent = 'Submit';
+
+        submitButton.addEventListener('click', async () => {
+            const email = emailInput.value.trim();
+            if (email) {
+
+                console.log('Submitted email:', email);
+                displayQuestion(questions[0], 0);
+
+            } else {
+                // Display error message if email is not provided
+                const errorMessage = document.createElement('div');
+                errorMessage.classList.add('error-message');
+                errorMessage.textContent = 'Please enter your email.';
+                emailContainer.appendChild(errorMessage);
+                // Set a timeout to remove the error message after 2 seconds
+                setTimeout(() => {
+                    errorMessage.remove();
+                }, 2000);
+            }
+        });
+
+        button_area.appendChild(submitButton);
+        emailContainer.appendChild(button_area);
+
+        document.body.appendChild(emailContainer);
+}
 
 function displayQuestion(questionObj, index) {
     questionIndex = index;
@@ -385,12 +435,12 @@ function displayQuestion(questionObj, index) {
 
         if (requestSuccessful) {
             index++;
-            if (questions.length - 1 !== index) {
+            if (questions.length !== index) {
                 container.remove();
                 displayQuestion(questions[index], index);
             } else {
                 container.remove();
-                displayQuestion(questions[0], 0);
+                displayEmail();
             }
         } else {
             // Display error message to the user

@@ -30,6 +30,12 @@ export async function getAllQuestionsByFlow(flowId) {
 
 export async function answerSimpleQuestion(answerObj) {
     try {
+        if (answerObj.answer === 'Yes'){
+            answerObj.answer = true;
+        }
+        else if(answerObj.answer === 'No'){
+            answerObj.answer = false;
+        }
         const requestObj = {
             questionId: answerObj.questionId,
             answer: answerObj.answer

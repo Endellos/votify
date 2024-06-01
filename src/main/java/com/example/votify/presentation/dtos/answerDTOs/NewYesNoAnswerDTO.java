@@ -6,11 +6,11 @@ import jakarta.validation.constraints.NotNull;
 public class NewYesNoAnswerDTO {
     private Long questionId;
     @NotNull(message = "Answer cannot be empty")
-    private Boolean answer;
+    private boolean answer;
 
 
 
-    public NewYesNoAnswerDTO(Boolean answer) {
+    public NewYesNoAnswerDTO(boolean answer) {
         this.answer = answer;
     }
 
@@ -22,11 +22,11 @@ public class NewYesNoAnswerDTO {
         this.questionId = questionId;
     }
 
-    public Boolean getAnswer() {
+    public boolean getAnswer() {
         return answer;
     }
 
-    public void setAnswer(Boolean answer) {
+    public void setAnswer(boolean answer) {
         this.answer = answer;
     }
 
