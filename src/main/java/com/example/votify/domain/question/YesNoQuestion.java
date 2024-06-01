@@ -43,4 +43,11 @@ public class YesNoQuestion extends Question{
     public String getQuestionType() {
         return "Yes/No";
     }
+
+    @Override
+    public String toString() {
+        return "YesNoQuestion{" +
+                "answers=" + answers +
+                '}';
+    }
 }

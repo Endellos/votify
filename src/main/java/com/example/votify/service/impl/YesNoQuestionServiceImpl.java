@@ -19,7 +19,7 @@ public class YesNoQuestionServiceImpl implements YesNoQuestionService {
 
     @Override
     public List<YesNoQuestion> findAllByFlowId(Long id) {
-        return yesNoQuestionRepository.findAllByFlow_Id(id);
+        return yesNoQuestionRepository.findAllByFlowId(id);
     }
 
     @Override

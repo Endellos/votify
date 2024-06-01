@@ -1,9 +1,7 @@
 package com.example.votify.domain.answer;
-import com.example.votify.domain.question.YesNoQuestion;
-import jakarta.persistence.DiscriminatorColumn;
 import jakarta.persistence.DiscriminatorValue;
 import jakarta.persistence.Entity;
-import jakarta.persistence.ManyToOne;
+
 
 @Entity
 @DiscriminatorValue("YES_NO_ANSWER")
@@ -17,5 +15,16 @@ public class YesNoAnswer extends Answer{
 
     public void setSelectedChoice(Boolean selectedChoice) {
         this.selectedChoice = selectedChoice;
+    }
+
+    public Boolean getSelectedChoice() {
+        return selectedChoice;
+    }
+
+    @Override
+    public String toString() {
+        return "YesNoAnswer{" +
+                "selectedChoice=" + selectedChoice +
+                '}';
     }
 }
