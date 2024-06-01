@@ -8,12 +8,6 @@ public class NewYesNoAnswerDTO {
     @NotNull(message = "Answer cannot be empty")
     private boolean answer;
 
-
-
-    public NewYesNoAnswerDTO(boolean answer) {
-        this.answer = answer;
-    }
-
     public Long getQuestionId() {
         return questionId;
     }
