@@ -168,7 +168,7 @@ async function updateStopwatch() {
     let elapsedTime = currentTime - startTime;
     let seconds = Math.floor(elapsedTime / 1000) % 60;
     let minutes = Math.floor(elapsedTime / 1000 / 60) % 60;
-    if (seconds === 20 && minutes === 0) {
+    if (seconds === 59 && minutes === 1) {
         await stopSession(installationId);
         document.querySelector(".question-container").remove();
         displayQuestion(questions[questionIndex], questionIndex);
