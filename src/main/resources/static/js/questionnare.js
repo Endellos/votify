@@ -168,7 +168,7 @@ async function updateStopwatch() {
     let elapsedTime = currentTime - startTime;
     let seconds = Math.floor(elapsedTime / 1000) % 60;
     let minutes = Math.floor(elapsedTime / 1000 / 60) % 60;
-    if (seconds === 10 && minutes === 0) {
+    if (seconds === 20 && minutes === 0) {
         await stopSession(installationId);
         document.querySelector(".question-container").remove();
         displayQuestion(questions[questionIndex], questionIndex);
@@ -224,6 +224,7 @@ function displayEmail(){
                 }
                 answerEmail(requestObj);
                 emailContainer.remove();
+                console.log(activityFlag)
                 displayQuestion(questions[0], 0);
 
             } else {
