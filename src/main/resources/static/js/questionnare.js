@@ -13,7 +13,7 @@ import {
     answerSimpleQuestion,
     answerQuestionWithChoices,
     stopSession,
-    startSession, skipQuestion
+    startSession, skipQuestion,answerEmail
 } from './questionnaire-functions.js'
 
 const flowId = window.location.href.match(/\/flow\/(\d+)/)[1];
@@ -191,7 +191,7 @@ button.addEventListener('click', () => {
     displayQuestion(questions[0], 0);
 });
 
-function displayEmail(container){
+function displayEmail(){
 
 
         const emailContainer = document.createElement('div');
@@ -218,17 +218,19 @@ function displayEmail(container){
         submitButton.addEventListener('click', async () => {
             const email = emailInput.value.trim();
             if (email) {
-
-                console.log('Submitted email:', email);
+                const requestObj = {
+                    email: email,
+                    flowId:flowId,
+                }
+                answerEmail(requestObj);
+                emailContainer.remove();
                 displayQuestion(questions[0], 0);
 
             } else {
-                // Display error message if email is not provided
                 const errorMessage = document.createElement('div');
                 errorMessage.classList.add('error-message');
                 errorMessage.textContent = 'Please enter your email.';
                 emailContainer.appendChild(errorMessage);
-                // Set a timeout to remove the error message after 2 seconds
                 setTimeout(() => {
                     errorMessage.remove();
                 }, 2000);
@@ -443,12 +445,10 @@ function displayQuestion(questionObj, index) {
                 displayEmail();
             }
         } else {
-            // Display error message to the user
             const errorMessage = document.createElement('div');
             errorMessage.classList.add('error-message');
             errorMessage.textContent = 'There was an error submitting your answer. Please try again.';
             container.appendChild(errorMessage);
-            // Set a timeout to remove the error message after 2 seconds
             setTimeout(() => {
                 errorMessage.remove();
             }, 2000);
@@ -485,7 +485,6 @@ function displayQuestion(questionObj, index) {
                 displayQuestion(questions[0], 0);
             }
         } else {
-            // Display error message to the user
             const errorMessage = document.createElement('div');
             errorMessage.classList.add('error-message');
             errorMessage.textContent = 'There was an error submitting your answer. Please try again.';

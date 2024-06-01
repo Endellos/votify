@@ -176,3 +176,33 @@ export async function skipQuestion(questionId) {
         throw e;
     }
 }
+
+export async function answerEmail(answerObj){
+    try {
+
+        const requestObj = {
+            subscribeToNewsletter: true,
+            email: answerObj.email,
+            flowId: answerObj.flowId
+        };
+
+        console.log(requestObj)
+
+        const response = await fetch(`/api/proposals/contact-info`, {
+            headers: {
+                "Content-Type": "application/json"
+            },
+            method: "POST",
+            body: JSON.stringify(requestObj)
+        });
+
+        if (response.status === 200) {
+            console.log("Answer has been saved successfully")
+        } else {
+            throw new Error('Failed to submit answer');
+        }
+    } catch (e) {
+        console.error(e.message);
+        throw e;
+    }
+}
