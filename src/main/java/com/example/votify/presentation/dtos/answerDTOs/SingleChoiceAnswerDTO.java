@@ -33,10 +33,5 @@ public class SingleChoiceAnswerDTO {
         this.selectedChoice = selectedChoice;
     }
 
-    @Override
-    public String toString() {
-        return "SingleChoiceAnswerDTO{" +
-                "answer=" + selectedChoice +
-                '}';
-    }
+
 }

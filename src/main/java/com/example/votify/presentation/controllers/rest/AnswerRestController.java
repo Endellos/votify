@@ -124,9 +124,12 @@ public class AnswerRestController {
                 SingleChoiceAnswerDTO singleChoiceAnswerDTO = modelMapper.map(answer, SingleChoiceAnswerDTO.class);
 
                 // Map List<Choice> to List<ChoiceDTO> for possibleChoices
-                ChoiceDTO choiceDTOs = modelMapper.map(((SingleChoiceAnswer) answer).getSelectedChoice(), new TypeToken<ChoiceDTO>() {
-                }.getType());
-                singleChoiceAnswerDTO.setSelectedChoice(choiceDTOs);
+                if (((SingleChoiceAnswer) answer).getSelectedChoice() != null) {
+                    ChoiceDTO choiceDTOs = modelMapper.map(((SingleChoiceAnswer) answer).getSelectedChoice(), new TypeToken<ChoiceDTO>() {}.getType());
+                    singleChoiceAnswerDTO.setSelectedChoice(choiceDTOs);
+                } else {
+                    singleChoiceAnswerDTO.setSelectedChoice(null); // Or handle null choice case as needed
+                }
 
                 dto = singleChoiceAnswerDTO;
             } else if (answer instanceof YesNoAnswer) {
