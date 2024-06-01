@@ -81,22 +81,23 @@ public class ExportToCSVServiceImpl implements ExportService {
 
     // exporting and appending the multiple choice questions and their answers to the csv file
     @Override
-    public void processMultipleChoiceQuestionsAndExortAsCsv(List<MultipleChoiceQuestion> multipleChoiceQuestions,
-                                                            String fileName) {
+    public void processMultipleChoiceQuestionsAndExportAsCsv(List<MultipleChoiceQuestion> multipleChoiceQuestions,
+                                                             String fileName) {
         try (
                 BufferedWriter writer = Files.newBufferedWriter(Paths.get(fileName), StandardOpenOption.CREATE, StandardOpenOption.APPEND);
                 CSVPrinter csvPrinter = new CSVPrinter(writer, CSVFormat.DEFAULT);
         ) {
             // Check if the file is empty and write the header if necessary
             if (Files.size(Paths.get(fileName)) == 0) {
-                csvPrinter.printRecord("Question", "Answer");
+                csvPrinter.printRecord("Type", "Question", "Answer");
             }
 
             for (MultipleChoiceQuestion multipleChoiceQuestion : multipleChoiceQuestions) {
+                String questionType = multipleChoiceQuestion.getClass().getSimpleName();
                 List<MultipleChoiceAnswer> answers = multipleChoiceQuestion.getAnswers();
                 for (MultipleChoiceAnswer answer : answers) {
                     for (Choice choice : answer.getSelectedChoices()) {
-                        csvPrinter.printRecord(multipleChoiceQuestion.getQuestionContent(), choice.getValue());
+                        csvPrinter.printRecord(questionType, multipleChoiceQuestion.getQuestionContent(), choice.getValue());
                     }
                 }
             }
@@ -117,13 +118,14 @@ public class ExportToCSVServiceImpl implements ExportService {
         ) {
             // Check if the file is empty and write the header if necessary
             if (Files.size(Paths.get(fileName)) == 0) {
-                csvPrinter.printRecord("Question", "Answer");
+                csvPrinter.printRecord("Type", "Question", "Answer");
             }
 
             for (OpenQuestion openQuestion : openQuestions) {
+                String questionType = openQuestion.getClass().getSimpleName(); // Get the type of the question
                 List<OpenAnswer> answers = openQuestion.getAnswers();
                 for (OpenAnswer answer : answers) {
-                    csvPrinter.printRecord(openQuestion.getQuestionContent(), answer.getTextAnswer());
+                    csvPrinter.printRecord(questionType, openQuestion.getQuestionContent(), answer.getTextAnswer());
                 }
             }
             csvPrinter.flush();
@@ -141,13 +143,14 @@ public class ExportToCSVServiceImpl implements ExportService {
         ) {
             // Check if the file is empty and write the header if necessary
             if (Files.size(Paths.get(fileName)) == 0) {
-                csvPrinter.printRecord("Question", "Answer");
+                csvPrinter.printRecord("Type", "Question", "Answer");
             }
 
             for (ScaleQuestion scaleQuestion : scaleQuestions) {
+                String questionType = scaleQuestion.getClass().getSimpleName();
                 List<ScaleAnswer> answers = scaleQuestion.getAnswers();
                 for (ScaleAnswer answer : answers) {
-                    csvPrinter.printRecord(scaleQuestion.getQuestionContent(), answer.getAnswerValue());
+                    csvPrinter.printRecord(questionType, scaleQuestion.getQuestionContent(), answer.getAnswerValue());
                 }
             }
             csvPrinter.flush();
@@ -166,7 +169,7 @@ public class ExportToCSVServiceImpl implements ExportService {
 
 
         List<MultipleChoiceQuestion> multipleChoiceQuestions = retrieveMultipleChoiceQuestions(flowId);
-        processMultipleChoiceQuestionsAndExortAsCsv(multipleChoiceQuestions, fileName);
+        processMultipleChoiceQuestionsAndExportAsCsv(multipleChoiceQuestions, fileName);
 
 
         List<OpenQuestion> openQuestions = retrieveOpenQuestions(flowId);
