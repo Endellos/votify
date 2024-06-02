@@ -38,7 +38,8 @@ addButtons.forEach(button => {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json",
-                    "Accept": "application/json"
+                    "Accept": "application/json",
+                    [csrfHeaderName]: csrfToken
                 }
             });
 

@@ -58,6 +58,24 @@ public class WebSecurityConfig {
 //                            ,antMatcher("/api/**")
 //                           , antMatcher("/api/answers/create/multiple-choice")
                     ).permitAll()
+                    .requestMatchers(
+                            antMatcher("/{projectId}/create-flows"),
+                            antMatcher("/{projectId}/{flowId}/add-questions"),
+                            antMatcher("/organization/statistics"),
+                            antMatcher("/organization/facilitators"),
+                            antMatcher("/projects/create"),
+                            antMatcher("/proposal/subtheme/{subthemeId}"),
+                            antMatcher("/{projectId}/create-subtheme"),
+                            antMatcher("/api/flow/export"),
+                            antMatcher("/api/{projectId}/flows"),
+                            antMatcher(HttpMethod.DELETE,"/api/installation/{installationId}"),
+                            antMatcher("/api/installation/{installationId}/flows/{flowId}"),
+                            antMatcher("/api/installation/{installationId}/flows/{flowId}"),
+                            antMatcher("/api/organizations/facilitator"),
+                            antMatcher("/api/projects/{projectId}"),
+                            antMatcher("/api/proposals/{proposalId}"),
+                            antMatcher(HttpMethod.POST, "/api/{id}/subtheme")
+                    ).hasRole("ORG_ADMIN")
                     .requestMatchers((antMatcher(HttpMethod.DELETE, "/api/organizations/**")),
                             antMatcher("/organization/all-organizations/**")).hasRole("PLATFORM_ADMIN")
                     .anyRequest().authenticated();
