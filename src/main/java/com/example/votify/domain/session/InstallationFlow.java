@@ -17,7 +17,7 @@ public class InstallationFlow {
     @ManyToOne(optional = false)
     @JoinColumn(name = "installation_id")
     private Installation installation;
-    @ManyToOne(optional = false)
+    @ManyToOne(optional = false, fetch = FetchType.EAGER)
     @JoinColumn(name = "flows_id")
     private Flow flow;
 
