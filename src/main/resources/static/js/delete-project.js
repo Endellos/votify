@@ -1,3 +1,5 @@
+
+import {csrfToken, csrfHeaderName} from "../util/csrf";
 const deleteButtons = document.querySelectorAll(".single-project-delete-button");
 const confirmationOverlay = document.querySelector(".confirmation");
 const yesButton = document.getElementById("yesDelete");
@@ -23,7 +25,8 @@ confirmationOverlay.addEventListener("click", (e) => {
 async function deleteProject(projectId, button) {
     try {
         const response = await fetch(`/api/projects/${projectId}`, {
-            method: "DELETE"
+            method: "DELETE",
+            headers: {[csrfHeaderName]: csrfToken}
         });
         if (response.status === 204) {
             const project = button.closest(".single-project-container");

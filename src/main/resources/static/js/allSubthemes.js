@@ -1,3 +1,4 @@
+import {csrfToken, csrfHeaderName} from "../util/csrf";
 const deleteBuckets = document.querySelectorAll(".delete-flow-item");
 
 deleteBuckets.forEach(bucket => {
@@ -7,7 +8,10 @@ deleteBuckets.forEach(bucket => {
             const projectId = bucket.getAttribute('project-id');
 
             const response = await fetch(`/api/${projectId}/flows/${flowId}`, {
-                method:"DELETE"
+                method:"DELETE",
+                headers: {
+                    [csrfHeaderName]: csrfToken
+                }
             });
 
 
@@ -42,7 +46,8 @@ toggleSwitches.forEach(function (checkbox) {
                 method: "PATCH",
                 headers: {
                     "Content-Type": "application/json",
-                    "Accept": "application/json"
+                    "Accept": "application/json",
+                    [csrfHeaderName]: csrfToken
                 },
                 body: JSON.stringify(requestBody)
             })

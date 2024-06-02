@@ -1,3 +1,4 @@
+import {csrfToken, csrfHeaderName} from "../util/csrf";
 const newSubthemeButton = document.querySelector(".add-subtheme-button");
 const subthemeContainer = document.querySelector(".subthemes-container");
 const projectId = window.location.href.split('/')[3];
@@ -18,7 +19,8 @@ const postSubtheme = async (subthemeData) => {
         const response = await fetch(`/api/${projectId}/subtheme`,{
             headers:{
                 "Content-Type": "application/json",
-                "Accept": "application/json"
+                "Accept": "application/json",
+                [csrfHeaderName]: csrfToken
             },
             method: "POST",
             body: JSON.stringify(subthemeData)

@@ -1,3 +1,4 @@
+import {csrfToken, csrfHeaderName} from "../util/csrf";
 const addInstallation = document.querySelector('.add-button');
 
 addInstallation.addEventListener('click', () => {
@@ -14,7 +15,8 @@ removeInstallations.forEach(button  => {
             const response = await fetch(`/api/installation/${installationId}`, {
                method: 'DELETE',
                 headers: {
-                    "Content-Type": "application/json"
+                    "Content-Type": "application/json",
+                    [csrfHeaderName]: csrfToken
                 }
            });
             if (response.status === 204){

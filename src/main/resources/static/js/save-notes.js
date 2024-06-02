@@ -1,3 +1,4 @@
+import {csrfToken, csrfHeaderName} from "../util/csrf";
 const notesForm = document.querySelector(".notes-form");
 
 notesForm.addEventListener("submit", async (e) => {
@@ -21,7 +22,8 @@ notesForm.addEventListener("submit", async (e) => {
         const response = await fetch(`/api/interaction-session/${interactionSessionId}/notes`, {
             headers: {
                 "Content-Type": "application/json",
-                "Accept": "application/json"
+                "Accept": "application/json",
+                [csrfHeaderName]: csrfToken
             },
             method: "POST",
             body: JSON.stringify(requestBody)

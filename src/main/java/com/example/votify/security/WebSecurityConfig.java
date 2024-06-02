@@ -1,6 +1,8 @@
 package com.example.votify.security;
 
 import com.example.votify.exceptions.LoginUrlAuthenticationFailureHandler;
+import jakarta.servlet.FilterChain;
+import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import org.springframework.context.annotation.Bean;
@@ -13,8 +15,12 @@ import org.springframework.security.core.AuthenticationException;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.web.AuthenticationEntryPoint;
 import org.springframework.security.web.SecurityFilterChain;
+import org.springframework.security.web.authentication.www.BasicAuthenticationFilter;
 import org.springframework.security.web.csrf.*;
 import org.springframework.util.StringUtils;
+import org.springframework.web.filter.OncePerRequestFilter;
+import org.springframework.web.servlet.config.annotation.CorsRegistry;
+import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 
 import java.io.IOException;
 import java.util.function.Supplier;
@@ -52,16 +58,17 @@ public class WebSecurityConfig {
 //                            ,antMatcher("/api/**")
 //                           , antMatcher("/api/answers/create/multiple-choice")
                     ).permitAll()
-                    .requestMatchers((antMatcher(HttpMethod.DELETE,"/api/organizations/**")),
+                    .requestMatchers((antMatcher(HttpMethod.DELETE, "/api/organizations/**")),
                             antMatcher("/organization/all-organizations/**")).hasRole("PLATFORM_ADMIN")
                     .anyRequest().authenticated();
         });
 
 
-//        http.csrf((csrf) -> csrf
-//                .csrfTokenRepository(CookieCsrfTokenRepository.withHttpOnlyFalse())
-//                .csrfTokenRequestHandler(new SpaCsrfTokenRequestHandler())
-//        ).addFilterAfter(new CsrfCookieFilter(), BasicAuthenticationFilter.class);
+        http.csrf((csrf) -> csrf
+                        .csrfTokenRepository(CookieCsrfTokenRepository.withHttpOnlyFalse())
+                        .csrfTokenRequestHandler(new SpaCsrfTokenRequestHandler())
+                )
+                .addFilterAfter(new CsrfCookieFilter(), BasicAuthenticationFilter.class);
 //
 
 
@@ -74,7 +81,7 @@ public class WebSecurityConfig {
 
 
         http.formLogin(formLogin -> formLogin.loginPage("/organisation-login").permitAll());
-        http.csrf(csrf -> csrf.disable());
+
         http.exceptionHandling(handling -> {
             handling.authenticationEntryPoint(new AuthenticationEntryPoint() {
 
@@ -105,7 +112,7 @@ public class WebSecurityConfig {
 //            @Override
 //            public void addCorsMappings(CorsRegistry registry) {
 //                registry.addMapping("/api/**")
-//                        .allowedOrigins("http://localhost:9000");
+//                        .allowedOrigins("http://localhost:8080");
 //            }
 //        };
 
@@ -143,7 +150,19 @@ public class WebSecurityConfig {
         }
     }
 
+    private static final class CsrfCookieFilter extends OncePerRequestFilter {
 
+        @Override
+        protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain filterChain)
+                throws ServletException, IOException {
+            CsrfToken csrfToken = (CsrfToken) request.getAttribute("_csrf");
+            // Render the token value to a cookie by causing the deferred token to be loaded
+            csrfToken.getToken();
+
+            filterChain.doFilter(request, response);
+        }
+
+    }
 }
 
 
