@@ -1,3 +1,4 @@
+import { csrfToken, csrfHeaderName } from './csrf.js';
 export async function getAllQuestionsByFlow(flowId) {
     try {
         const response = await fetch(`/api/${flowId}/questions`);
@@ -30,6 +31,7 @@ export async function getAllQuestionsByFlow(flowId) {
 
 export async function answerSimpleQuestion(answerObj) {
     try {
+
         const requestObj = {
             questionId: answerObj.questionId,
             answer: answerObj.answer
@@ -37,9 +39,11 @@ export async function answerSimpleQuestion(answerObj) {
 
         console.log(requestObj)
 
+
         const response = await fetch(`/api/answers/create/${answerObj.questionType.toLowerCase()}`, {
             headers: {
-                "Content-Type": "application/json"
+                "Content-Type": "application/json",
+                    [csrfHeaderName]: csrfToken
             },
             method: "POST",
             body: JSON.stringify(requestObj)
@@ -61,6 +65,7 @@ export async function answerQuestionWithChoices(choicesObj) {
         let requestObj;
         let questionType;
 
+
         if (choicesObj.type === 'Multiple Choice') {
             requestObj = {
                 questionId: choicesObj.questionId,
@@ -80,9 +85,11 @@ export async function answerQuestionWithChoices(choicesObj) {
 
         console.log(requestObj);
 
+
         const response = await fetch(`/api/answers/create/${questionType}`, {
             headers: {
-                "Content-Type": "application/json"
+                "Content-Type": "application/json",
+                [csrfHeaderName]: csrfToken
             },
             method: "POST",
             body: JSON.stringify(requestObj)
@@ -109,10 +116,12 @@ export async function startSession(installationId, flowId) {
             flowId: flowId
         }
 
+
         const response = await fetch(`/api/interaction-session/start`, {
             headers: {
                 "Content-Type": "application/json",
-                "Accept": "application/json"
+                "Accept": "application/json",
+                [csrfHeaderName]: csrfToken
             },
             method: "POST",
             body: JSON.stringify(requestBody)
@@ -131,13 +140,16 @@ export async function startSession(installationId, flowId) {
 
 export async function stopSession(installationId) {
     try {
+
         const response = await fetch('/api/interaction-session/end', {
             headers: {
-                "Content-Type": "application/json"
+                "Content-Type": "application/json",
+                [csrfHeaderName]: csrfToken
             },
             method: "POST",
             body: JSON.stringify(installationId)
         });
+
 
         if (response.status === 200) {
             console.log("Session has been stopped successfully")
@@ -155,7 +167,9 @@ export async function skipQuestion(questionId) {
     try {
         const response = await fetch(`/api/answers/skip/${questionId}`, {
             headers: {
-                "Content-Type": "application/json"
+                "Content-Type": "application/json",
+                [csrfHeaderName]: csrfToken
+
             },
             method: "POST"
         });

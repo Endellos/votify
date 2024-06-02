@@ -1,3 +1,7 @@
+
+
+import {csrfToken, csrfHeaderName} from "./csrf.js";
+
 const newQuestionButton = document.querySelector(".new-question");
 const questionContainer = document.querySelector(".questions-container");
 let questionCount = 0;
@@ -101,7 +105,8 @@ function sendQuestion(questionItem) {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json",
-                    "Accept": "application/json"
+                    "Accept": "application/json",
+                    [csrfHeaderName]: csrfToken
                 },
                 body: JSON.stringify(responseBody)
             });

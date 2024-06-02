@@ -1,3 +1,5 @@
+
+import {csrfToken, csrfHeaderName} from "./csrf.js";
 const deletedButtons = document.querySelectorAll(".delete-bucket");
 
 deletedButtons.forEach(button =>{
@@ -7,7 +9,8 @@ deletedButtons.forEach(button =>{
             const response = await fetch("/api/organizations/facilitator", {
                 method: "delete",
                 headers: {
-                    "Content-Type": "application/json"
+                    "Content-Type": "application/json",
+                    [csrfHeaderName]: csrfToken
                 },
                 body: JSON.stringify({username: facilitatorName})
             });

@@ -1,3 +1,4 @@
+import {csrfToken, csrfHeaderName} from "./csrf.js";
 // Trigger file selection when upload container is clicked
 const uploadContainer = document.getElementById('upload-container');
 uploadContainer.addEventListener('click', function () {
@@ -26,6 +27,9 @@ function uploadImage() {
     // fetch API to send the form data
     fetch('/upload', {
         method: 'POST',
+        headers: {
+            [csrfHeaderName]: csrfToken
+        },
         body: formData
     })
         .then(response => response.json())

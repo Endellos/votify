@@ -1,4 +1,4 @@
-
+import {csrfToken, csrfHeaderName} from "./csrf.js";
 
 
 document.addEventListener('DOMContentLoaded', function() {
@@ -39,6 +39,7 @@ async function changePassword(newPassword, confirmNewPassword) {
         headers: {
             'Content-Type': 'application/json',
             'Accept': 'application/json',
+            [csrfHeaderName]: csrfToken
         },
         body: requestBody
     };

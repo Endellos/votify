@@ -1,3 +1,5 @@
+import {csrfToken, csrfHeaderName} from "./csrf.js";
+
 const changeButton = document.querySelector(".change-button");
 const confirmation = document.querySelector(".confirmation-container");
 
@@ -6,7 +8,8 @@ async function updateOrganization(req) {
         const response = await fetch("/api/organizations", {
             method: "PATCH",
             headers: {
-                "Content-Type": "application/json"
+                "Content-Type": "application/json",
+                [csrfHeaderName]: csrfToken
             },
             body: JSON.stringify(req)
         });
@@ -25,7 +28,8 @@ async function updatePassword(req) {
         const response = await fetch("/api/organizations/change-password", {
             method: "PATCH",
             headers: {
-                "Content-Type": "application/json"
+                "Content-Type": "application/json",
+                [csrfHeaderName]: csrfToken
             },
             body: JSON.stringify(req)
         });
