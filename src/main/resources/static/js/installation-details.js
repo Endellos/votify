@@ -1,3 +1,4 @@
+import {csrfToken, csrfHeaderName} from "./csrf.js";
 const removeButtons = document.querySelectorAll(".removeFlow");
 const addButtons = document.querySelectorAll(".addFlow"); // Use querySelectorAll to select all elements with class .addFlow
 const installationId = document.querySelector(".main-section").getAttribute("installationId");
@@ -15,7 +16,8 @@ async function removeFlow(button) {
         const response = await fetch(`/api/installation/${installationId}/flows/${flowId}`, {
             method: "DELETE",
             headers: {
-                "Content-Type": "application/json"
+                "Content-Type": "application/json",
+                [csrfHeaderName]: csrfToken
             }
         });
 
@@ -36,7 +38,8 @@ addButtons.forEach(button => {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json",
-                    "Accept": "application/json"
+                    "Accept": "application/json",
+                    [csrfHeaderName]: csrfToken
                 }
             });
 

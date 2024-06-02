@@ -1,3 +1,4 @@
+import {csrfToken, csrfHeaderName} from "./csrf.js";
 document.addEventListener('DOMContentLoaded', function() {
 
     const editStatementOverlay = document.getElementById('editStatementOverlay');
@@ -41,7 +42,8 @@ document.addEventListener('DOMContentLoaded', function() {
         fetch(`/api/statement/${flowId}`, {
             method: 'PATCH',
             headers: {
-                'Content-Type': 'application/json'
+                'Content-Type': 'application/json',
+                [csrfHeaderName]: csrfToken
             },
             body: JSON.stringify({ statement: updatedStatement })
         })

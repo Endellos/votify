@@ -1,3 +1,4 @@
+import {csrfToken, csrfHeaderName} from "./csrf.js";
 let selectedOrganizationId = null;
 
 export function openBlockModal(organizationId) {
@@ -22,7 +23,8 @@ export async function blockOrganization() {
         const response = await fetch(`/api/organizations/${selectedOrganizationId}/block`, {
             method: 'PATCH',
             headers: {
-                'Content-Type': 'application/json'
+                'Content-Type': 'application/json',
+                [csrfHeaderName]: csrfToken
             },
             body: JSON.stringify(blockData)
         });
@@ -50,7 +52,8 @@ export async function unblockOrganization() {
         const response = await fetch(`/api/organizations/${selectedOrganizationId}/unblock`, {
             method: 'PATCH',
             headers: {
-                'Content-Type': 'application/json'
+                'Content-Type': 'application/json',
+                [csrfHeaderName]: csrfToken
             },
             body: JSON.stringify(unblockData)
         });

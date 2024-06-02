@@ -1,3 +1,4 @@
+import {csrfToken, csrfHeaderName} from "./csrf.js";
 const projectId = window.location.href.split('/')[3];
 let subthemes;
 const getSubthemes = async () => {
@@ -6,6 +7,7 @@ const getSubthemes = async () => {
             headers: {
                 "Content-Type": "application/json",
                 "Accept": "application/json"
+
             }
         });
 
@@ -80,7 +82,8 @@ async function createFlow(flow){
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json",
-                    "Accept": "application/json"
+                    "Accept": "application/json",
+                    [csrfHeaderName]: csrfToken
                 },
                 body: JSON.stringify(responseBody)
             });

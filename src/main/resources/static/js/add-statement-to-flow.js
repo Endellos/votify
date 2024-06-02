@@ -1,3 +1,5 @@
+import {csrfToken, csrfHeaderName} from "./csrf.js";
+
 document.addEventListener('DOMContentLoaded', function() {
     const overlay = document.getElementById('statement-overlay');
     const modal = document.getElementById('statementModal');
@@ -70,7 +72,8 @@ document.addEventListener('DOMContentLoaded', function() {
         fetch(`/api/statement/${flowId}`, {
             method: 'POST',
             headers: {
-                'Content-Type': 'application/json'
+                'Content-Type': 'application/json',
+                [csrfHeaderName]: csrfToken
             },
             body: JSON.stringify(requestData)
         })
