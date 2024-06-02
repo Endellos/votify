@@ -1,4 +1,4 @@
-import {csrfToken, csrfHeaderName} from "../util/csrf";
+import {csrfToken, csrfHeaderName} from "./csrf.js";
 const notesForm = document.querySelector(".notes-form");
 
 notesForm.addEventListener("submit", async (e) => {

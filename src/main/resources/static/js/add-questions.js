@@ -1,6 +1,6 @@
 
 
-import {csrfToken, csrfHeaderName} from "../util/csrf";
+import {csrfToken, csrfHeaderName} from "./csrf.js";
 
 const newQuestionButton = document.querySelector(".new-question");
 const questionContainer = document.querySelector(".questions-container");

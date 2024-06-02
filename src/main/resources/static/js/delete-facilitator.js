@@ -1,5 +1,5 @@
 
-import {csrfToken, csrfHeaderName} from "../util/csrf";
+import {csrfToken, csrfHeaderName} from "./csrf.js";
 const deletedButtons = document.querySelectorAll(".delete-bucket");
 
 deletedButtons.forEach(button =>{

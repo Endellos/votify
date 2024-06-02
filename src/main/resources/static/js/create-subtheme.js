@@ -1,4 +1,4 @@
-import {csrfToken, csrfHeaderName} from "../util/csrf";
+import {csrfToken, csrfHeaderName} from "./csrf.js";
 const newSubthemeButton = document.querySelector(".add-subtheme-button");
 const subthemeContainer = document.querySelector(".subthemes-container");
 const projectId = window.location.href.split('/')[3];

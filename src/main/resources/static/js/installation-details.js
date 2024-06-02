@@ -1,4 +1,4 @@
-import {csrfToken, csrfHeaderName} from "../util/csrf";
+import {csrfToken, csrfHeaderName} from "./csrf.js";
 const removeButtons = document.querySelectorAll(".removeFlow");
 const addButtons = document.querySelectorAll(".addFlow"); // Use querySelectorAll to select all elements with class .addFlow
 const installationId = document.querySelector(".main-section").getAttribute("installationId");

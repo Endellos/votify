@@ -1,4 +1,4 @@
-import {csrfToken, csrfHeaderName} from "../util/csrf";
+import {csrfToken, csrfHeaderName} from "./csrf.js";
 // Trigger file selection when upload container is clicked
 const uploadContainer = document.getElementById('upload-container');
 uploadContainer.addEventListener('click', function () {

@@ -1,5 +1,5 @@
 
-import {csrfToken, csrfHeaderName} from "../util/csrf";
+import {csrfToken, csrfHeaderName} from "./csrf.js";
 const deleteButtons = document.querySelectorAll(".single-project-delete-button");
 const confirmationOverlay = document.querySelector(".confirmation");
 const yesButton = document.getElementById("yesDelete");

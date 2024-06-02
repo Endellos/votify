@@ -1,4 +1,4 @@
-import {csrfToken, csrfHeaderName} from "../util/csrf";
+import {csrfToken, csrfHeaderName} from "./csrf.js";
 const deleteBuckets = document.querySelectorAll(".delete-flow-item");
 
 deleteBuckets.forEach(bucket => {

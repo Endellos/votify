@@ -1,4 +1,4 @@
-import {csrfToken, csrfHeaderName} from "../util/csrf";
+import {csrfToken, csrfHeaderName} from "./csrf.js";
 document.addEventListener('DOMContentLoaded', function() {
     // an async function to delete a file
     async function deleteFile(blobName) {

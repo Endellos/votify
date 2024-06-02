@@ -1,4 +1,4 @@
-import {csrfToken, csrfHeaderName} from "../util/csrf";
+import {csrfToken, csrfHeaderName} from "./csrf.js";
 const projectId = window.location.href.split('/')[3];
 let subthemes;
 const getSubthemes = async () => {

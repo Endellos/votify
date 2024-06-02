@@ -1,5 +1,5 @@
+import {csrfToken, csrfHeaderName} from "./csrf.js";
 
-import {csrfToken, csrfHeaderName} from "../util/csrf";
 const changeButton = document.querySelector(".change-button");
 const confirmation = document.querySelector(".confirmation-container");
 

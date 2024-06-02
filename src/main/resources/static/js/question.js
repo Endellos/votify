@@ -1,4 +1,4 @@
-import {csrfToken, csrfHeaderName} from "../util/csrf";
+import {csrfToken, csrfHeaderName} from "./csrf.js";
 document.addEventListener("DOMContentLoaded", function () {
     function getQuestionIdFromUrl() {
         const pathSegments = window.location.pathname.split('/');
