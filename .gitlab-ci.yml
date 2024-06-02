@@ -95,7 +95,6 @@ test:
       - .gradle
   when: manual
 
-
 deploy:
   stage: deploy
   image: google/cloud-sdk:alpine
