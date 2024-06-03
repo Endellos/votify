@@ -5,9 +5,12 @@ public class AllProjectsViewModel {
     private Long id;
     private String name;
 
-    public AllProjectsViewModel(Long id, String name) {
+    private String imgUrl;
+
+    public AllProjectsViewModel(Long id, String name, String imgUrl) {
         this.id = id;
         this.name = name;
+        this.imgUrl = imgUrl;
     }
 
     public Long getId() {
@@ -25,4 +28,13 @@ public class AllProjectsViewModel {
     public void setName(String name) {
         this.name = name;
     }
+
+    public String getImgUrl() {
+        return imgUrl;
+    }
+
+    public void setImgUrl(String imgUrl) {
+        this.imgUrl = imgUrl;
+    }
 }
+

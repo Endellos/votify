@@ -16,6 +16,7 @@ import org.testcontainers.junit.jupiter.Testcontainers;
 
 
 import static org.junit.jupiter.api.Assertions.*;
+import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.csrf;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 @SpringBootTest
@@ -46,6 +47,7 @@ public class SubthemeRestControllerIntegrationTest {
 
 
         mockMvc.perform(MockMvcRequestBuilders.post("/api/"+projectId+"/subtheme")
+                        .with(csrf())
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(requestBody))
                 .andExpect(status().isCreated());
@@ -75,6 +77,7 @@ public class SubthemeRestControllerIntegrationTest {
 
 
         mockMvc.perform(MockMvcRequestBuilders.post("/api/"+projectId+"/subtheme")
+                        .with(csrf())
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(requestBody))
 //                 expect 400

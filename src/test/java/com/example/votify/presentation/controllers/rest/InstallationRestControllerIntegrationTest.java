@@ -17,6 +17,7 @@ import org.springframework.test.web.servlet.MockMvc;
 import org.testcontainers.junit.jupiter.Testcontainers;
 
 import static org.junit.jupiter.api.Assertions.*;
+import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.csrf;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
@@ -50,7 +51,7 @@ class InstallationRestControllerIntegrationTest {
     void shouldDeleteInstallationById() throws Exception {
         final var request = delete("/api/installation/{id}", installationId);
 
-        mockMvc.perform(request)
+        mockMvc.perform(request.with(csrf()))
                 .andExpect(status().isNoContent());
 
         assertThrows(InstallationNotFoundException.class, () -> {
@@ -62,7 +63,7 @@ class InstallationRestControllerIntegrationTest {
     void shouldNotAllowToDeleteInstallation() throws Exception {
         final var request = delete("/api/installation/{id}", installationId);
 
-        mockMvc.perform(request)
+        mockMvc.perform(request .with(csrf()))
                 .andExpect(status().isUnauthorized());
     }
 

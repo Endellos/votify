@@ -64,6 +64,7 @@ class FlowRestControllerTest {
 //do the call and check if the status is created
         mockMvc.perform(MockMvcRequestBuilders.post("/api/{projectId}/flows", projectId)
                         .contentType(MediaType.APPLICATION_JSON)
+                        .with(csrf())
                         .content(requestBody))
                 .andExpect(status().isCreated());
 
@@ -89,6 +90,7 @@ class FlowRestControllerTest {
 
 //do the call and check if the status is created
         mockMvc.perform(MockMvcRequestBuilders.post("/api/{projectId}/flows", projectId)
+                        .with(csrf())
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(requestBody))
                 .andExpect(status().isNotFound());
@@ -118,6 +120,7 @@ class FlowRestControllerTest {
 //do the call and check if the status is created
         mockMvc.perform(MockMvcRequestBuilders.post("/api/{projectId}/flows", projectId)
                         .contentType(MediaType.APPLICATION_JSON)
+                        .with(csrf())
                         .content(requestBody))
                 .andExpect(status().isNotFound());
 
@@ -129,7 +132,7 @@ class FlowRestControllerTest {
     }
 
     @Test
-    @WithUserDetails("facilitator")
+    @WithUserDetails("orgAdmin")
     void disableAFlowSuccess() throws Exception {
 
         ChangeStateFlowDTO requestDto = new ChangeStateFlowDTO(flowId, false);
@@ -145,7 +148,7 @@ class FlowRestControllerTest {
     }
 
     @Test
-    @WithUserDetails("facilitator")
+    @WithUserDetails("orgAdmin")
     void disableAFlowNotExists() throws Exception {
 
         ChangeStateFlowDTO requestDto = new ChangeStateFlowDTO(100L, false);
@@ -161,7 +164,7 @@ class FlowRestControllerTest {
     }
 
     @Test
-    @WithUserDetails("facilitator")
+    @WithUserDetails("orgAdmin")
     void disableAFlowProjectNotFound() throws Exception {
 
         ChangeStateFlowDTO requestDto = new ChangeStateFlowDTO(100L, false);
@@ -179,7 +182,7 @@ class FlowRestControllerTest {
 
 
     @Test
-    @WithUserDetails("facilitator")
+    @WithUserDetails("orgAdmin")
     void enableAFlowSuccess() throws Exception {
         ChangeStateFlowDTO requestDto = new ChangeStateFlowDTO(flowId, true);
 
@@ -194,7 +197,7 @@ class FlowRestControllerTest {
 
 
     @Test
-    @WithUserDetails("facilitator")
+    @WithUserDetails("orgAdmin")
     void enableAFlowNotExists() throws Exception {
         ChangeStateFlowDTO requestDto = new ChangeStateFlowDTO(100L, true);
 
@@ -209,7 +212,7 @@ class FlowRestControllerTest {
 
 
     @Test
-    @WithUserDetails("facilitator")
+    @WithUserDetails("orgAdmin")
     void enableAFlowProjectNotExists() throws Exception {
         ChangeStateFlowDTO requestDto = new ChangeStateFlowDTO(1L, true);
 

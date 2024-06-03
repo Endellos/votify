@@ -9,6 +9,7 @@
     <link rel="stylesheet" th:href="@{/css/components/scroll-bar.css}">
     <link rel="stylesheet" th:href="@{/css/components/footer.css}">
     <link rel="stylesheet" th:href="@{/css/components/confirmation.css}">
+    <link rel="stylesheet" th:href="@{/css/components/button.css}">
 
     <script th:src="@{/js/footer.js}" defer></script>
     <script type="module" th:src="@{/js/delete-project.js}" defer></script>
@@ -39,15 +40,19 @@
 
 
                 <a th:href="@{'/' + ${project.getId()} + '/subthemes'}">
-                    <img th:src="@{/assets/education.png}" alt="education image" class="single-project-image">
+                    <img th:src="${project.getImgUrl()}" alt="education image" class="single-project-image">
                 </a>
 
 
 
                 <div class="info-start-container">
                     <button th:onclick="|window.location.href='/' + ${project.getId()} + '/subthemes'|"
-                            class="single-project-info-button single-project-start-button">
+                            class="single-project-info-button ">
                         info
+                    </button>
+                    <button th:onclick="|window.location.href='/' + ${project.getId()} + '/subthemes'|"
+                            class="single-project-start-button">
+                        start
                     </button>
 
 

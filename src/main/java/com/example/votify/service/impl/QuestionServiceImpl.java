@@ -3,6 +3,7 @@ package com.example.votify.service.impl;
 import com.example.votify.domain.question.*;
 import com.example.votify.exceptions.EntityNotFoundException;
 import com.example.votify.exceptions.QuestionCreationException;
+import com.example.votify.persistance.ChoiceRepository;
 import com.example.votify.persistance.QuestionRepository;
 import com.example.votify.presentation.dtos.questionDTOs.NewQuestionDTO;
 import com.example.votify.presentation.dtos.questionDTOs.UpdateQuestionDTO;
@@ -25,14 +26,15 @@ public class QuestionServiceImpl implements QuestionService {
     private final QuestionRepository questionRepository;
     private final FlowService flowService;
     private final ModelMapper modelMapper;
-    private final ChoiceService choiceService;
+    private final ChoiceRepository choiceRepository;
 
     @Autowired
-    public QuestionServiceImpl(QuestionRepository questionRepository, FlowService flowService, ModelMapper modelMapper, ChoiceService choiceService) {
+    public QuestionServiceImpl(QuestionRepository questionRepository, FlowService flowService, ModelMapper modelMapper, ChoiceRepository choiceRepository) {
         this.questionRepository = questionRepository;
         this.flowService = flowService;
         this.modelMapper = modelMapper;
-        this.choiceService = choiceService;
+
+        this.choiceRepository = choiceRepository;
     }
 
 
@@ -54,11 +56,11 @@ public class QuestionServiceImpl implements QuestionService {
             if (question instanceof SingleChoiceQuestion) {
                 List<Choice> choices = mapChoices(questionDTO.getPossibleAnswerChoices());
                 ((SingleChoiceQuestion) question).setPossibleChoices(choices);
-                choiceService.saveAll(choices);
+                choiceRepository.saveAll(choices);
             } else if (question instanceof MultipleChoiceQuestion) {
                 List<Choice> choices = mapChoices(questionDTO.getPossibleAnswerChoices());
                 ((MultipleChoiceQuestion) question).setPossibleChoices(choices);
-                choiceService.saveAll(choices);
+                choiceRepository.saveAll(choices);
             }
             flow.addQuestion(question);
             return questionRepository.save(question);

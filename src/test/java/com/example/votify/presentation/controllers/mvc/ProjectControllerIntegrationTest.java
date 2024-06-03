@@ -20,6 +20,7 @@ import org.testcontainers.junit.jupiter.Testcontainers;
 import java.time.LocalDate;
 import static org.hibernate.validator.internal.util.Contracts.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.csrf;
 
 
 @SpringBootTest
@@ -49,6 +50,7 @@ public class ProjectControllerIntegrationTest {
         // Perform POST request to /create
         mockMvc.perform(MockMvcRequestBuilders.post("/projects/create")
                         .contentType(MediaType.APPLICATION_FORM_URLENCODED)
+                        .with(csrf())
                         .content(requestBody))
                 .andExpect(MockMvcResultMatchers.status().is3xxRedirection());
 

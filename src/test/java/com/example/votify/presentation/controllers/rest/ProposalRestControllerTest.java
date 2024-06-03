@@ -57,14 +57,14 @@ class ProposalRestControllerTest {
     @Test
     @WithUserDetails("orgAdmin")
     void getAllProposalsOfSubthemeOfSubthemeNotFound() throws Exception {
-        mockMvc.perform(MockMvcRequestBuilders.get("/api/proposals/subtheme/{subthemeId}", 10))
+        mockMvc.perform(MockMvcRequestBuilders.get("/api/proposals/subtheme/{subthemeId}", 10) .with(csrf()))
                 .andExpect(status().isNotFound());
     }
 
     @Test
     @WithUserDetails("orgAdmin")
     void getAllProposalsOfSubthemeOfEmptyProposalsList() throws Exception {
-        mockMvc.perform(MockMvcRequestBuilders.get("/api/proposals/subtheme/{subthemeId}", subthemeWithoutProposalsId))
+        mockMvc.perform(MockMvcRequestBuilders.get("/api/proposals/subtheme/{subthemeId}", subthemeWithoutProposalsId) .with(csrf()))
                 .andExpect(status().isNoContent());
     }
 
@@ -72,6 +72,7 @@ class ProposalRestControllerTest {
     @WithUserDetails("orgAdmin")
     void getAllProposalsOfSubthemeListWithElements() throws Exception {
         mockMvc.perform(MockMvcRequestBuilders.get("/api/proposals/subtheme/{subthemeId}", subthemeWithProposalsId)
+                        .with(csrf())
                         .accept(MediaType.APPLICATION_JSON))
                 .andExpect(status().isOk())
                 .andExpect(content().contentType(MediaType.APPLICATION_JSON))
@@ -84,6 +85,7 @@ class ProposalRestControllerTest {
     @WithUserDetails("orgAdmin")
     void getProposalOfSubthemeNotExist() throws Exception {
         mockMvc.perform(MockMvcRequestBuilders.get("/api/proposals/{proposalId}",10)
+                        .with(csrf())
                         .accept(MediaType.APPLICATION_JSON))
                 .andExpect(status().isNotFound());
     }
@@ -92,6 +94,7 @@ class ProposalRestControllerTest {
     @WithUserDetails("orgAdmin")
     void getProposalNotExistOfSubtheme() throws Exception {
         mockMvc.perform(MockMvcRequestBuilders.get("/api/proposals/{proposalId}", 1)
+                        .with(csrf())
                         .accept(MediaType.APPLICATION_JSON))
                 .andExpect(status().isNotFound());
     }
@@ -219,7 +222,8 @@ class ProposalRestControllerTest {
     @Test
     @WithUserDetails("orgAdmin")
     void getAllCommentsOfProposalNotExist() throws Exception {
-        mockMvc.perform(get("/api/proposals/{proposalId}/comments", 10))
+        mockMvc.perform(get("/api/proposals/{proposalId}/comments", 10)
+                        .with(csrf()))
                 .andExpect(status().isNotFound());
     }
 
@@ -227,7 +231,8 @@ class ProposalRestControllerTest {
     @Test
     @WithUserDetails("orgAdmin")
     void getEmptyCommentsListOfProposal() throws Exception {
-        mockMvc.perform(get("/api/proposals/{proposalId}/comments", 3))
+        mockMvc.perform(get("/api/proposals/{proposalId}/comments", 3)
+                        .with(csrf()))
                 .andExpect(status().isNoContent());
     }
 
@@ -235,7 +240,8 @@ class ProposalRestControllerTest {
     @Test
     @WithUserDetails("orgAdmin")
     void getAllCommentsListOfProposal() throws Exception {
-        mockMvc.perform(get("/api/proposals/{proposalId}/comments", 2))
+        mockMvc.perform(get("/api/proposals/{proposalId}/comments", 2)
+                        .with(csrf()))
                 .andExpect(status().isOk())
                 .andDo(result -> System.out.println("Comments of  Proposals Results: " + result.getResponse().getContentAsString()));
     }

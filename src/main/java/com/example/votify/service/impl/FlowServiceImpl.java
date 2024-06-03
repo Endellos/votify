@@ -63,6 +63,7 @@ public class FlowServiceImpl implements FlowService {
         }
         flow.setSubtheme(subtheme);
         flow.setName(newFlowDTO.name());
+        flow.setActive(true);
         flow.setFlowType(FlowType.valueOf(newFlowDTO.flowType()));
         return flowRepository.save(flow);
     }

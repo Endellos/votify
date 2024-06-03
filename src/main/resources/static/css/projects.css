@@ -5,7 +5,6 @@
     --button-gradient: linear-gradient(107.93deg, rgba(255, 228, 92, 0.32) 2.63%, rgba(255, 167, 65, 0.59) 36.48%, rgba(255, 77, 77, 0.44) 64.04%, rgba(54, 131, 255, 0.67) 99.97%);
     --base-font-size: 1.2rem;
 }
-
 body{
     background-image: url("../assets/projectsBackground.png");
     background-repeat: no-repeat;
@@ -14,7 +13,7 @@ body{
 
 .projects-section {
     display: flex;
-    flex-wrap: wrap;
+    flex-direction: column;
     justify-content: flex-start;
     box-shadow: var(--shadow);
     background: var(--input-gradient);
@@ -25,6 +24,7 @@ body{
     border-radius: 30px;
     backdrop-filter: blur(20px);
     height: 80vh;
+
 
     .title-actions-container{
         display: flex;
@@ -73,14 +73,21 @@ body{
     }
 
 
+    .project-container::-webkit-scrollbar {
+        display: none;
+    }
 
     .project-container{
-        width: 90%;
-        margin: auto;
-        overflow-y: auto;
+        width: 95%;
+        margin-top: 1rem;
         display: flex;
         flex-wrap: wrap;
-
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+        overflow: auto;
+        padding-top: .5rem;
+        margin-left: 2.5%;
+        scroll-behavior: smooth;
         .single-project-container{
             display: flex;
             align-items: center;
@@ -90,6 +97,7 @@ body{
             height: 10rem;
             margin-top: 3rem;
             padding-bottom: 2rem;
+            transition: transform 0.3s;
             .single-project-back{
                 display: flex;
                 align-items: center;
@@ -138,15 +146,16 @@ body{
                     .single-project-start-button{
                         background: linear-gradient(107.93deg, rgba(255, 228, 92, 1) 2.63%, rgba(255, 167, 65, 1) 36.48%, rgba(255, 77, 77, 0.67) 64.04%, rgba(54, 131, 255, 0.67) 99.97%);
                         margin-left: 3.5rem;
+                        box-shadow:var(--shadow);
                     }
 
                 }
 
                 .single-project-image{
-                    width: 80%;
-                    height: 80%;
-                    border-radius: 15px;
+                    width: 12rem;
+                    height: 8rem;
                     margin-bottom: 1rem;
+                    border-radius: 1rem;
                 }
             }
             .single-projects-name{
@@ -156,6 +165,12 @@ body{
                 font-size: 1.2rem;
                 margin-top: 1rem;
             }
+        }
+        .single-project-container:hover{
+            transform: scale(1.05);
+        }
+        .single-project-container:active{
+            transform: scale(.95);
         }
     }
 }

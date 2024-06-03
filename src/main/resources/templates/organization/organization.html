@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" xmlns:sec="http://www.w3.org/1999/xhtml">
 <head>
     <meta charset="UTF-8" xmlns:th="http://www.thymeleaf.org">
     <title>Title</title>
@@ -10,6 +10,7 @@
     <link rel="stylesheet" th:href="@{/css/components/footer.css}">
     <script type="module"  th:src="@{/js/organization.js}" defer></script>
     <script type="module" th:src="@{/js/footer.js}" defer></script>
+    <link rel="stylesheet" th:href="@{/css/components/button.css}">
 
 </head>
 <body>
@@ -26,7 +27,7 @@
     <div class="main-info-container">
         <h1 class="organization-name" th:text="${organization.getName()}"></h1>
         <div class="left-and-right">
-            <div class="left-side-container">
+            <div class="left-side-container" sec:authorize="hasRole('ROLE_ORG_ADMIN')">
                 <label for="description-text-area" class="description-label">Description</label>
                 <textarea th:text="${organization.getDescription()}" name="description-text-area"
                           id="description-text-area"></textarea>
@@ -59,11 +60,11 @@
             </div>
         </div>
         <div class="buttons-container">
-            <button class="back-button">
-                Back
+            <button class="update-info" sec:authorize="hasRole('ROLE_ORG_ADMIN')">
+                Update information
             </button>
-            <button class="change-button">
-                Change
+            <button class="change-password-button">
+                Change password
             </button>
         </div>
     </div>

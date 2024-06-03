@@ -18,6 +18,7 @@ import org.springframework.web.servlet.ModelAndView;
 import org.testcontainers.junit.jupiter.Testcontainers;
 
 import static org.junit.jupiter.api.Assertions.*;
+import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.csrf;
 
 @SpringBootTest
 @AutoConfigureMockMvc
@@ -44,6 +45,7 @@ public class RegistrationControllerIntegrationTest {
         // Perform POST request to /register
         mockMvc.perform(MockMvcRequestBuilders.post("/register/facilitator")
                         .contentType(MediaType.APPLICATION_FORM_URLENCODED)
+                        .with(csrf())
                         .param("firstName", firstName)
                         .param("lastName", lastName)
                         .param("email", email))
@@ -72,7 +74,8 @@ public class RegistrationControllerIntegrationTest {
                         .contentType(MediaType.APPLICATION_FORM_URLENCODED)
                         .param("firstName", firstName)
                         .param("lastName", lastName)
-                        .param("email", email))
+                        .param("email", email)
+                        .with(csrf()))
                 .andExpect(MockMvcResultMatchers.status().is2xxSuccessful()).andReturn();
 
         ModelAndView mav = result.getModelAndView();

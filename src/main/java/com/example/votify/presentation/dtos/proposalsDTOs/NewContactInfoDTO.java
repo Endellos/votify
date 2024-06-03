@@ -3,21 +3,24 @@ package com.example.votify.presentation.dtos.proposalsDTOs;
 public class NewContactInfoDTO {
 
     private String email;
-    private Long subthemeId;
+    private Long flowId;
 
     private Boolean subscribeToNewsletter;
-
-    public NewContactInfoDTO(String email, Long subthemeId) {
-        this.email = email;
-        this.subthemeId = subthemeId;
-    }
 
     public String getEmail() {
         return email;
     }
 
-    public Long getSubthemeId() {
-        return subthemeId;
+    public void setEmail(String email) {
+        this.email = email;
+    }
+
+    public Long getFlowId() {
+        return flowId;
+    }
+
+    public void setFlowId(Long flowId) {
+        this.flowId = flowId;
     }
 
     public Boolean getSubscribeToNewsletter() {

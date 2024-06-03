@@ -73,7 +73,7 @@ public class ProposalRestController {
     }
 
 
-    @PostMapping(consumes = "multipart/form-data")
+    @PostMapping(value = "/add", consumes = "multipart/form-data")
     public ResponseEntity<ProposalResponseDTO> addNewProposal(@ModelAttribute @Valid CreateProposalRequestDTO requestDTO) {
 
         try {
@@ -115,7 +115,6 @@ public class ProposalRestController {
 
         try {
             proposalService.getProposalById(proposalId);
-
             List<CommentResponseDTO> responseDTOS = proposalService.getCommentsOfProposal(proposalId);
 
             if (responseDTOS.isEmpty())
@@ -178,14 +177,14 @@ public class ProposalRestController {
 
 
             try {
-                proposalService.createContactInfo(newContactInfoDTO.getEmail(), newContactInfoDTO.getSubthemeId());
+                proposalService.createContactInfo(newContactInfoDTO.getEmail(), newContactInfoDTO.getFlowId());
 
             } catch (EntityNotFoundException e) {
                 logger.error(e.getMessage());
                 return ResponseEntity.badRequest().build();
             }
         }
-        proposalService.sendEmailAskingForProposal(newContactInfoDTO.getEmail(), newContactInfoDTO.getSubthemeId());
+        proposalService.sendEmailAskingForProposal(newContactInfoDTO.getEmail(), newContactInfoDTO.getFlowId());
         return ResponseEntity.ok().build();
     }
 }

@@ -1,0 +1,53 @@
+header{
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top:1rem;
+    overflow: hidden;
+    .left-corner-container{
+        margin-left: 1rem;
+        width: 8rem;
+        .logout-button{
+            background:linear-gradient(107.93deg, rgba(255, 0, 0, 0.29) 2.63%, rgba(255, 0, 0, 0.89) 101.05%) ;
+            box-shadow: var(--shadow);
+            backdrop-filter: blur(25px);
+            border-radius: .75rem;
+            font-family: var(--base-font);
+            font-size: 1rem;
+            height: 2.5rem;
+            color: white;
+            border:none;
+            width: 8rem;
+        }
+    }
+    .right-corner-container{
+        width: 98%;
+        display: flex;
+        justify-content: flex-end;
+
+        .new-project-nav{
+            display: flex;
+            flex-direction: row;
+            justify-content: space-around;
+            width: 25%;
+            margin: 0;
+            padding:0;
+            margin-right: 2rem;
+            .element{
+                padding:0 0.5rem;
+                list-style: none;
+                transition: transform 0.2s;
+                .link{
+                    text-decoration: none;
+                    font-size: 2em;
+                    color: white;
+                    font-family: var(--base-font);
+                }
+            }
+            .element:hover{
+                transform: scale(1.05);
+            }
+        }
+    }
+}

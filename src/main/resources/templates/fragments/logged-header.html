@@ -1,8 +1,8 @@
-<body>
+<body xmlns:sec="http://www.w3.org/1999/xhtml">
 <header th:fragment="customLoggedHeader">
     <div class="right-corner-container">
         <ul class="new-project-nav">
-            <li class="element">
+            <li class="element" sec:authorize="hasRole('ROLE_ORG_ADMIN')">
                 <a th:href="@{/projects}" class="link" id="projects-link">projects</a>
             </li>
             <li class="element">

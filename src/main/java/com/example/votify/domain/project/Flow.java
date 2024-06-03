@@ -33,7 +33,7 @@ public class Flow {
     @OneToMany(fetch = FetchType.LAZY, orphanRemoval = true, mappedBy = "flow")
     private List<Question> questionList;
 
-    @OneToOne(fetch = FetchType.LAZY)
+    @OneToOne(fetch = FetchType.LAZY, mappedBy = "flow", orphanRemoval = true)
     private Statement statement;
 
     @ManyToOne

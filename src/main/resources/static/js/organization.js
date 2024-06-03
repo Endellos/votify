@@ -1,7 +1,9 @@
 import {csrfToken, csrfHeaderName} from "./csrf.js";
 
-const changeButton = document.querySelector(".change-button");
+const changeButton = document.querySelector(".update-info");
+const changePasswordButton = document.querySelector(".change-password-button");
 const confirmation = document.querySelector(".confirmation-container");
+const notEqualPasswords = document.querySelector(".not-equal-passwords");
 
 async function updateOrganization(req) {
     try {
@@ -50,45 +52,44 @@ function confirmSuccessfulRequests() {
     }, 3000);
 
 }
-
+if (changeButton) {
 changeButton.addEventListener("click", async () => {
-
     const description = document.querySelector("#description-text-area");
     const orgType = document.querySelector("#organization-select-type");
-    const newPassword = document.querySelector("#new-password");
-    const repeatPassword = document.querySelector("#repeat-password");
-    const notEqualPasswords = document.querySelector(".not-equal-passwords");
+
     const requestBodyOrg = {
         description: description.value,
         orgType: orgType.value,
     };
 
-    const requestBodyUser = {
-        password: newPassword.value
-    };
+    const orgStatus = await updateOrganization(requestBodyOrg);
 
+    if (orgStatus === 200) {
+        confirmSuccessfulRequests();
+    }
+});}
 
-    let orgStatus;
-    let passStatus;
+changePasswordButton.addEventListener("click", async () => {
+    const newPassword = document.querySelector("#new-password");
+    const repeatPassword = document.querySelector("#repeat-password");
+
     if (newPassword.value !== repeatPassword.value) {
         notEqualPasswords.style.display = "block";
     } else {
         notEqualPasswords.style.display = "none";
 
-        if (newPassword.value === "") {
-            orgStatus = await updateOrganization(requestBodyOrg);
-        } else {
-            orgStatus = await updateOrganization(requestBodyOrg);
-            passStatus = await updatePassword(requestBodyUser);
+        const requestBodyUser = {
+            password: newPassword.value
+        };
+
+        const passStatus = await updatePassword(requestBodyUser);
+
+        if (passStatus === 200) {
+            confirmSuccessfulRequests();
         }
+
+        newPassword.value = "";
+        repeatPassword.value = "";
     }
-
-    newPassword.value = "";
-    repeatPassword.value = "";
-
-
-    if (orgStatus === 200 || (passStatus === 200 && orgStatus === 200)) {
-        confirmSuccessfulRequests();
-    }
-
 });
+
