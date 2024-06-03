@@ -105,7 +105,6 @@ deploy:
     DOCKER_TLS_CERTDIR: ""
   before_script:
     - echo "Cleaning up Docker environment before deployment..."
-    - docker system prune -af --volumes  # Clean up Docker to free space
   script:
     - echo "Deploying application resources"
     - gcloud auth activate-service-account --key-file="$GCLOUD_SERVICE_KEY"
@@ -132,6 +131,7 @@ deploy:
     # Access the VM instance then copy all resources from the bucket to the VM and make the docker-compose up again
     - gcloud compute ssh $VM_USER@web-vm --zone=europe-west1-b --command="mkdir -p \$HOME/votify_app/resources"
     - gcloud compute ssh $VM_USER@web-vm --zone=europe-west1-b --command="gsutil -m rsync -r gs://votify_resources_bucket/resources/ \$HOME/votify_app/resources/"
+    - gcloud compute ssh $VM_USER@web-vm --zone=europe-west1-b --command="docker system prune -af"
     - gcloud compute ssh $VM_USER@web-vm --zone=europe-west1-b --command="cd \$HOME/votify_app/ && docker-compose up -d --force-recreate"
 
 
