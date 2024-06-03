@@ -105,31 +105,31 @@ deploy:
     DOCKER_TLS_CERTDIR: ""
   before_script:
     - echo "Cleaning up Docker environment before deployment..."
-    - docker system prune -af --volumes  # Clean up Docker to free space
+    - docker system prune -af --volumes
   script:
     - echo "Deploying application resources"
     - gcloud auth activate-service-account --key-file="$GCLOUD_SERVICE_KEY"
     - gcloud config set project valid-dragon-388714
 
-    # Deploying application resources to the storage bucket
+    # copying the  application resources to the storage bucket
     - echo "Deploying application resources"
     - gsutil -m rsync -r src/main/resources/ gs://votify_resources_bucket/resources/
 
-    # Authenticate with Docker Hub
+    # login to Docker Hub registry
     - echo "Logging into Docker Hub"
     - echo $DOCKER_HUB_ACCESS_TOKEN | docker login --username $DOCKER_HUB_USERNAME --password-stdin
 
-    # Build the Docker image
+    # build the Docker image
     - echo "Building Docker image"
     - docker build -t $DOCKER_HUB_USERNAME/votify:$CI_COMMIT_SHORT_SHA .
     - docker tag $DOCKER_HUB_USERNAME/votify:$CI_COMMIT_SHORT_SHA  $DOCKER_HUB_USERNAME/votify:latest
 
-    # Push the image to Docker Hub
+    # push the docker image to the registry
     - echo "Pushing image to Docker Hub"
     - docker push $DOCKER_HUB_USERNAME/votify:$CI_COMMIT_SHORT_SHA
     - docker push $DOCKER_HUB_USERNAME/votify:latest
 
-    # Access the VM instance then copy all resources from the bucket to the VM and make the docker-compose up again
+    # log into the  the VM instance then copy all resources from the bucket to the VM and make the docker-compose up again
     - gcloud compute ssh $VM_USER@web-vm --zone=europe-west1-b --command="mkdir -p \$HOME/votify_app/resources"
     - gcloud compute ssh $VM_USER@web-vm --zone=europe-west1-b --command="gsutil -m rsync -r gs://votify_resources_bucket/resources/ \$HOME/votify_app/resources/"
     - gcloud compute ssh $VM_USER@web-vm --zone=europe-west1-b --command="cd \$HOME/votify_app/ && docker-compose up -d --force-recreate"
@@ -137,32 +137,27 @@ deploy:
 
 
 # configuration for the destroy stage
-# Configuration for the "destroy" stage
 destroy:
-  stage: destroy  # This specifies that the job is part of the "destroy" stage of your pipeline.
-  image: google/cloud-sdk:alpine  # This uses the Google Cloud SDK provided in an Alpine Linux container to execute Google Cloud commands.
-  when: manual  # This job will only execute when manually triggered; it doesn't run automatically, enhancing control and security.
+  stage: destroy
+  image: google/cloud-sdk:alpine
+  when: manual
 
   script:
-    - echo "Destroying deployment resources"  # Outputs a message indicating the start of the cleanup process.
+    - echo "Destroying deployment resources"
 
-    # Authenticate with Google Cloud using the service account key file.
-    # This is necessary to perform actions with Google Cloud resources.
+    # login to the gcloud service account
     - gcloud auth activate-service-account --key-file="$GCLOUD_SERVICE_KEY"
 
-    # Set the current project in gcloud to ensure that all subsequent commands affect the correct project.
+    # then set the name of the project
     - gcloud config set project valid-dragon-388714
 
-    # Delete a specific virtual machine instance in Google Cloud, using the 'quiet' option to suppress prompts.
+    # delete the vm instance
     - gcloud compute instances delete web-vm --zone=europe-west1-b --quiet
 
-    # Remove all resources within a specified Google Cloud Storage bucket.
+    # delete the resources from the bucker
     - gsutil rm -r gs://votify_resources_bucket/resources/
 
-    # Remove the Docker image with the tag corresponding to the commit SHA from the local Docker daemon to free up space.
-    - docker rmi $DOCKER_HUB_USERNAME/votify:$CI_COMMIT_SHORT_SHA
-
-    # Remove the 'latest' tag Docker image from the local Docker daemon. This is typically used to keep only the most recent image.
+    # remove rthe lates
     - docker rmi $DOCKER_HUB_USERNAME/votify:latest
 
     # Output a message indicating that cleanup is completed.

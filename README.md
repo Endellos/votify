@@ -41,3 +41,26 @@ docker container start votify_db_container
 To run all tests from the terminal:
 `` ./gradlew test
 ``
+
+
+
+[//]: # (navigating through different pages of the website.)
+
+in order to access the index page on the localhost access the link below.
+[http://localhost:8080/](http://localhost:8080/)
+
+on the landing page you will see 2 options in the nav bar , login and home.
+once user click on login he/she can log into their account using the credentials provided in the database.
+
+if you dont have an account already you can create one by clicking on the register button on the login page.
+there you need to enter your information and sign up in order to have an account.
+
+if you are accessing the website on the localhost you can always use the following credentials in order to login.
+
+username: hamedAdmin
+password: test
+
+
+
+[//]: # (navigating through different pages of the website.)
+
