@@ -5,7 +5,6 @@
     --button-gradient: linear-gradient(107.93deg, rgba(255, 228, 92, 0.32) 2.63%, rgba(255, 167, 65, 0.59) 36.48%, rgba(255, 77, 77, 0.44) 64.04%, rgba(54, 131, 255, 0.67) 99.97%);
     --base-font-size: 1.2rem;
 }
-
 body{
     background-image: url("../assets/projectsBackground.png");
     background-repeat: no-repeat;
@@ -98,6 +97,7 @@ body{
             height: 10rem;
             margin-top: 3rem;
             padding-bottom: 2rem;
+            transition: transform 0.3s;
             .single-project-back{
                 display: flex;
                 align-items: center;
@@ -165,6 +165,12 @@ body{
                 font-size: 1.2rem;
                 margin-top: 1rem;
             }
+        }
+        .single-project-container:hover{
+            transform: scale(1.05);
+        }
+        .single-project-container:active{
+            transform: scale(.95);
         }
     }
 }

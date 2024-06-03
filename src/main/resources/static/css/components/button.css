@@ -1,0 +1,9 @@
+button, input, textarea{
+    transition: transform 0.3s;
+}
+button:hover,input:hover, textarea:hover, input:focus, textarea:focus{
+    transform: scale(1.05);
+}
+button:active{
+    transform: scale(.95);
+}
