@@ -46,8 +46,12 @@
 
                 <div class="info-start-container">
                     <button th:onclick="|window.location.href='/' + ${project.getId()} + '/subthemes'|"
-                            class="single-project-info-button single-project-start-button">
+                            class="single-project-info-button ">
                         info
+                    </button>
+                    <button th:onclick="|window.location.href='/' + ${project.getId()} + '/subthemes'|"
+                            class="single-project-start-button">
+                        start
                     </button>
 
 
