@@ -42,7 +42,7 @@ public class WebSecurityConfig {
                             antMatcher("/api/answers/create/**"),
                             antMatcher("/api/interaction-session/**"),
                             antMatcher("/api/proposals/contact-info"),
-                            antMatcher("/proposal"),
+                            antMatcher("/proposal/**"),
                             antMatcher("/api/proposals/**")
                     ).permitAll()
                     .requestMatchers(
@@ -73,7 +73,7 @@ public class WebSecurityConfig {
                             antMatcher("/api/installation/{installationId}/flows/{flowId}"),
                             antMatcher("/api/organizations/facilitator"),
                             antMatcher("/api/projects/{projectId}"),
-                            antMatcher("/api/proposals/{proposalId}"),
+
                             antMatcher(HttpMethod.POST, "/api/{id}/subtheme")
                     ).hasRole("ORG_ADMIN")
                     .requestMatchers((antMatcher(HttpMethod.DELETE, "/api/organizations/**")),
