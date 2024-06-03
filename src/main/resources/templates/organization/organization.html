@@ -59,11 +59,11 @@
             </div>
         </div>
         <div class="buttons-container">
-            <button class="back-button">
-                Back
+            <button class="update-info" sec:authorize="hasRole('ROLE_ORG_ADMIN')">
+                Update information
             </button>
-            <button class="change-button facilitator-password-change">
-                Change
+            <button class="change-password-button">
+                Change password
             </button>
         </div>
     </div>

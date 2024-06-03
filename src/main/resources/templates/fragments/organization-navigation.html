@@ -6,8 +6,8 @@
             <a th:href="@{/organization}">Settings</a>
             <a th:href="@{/organization/statistics}" sec:authorize="hasRole('ROLE_ORG_ADMIN')">Statistics</a>
             <a th:href="@{/organization/facilitators}" sec:authorize="hasRole('ROLE_ORG_ADMIN')">Organization users</a>
-            <a th:href="@{/installation/select}">Choose Installation</a>
-            <a th:href="@{/interaction-session}">Take Notes</a>
+            <a th:href="@{/installation/select}" sec:authorize="hasRole('ROLE_FACILITATOR')">Choose Installation</a>
+            <a th:href="@{/interaction-session}" sec:authorize="hasRole('ROLE_FACILITATOR')">Take Notes</a>
             <a th:href="@{/installation}" sec:authorize="hasRole('ROLE_ORG_ADMIN')">Manage Installations</a>
             <a th:href="@{/flows}" sec:authorize="hasRole('ROLE_ORG_ADMIN')">Answer statistics</a>
             <a th:href="@{/proposal/subtheme/1}" sec:authorize="hasRole('ROLE_ORG_ADMIN')">Proposals</a>
