@@ -15,7 +15,7 @@ public class CustomAuthenticationSuccessLoginHandler implements AuthenticationSu
 
         for (GrantedAuthority auth : authentication.getAuthorities()) {
             switch (auth.getAuthority()) {
-                case "ROLE_ORG_ADMIN" -> {
+                case "ROLE_ORG_ADMIN" , "ROLE_FACILITATOR" -> {
                     String organizationId = "";
                     if (authentication.getPrincipal() instanceof CustomUser) {
                         organizationId = String.valueOf(((CustomUser) authentication.getPrincipal()).

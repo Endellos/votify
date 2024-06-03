@@ -42,7 +42,7 @@ public class WebSecurityConfig {
                             antMatcher("/api/answers/create/**"),
                             antMatcher("/api/interaction-session/**"),
                             antMatcher("/api/proposals/contact-info"),
-                            antMatcher("/proposal/**"),
+                            antMatcher("/proposal/add"),
                             antMatcher("/api/proposals/**")
                     ).permitAll()
                     .requestMatchers(
@@ -64,7 +64,7 @@ public class WebSecurityConfig {
                             antMatcher("/organization/statistics"),
                             antMatcher("/organization/facilitators"),
                             antMatcher("/projects/create"),
-                            antMatcher("/proposal/subtheme/{subthemeId}"),
+                            antMatcher("/proposal/subtheme/**"),
                             antMatcher("/{projectId}/create-subtheme"),
                             antMatcher("/api/flow/export"),
                             antMatcher("/api/{projectId}/flows"),
@@ -73,8 +73,8 @@ public class WebSecurityConfig {
                             antMatcher("/api/installation/{installationId}/flows/{flowId}"),
                             antMatcher("/api/organizations/facilitator"),
                             antMatcher("/api/projects/{projectId}"),
-
-                            antMatcher(HttpMethod.POST, "/api/{id}/subtheme")
+                            antMatcher(HttpMethod.POST, "/api/{id}/subtheme"),
+                            antMatcher(HttpMethod.PATCH, "/api/organizations")
                     ).hasRole("ORG_ADMIN")
                     .requestMatchers((antMatcher(HttpMethod.DELETE, "/api/organizations/**")),
                             antMatcher("/organization/all-organizations/**")).hasRole("PLATFORM_ADMIN")
