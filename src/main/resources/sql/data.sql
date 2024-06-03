@@ -35,9 +35,15 @@ INSERT INTO "statement" (statement)
 VALUES ('Antwerp will hold several important elections in 2024, including regional, federal, and European ones. Belgian nationals must vote, while EU and non-EU citizens must register.'),
        ('The European elections on June 9, 2024, will elect representatives to the European Parliament. Belgian nationals and resident EU citizens aged 16+ can vote, with non-Belgian EU citizens needing to register.');
 
-INSERT INTO "flow" (flow_type, is_active, statement_id, subtheme_id, name)
-VALUES ('CIRCULAR', TRUE, 1, 1, '2024 Elections Circular Flow'),
-       ('CIRCULAR', TRUE, 2, 2, 'European Elections Circular Flow');
+INSERT INTO "flow" (flow_type, is_active, subtheme_id, name)
+VALUES ('CIRCULAR', TRUE,  1, '2024 Elections Circular Flow'),
+       ('CIRCULAR', TRUE,  2, 'European Elections Circular Flow');
+
+
+INSERT INTO "statement" (flow_flow_id,statement)
+VALUES (1,'Antwerp will hold several important elections in 2024, including regional, federal, and European ones. Belgian nationals must vote, while EU and non-EU citizens must register.'),
+       (2,'The European elections on June 9, 2024, will elect representatives to the European Parliament. Belgian nationals and resident EU citizens aged 16+ can vote, with non-Belgian EU citizens needing to register.');
+
 
 -- for first flow 2024 Elections Circular Flow
 INSERT INTO "yes_no_question" (id, flow_flow_id, question_content)
