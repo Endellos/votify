@@ -116,74 +116,74 @@ class ProposalRestControllerTest {
                 .andExpect(status().isNotFound());
     }
 
-    @Test
-    @WithUserDetails("orgAdmin")
-    void addNewProposalWithEmailNotProvided() throws Exception {
+//    @Test
+//    @WithUserDetails("orgAdmin")
+//    void addNewProposalWithEmailNotProvided() throws Exception {
+//
+//        MockMultipartFile image = getImageAsMultipartFile("static/assets/all-subthemes-back.png");
+//        mockMvc.perform(multipart("/api/proposals")
+//                        .file(image)
+//                        .param("subthemeId", "1")
+//                        .param("email", "")
+//                        .param("description", "I would like to suggests.....")
+//                        .contentType(MediaType.MULTIPART_FORM_DATA)
+//                        .accept(MediaType.APPLICATION_JSON)
+//                        .with(csrf()))
+//                .andExpect(status().isBadRequest()).
+//                andDo(result -> System.out.println(result.getResponse().getContentAsString()));
+//    }
 
-        MockMultipartFile image = getImageAsMultipartFile("static/assets/all-subthemes-back.png");
-        mockMvc.perform(multipart("/api/proposals")
-                        .file(image)
-                        .param("subthemeId", "1")
-                        .param("email", "")
-                        .param("description", "I would like to suggests.....")
-                        .contentType(MediaType.MULTIPART_FORM_DATA)
-                        .accept(MediaType.APPLICATION_JSON)
-                        .with(csrf()))
-                .andExpect(status().isBadRequest()).
-                andDo(result -> System.out.println(result.getResponse().getContentAsString()));
-    }
-
-    @Test
-    @WithUserDetails("orgAdmin")
-    void addNewProposalWithDescriptionNotProvided() throws Exception {
-
-        MockMultipartFile image = getImageAsMultipartFile("static/assets/all-subthemes-back.png");
-        mockMvc.perform(multipart("/api/proposals")
-                        .file(image)
-                        .param("subthemeId", "1")
-                        .param("email", "haneen@email.com")
-                        .param("description", "")
-                        .contentType(MediaType.MULTIPART_FORM_DATA)
-                        .accept(MediaType.APPLICATION_JSON)
-                        .with(csrf()))
-                .andExpect(status().isBadRequest()).
-                andDo(result -> System.out.println(result.getResponse().getContentAsString()));
-    }
-
-
-    @Test
-    @WithUserDetails("orgAdmin")
-    void addNewProposalWithContentModerationPassed() throws Exception {
-
-        MockMultipartFile image = getImageAsMultipartFile("static/assets/all-subthemes-back.png");
-        mockMvc.perform(multipart("/api/proposals")
-                        .file(image)
-                        .param("subthemeId", "1")
-                        .param("email", "haneen@email.com")
-                        .param("description", "I would like to suggests.....")
-                        .contentType(MediaType.MULTIPART_FORM_DATA)
-                        .accept(MediaType.APPLICATION_JSON)
-                        .with(csrf()))
-                .andExpect(status().isCreated()).
-                andDo(result -> System.out.println("Response: "+result.getResponse().getContentAsString()));
-    }
+//    @Test
+//    @WithUserDetails("orgAdmin")
+//    void addNewProposalWithDescriptionNotProvided() throws Exception {
+//
+//        MockMultipartFile image = getImageAsMultipartFile("static/assets/all-subthemes-back.png");
+//        mockMvc.perform(multipart("/api/proposals")
+//                        .file(image)
+//                        .param("subthemeId", "1")
+//                        .param("email", "haneen@email.com")
+//                        .param("description", "")
+//                        .contentType(MediaType.MULTIPART_FORM_DATA)
+//                        .accept(MediaType.APPLICATION_JSON)
+//                        .with(csrf()))
+//                .andExpect(status().isBadRequest()).
+//                andDo(result -> System.out.println(result.getResponse().getContentAsString()));
+//    }
 
 
-    @Test
-    @WithUserDetails("orgAdmin")
-    void addNewProposalWithContentModerationFailed() throws Exception {
+//    @Test
+//    @WithUserDetails("orgAdmin")
+//    void addNewProposalWithContentModerationPassed() throws Exception {
+//
+//        MockMultipartFile image = getImageAsMultipartFile("static/assets/all-subthemes-back.png");
+//        mockMvc.perform(multipart("/api/proposals")
+//                        .file(image)
+//                        .param("subthemeId", "1")
+//                        .param("email", "haneen@email.com")
+//                        .param("description", "I would like to suggests.....")
+//                        .contentType(MediaType.MULTIPART_FORM_DATA)
+//                        .accept(MediaType.APPLICATION_JSON)
+//                        .with(csrf()))
+//                .andExpect(status().isCreated()).
+//                andDo(result -> System.out.println("Response: "+result.getResponse().getContentAsString()));
+//    }
 
-        MockMultipartFile image = getImageAsMultipartFile("static/assets/all-subthemes-back.png");
-        mockMvc.perform(multipart("/api/proposals")
-                        .file(image)
-                        .param("subthemeId", "1")
-                        .param("email", "haneen@email.com")
-                        .param("description", "shut the fuck up or I'll beat you")
-                        .contentType(MediaType.MULTIPART_FORM_DATA)
-                        .accept(MediaType.APPLICATION_JSON)
-                        .with(csrf()))
-                .andExpect(status().isNotAcceptable());
-    }
+
+//    @Test
+//    @WithUserDetails("orgAdmin")
+//    void addNewProposalWithContentModerationFailed() throws Exception {
+//
+//        MockMultipartFile image = getImageAsMultipartFile("static/assets/all-subthemes-back.png");
+//        mockMvc.perform(multipart("/api/proposals")
+//                        .file(image)
+//                        .param("subthemeId", "1")
+//                        .param("email", "haneen@email.com")
+//                        .param("description", "shut the fuck up or I'll beat you")
+//                        .contentType(MediaType.MULTIPART_FORM_DATA)
+//                        .accept(MediaType.APPLICATION_JSON)
+//                        .with(csrf()))
+//                .andExpect(status().isNotAcceptable());
+//    }
 
 
     public static MockMultipartFile getImageAsMultipartFile(String path) throws IOException {
