@@ -17,6 +17,7 @@ import org.testcontainers.junit.jupiter.Testcontainers;
 import static org.junit.Assert.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.csrf;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
@@ -42,7 +43,7 @@ public class OrganizationRestControllerIntegrationTest {
 
         Long orgId = org.getId();
 
-        mockMvc.perform(delete("/api/organizations/" + orgId))
+        mockMvc.perform(delete("/api/organizations/" + orgId) .with(csrf()))
                 .andExpect(status().isNoContent());
 
         // Verify that the organization is deleted from the repository
@@ -56,7 +57,7 @@ public class OrganizationRestControllerIntegrationTest {
         int orgCountBefore= (int) organizationRepository.count();
         Long orgId = Long.MAX_VALUE; // Assuming an invalid organization ID
 
-        mockMvc.perform(delete("/api/organizations/" + orgId))
+        mockMvc.perform(delete("/api/organizations/" + orgId) .with(csrf()))
                 .andExpect(status().isNotFound());
 
 

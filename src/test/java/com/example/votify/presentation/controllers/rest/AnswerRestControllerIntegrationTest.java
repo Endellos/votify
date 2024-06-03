@@ -27,6 +27,7 @@ import org.testcontainers.junit.jupiter.Testcontainers;
 import java.util.Collections;
 
 import static org.junit.jupiter.api.Assertions.*;
+import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.csrf;
 
 @SpringBootTest
 @AutoConfigureMockMvc
@@ -87,6 +88,7 @@ public class AnswerRestControllerIntegrationTest {
         // Perform the request
         MvcResult mvcResult = mockMvc.perform(MockMvcRequestBuilders.post("/api/answers/create/multiple-choice")
                 .contentType(MediaType.APPLICATION_JSON)
+                        .with(csrf())
                 .content(objectMapper.writeValueAsString(newDto)))
                 .andReturn();
 

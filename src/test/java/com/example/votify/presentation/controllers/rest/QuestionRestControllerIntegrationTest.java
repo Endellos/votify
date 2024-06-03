@@ -26,6 +26,7 @@ import org.testcontainers.junit.jupiter.Testcontainers;
 import java.util.Collections;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.csrf;
 
 
 @SpringBootTest
@@ -68,6 +69,7 @@ public class QuestionRestControllerIntegrationTest {
         // Perform POST request
         mockMvc.perform(MockMvcRequestBuilders.post("/api/{flowId}/questions", flowId)
                         .contentType(MediaType.APPLICATION_JSON)
+                        .with(csrf())
                         .content(new ObjectMapper().writeValueAsString(newQuestionDTO)))
                 .andExpect(MockMvcResultMatchers.status().isCreated());
 
@@ -93,6 +95,7 @@ public class QuestionRestControllerIntegrationTest {
         // Perform POST request
         mockMvc.perform(MockMvcRequestBuilders.post("/api/{flowId}/questions", flowId)
                         .contentType(MediaType.APPLICATION_JSON)
+                        .with(csrf())
                         .content(new ObjectMapper().writeValueAsString(newQuestionDTO)))
                 .andExpect(MockMvcResultMatchers.status().isNotFound());
 
@@ -117,6 +120,7 @@ public class QuestionRestControllerIntegrationTest {
         // Perform POST request
         mockMvc.perform(MockMvcRequestBuilders.post("/api/{flowId}/questions", flowId)
                         .contentType(MediaType.APPLICATION_JSON)
+                        .with(csrf())
                         .content(new ObjectMapper().writeValueAsString(newQuestionDTO)))
                 .andExpect(MockMvcResultMatchers.status().isBadRequest());
 
