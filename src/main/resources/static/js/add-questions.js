@@ -113,6 +113,7 @@ function sendQuestion(questionItem) {
 
             if (response.status === 201) {
                 console.log("Question created successfully");
+                questionItem.remove();
 
             } else {
                 throw new Error("Failed to create question");

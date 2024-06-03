@@ -41,202 +41,202 @@ VALUES ('CIRCULAR', TRUE, 1, 1, '2024 Elections Circular Flow'),
 
 -- for first flow 2024 Elections Circular Flow
 INSERT INTO "yes_no_question" (id, flow_flow_id, question_content)
-VALUES (1, 1,
+VALUES (101, 1,
         'Are you aware of the upcoming regional, federal, European, and municipal elections in Antwerp in 2024?'),
-       (2, 1, 'Do you plan to participate in any of the upcoming elections in 2024?'),
-       (3, 1, 'Do you feel that efforts to encourage young people to vote have been effective?'),
-       (4, 1,
+       (102, 1, 'Do you plan to participate in any of the upcoming elections in 2024?'),
+       (103, 1, 'Do you feel that efforts to encourage young people to vote have been effective?'),
+       (104, 1,
         'Do you feel you have enough information about the candidates and their platforms to make an informed decision?'),
-       (5, 2, 'Do you plan to participate in the upcoming European elections in 2024?'),
-       (6, 2,
+       (105, 2, 'Do you plan to participate in the upcoming European elections in 2024?'),
+       (106, 2,
         'Are you aware that 16 and 17-year-olds are eligible to vote in the European elections in Belgium for the first time?'),
-       (7, 2, 'Do you feel that efforts to encourage young people to vote have been effective?'),
-       (8, 2, 'Do you feel you have enough information about the different parliaments to make an informed decision?');
+       (107, 2, 'Do you feel that efforts to encourage young people to vote have been effective?'),
+       (108, 2, 'Do you feel you have enough information about the different parliaments to make an informed decision?');
 
 --for second flow European Elections Circular Flow
 INSERT INTO "yes_no_question" (id, flow_flow_id, question_content)
-VALUES (9, 2, 'Do you think the European Union plays an important role in your daily life?'),
-       (10, 2, 'Do you believe that your vote in the European elections can make a difference?'),
-       (11, 2, 'Are you satisfied with the current representation of your country in the European Parliament?'),
-       (12, 2,
+VALUES (109, 2, 'Do you think the European Union plays an important role in your daily life?'),
+       (110, 2, 'Do you believe that your vote in the European elections can make a difference?'),
+       (111, 2, 'Are you satisfied with the current representation of your country in the European Parliament?'),
+       (112, 2,
         'Do you think the European Union should have more power to address global issues such as climate change?'),
-       (13, 2, 'Are you aware of the main issues being debated in the upcoming European elections?'),
-       (14, 2, 'Do you think that more should be done to promote voter turnout in the European elections?'),
-       (15, 2, 'Do you feel that the media provides adequate coverage of the European elections and their importance?'),
-       (16, 2, 'Are you interested in learning more about the candidates running for the European Parliament?'),
-       (17, 2, 'Do you think that young people’s interests are adequately represented in the European Parliament?'),
-       (18, 2, 'Do you feel that the European Union effectively protects the rights of its citizens?');
+       (113, 2, 'Are you aware of the main issues being debated in the upcoming European elections?'),
+       (114, 2, 'Do you think that more should be done to promote voter turnout in the European elections?'),
+       (115, 2, 'Do you feel that the media provides adequate coverage of the European elections and their importance?'),
+       (116, 2, 'Are you interested in learning more about the candidates running for the European Parliament?'),
+       (117, 2, 'Do you think that young people’s interests are adequately represented in the European Parliament?'),
+       (118, 2, 'Do you feel that the European Union effectively protects the rights of its citizens?');
 
 
 INSERT INTO "open_question" (id, flow_flow_id, question_content)
-VALUES (1, 1, 'What motivates you to participate in the elections?'),
-       (2, 1, 'What factors might prevent you from participating in the elections?'),
-       (3, 1, 'Where do you primarily get information about the upcoming elections?'),
+VALUES (101, 1, 'What motivates you to participate in the elections?'),
+       (102, 1, 'What factors might prevent you from participating in the elections?'),
+       (103, 1, 'Where do you primarily get information about the upcoming elections?'),
 
-       (4, 2, 'What motivates you to participate in the elections?'),
-       (5, 2, 'What factors might prevent you from participating in the elections?'),
-       (6, 2, 'Where do you primarily get information about the upcoming elections?'),
-       (7, 2, 'What specific issues do you want the European Parliament to address?'),
-       (8, 2, 'How do you feel the European Union impacts your daily life?'),
-       (9, 2, 'What changes would you like to see in the way the European Union operates?'),
-       (10, 2, 'In what ways do you think the European Union could improve communication with its citizens?'),
-       (11, 2, 'What are your main concerns regarding the upcoming European elections?'),
-       (12, 2, 'How can the European Union better engage with young voters?'),
-       (13, 2, 'What sources do you trust the most for information about European politics?'),
-       (14, 2,
+       (104, 2, 'What motivates you to participate in the elections?'),
+       (105, 2, 'What factors might prevent you from participating in the elections?'),
+       (106, 2, 'Where do you primarily get information about the upcoming elections?'),
+       (107, 2, 'What specific issues do you want the European Parliament to address?'),
+       (108, 2, 'How do you feel the European Union impacts your daily life?'),
+       (109, 2, 'What changes would you like to see in the way the European Union operates?'),
+       (110, 2, 'In what ways do you think the European Union could improve communication with its citizens?'),
+       (111, 2, 'What are your main concerns regarding the upcoming European elections?'),
+       (112, 2, 'How can the European Union better engage with young voters?'),
+       (113, 2, 'What sources do you trust the most for information about European politics?'),
+       (114, 2,
         'How do you feel about the introduction of voting rights for 16 and 17-year-olds in the European elections?'),
-       (15, 2,
+       (115, 2,
         'What role do you think the European Parliament should play in global issues such as climate change and international security?'),
-       (16, 2, 'What improvements would you suggest for the European electoral process?');
+       (116, 2, 'What improvements would you suggest for the European electoral process?');
 
 
 INSERT INTO "scale_question" (id, flow_flow_id, question_content)
-VALUES (1, 1, 'How well-informed do you feel about the upcoming elections?'),
-       (2, 2, 'How confident are you in your understanding of the European Unions role and functions?'),
-       (3, 2, 'How likely are you to vote in the upcoming European elections?'),
-       (4, 2,
+VALUES (101, 1, 'How well-informed do you feel about the upcoming elections?'),
+       (102, 2, 'How confident are you in your understanding of the European Unions role and functions?'),
+       (103, 2, 'How likely are you to vote in the upcoming European elections?'),
+       (104, 2,
         'How satisfied are you with the information available about the European candidates and their platforms?'),
-       (5, 2,
+       (105, 2,
         'How effective do you believe the European Union is in addressing global challenges like climate change?'),
-       (6, 2, 'How important do you think the European elections are for the future of the European Union?');
+       (106, 2, 'How important do you think the European elections are for the future of the European Union?');
 
 
 INSERT INTO "scale_options" (option_number, question_id, option_text)
-VALUES (1, 1, 'Not informed at all'),
-       (2, 1, 'Little informed'),
-       (3, 1, 'Moderately informed'),
-       (4, 1, 'Well informed'),
-       (5, 1, 'I know everything that is humanly possible to know about it'),
+VALUES (101, 101, 'Not informed at all'),
+       (102, 101, 'Little informed'),
+       (103, 101, 'Moderately informed'),
+       (104, 101, 'Well informed'),
+       (105, 101, 'I know everything that is humanly possible to know about it'),
 
-       (1, 2, 'Not confident at all'),
-       (2, 2, 'Slightly confident'),
-       (3, 2, 'Moderately confident'),
-       (4, 2, 'Very confident'),
-       (5, 2, 'Extremely confident'),
+       (101, 102, 'Not confident at all'),
+       (102, 102, 'Slightly confident'),
+       (103, 102, 'Moderately confident'),
+       (104, 102, 'Very confident'),
+       (105, 102, 'Extremely confident'),
 
-       (1, 3, 'Not likely at all'),
-       (2, 3, 'Slightly likely'),
-       (3, 3, 'Moderately likely'),
-       (4, 3, 'Very likely'),
-       (5, 3, 'Extremely likely'),
+       (101, 103, 'Not likely at all'),
+       (102, 103, 'Slightly likely'),
+       (103, 103, 'Moderately likely'),
+       (104, 103, 'Very likely'),
+       (105, 103, 'Extremely likely'),
 
-       (1, 4, 'Not satisfied at all'),
-       (2, 4, 'Slightly satisfied'),
-       (3, 4, 'Moderately satisfied'),
-       (4, 4, 'Very satisfied'),
-       (5, 4, 'Extremely satisfied'),
+       (101, 104, 'Not satisfied at all'),
+       (102, 104, 'Slightly satisfied'),
+       (103, 104, 'Moderately satisfied'),
+       (104, 104, 'Very satisfied'),
+       (105, 104, 'Extremely satisfied'),
 
-       (1, 5, 'Not effective at all'),
-       (2, 5, 'Slightly effective'),
-       (3, 5, 'Moderately effective'),
-       (4, 5, 'Very effective'),
-       (5, 5, 'Extremely effective'),
+       (101, 105, 'Not effective at all'),
+       (102, 105, 'Slightly effective'),
+       (103, 105, 'Moderately effective'),
+       (104, 105, 'Very effective'),
+       (105, 105, 'Extremely effective'),
 
-       (1, 6, 'Not important at all'),
-       (2, 6, 'Slightly important'),
-       (3, 6, 'Moderately important'),
-       (4, 6, 'Very important'),
-       (5, 6, 'Extremely important');
+       (101, 106, 'Not important at all'),
+       (102, 106, 'Slightly important'),
+       (103, 106, 'Moderately important'),
+       (104, 106, 'Very important'),
+       (105, 106, 'Extremely important');
 
 
 INSERT INTO "single_choice_question" (id, flow_flow_id, question_content)
 values (98, 1, 'Where do you primarily get information about the upcoming elections?'),
        (99, 2, 'Where do you primarily get information about the upcoming elections?');
 
-INSERT INTO "choice" (value)
-VALUES ('Social media'),
-       ('News websites'),
-       ('Family/friends'),
-       ('School/university'),
-       ('Civic duty'),                     --5
-       ('Influence on local/community decisions'),
-       ('Influence on European policies'),
-       ('Lack of interest'),               --8
-       ('Lack of knowledge about candidates/issues'),
-       ('Difficulty registering to vote'), --10
-       ('Climate change/environment'),
-       ('Economy/jobs'),
-       ('Education'),
-       ('Healthcare'),
-       ('Immigration'),                    --15
-       ('Social media'),
-       ('News websites'),
-       ('Family/friends'),
-       ('School/university'),              --19
-       ('Desire for change in European policies'), --for question id 4
-       ('Belief in the importance of European unity'),
-       ('Concern about specific European issues (e.g., climate change, immigration)'),
-       ('Belief in the power of individual votes to make a difference'),
-       ('Sense of civic duty or responsibility'),
-       ('Desire to influence European decision-making'),
-       ('Interest in specific European candidates or parties'), --26
-       ('Lack of trust in the political system or candidates'), -- for multiple choice question id 5
-       ('Feeling that my vote will not make a difference'),
-       ('Disinterest or apathy towards European politics'),
-       ('Difficulty in accessing polling stations'),
-       ('Confusion or lack of information about voting procedures'),
-       ('Personal or work commitments conflicting with election day'),
-       ('Belief that others will adequately represent my views'), -- 33
-       ('Climate change and environmental protection'), -- for multiple choice question id 6
-       ('Economic stability and job creation'),
-       ('Immigration and refugee policies'),
-       ('Healthcare and public health initiatives'),
-       ('Education and investment in human capital'),
-       ('European Unions role in international relations and security'),
-       ('Social justice and equality issues'); -- 40
+INSERT INTO "choice" (id, value)
+VALUES (101,'Social media'),
+       (102,'News websites'),
+       (103,'Family/friends'),
+       (104,'School/university'),
+       (105,'Civic duty'),                     --5
+       (106,'Influence on local/community decisions'),
+       (107,'Influence on European policies'),
+       (108,'Lack of interest'),               --8
+       (109,'Lack of knowledge about candidates/issues'),
+       (110,'Difficulty registering to vote'), --10
+       (111, 'Climate change/environment'),
+       (112, 'Economy/jobs'),
+       (113, 'Education'),
+       (114, 'Healthcare'),
+       (115, 'Immigration'),                    --15
+       (116, 'Social media'),
+       (117, 'News websites'),
+       (118, 'Family/friends'),
+       (119, 'School/university'),              --19
+       (120, 'Desire for change in European policies'), --for question id 4
+       (121, 'Belief in the importance of European unity'),
+       (122, 'Concern about specific European issues (e.g., climate change, immigration)'),
+       (123, 'Belief in the power of individual votes to make a difference'),
+       (124, 'Sense of civic duty or responsibility'),
+       (125, 'Desire to influence European decision-making'),
+       (126, 'Interest in specific European candidates or parties'), --26
+       (127, 'Lack of trust in the political system or candidates'), -- for multiple choice question id 5
+       (128, 'Feeling that my vote will not make a difference'),
+       (129, 'Disinterest or apathy towards European politics'),
+       (130, 'Difficulty in accessing polling stations'),
+       (131, 'Confusion or lack of information about voting procedures'),
+       (132, 'Personal or work commitments conflicting with election day'),
+       (133, 'Belief that others will adequately represent my views'), -- 33
+       (134, 'Climate change and environmental protection'), -- for multiple choice question id 6
+       (135, 'Economic stability and job creation'),
+       (136, 'Immigration and refugee policies'),
+       (137, 'Healthcare and public health initiatives'),
+       (138, 'Education and investment in human capital'),
+       (139, 'European Unions role in international relations and security'),
+       (140, 'Social justice and equality issues'); -- 40
 
 INSERT INTO "single_choice_question_possible_choices" (possible_choices_id, single_choice_question_id)
-VALUES (1, 98),
-       (2, 98),
-       (3, 98),
-       (4, 98),
-       (16, 99),
-       (17, 99),
-       (18, 99),
-       (19, 99);
+VALUES (101, 98),
+       (102, 98),
+       (103, 98),
+       (104, 98),
+       (116, 99),
+       (117, 99),
+       (118, 99),
+       (119, 99);
 
 
 INSERT INTO "multiple_choice_question" (id, flow_flow_id, question_content)
-VALUES (5, 1, 'What motivates you to participate in the elections? (Select all that apply)'),
-       (6, 1, 'What factors might prevent you from participating in the elections? (Select all that apply)'),
-       (7, 1, 'What issues are most important to you in these elections?');
+VALUES (105, 1, 'What motivates you to participate in the elections? (Select all that apply)'),
+       (106, 1, 'What factors might prevent you from participating in the elections? (Select all that apply)'),
+       (107, 1, 'What issues are most important to you in these elections?');
 
 INSERT INTO "multiple_choice_question" (id, flow_flow_id, question_content)
-VALUES (8, 2, 'What motivates you to participate in the European elections? (Select all that apply)'),
-       (9, 2, 'What factors might prevent you from participating in the European elections? (Select all that apply)'),
-       (10, 2, 'What issues are most important to you in the European elections?');
+VALUES (108, 2, 'What motivates you to participate in the European elections? (Select all that apply)'),
+       (109, 2, 'What factors might prevent you from participating in the European elections? (Select all that apply)'),
+       (110, 2, 'What issues are most important to you in the European elections?');
 
 
 INSERT INTO "multiple_choice_question_possible_choices" (multiple_choice_question_id, possible_choices_id)
-VALUES (5, 5),
-       (5, 6),
-       (5, 7),
-       (6, 8),
-       (6, 9),
-       (6, 10),
-       (7, 11),
-       (7, 12),
-       (7, 13),
-       (7, 14),
-       (7, 15),
-       (8, 20),
-       (8, 21),
-       (8, 22),
-       (8, 23),
-       (8, 24),
-       (8, 25),
-       (8, 26),
-       (9, 27),
-       (9, 28),
-       (9, 29),
-       (9, 30),
-       (9, 31),
-       (9, 32),
-       (9, 33),
-       (10,34),
-       (10,35),
-       (10,36),
-       (10,37),
-       (10,38),
-       (10,39),
-       (10,40);
+VALUES (105, 105),
+       (105, 106),
+       (105, 107),
+       (106, 108),
+       (106, 109),
+       (106, 110),
+       (107, 111),
+       (107, 112),
+       (107, 113),
+       (107, 114),
+       (107, 115),
+       (108, 120),
+       (108, 121),
+       (108, 122),
+       (108, 123),
+       (108, 124),
+       (108, 125),
+       (108, 126),
+       (109, 127),
+       (109, 128),
+       (109, 129),
+       (109, 130),
+       (109, 131),
+       (109, 132),
+       (109, 133),
+       (110,134),
+       (110,135),
+       (110,136),
+       (110,137),
+       (110,138),
+       (110,139),
+       (110,140);
