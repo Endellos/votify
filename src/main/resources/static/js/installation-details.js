@@ -43,6 +43,7 @@ addButtons.forEach(button => {
                 }
             });
 
+            console.log(response)
             if (response.status === 409) {
                 flowIsAlreadyAssigned();
             } else if (response.status === 200) {

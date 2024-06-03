@@ -8,6 +8,7 @@ import jakarta.transaction.Transactional;
 import org.apache.commons.csv.CSVFormat;
 import org.apache.commons.csv.CSVPrinter;
 import org.slf4j.Logger;
+import org.springframework.scheduling.annotation.Async;
 import org.springframework.stereotype.Service;
 import java.io.BufferedWriter;
 import java.io.IOException;
@@ -15,7 +16,6 @@ import java.nio.file.Files;
 import java.nio.file.Paths;
 import java.nio.file.StandardOpenOption;
 import java.util.List;
-
 
 
 @Service
@@ -233,10 +233,9 @@ public class ExportToCSVServiceImpl implements ExportService {
     }
 
 
-
-
     @Transactional
     @Override
+    @Async
     public void export(Long flowId) {
 
         final Flow flow = flowRepository.findById(flowId).orElseThrow(() -> new RuntimeException("Flow not found"));
@@ -258,5 +257,8 @@ public class ExportToCSVServiceImpl implements ExportService {
         processSingleChoiceQuestionsAndExportAsCsv(singleChoiceQuestions, fileName);
 
     }
+
+
+
 
 }

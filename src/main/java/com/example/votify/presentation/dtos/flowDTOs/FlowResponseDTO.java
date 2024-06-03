@@ -22,7 +22,6 @@ public class FlowResponseDTO {
     public FlowResponseDTO(Flow flow) {
         this.id = flow.getId();
         this.flowType = flow.getFlowType().toString();
-        this.statement = flow.getStatement();
         this.name = flow.getName();
     }
 

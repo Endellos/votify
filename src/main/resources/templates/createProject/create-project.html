@@ -30,6 +30,8 @@
             action="#"
 
             th:object="${project}">
+        <input type="hidden" th:name="${_csrf.parameterName}"
+               th:value="${_csrf.token}" />
         <div class="container">
             <div class="fields-container">
                 <div th:if="${#fields.hasErrors('name')}" class="error-container">
