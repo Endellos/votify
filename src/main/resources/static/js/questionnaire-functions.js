@@ -1,4 +1,5 @@
-import { csrfToken, csrfHeaderName } from './csrf.js';
+import {csrfHeaderName, csrfToken} from "./csrf.js";
+
 export async function getAllQuestionsByFlow(flowId) {
     try {
         const response = await fetch(`/api/${flowId}/questions`);
@@ -32,6 +33,12 @@ export async function getAllQuestionsByFlow(flowId) {
 export async function answerSimpleQuestion(answerObj) {
     try {
 
+        if (answerObj.answer === 'Yes'){
+            answerObj.answer = true;
+        }
+        else if(answerObj.answer === 'No'){
+            answerObj.answer = false;
+        }
         const requestObj = {
             questionId: answerObj.questionId,
             answer: answerObj.answer
@@ -178,6 +185,37 @@ export async function skipQuestion(questionId) {
             console.log("Question has been skipped successfully");
         } else {
             throw new Error('Failed to skip question');
+        }
+    } catch (e) {
+        console.error(e.message);
+        throw e;
+    }
+}
+
+export async function answerEmail(answerObj){
+    try {
+
+        const requestObj = {
+            subscribeToNewsletter: true,
+            email: answerObj.email,
+            flowId: answerObj.flowId
+        };
+
+        console.log(requestObj)
+
+        const response = await fetch(`/api/proposals/contact-info`, {
+            headers: {
+                "Content-Type": "application/json",
+                    [csrfHeaderName]: csrfToken
+            },
+            method: "POST",
+            body: JSON.stringify(requestObj)
+        });
+
+        if (response.status === 200) {
+            console.log("Answer has been saved successfully")
+        } else {
+            throw new Error('Failed to submit answer');
         }
     } catch (e) {
         console.error(e.message);
