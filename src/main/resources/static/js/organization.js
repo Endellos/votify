@@ -2,7 +2,7 @@ import {csrfToken, csrfHeaderName} from "./csrf.js";
 
 const changeButton = document.querySelector(".change-button");
 const confirmation = document.querySelector(".confirmation-container");
-
+const changePassword = document.querySelector(".facilitator-password-change");
 async function updateOrganization(req) {
     try {
         const response = await fetch("/api/organizations", {
@@ -92,3 +92,5 @@ changeButton.addEventListener("click", async () => {
     }
 
 });
+
+changePassword.addEventListener("click", async () => {});

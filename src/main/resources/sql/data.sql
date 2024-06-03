@@ -23,7 +23,7 @@ VALUES ('hamed', 'mahdavi', 'votify', '$2a$10$znGn7kb5N/S4D2bc.veqEOFA5rfbZYNCeD
 INSERT INTO "project" (deadline, project_status, start_data, organization_id, description, image_url, name)
 VALUES ('2024-06-30', 'ONGOING', '2024-05-23', 1,
         'The Elections project aims to increase voter awareness and participation in the upcoming elections in Antwerp.',
-        'https://example.com/image1.jpg', 'Elections');
+        'https://habitatbroward.org/wp-content/uploads/2020/01/10-Benefits-Showing-Why-Education-Is-Important-to-Our-Society.jpg', 'Elections');
 
 INSERT INTO "subtheme" (project_id, name, description)
 VALUES (1, 'Elections 2024',

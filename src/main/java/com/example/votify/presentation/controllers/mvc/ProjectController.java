@@ -58,7 +58,7 @@ public class ProjectController {
         List<AllProjectsViewModel> projectViewModels = new ArrayList<>();
         for (Project project : projects) {
             AllProjectsViewModel projectViewModel = new AllProjectsViewModel(project.getId(),
-                    project.getName());
+                    project.getName(), project.getImageUrl());
             projectViewModels.add(projectViewModel);
         }
 

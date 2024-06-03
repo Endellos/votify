@@ -1,16 +1,16 @@
-<body>
+<body xmlns:sec="http://www.w3.org/1999/xhtml">
 <div class="navigation-container" th:fragment="organizationNavigation">
     <img th:src="@{/assets/user.svg}" alt="user image" class="user-image">
     <div class="top-container">
         <div class="top-text-container">
             <a th:href="@{/organization}">Settings</a>
-            <a th:href="@{/organization/statistics}" >Statistics</a>
-            <a th:href="@{/organization/facilitators}">Organization users</a>
+            <a th:href="@{/organization/statistics}" sec:authorize="hasRole('ROLE_ORG_ADMIN')">Statistics</a>
+            <a th:href="@{/organization/facilitators}" sec:authorize="hasRole('ROLE_ORG_ADMIN')">Organization users</a>
             <a th:href="@{/installation/select}">Choose Installation</a>
-            <a th:href="@{/interaction-session}">Choose Active Installation</a>
-            <a th:href="@{/installation}">Manage Installations</a>
-            <a th:href="@{/flows}">Answer statistics</a>
-            <a th:href="@{/proposal/subtheme/1}">Proposals</a>
+            <a th:href="@{/interaction-session}">Take Notes</a>
+            <a th:href="@{/installation}" sec:authorize="hasRole('ROLE_ORG_ADMIN')">Manage Installations</a>
+            <a th:href="@{/flows}" sec:authorize="hasRole('ROLE_ORG_ADMIN')">Answer statistics</a>
+            <a th:href="@{/proposal/subtheme/1}" sec:authorize="hasRole('ROLE_ORG_ADMIN')">Proposals</a>
         </div>
     </div>
     <div class="bottom-container">
