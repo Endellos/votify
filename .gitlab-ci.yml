@@ -93,7 +93,6 @@ test:
     paths:
       - build
       - .gradle
-  when: manual
 
 deploy:
   stage: deploy
