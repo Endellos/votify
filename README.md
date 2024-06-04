@@ -1,16 +1,15 @@
-# <center> Votify </center>
-## <center> Docker instructions: </center>
+# Votify
 
+## Docker Instructions
 
 ## Project Overview
-  Votify is an innovative project aimed at engaging young people in local elections through a unique Phygital (physical 
-+ digital) approach. This initiative is a collaborative effort among students and industry partners organizations private or piblic.
+Votify is an innovative project aimed at engaging young people in local elections through a unique Phygital (physical + digital) approach. This initiative is a collaborative effort among students and industry partners organizations private or public.
 
 ## Project Members
 - Josiane Popa
 - Omar Hammad
 - Margarita Stoyanova
-- Artem Diakunchak 
+- Artem Diakunchak
 - Romaniukha Leonid
 - Hamed Mahdavi Far
 
@@ -18,49 +17,90 @@
 
 To facilitate the development and deployment process, we utilize Docker. Follow these instructions to manage your Docker environment for Votify.
 
+
 ### Stopping Other Containers
 To prevent any conflicts, you might need to stop other Docker containers running on your system:
-```shell
+```sh
 docker stop $(docker ps -aq)
 ```
-*--->to build a Docker image with the name votify_db:based on the docker file in this directory .*
-```shell
-docker build -t votify_db .
+
+### pulling the postgress image
+```sh
+docker pull postgres:latest
 ```
-*--->Create a container and map its port to 5434:5432 on my machine*
-```shell
-docker create --name votify_db_container -p 5435:5432 votify_db
+
+### run a container with the postgress image
+```sh
+docker run -d --name votify_db_container -p 5435:5432 -e POSTGRES_DB=votify_db -e POSTGRES_USER=spring -e POSTGRES_PASSWORD=spring postgres:latest
 ```
-*--->Start the container:*
-```shell
-docker container start votify_db_container
+
+### next you need to make a container for testing the application
+```sh
+docker run -d --name test-db -p 12223:5432 -e POSTGRES_DB=votify-test -e POSTGRES_USER=votify-test -e POSTGRES_PASSWORD=votify-test postgres:16.1-alpine
 ```
-*--->Postgres username: spring / password: spring*
+### After this stage, you can run the application by going to the main class and running the application entry point.
+### In the console, you are going to see 4 links:
 
-## Testing
-To run all tests from the terminal:
-`` ./gradlew test
-``
+1. **The main link to the application on the localhost:** [http://localhost:8080](http://localhost:8080)
+2. **The application link to the website that can be accessed here as well:** [https://votify.be](https://votify.be)
+3. **The link to the registration page in case you don't have an account:** [https://votify.be/register](https://votify.be/register)
+4. **The link to the login page in case you already have an account:** [https://votify.be/login](https://votify.be/login)
+
+### You can still use the following account in order to login to the application:
+- **Username:** `hamedAdmin`
+- **Password:** `test`
+
+### if you decided to register password need tohave the following pattern: @Admin1234
+### username can be your email address
+
+### After login, you will be led to the main page of the application. This page belongs to the user that is the admin of the organization. You can see a settings panel with the following items:
+
+1. **Setting**: The current page that you are already in.
+    - Change the organization password
+    - Read the organization description
+    - See the organization type and modify this information
+
+2. **Statistics**: The statistics page that shows the statistics of the organization and information of the projects, users, etc.
+
+3. **Organization Users**: The page that shows the users of the organization.
+    - Next to each user, there is a bin icon, and by clicking on that, you can delete the user from the organization.
+    - There is also a plus sign that you can click on to add a new user to the organization. Users are facilitators in this case.
+
+4. **Manage Installations**: Once you click on manage installations, you can see a list of installations that the organization has. You can see the city where this installation is located, the country, as well as the type of the place (whether it is a school or hospital, etc.).
+    - In each row, there is a bin icon that you can click on to delete the installation from the organization.
+    - There is also a plus sign on the top right side of the page that you can click on to add a new installation to the organization.
+    - When you want to add an installation, you are led to another page where you provide the new installation information (city, country, and type of the place). Once you add the installation, you will be led to the installation page where you can see the new installation being added to the organization.
+
+5. **Answer Statistics**: When you click on answer statistics, you will be led to a page where you can see the list of flows. You can click on each flow and see the content of the flow. Each flow has one to many questions. The question type is mentioned in the same row.
+    - There is a button related to each question named "See Result". By clicking on "See Result", you can see the statistics of the question.
+
+In each page, there is a small navbar by which you can easily go back to the projects or home page.
+
+- If you click on the home page, you will be redirected to the settings panel again.
+- If you click on the projects, you will be redirected to the projects page where you can see the list of projects that the organization has. Here, you can add a new project by clicking on the new project button.
 
 
 
-[//]: # (navigating through different pages of the website.)
+When you click on the new project, you can see a form that contains 4 input fields:
+- Title
+- Description
+- Deadline of the project (a date on which the project will be closed)
+- Background (related to the project photo that can be uploaded)
 
-in order to access the index page on the localhost access the link below.
-[http://localhost:8080/](http://localhost:8080/)
+The project description is basically the reason this project is being created.
 
-on the landing page you will see 2 options in the nav bar , login and home.
-once user click on login he/she can log into their account using the credentials provided in the database.
+### After you create the project, you will be redirected to a page where you can add new subthemes to the project.
+Subthemes have title and description fields.
 
-if you dont have an account already you can create one by clicking on the register button on the login page.
-there you need to enter your information and sign up in order to have an account.
-
-if you are accessing the website on the localhost you can always use the following credentials in order to login.
-
-username: hamedAdmin
-password: test
+After creating the subtheme, you can add a flow to the subtheme.
+Flow is where all the questions are taking place and they will be answered there.
 
 
+### when you go to the projects page
+- You can see the list of projects that the organization has.
+- you can enter the projects and see their flows
+- in this page you can delete flows
+- add one informative statement to the flow and edit it anytime you wish.
+- you can export the raw data related to the flow in csv format.
 
-[//]: # (navigating through different pages of the website.)
 
