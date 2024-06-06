@@ -1,51 +1,76 @@
-INSERT INTO "organization" (name, description, organization_type, is_blocked)
-VALUES ('City of Antwerp Group',
-        'The City of Antwerp Group is  a collective entity within the municipal administration of Antwerp, responsible for coordinating city services and initiatives',
+TRUNCATE TABLE "scale_options" CASCADE;
+TRUNCATE TABLE "choice" CASCADE;
+TRUNCATE TABLE "yes_no_question" CASCADE;
+TRUNCATE TABLE "open_question" CASCADE;
+TRUNCATE TABLE "scale_question" CASCADE;
+TRUNCATE TABLE "single_choice_question_possible_choices" CASCADE;
+TRUNCATE TABLE "multiple_choice_question_possible_choices" CASCADE;
+TRUNCATE TABLE "single_choice_question" CASCADE;
+TRUNCATE TABLE "multiple_choice_question" CASCADE;
+TRUNCATE TABLE "flow" CASCADE;
+TRUNCATE TABLE "subtheme" CASCADE;
+TRUNCATE TABLE "project" CASCADE;
+TRUNCATE TABLE "users" CASCADE;
+TRUNCATE TABLE "installation" CASCADE;
+TRUNCATE TABLE "organization" CASCADE;
+TRUNCATE TABLE "statement" CASCADE;
+
+
+
+
+-- Insert into organization table with specific ID
+INSERT INTO "organization" (id, name, description, organization_type, is_blocked)
+VALUES (1, 'City of Antwerp Group',
+        'The City of Antwerp Group is a collective entity within the municipal administration of Antwerp, responsible for coordinating city services and initiatives',
         'GOVERNMENT', FALSE);
 
-INSERT INTO "installation" (organization_id, city, country, location)
-VALUES (1, 'Antwerp', 'Belgium', 'SCHOOL'),
-       (1, 'Antwerp', 'Belgium', 'UNIVERSITY'),
-       (1, 'Brussels', 'Belgium', 'LIBRARY');
+-- Insert into installation table with specific organization_id
+INSERT INTO "installation" (id, organization_id, city, country, location)
+VALUES (1, 1, 'Antwerp', 'Belgium', 'SCHOOL'),
+       (2, 1, 'Antwerp', 'Belgium', 'UNIVERSITY'),
+       (3, 1, 'Brussels', 'Belgium', 'LIBRARY');
 
-INSERT INTO "users" (first_name, last_name, username, password, is_blocked, role, organization_id, dtype)
-VALUES ('Hamed', 'Mahdavi', 'hamedAdmin', '$2a$10$znGn7kb5N/S4D2bc.veqEOFA5rfbZYNCeDT5CG5MCQ0Nh9hZHaiFa', FALSE,
+-- Insert into users table with specific organization_id and ids
+INSERT INTO "users" (id, first_name, last_name, username, password, is_blocked, role, organization_id, dtype)
+VALUES (1, 'Hamed', 'Mahdavi', 'hamedAdmin', '$2a$10$znGn7kb5N/S4D2bc.veqEOFA5rfbZYNCeDT5CG5MCQ0Nh9hZHaiFa', FALSE,
         'ORG_ADMIN', 1, 'DISC_ORG_ADMIN'),
-       ('Josiane', 'Popa', 'josie', '$2a$10$znGn7kb5N/S4D2bc.veqEOFA5rfbZYNCeDT5CG5MCQ0Nh9hZHaiFa', FALSE,
+       (2, 'Josiane', 'Popa', 'josie', '$2a$10$znGn7kb5N/S4D2bc.veqEOFA5rfbZYNCeDT5CG5MCQ0Nh9hZHaiFa', FALSE,
         'FACILITATOR', 1, 'ROLE_ORG_FACILITATOR');
 
-
-INSERT INTO "users" (first_name, last_name, username, password, is_blocked, block_expiration_time, role,
-                     dtype)
-VALUES ('hamed', 'mahdavi', 'votify', '$2a$10$znGn7kb5N/S4D2bc.veqEOFA5rfbZYNCeDT5CG5MCQ0Nh9hZHaiFa', FALSE, null,
+-- Insert another user with specific id
+INSERT INTO "users" (id, first_name, last_name, username, password, is_blocked, block_expiration_time, role, dtype)
+VALUES (3, 'hamed', 'mahdavi', 'votify', '$2a$10$znGn7kb5N/S4D2bc.veqEOFA5rfbZYNCeDT5CG5MCQ0Nh9hZHaiFa', FALSE, null,
         'PLATFORM_ADMIN', 'ROLE_PLATFORM_ADMIN');
 
-INSERT INTO "project" (deadline, project_status, start_data, organization_id, description, image_url, name)
-VALUES ('2024-06-30', 'ONGOING', '2024-05-23', 1,
+-- Insert into project table with specific organization_id
+INSERT INTO "project" (id, deadline, project_status, start_data, organization_id, description, image_url, name)
+VALUES (1, '2024-06-30', 'ONGOING', '2024-05-23', 1,
         'The Elections project aims to increase voter awareness and participation in the upcoming elections in Antwerp.',
         'https://habitatbroward.org/wp-content/uploads/2020/01/10-Benefits-Showing-Why-Education-Is-Important-to-Our-Society.jpg', 'Elections');
 
-INSERT INTO "subtheme" (project_id, name, description)
-VALUES (1, 'Elections 2024',
+-- Insert into subtheme table with specific project_id
+INSERT INTO "subtheme" (id, project_id, name, description)
+VALUES (1, 1, 'Elections 2024',
         'The Elections 2024 sub-theme focuses on increasing voter awareness and participation in the upcoming regional, federal, European, and municipal elections in Antwerp.'),
-       (1, 'European Elections',
+       (2, 1, 'European Elections',
         'The European Elections sub-theme focuses on increasing voter awareness and participation in the European elections.');
 
-INSERT INTO "statement" (statement)
-VALUES ('Antwerp will hold several important elections in 2024, including regional, federal, and European ones. Belgian nationals must vote, while EU and non-EU citizens must register.'),
-       ('The European elections on June 9, 2024, will elect representatives to the European Parliament. Belgian nationals and resident EU citizens aged 16+ can vote, with non-Belgian EU citizens needing to register.');
+-- Insert into statement table with specific id
+INSERT INTO "statement" (id, statement)
+VALUES (1, 'Antwerp will hold several important elections in 2024, including regional, federal, and European ones. Belgian nationals must vote, while EU and non-EU citizens must register.'),
+       (2, 'The European elections on June 9, 2024, will elect representatives to the European Parliament. Belgian nationals and resident EU citizens aged 16+ can vote, with non-Belgian EU citizens needing to register.');
 
-INSERT INTO "flow" (flow_type, is_active, subtheme_id, name)
-VALUES ('CIRCULAR', TRUE,  1, '2024 Elections Circular Flow'),
-       ('CIRCULAR', TRUE,  2, 'European Elections Circular Flow');
+-- Insert into flow table with specific subtheme_id
+INSERT INTO "flow" (flow_id, flow_type, is_active, subtheme_id, name)
+VALUES (1, 'CIRCULAR', TRUE, 1, '2024 Elections Circular Flow'),
+       (2, 'CIRCULAR', TRUE, 2, 'European Elections Circular Flow');
 
+-- Insert into statement table with specific flow_flow_id
+INSERT INTO "statement" (id, flow_flow_id, statement)
+VALUES (3, 1, 'Antwerp will hold several important elections in 2024, including regional, federal, and European ones. Belgian nationals must vote, while EU and non-EU citizens must register.'),
+       (4, 2, 'The European elections on June 9, 2024, will elect representatives to the European Parliament. Belgian nationals and resident EU citizens aged 16+ can vote, with non-Belgian EU citizens needing to register.');
 
-INSERT INTO "statement" (flow_flow_id,statement)
-VALUES (1,'Antwerp will hold several important elections in 2024, including regional, federal, and European ones. Belgian nationals must vote, while EU and non-EU citizens must register.'),
-       (2,'The European elections on June 9, 2024, will elect representatives to the European Parliament. Belgian nationals and resident EU citizens aged 16+ can vote, with non-Belgian EU citizens needing to register.');
-
-
--- for first flow 2024 Elections Circular Flow
+-- Insert into yes_no_question table with specific id and flow_flow_id
 INSERT INTO "yes_no_question" (id, flow_flow_id, question_content)
 VALUES
     (101, 1, 'Are you aware of the upcoming regional, federal, European, and municipal elections in Antwerp in 2024?'),
@@ -67,38 +92,21 @@ VALUES
     (117, 2, 'Do you think that young people’s interests are adequately represented in the European Parliament?'),
     (118, 2, 'Do you feel that the European Union effectively protects the rights of its citizens?');
 
+-- Insert into open_question table with specific id and flow_flow_id
 INSERT INTO "open_question" (id, flow_flow_id, question_content)
 VALUES
     (201, 1, 'What motivates you to participate in the elections?'),
     (202, 1, 'What factors might prevent you from participating in the elections?'),
     (203, 1, 'Where do you primarily get information about the upcoming elections?');
 
--- Uncomment and adjust the IDs as needed if you want to include these questions
---        (204, 2, 'What motivates you to participate in the elections?'),
---        (205, 2, 'What factors might prevent you from participating in the elections?'),
---        (206, 2, 'Where do you primarily get information about the upcoming elections?'),
---        (207, 2, 'What specific issues do you want the European Parliament to address?'),
---        (208, 2, 'How do you feel the European Union impacts your daily life?'),
---        (209, 2, 'What changes would you like to see in the way the European Union operates?'),
---        (210, 2, 'In what ways do you think the European Union could improve communication with its citizens?'),
---        (211, 2, 'What are your main concerns regarding the upcoming European elections?'),
---        (212, 2, 'How can the European Union better engage with young voters?'),
---        (213, 2, 'What sources do you trust the most for information about European politics?'),
---        (214, 2, 'How do you feel about the introduction of voting rights for 16 and 17-year-olds in the European elections?'),
---        (215, 2, 'What role do you think the European Parliament should play in global issues such as climate change and international security?'),
---        (216, 2, 'What improvements would you suggest for the European electoral process?');
-
+-- Insert into scale_question table with specific id and flow_flow_id
 INSERT INTO "scale_question" (id, flow_flow_id, question_content)
 VALUES
     (301, 1, 'How well-informed do you feel about the upcoming elections?'),
     (302, 2, 'How confident are you in your understanding of the European Unions role and functions?'),
     (303, 2, 'How likely are you to vote in the upcoming European elections?');
 
--- Uncomment and adjust the IDs as needed if you want to include these questions
---        (304, 2, 'How satisfied are you with the information available about the European candidates and their platforms?'),
---        (305, 2, 'How effective do you believe the European Union is in addressing global challenges like climate change?'),
---        (306, 2, 'How important do you think the European elections are for the future of the European Union?');
-
+-- Insert into scale_options table with specific option_number and question_id
 INSERT INTO "scale_options" (option_number, question_id, option_text)
 VALUES
     (101, 301, 'Not informed at all'),
@@ -119,30 +127,13 @@ VALUES
     (104, 303, 'Very likely'),
     (105, 303, 'Extremely likely');
 
--- Uncomment and adjust the IDs as needed if you want to include these options
---       (101, 304, 'Not satisfied at all'),
---       (102, 304, 'Slightly satisfied'),
---       (103, 304, 'Moderately satisfied'),
---       (104, 304, 'Very satisfied'),
---       (105, 304, 'Extremely satisfied'),
-
---       (101, 305, 'Not effective at all'),
---       (102, 305, 'Slightly effective'),
---       (103, 305, 'Moderately effective'),
---       (104, 305, 'Very effective'),
---       (105, 305, 'Extremely effective'),
-
---       (101, 306, 'Not important at all'),
---       (102, 306, 'Slightly important'),
---       (103, 306, 'Moderately important'),
---       (104, 306, 'Very important'),
---       (105, 306, 'Extremely important');
-
+-- Insert into single_choice_question table with specific id and flow_flow_id
 INSERT INTO "single_choice_question" (id, flow_flow_id, question_content)
 VALUES
     (401, 1, 'Where do you primarily get information about the upcoming elections?'),
     (402, 2, 'Where do you primarily get information about the upcoming elections?');
 
+-- Insert into choice table with specific id and value
 INSERT INTO "choice" (id, value)
 VALUES
     (101, 'Social media'),
@@ -186,6 +177,7 @@ VALUES
     (139, 'European Unions role in international relations and security'),
     (140, 'Social justice and equality issues');
 
+-- Insert into single_choice_question_possible_choices table with specific possible_choices_id and single_choice_question_id
 INSERT INTO "single_choice_question_possible_choices" (possible_choices_id, single_choice_question_id)
 VALUES
     (101, 401),
@@ -197,6 +189,7 @@ VALUES
     (118, 402),
     (119, 402);
 
+-- Insert into multiple_choice_question table with specific id and flow_flow_id
 INSERT INTO "multiple_choice_question" (id, flow_flow_id, question_content)
 VALUES
     (501, 1, 'What motivates you to participate in the elections? (Select all that apply)'),
@@ -206,6 +199,7 @@ VALUES
     (505, 2, 'What factors might prevent you from participating in the European elections? (Select all that apply)'),
     (506, 2, 'What issues are most important to you in the European elections?');
 
+-- Insert into multiple_choice_question_possible_choices table with specific multiple_choice_question_id and possible_choices_id
 INSERT INTO "multiple_choice_question_possible_choices" (multiple_choice_question_id, possible_choices_id)
 VALUES
     (501, 105),
