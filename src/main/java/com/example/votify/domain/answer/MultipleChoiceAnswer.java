@@ -1,10 +1,13 @@
 package com.example.votify.domain.answer;
 
-import com.example.votify.domain.question.MultipleChoiceQuestion;
 import jakarta.persistence.*;
 
 import java.util.List;
 
+/**
+ * Represents a multiple choice answer with selected choices.
+ * Inherits from the abstract Answer class and is mapped to a database table with a discriminator value.
+ */
 @Entity
 @DiscriminatorValue("MULTIPLE_CHOICE")
 public class MultipleChoiceAnswer extends Answer{

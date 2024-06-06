@@ -1,12 +1,13 @@
 package com.example.votify.domain.idea;
-
-
 import com.example.votify.domain.project.Subtheme;
 import jakarta.persistence.*;
-
 import java.time.LocalDateTime;
 import java.util.List;
-
+/**
+ * this is a proposal class with various attributes such as contact email, description, image URL, creation time,
+ * associated subtheme, comments, and reports. The Proposal class is mapped to a database table and includes
+ * relationships to Subtheme, Comment, and Report entities.
+ */
 @Entity
 public class Proposal {
 

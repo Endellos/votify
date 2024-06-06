@@ -3,6 +3,12 @@ package com.example.votify.domain.answer;
 import com.example.votify.domain.question.Question;
 import jakarta.persistence.*;
 
+
+/**
+this class represents a choice for a multiple choice question
+ */
+
+
 @Entity
 public class Choice {
     @Id

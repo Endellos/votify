@@ -8,7 +8,11 @@ import jakarta.persistence.*;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-
+/**
+ * this class is an abstract question in the Votify application.
+ * This class is designed to be inherited by specific types of questions.
+ * It includes fields for ID, content, and the associated flow.
+ */
 //Always 5 options
 @Entity
 public class ScaleQuestion extends Question{

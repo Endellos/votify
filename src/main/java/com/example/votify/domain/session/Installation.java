@@ -7,7 +7,10 @@ import org.hibernate.annotations.OnDelete;
 import org.hibernate.annotations.OnDeleteAction;
 
 import java.util.List;
-
+/**
+ * this class is representation of the installation associated with an organization.
+ * Includes details such as city, country, location, and related interaction sessions and installation flows.
+ */
 @Entity
 public class Installation {
     @Id

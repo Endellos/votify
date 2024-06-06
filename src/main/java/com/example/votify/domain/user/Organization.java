@@ -1,16 +1,18 @@
 package com.example.votify.domain.user;
 
-
-//import com.example.domain.ValueObjects.Address;
 import com.example.votify.domain.project.Project;
 import com.example.votify.domain.session.Installation;
 import jakarta.persistence.*;
-import org.hibernate.annotations.OnDelete;
-import org.hibernate.annotations.OnDeleteAction;
 
 import java.time.LocalDateTime;
 import java.util.List;
 
+/**
+ * creating an organization within the Votify application.
+ * Includes details such as name, description, type, block status, block expiration time,
+ * and associated projects, administrators, facilitators, and installations.
+ * organization has an administrator as a user and facilitators as users.
+ */
 @Entity
 public class Organization {
     @Id
@@ -32,7 +34,7 @@ public class Organization {
     @OneToOne(mappedBy = "organization", orphanRemoval = true)
     private OrganizationAdministrator organizationAdministrator;
 
-    @OneToMany(mappedBy = "organization",orphanRemoval = true)
+    @OneToMany(mappedBy = "organization", orphanRemoval = true)
     private List<Facilitator> facilitators;
 
     @OneToMany(orphanRemoval = true, mappedBy = "organization")
@@ -41,7 +43,7 @@ public class Organization {
     public Organization() {
     }
 
-    public Organization(Long id, String name, String description ) {
+    public Organization(Long id, String name, String description) {
         this.id = id;
         this.name = name;
         this.description = description;

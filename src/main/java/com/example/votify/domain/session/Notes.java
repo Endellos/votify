@@ -1,9 +1,13 @@
 package com.example.votify.domain.session;
-
 import jakarta.persistence.*;
 
-//Facilitator notes
-//possibly add creation time?
+
+/**
+ * this object is basically2 facilitator notes associated with an interaction session.
+ * Includes details such as education level, marital status, age, and text.
+ */
+
+
 @Entity
 public class Notes {
 

@@ -1,13 +1,15 @@
 package com.example.votify.domain.session;
-
-
 import com.example.votify.domain.project.Flow;
 import jakarta.persistence.*;
-
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
+
+/**
+ * this class represents an interaction session within an installation.
+ * Includes details such as start time, end time, associated notes, and related flows.
+ */
 @Entity
 //not to be confused with the Session
 public class InteractionSession {

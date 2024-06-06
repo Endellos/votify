@@ -9,7 +9,10 @@ import jakarta.persistence.OneToMany;
 
 import java.util.List;
 
-//Choose one option
+/**
+ * this class represents a single choice question.
+ * and it manages possible choices and single choice answers.
+ */
 @Entity
 public class SingleChoiceQuestion extends Question{
 

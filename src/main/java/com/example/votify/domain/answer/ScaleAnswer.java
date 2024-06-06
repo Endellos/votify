@@ -1,10 +1,11 @@
 package com.example.votify.domain.answer;
-import com.example.votify.domain.question.ScaleQuestion;
-import jakarta.persistence.DiscriminatorColumn;
 import jakarta.persistence.DiscriminatorValue;
 import jakarta.persistence.Entity;
-import jakarta.persistence.ManyToOne;
 
+/**
+ * this answer class an answer that uses a scale (e.g., 1 to 5).
+ * Inherits from the abstract Answer class and is mapped to a database table with a discriminator value.
+ */
 @Entity
 @DiscriminatorValue("SCALE_ANSWER")
 public class ScaleAnswer extends Answer{

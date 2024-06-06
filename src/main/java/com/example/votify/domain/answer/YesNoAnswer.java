@@ -1,7 +1,10 @@
 package com.example.votify.domain.answer;
 import jakarta.persistence.DiscriminatorValue;
 import jakarta.persistence.Entity;
-
+/**
+ * yes no answer class represents a yesno answer a yes/no answer.
+ * Inherits from the abstract Answer class and includes a boolean to represent the selected choice.
+ */
 
 @Entity
 @DiscriminatorValue("YES_NO_ANSWER")
