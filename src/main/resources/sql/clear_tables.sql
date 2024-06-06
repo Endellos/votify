@@ -1,12 +1,20 @@
-
--- Disable all triggers to avoid issues with foreign key constraints
-DO $$ DECLARE
-r RECORD;
-BEGIN
-FOR r IN (SELECT tablename FROM pg_tables WHERE schemaname = 'public') LOOP
-    EXECUTE 'ALTER TABLE ' || quote_ident(r.tablename) || ' DISABLE TRIGGER ALL';
-END LOOP;
-END $$;
+-- Disable triggers for all tables (list each table separately)
+ALTER TABLE organization DISABLE TRIGGER ALL;
+ALTER TABLE installation DISABLE TRIGGER ALL;
+ALTER TABLE users DISABLE TRIGGER ALL;
+ALTER TABLE project DISABLE TRIGGER ALL;
+ALTER TABLE subtheme DISABLE TRIGGER ALL;
+ALTER TABLE statement DISABLE TRIGGER ALL;
+ALTER TABLE flow DISABLE TRIGGER ALL;
+ALTER TABLE yes_no_question DISABLE TRIGGER ALL;
+ALTER TABLE open_question DISABLE TRIGGER ALL;
+ALTER TABLE scale_question DISABLE TRIGGER ALL;
+ALTER TABLE scale_options DISABLE TRIGGER ALL;
+ALTER TABLE single_choice_question DISABLE TRIGGER ALL;
+ALTER TABLE choice DISABLE TRIGGER ALL;
+ALTER TABLE single_choice_question_possible_choices DISABLE TRIGGER ALL;
+ALTER TABLE multiple_choice_question DISABLE TRIGGER ALL;
+ALTER TABLE multiple_choice_question_possible_choices DISABLE TRIGGER ALL;
 
 -- Truncate all relevant tables
 TRUNCATE TABLE organization CASCADE;
@@ -26,11 +34,20 @@ TRUNCATE TABLE single_choice_question_possible_choices CASCADE;
 TRUNCATE TABLE multiple_choice_question CASCADE;
 TRUNCATE TABLE multiple_choice_question_possible_choices CASCADE;
 
--- Re-enable all triggers
-DO $$ DECLARE
-r RECORD;
-BEGIN
-FOR r IN (SELECT tablename FROM pg_tables WHERE schemaname = 'public') LOOP
-    EXECUTE 'ALTER TABLE ' || quote_ident(r.tablename) || ' ENABLE TRIGGER ALL';
-END LOOP;
-END $$;
+-- Re-enable triggers for all tables
+ALTER TABLE organization ENABLE TRIGGER ALL;
+ALTER TABLE installation ENABLE TRIGGER ALL;
+ALTER TABLE users ENABLE TRIGGER ALL;
+ALTER TABLE project ENABLE TRIGGER ALL;
+ALTER TABLE subtheme ENABLE TRIGGER ALL;
+ALTER TABLE statement ENABLE TRIGGER ALL;
+ALTER TABLE flow ENABLE TRIGGER ALL;
+ALTER TABLE yes_no_question ENABLE TRIGGER ALL;
+ALTER TABLE open_question ENABLE TRIGGER ALL;
+ALTER TABLE scale_question ENABLE TRIGGER ALL;
+ALTER TABLE scale_options ENABLE TRIGGER ALL;
+ALTER TABLE single_choice_question ENABLE TRIGGER ALL;
+ALTER TABLE choice ENABLE TRIGGER ALL;
+ALTER TABLE single_choice_question_possible_choices ENABLE TRIGGER ALL;
+ALTER TABLE multiple_choice_question ENABLE TRIGGER ALL;
+ALTER TABLE multiple_choice_question_possible_choices ENABLE TRIGGER ALL;
