@@ -50,6 +50,15 @@ docker run -d --name test-db -p 12223:5432 -e POSTGRES_DB=votify-test -e POSTGRE
 - **Username:** `hamedAdmin`
 - **Password:** `test`
 
+
+# if you want to login as a facilitator you can use the following account:
+- **Username: josie
+- **Password: test
+- there you can see a list of installations and then you can cjhoose the installation and start the flow.
+- you can start answering questions of the flow
+
+
+
 ### if you decided to register password need tohave the following pattern: @Admin1234
 ### username can be your email address
 
@@ -78,8 +87,6 @@ In each page, there is a small navbar by which you can easily go back to the pro
 
 - If you click on the home page, you will be redirected to the settings panel again.
 - If you click on the projects, you will be redirected to the projects page where you can see the list of projects that the organization has. Here, you can add a new project by clicking on the new project button.
-
-
 
 When you click on the new project, you can see a form that contains 4 input fields:
 - Title
