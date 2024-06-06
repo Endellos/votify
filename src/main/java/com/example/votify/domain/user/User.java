@@ -3,13 +3,18 @@ package com.example.votify.domain.user;
 import jakarta.persistence.*;
 
 import java.time.LocalDateTime;
+/**
+ * this is the super class for user entities.
+ * 3 types of user are inheriting this class: Facilitator, PlatformAdmin, and OrganizationAdmin.
+ * it includes common details such as first name, last name, email, password, and block status.
+ *
+ */
 
 @Entity
 @Table(name = "users")
 @Inheritance(strategy = InheritanceType.SINGLE_TABLE)
 @DiscriminatorColumn(name = "dtype", discriminatorType = DiscriminatorType.STRING)
 
-//make it abstract
 public abstract class User {
 
     @Id
@@ -139,7 +144,6 @@ public abstract class User {
                 ", lastName='" + lastName + '\'' +
                 ", emailAsUsername='" + username + '\'' +
                 ", password='" + password + '\'' +
-//                ", address=" + address +
                 ", isBlocked=" + isBlocked +
                 '}';
     }

@@ -4,10 +4,7 @@ import com.example.votify.domain.project.Flow;
 import jakarta.persistence.*;
 
 @Entity
-@Table(
-        name = "installation_flows",
-        uniqueConstraints = {
-                @UniqueConstraint(columnNames = {"flows_id", "installation_id"})
+@Table(name = "installation_flows", uniqueConstraints = { @UniqueConstraint(columnNames = {"flows_id", "installation_id"})
         }
 )
 public class InstallationFlow {

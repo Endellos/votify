@@ -1,10 +1,10 @@
 package com.example.votify.domain.answer;
-import com.example.votify.domain.question.OpenQuestion;
-import jakarta.persistence.DiscriminatorColumn;
 import jakarta.persistence.DiscriminatorValue;
 import jakarta.persistence.Entity;
-import jakarta.persistence.ManyToOne;
-
+/**
+ * this class an open-ended answer with a text response.
+ * Inherits from the abstract Answer class and is mapped to a database table with a discriminator value.
+ */
 @Entity
 @DiscriminatorValue("OPEN_ANSWER")
 public class OpenAnswer extends Answer{

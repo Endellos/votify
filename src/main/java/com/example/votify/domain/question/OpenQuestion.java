@@ -4,9 +4,12 @@ import com.example.votify.domain.answer.OpenAnswer;
 import jakarta.persistence.Entity;
 import jakarta.persistence.FetchType;
 import jakarta.persistence.OneToMany;
-
 import java.util.List;
 
+/**
+ * this is an Open question class to create an object of  an open question.
+ * it manages a list of open answers.
+ */
 @Entity
 public class OpenQuestion extends Question{
 

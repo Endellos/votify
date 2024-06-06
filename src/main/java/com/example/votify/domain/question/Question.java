@@ -5,7 +5,11 @@ import com.example.votify.domain.project.Flow;
 import jakarta.persistence.*;
 
 import java.util.List;
-import java.util.Objects;
+
+/**
+ * this is the question super class.
+ * it manages the question content and the flow that the question belongs to.
+ */
 
 @Entity
 @Inheritance(strategy = InheritanceType.TABLE_PER_CLASS)
@@ -16,9 +20,6 @@ public abstract class Question {
     private String questionContent;
     @ManyToOne
     private Flow flow;
-
-
-
 
     public Question() {
     }

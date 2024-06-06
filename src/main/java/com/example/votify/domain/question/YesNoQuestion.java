@@ -6,6 +6,10 @@ import jakarta.persistence.FetchType;
 import jakarta.persistence.OneToMany;
 
 import java.util.List;
+/** this class represents a yes and no question extends Question
+ * it holds informations like the question content and it extends the super class called question
+ * it has an add answer method in order to ad an answer to the question
+ */
 
 @Entity
 public class YesNoQuestion extends Question{

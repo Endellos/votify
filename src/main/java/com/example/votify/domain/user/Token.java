@@ -3,7 +3,10 @@ package com.example.votify.domain.user;
 import jakarta.persistence.*;
 
 import java.time.LocalDateTime;
-
+/**
+ * mkaes a token used for authentication or authorization.
+ * Includes details such as the token string, associated facilitator ID, and expiration timestamp.
+ */
 @Entity
 public class Token {
     @Id

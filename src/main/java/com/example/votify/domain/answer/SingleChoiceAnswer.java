@@ -1,9 +1,12 @@
 package com.example.votify.domain.answer;
-
 import jakarta.persistence.Entity;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 
+/**
+ * Represents a single choice answer.
+ * Inherits from the abstract Answer class and includes a selected choice.
+ */
 @Entity
 public class SingleChoiceAnswer extends Answer{
 

@@ -7,9 +7,11 @@ import jakarta.persistence.FetchType;
 import jakarta.persistence.OneToMany;
 import java.util.ArrayList;
 import java.util.List;
-
+/**
+ * this is the multiple choice question.
+ * it manages possible choices to the multiple choice questions ,and multiple choice answers.
+ */
 @Entity
-//Choose one or more
 public class MultipleChoiceQuestion extends Question{
 
     @OneToMany(fetch = FetchType.EAGER, orphanRemoval = true)

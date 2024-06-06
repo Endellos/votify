@@ -1,7 +1,10 @@
 package com.example.votify.domain.user;
 
 import jakarta.persistence.*;
-
+/**
+ * represents an organization administrator user.
+ * Inherits from the User class and includes an association with an organization.
+ */
 @Entity
 @DiscriminatorValue("DISC_ORG_ADMIN")
 public class OrganizationAdministrator extends User {

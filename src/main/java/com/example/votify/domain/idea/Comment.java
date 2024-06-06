@@ -1,7 +1,10 @@
 package com.example.votify.domain.idea;
 
 import jakarta.persistence.*;
-
+/**
+ * this comment class a comment on a proposal.
+ * it includes fields for ID, email, text, and the associated proposal.
+ */
 @Entity
 public class Comment {
     @Id

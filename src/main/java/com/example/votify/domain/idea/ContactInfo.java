@@ -3,7 +3,10 @@ package com.example.votify.domain.idea;
 import com.example.votify.domain.project.Subtheme;
 import jakarta.persistence.*;
 
-import java.util.List;
+/**
+ * this contact information class contact information.
+ * Includes fields for ID, email, and associated subtheme.
+ */
 
 @Entity
 public class ContactInfo {
