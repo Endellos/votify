@@ -55,8 +55,16 @@ dependencies {
 
 }
 
-
-
 tasks.named('test') {
     useJUnitPlatform()
+}
+
+
+def isProductionProfile = project.hasProperty('spring.profiles.active') && project.property('spring.profiles.active') == 'production'
+
+processResources {
+    if (isProductionProfile) {
+        exclude '**/*'
+        include '**/*.properties'
+    }
 }
