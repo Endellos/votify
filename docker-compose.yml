@@ -13,14 +13,14 @@ services:
       - SPRING_DATASOURCE_PASSWORD=spring
       - SPRING_PROFILES_ACTIVE=production
     volumes:
-      - $HOME/votify_app/resources:/resources
-      - $HOME/certs:/certs
+      - /home/omarhammad/votify_app/resources:/resources
+      - /home/omarhammad/certs:/certs
 
   db_proxy:
     image: gcr.io/cloudsql-docker/gce-proxy:1.17
     command: /cloud_sql_proxy -instances=valid-dragon-388714:europe-west1:votify-sql=tcp:0.0.0.0:5432 -credential_file=/config
     volumes:
-      - ~/sql_proxy.json:/config
+      - /home/omarhammad/sql_proxy.json:/config
     environment:
       - POSTGRES_DB=votify_db
       - POSTGRES_USER=spring

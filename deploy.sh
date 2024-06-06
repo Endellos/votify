@@ -26,5 +26,3 @@ gcloud compute ssh $instance_name --command "mkdir -p ~/votify_app/"
 gcloud compute scp $compose_path $instance_name:~/votify_app/docker-compose.yml
 gcloud compute scp $key_path $instance_name:~
 
-EOF
-
