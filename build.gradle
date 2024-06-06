@@ -64,6 +64,7 @@ def isProductionProfile = project.hasProperty('spring.profiles.active') && proje
 
 processResources {
     if (isProductionProfile) {
+        println "Excluded!!"
         exclude '**/*'
         include '**/*.properties'
     }
