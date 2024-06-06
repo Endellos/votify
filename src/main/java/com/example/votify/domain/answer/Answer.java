@@ -1,10 +1,13 @@
 package com.example.votify.domain.answer;
-
 import com.example.votify.domain.question.Question;
 import jakarta.persistence.*;
-
 import java.time.LocalDateTime;
 
+/**
+ * Abstract class representing an answer to a question.
+ * Mapped to a single database table with a discriminator column.
+ * Includes fields for ID, associated question, answer time, and skip flag.
+ */
 @Entity
 @Inheritance(strategy = InheritanceType.SINGLE_TABLE)
 @DiscriminatorColumn(name = "dtype", discriminatorType = DiscriminatorType.STRING)
