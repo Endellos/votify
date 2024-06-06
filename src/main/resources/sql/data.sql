@@ -234,3 +234,7 @@ VALUES
     (506, 138),
     (506, 139),
     (506, 140);
+
+INSERT INTO installation_flows(id,flows_id,installation_id)
+values (1,1,2),
+       (2,2,2);
