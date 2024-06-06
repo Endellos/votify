@@ -1,4 +1,4 @@
-package com.example;
+package com.example.votify.config;
 
 import com.google.api.gax.core.FixedCredentialsProvider;
 import com.google.auth.oauth2.GoogleCredentials;
@@ -13,6 +13,10 @@ import org.springframework.core.io.ClassPathResource;
 
 import java.io.IOException;
 import java.util.List;
+
+/**
+this class is a bean used by viison service for content moderation
+*/
 
 @Configuration
 public class GcpConfiguration {
