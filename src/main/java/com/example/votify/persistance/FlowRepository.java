@@ -1,6 +1,6 @@
 package com.example.votify.persistance;
+
 import com.example.votify.domain.project.Flow;
-import com.example.votify.domain.project.FlowType;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 

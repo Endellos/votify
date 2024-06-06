@@ -11,7 +11,6 @@ import java.util.List;
 public interface MultipleChoiceQuestionRepository extends JpaRepository<MultipleChoiceQuestion, Long> {
 
 
-
     void deleteAllByFlowId(Long flowId);
 
     List<MultipleChoiceQuestion> findAllByFlowId(Long flowId);

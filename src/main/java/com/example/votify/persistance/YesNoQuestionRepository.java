@@ -1,4 +1,5 @@
 package com.example.votify.persistance;
+
 import com.example.votify.domain.question.YesNoQuestion;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
@@ -14,5 +15,4 @@ public interface YesNoQuestionRepository extends JpaRepository<YesNoQuestion, Lo
 
     void deleteAllByFlow_Id(Long flowId);
 
-    List<YesNoQuestion> findByFlowId(Long flowId);
 }

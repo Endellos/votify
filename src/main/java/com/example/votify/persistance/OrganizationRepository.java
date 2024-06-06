@@ -10,7 +10,7 @@ import org.springframework.stereotype.Repository;
 import java.util.Optional;
 
 @Repository
-public interface OrganizationRepository extends JpaRepository<Organization, Long>{
+public interface OrganizationRepository extends JpaRepository<Organization, Long> {
 
     @Query("SELECT DISTINCT o FROM Organization o " +
             "LEFT JOIN FETCH o.projects p " +
