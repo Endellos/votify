@@ -43,7 +43,7 @@ setup:
 
     # Create a virtual machine instance in Google Cloud
     - echo "Creating a virtual machine instance"
-    - gcloud compute instances create web-vm
+    - gcloud compute instances create votify-vm
       --zone=europe-west1-b
       --machine-type=e2-micro
       --image-family=ubuntu-2004-lts
@@ -128,10 +128,10 @@ deploy:
     - docker push $DOCKER_HUB_USERNAME/votify:latest
 
     # log into the  the VM instance then copy all resources from the bucket to the VM and make the docker-compose up again
-    - gcloud compute ssh $VM_USER@web-vm --zone=europe-west1-b --command="mkdir -p \$HOME/votify_app/resources"
-    - gcloud compute ssh $VM_USER@web-vm --zone=europe-west1-b --command="gsutil -m rsync -r gs://votify_resources_bucket/resources/ \$HOME/votify_app/resources/"
-    - gcloud compute ssh $VM_USER@web-vm --zone=europe-west1-b --command="docker system prune -af --volumes"
-    - gcloud compute ssh $VM_USER@web-vm --zone=europe-west1-b --command="cd \$HOME/votify_app/ && docker-compose up -d --force-recreate"
+    - gcloud compute ssh $VM_USER@votify-vm --zone=europe-west1-b --command="mkdir -p \$HOME/votify_app/resources"
+    - gcloud compute ssh $VM_USER@votify-vm --zone=europe-west1-b --command="gsutil -m rsync -r gs://votify_resources_bucket/resources/ \$HOME/votify_app/resources/"
+    - gcloud compute ssh $VM_USER@votify-vm --zone=europe-west1-b --command="docker system prune -af --volumes"
+    - gcloud compute ssh $VM_USER@votify-vm --zone=europe-west1-b --command="cd \$HOME/votify_app/ && docker-compose up -d --force-recreate"
 
 
 
@@ -151,7 +151,7 @@ destroy:
     - gcloud config set project valid-dragon-388714
 
     # delete the vm instance
-    - gcloud compute instances delete web-vm --zone=europe-west1-b --quiet
+    - gcloud compute instances delete votify-vm --zone=europe-west1-b --quiet
 
     # delete the resources from the bucker
     - gsutil rm -r gs://votify_resources_bucket/resources/
