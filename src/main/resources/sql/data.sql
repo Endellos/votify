@@ -1,3 +1,4 @@
+BEGIN ;
 TRUNCATE TABLE "scale_options" CASCADE;
 TRUNCATE TABLE "choice" CASCADE;
 TRUNCATE TABLE "yes_no_question" CASCADE;
@@ -238,3 +239,4 @@ VALUES
 INSERT INTO installation_flows(id,flows_id,installation_id)
 values (1,1,2),
        (2,2,2);
+COMMIT;
