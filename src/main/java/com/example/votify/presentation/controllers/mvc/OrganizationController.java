@@ -1,4 +1,5 @@
 package com.example.votify.presentation.controllers.mvc;
+
 import com.example.votify.domain.user.Organization;
 import com.example.votify.domain.user.OrganizationAdministrator;
 import com.example.votify.domain.user.User;
@@ -29,6 +30,7 @@ public class OrganizationController {
     private final OrganizationService organizationService;
     private final UserService userService;
     private final Logger logger = LoggerFactory.getLogger(this.getClass());
+
     @Autowired
     public OrganizationController(OrganizationService organizationService, UserService userService) {
         this.organizationService = organizationService;
@@ -36,7 +38,7 @@ public class OrganizationController {
     }
 
     @GetMapping("/statistics")
-    public String getStatistics(Model model,@AuthenticationPrincipal CustomUser user ){
+    public String getStatistics(Model model, @AuthenticationPrincipal CustomUser user) {
         model.addAttribute("organizationName", organizationService.getOrganizationById(user.getOrganizationId()).getName());
         return "/organization/organization-statistics";
     }
@@ -44,69 +46,60 @@ public class OrganizationController {
     @GetMapping
     public String getOrganization(Model model, @AuthenticationPrincipal CustomUser user) {
         final Organization organization = organizationService.getOrganizationById(user.getOrganizationId());
-        model.addAttribute("organization", new OrganizationViewModel(organization.getName(), organization.getDescription(),organization.getOrganizationType().name()));
+        model.addAttribute("organization", new OrganizationViewModel(organization.getName(), organization.getDescription(), organization.getOrganizationType().name()));
         return "/organization/organization";
     }
 
     @GetMapping("/facilitators")
-    public String getFacilitator(Model model, @AuthenticationPrincipal CustomUser user){
+    public String getFacilitator(Model model, @AuthenticationPrincipal CustomUser user) {
         final List<User> facilitators = userService.getFacilitatorsByOrganization(user.getOrganizationId());
-        final List<FacilitatorViewModel> facilitatorViewModels = facilitators
-                .stream()
-                .map(f -> new FacilitatorViewModel(f.getUsername())).toList();
+        final List<FacilitatorViewModel> facilitatorViewModels = facilitators.stream().map(f -> new FacilitatorViewModel(f.getUsername())).toList();
 
         final Organization organization = organizationService.getOrganizationById(user.getOrganizationId());
-        model.addAttribute("organization", new OrganizationViewModel(organization.getName(), organization.getDescription(),organization.getOrganizationType().name()));
+        model.addAttribute("organization", new OrganizationViewModel(organization.getName(), organization.getDescription(), organization.getOrganizationType().name()));
         model.addAttribute("facilitators", facilitatorViewModels);
         return "/organization/organization-facilitators";
     }
 
 
     @PostMapping("/register")
-    public String registerOrganizationWithAdministrator(
-            @Valid OrganizationRegisterViewModel organizationRegisterViewModel, BindingResult errors) {
+    public String registerOrganizationWithAdministrator(@Valid OrganizationRegisterViewModel organizationRegisterViewModel, BindingResult errors) {
 
         if (errors.hasErrors()) {
             logger.error(errors.toString());
             return "/organization/organization-register";
         }
 
-        organizationService.registerOrganizationWithAdministrator(
-                new Organization(
-                        organizationRegisterViewModel.getOrganizationName(),
-                        organizationRegisterViewModel.getOrganizationType()
-                ),
-                new OrganizationAdministrator(
-                        organizationRegisterViewModel.getFirstName(),
-                        organizationRegisterViewModel.getLastName(),
-                        organizationRegisterViewModel.getEmail(),
-                        organizationRegisterViewModel.getPassword()
-                )
-        );
+        organizationService.registerOrganizationWithAdministrator(new Organization(organizationRegisterViewModel.getOrganizationName(), organizationRegisterViewModel.getOrganizationType()), new OrganizationAdministrator(organizationRegisterViewModel.getFirstName(), organizationRegisterViewModel.getLastName(), organizationRegisterViewModel.getEmail(), organizationRegisterViewModel.getPassword()));
         return "/organization/organization-register";
     }
 
-//    Votify Admin view
+    //    Votify Admin view
     @GetMapping("/all-organizations")
     public String allOrgs(Model model) {
         model.addAttribute("organizations", organizationService.getAllOrganizations());
         return "organization/all-organizations";
     }
 
+
+
     @GetMapping("/all-organizations/{id}")
     public String oneOrg(Model model, @PathVariable Long id) {
-        var org = organizationService.getOrganizationById(id);
-        if (org == null) {
+        Organization org;
+        try {
+            org = organizationService.getOrganizationById(id);
+            model.addAttribute("organization", org);  // Pass the retrieved organization to the view
+            return "organization/one-organization";
+        } catch (Exception e) {
             model.addAttribute("errorCode", "404");
             model.addAttribute("errorMessage", "Organization not found!");
             return "error";
         }
-        model.addAttribute("organization", org);  // Pass the retrieved organization to the view
-        return "organization/one-organization.html";
     }
 
+
     @GetMapping("/statistics-admin")
-    public String getStatisticsAdmin(){
+    public String getStatisticsAdmin() {
         return "/statistics";
     }
 

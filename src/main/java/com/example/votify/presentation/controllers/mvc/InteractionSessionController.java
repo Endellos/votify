@@ -1,7 +1,6 @@
 package com.example.votify.presentation.controllers.mvc;
 
 
-import com.example.votify.domain.session.Installation;
 import com.example.votify.presentation.viewModels.NotesViewModel;
 import com.example.votify.security.CustomUser;
 import com.example.votify.service.contracts.InteractionSessionService;
@@ -17,8 +16,6 @@ import org.springframework.web.bind.annotation.RequestMapping;
 public class InteractionSessionController {
 
     private final InteractionSessionService interactionSessionService;
-
-
 
     public InteractionSessionController(InteractionSessionService interactionSessionService) {
         this.interactionSessionService = interactionSessionService;
