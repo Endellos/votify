@@ -1,7 +1,6 @@
 package com.example.votify.service.contracts;
 
 import com.example.votify.domain.session.InteractionSession;
-import com.example.votify.domain.session.Notes;
 import com.example.votify.presentation.dtos.sessionDTOs.AddNotesDTO;
 
 import java.util.List;

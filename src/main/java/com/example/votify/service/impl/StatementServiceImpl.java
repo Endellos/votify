@@ -16,10 +16,6 @@ public class StatementServiceImpl implements StatementService {
     }
 
 
-    @Override
-    public Statement getStatementById(Long flowId) {
-        return statementRepository.findById(flowId).orElse(null);
-    }
 
     @Override
     public Statement findStatementByFlowId(Long flowId) {

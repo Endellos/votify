@@ -21,11 +21,6 @@ public class SingleChoiceQuestionServiceImpl implements SingleChoiceQuestionServ
 
 
     @Override
-    public List<SingleChoiceQuestion> findByFlowId(Long flowId) {
-        return singleChoiceQuestionRepository.findByFlowId(flowId);
-    }
-
-    @Override
     public List<SingleChoiceQuestion> findAllByFlowId(Long id) {
         return singleChoiceQuestionRepository.findAllByFlow_Id(id);
     }

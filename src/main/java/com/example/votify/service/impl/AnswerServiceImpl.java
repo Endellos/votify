@@ -32,21 +32,6 @@ public class AnswerServiceImpl implements AnswerService {
         this.choiceService = choiceService;
     }
 
-    @Override
-    public Answer createAnswer(Answer answer) {
-        return answerRepository.save(answer);
-    }
-
-    @Override
-    public Answer getAnswerById(Long id) {
-        return null;
-    }
-
-    @Override
-    public Answer getAnswerByQuestionId(Long questionId) {
-        return null;
-    }
-
 
     @Override
     public List<Answer> getAllAnswer() {
@@ -166,10 +151,10 @@ public class AnswerServiceImpl implements AnswerService {
     public void skipQuestion(Long questionId) {
         try {
             var question = questionService.getQuestionById(questionId);
-          var answer =  createAnswerForQuestion(question);
-          answer.setSkipped(true);
-          answer.setAnswerDateTime(LocalDateTime.now());
-          answer.setQuestion(question);
+            var answer = createAnswerForQuestion(question);
+            answer.setSkipped(true);
+            answer.setAnswerDateTime(LocalDateTime.now());
+            answer.setQuestion(question);
             question.addAnswer(answer);
             save(answer);
         } catch (EntityNotFoundException e) {
@@ -192,7 +177,8 @@ public class AnswerServiceImpl implements AnswerService {
             return new OpenAnswer();
         } else {
             // Return a generic answer if no specific type is required
-            return new Answer() {};
+            return new Answer() {
+            };
         }
     }
 

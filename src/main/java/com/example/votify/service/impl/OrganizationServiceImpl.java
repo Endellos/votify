@@ -2,6 +2,7 @@ package com.example.votify.service.impl;
 
 import com.example.votify.domain.user.OrganizationAdministrator;
 import com.example.votify.domain.user.Organization;
+import com.example.votify.domain.user.OrganizationType;
 import com.example.votify.domain.user.User;
 import com.example.votify.exceptions.EntityNotFoundException;
 import com.example.votify.persistance.InstallationRepository;
@@ -49,7 +50,7 @@ public class OrganizationServiceImpl implements OrganizationService {
 
     @Override
     public Organization getOrganizationById(Long id) {
-        return organizationRepository.findById(id).orElse(null);
+        return organizationRepository.findById(id).orElseThrow(()-> new EntityNotFoundException("Organization not found!"));
     }
 
     @Override
@@ -62,7 +63,10 @@ public class OrganizationServiceImpl implements OrganizationService {
     }
 
     @Override
-    public void updateOrganization(Organization organization, String description, String orgType) {
+    public void updateOrganization(Organization organization, String description, OrganizationType orgType) {
+        organization.setDescription(description);
+        organization.setOrganizationType(orgType);
+        organizationRepository.save(organization);
 
     }
 

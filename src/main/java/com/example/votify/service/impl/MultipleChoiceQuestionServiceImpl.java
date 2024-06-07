@@ -33,14 +33,6 @@ public class MultipleChoiceQuestionServiceImpl implements MultipleChoiceQuestion
                 choiceService.deleteById(choice.getId());
             }
         }
-////        deleting multiple choice answers
-//        for (MultipleChoiceQuestion multipleChoiceQuestion : multipleChoiceQuestions) {
-//            for (MultipleChoiceAnswer multipleChoiceAnswer : multipleChoiceQuestion.getAnswers()) {
-//
-//            }
-//        }
-
-
 
         multipleChoiceQuestionRepository.deleteAllByFlowId(flowId);
     }

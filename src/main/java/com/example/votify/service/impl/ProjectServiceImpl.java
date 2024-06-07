@@ -55,36 +55,9 @@ public class ProjectServiceImpl implements ProjectService {
 
 
 
-//    @Transactional
-//    @Override
-//    public void deleteProjectById(Long id) {
-//        final Project project = projectRepository.findById(id).orElseThrow(() -> new ProjectNotFoundException("Project not found"));
-//        final List<Subtheme> subThemes = project.getSubthemes();
-//        final List<Flow> flows = subThemes.stream().map(Subtheme::getFlows).flatMap(List::stream).toList();
-//        final List<Statement> statementList = flows.stream().map(Flow::getStatement).toList();
-//        final List<Proposal> proposals = subThemes.stream().map(Subtheme::getProposals).flatMap(List::stream).toList();
-//        final ContactInfo contactInfo = proposals.stream().map(Proposal::getContactInfo).findFirst().orElse(null);
-//        final List<Question> questions = flows.stream().map(Flow::getQuestionList).flatMap(List::stream).toList();
-//        final List<Answer> answers = questions.stream().map(Question::getGenericAnswers).flatMap(List::stream).toList();
-//
-//        List<MultipleChoiceQuestion> multipleChoiceQuestions = multipleChoiceQuestionService.findAll();
-//
-//
-//
-//
-//
-////        delete all multiple choice questions
-//
-//
-//        projectRepository.deleteById(id);
-//
-//
-//    }
-
 
     @Transactional
     @Override
-//    TODO: REFACTOR
     public void deleteProjectById(Long id) {
 
         final Project project = projectRepository.findById(id)
@@ -117,12 +90,6 @@ public class ProjectServiceImpl implements ProjectService {
         projectRepository.deleteById(id);
     }
 
-
-
-    @Override
-    public Project updateProject(Project project) {
-        return projectRepository.save(project);
-    }
 
     @Override
     public Project getProjectById(Long id) {

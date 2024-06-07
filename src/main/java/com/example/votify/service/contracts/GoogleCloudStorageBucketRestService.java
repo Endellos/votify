@@ -5,6 +5,5 @@ import java.net.URL;
 import java.util.concurrent.CompletableFuture;
 public interface GoogleCloudStorageBucketRestService {
     CompletableFuture<String> uploadFile(MultipartFile file);
-    CompletableFuture<Boolean> deleteFile(String blobName);
     URL generateSignedUrl(String blobName, int durationMinutes);
 }

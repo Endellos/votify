@@ -49,13 +49,6 @@ public class GoogleCloudStorageBucketRestServiceImpl implements GoogleCloudStora
         }
     }
 
-    @Async
-    public CompletableFuture<Boolean> deleteFile(String blobName) {
-        BlobId blobId = BlobId.of(BUCKET_NAME, blobName);
-        boolean result = googleCloudStorage.delete(blobId);
-        return CompletableFuture.completedFuture(result);
-    }
-
     public URL generateSignedUrl(String blobName, int durationMinutes) {
         BlobId blobId = BlobId.of(BUCKET_NAME, blobName);
         return googleCloudStorage.signUrl(BlobInfo.newBuilder(blobId).build(), durationMinutes,

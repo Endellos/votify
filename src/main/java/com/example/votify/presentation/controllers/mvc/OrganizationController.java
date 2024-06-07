@@ -43,7 +43,7 @@ public class OrganizationController {
     @GetMapping
     public String getOrganization(Model model, @AuthenticationPrincipal CustomUser user) {
         final Organization organization = organizationService.getOrganizationById(user.getOrganizationId());
-        model.addAttribute("organization", new OrganizationViewModel(organization.getName(), organization.getDescription()));
+        model.addAttribute("organization", new OrganizationViewModel(organization.getName(), organization.getDescription(),organization.getOrganizationType().name()));
         return "/organization/organization";
     }
 
@@ -55,7 +55,7 @@ public class OrganizationController {
                 .map(f -> new FacilitatorViewModel(f.getUsername())).toList();
 
         final Organization organization = organizationService.getOrganizationById(user.getOrganizationId());
-        model.addAttribute("organization", new OrganizationViewModel(organization.getName(), organization.getDescription()));
+        model.addAttribute("organization", new OrganizationViewModel(organization.getName(), organization.getDescription(),organization.getOrganizationType().name()));
         model.addAttribute("facilitators", facilitatorViewModels);
         return "/organization/organization-facilitators";
     }

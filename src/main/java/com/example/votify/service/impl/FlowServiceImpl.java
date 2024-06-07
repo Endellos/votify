@@ -111,37 +111,6 @@ public class FlowServiceImpl implements FlowService {
     }
 
 
-//    TODO: FIX THIS
-//    @Override
-//    public Flow addNoteToTheFlow(Flow flow, Notes notes) {
-//        List<Notes> notesList = flow.getNotes();
-//        notesList.add(notes);
-//        flow.setNotes(notesList);
-//        flowRepository.save(flow);
-//        return flow;
-//    }
-
-
-    @Override
-    public Flow addStatementToTheFlow(Long flowId, Statement statement) {
-        Flow flow = flowRepository.getFlowById(flowId).orElse(null);
-        flow.setStatement(statement);
-        flowRepository.save(flow);
-        return flow;
-    }
-
-
-    @Override
-    public Flow addQuestionToTheFlow(Long flowId, Question questionList) {
-        Flow flow = flowRepository.getFlowById(flowId).orElse(null);
-        List<Question> questions = flow.getQuestionList();
-        questions.add(questionList);
-        flow.setQuestionList(questions);
-        flowRepository.save(flow);
-        return flow;
-    }
-
-
     @Override
     public void deleteFlow(Long id) {
 
@@ -183,14 +152,6 @@ public class FlowServiceImpl implements FlowService {
         flowRepository.deleteById(id);
     }
 
-    @Override
-    public Flow addSubthemeToTheFlow(Long flowId, Subtheme subTheme) {
-        Flow flow = flowRepository.getFlowById(flowId).orElse(null);
-        flow.setSubtheme(subTheme);
-        flowRepository.save(flow);
-        return flow;
-
-    }
 
     @Override
     public List<Flow> getAllFlowsForOrg(Long organizationId) {

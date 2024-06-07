@@ -4,9 +4,12 @@ public class OrganizationViewModel {
     private String name;
     private String description;
 
-    public OrganizationViewModel(String name, String description) {
+    private String organizationType;
+
+    public OrganizationViewModel(String name, String description, String organizationType) {
         this.name = name;
         this.description = description;
+        this.organizationType = organizationType;
     }
 
     public String getName() {
@@ -25,4 +28,11 @@ public class OrganizationViewModel {
         this.description = description;
     }
 
+    public String getOrganizationType() {
+        return organizationType;
+    }
+
+    public void setOrganizationType(String organizationType) {
+        this.organizationType = organizationType;
+    }
 }

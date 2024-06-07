@@ -1,5 +1,6 @@
 package com.example.votify.presentation.controllers.rest;
 import com.example.votify.domain.user.Organization;
+import com.example.votify.domain.user.OrganizationType;
 import com.example.votify.domain.user.User;
 import com.example.votify.exceptions.EntityNotFoundException;
 import com.example.votify.exceptions.OrganizationNotFoundException;
@@ -53,14 +54,18 @@ public class OrganizationRestController {
     }
 
     @PatchMapping
-    public ResponseEntity<Void> updateOrganization(@RequestBody UpdateOrganizationDTO updateOrganizationDTO, @AuthenticationPrincipal CustomUser customUser) {
+    public ResponseEntity<Void> updateOrganization(@RequestBody UpdateOrganizationDTO updateOrganizationDTO,
+                                                   @AuthenticationPrincipal CustomUser customUser) {
+
+        logger.info("Updating organization {} " , updateOrganizationDTO.toString());
         try{
             Organization organization = organizationService.getOrganizationById(customUser.getOrganizationId());
+logger.info("Organization found {}", OrganizationType.valueOf(updateOrganizationDTO.getOrgType()));
 
             organizationService.updateOrganization(
                     organization,
                     updateOrganizationDTO.getDescription(),
-                    updateOrganizationDTO.getOrgType());
+                    OrganizationType.valueOf(updateOrganizationDTO.getOrgType()));
         }catch(OrganizationNotFoundException e){
             return ResponseEntity.notFound().build();
         }

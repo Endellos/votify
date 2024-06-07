@@ -123,14 +123,6 @@ public class QuestionServiceImpl implements QuestionService {
     }
 
 
-
-
-    //edit question in case of a mistake in the content of the question
-    @Override
-    public Question editQuestion(Question question) {
-        return questionRepository.save(question);
-    }
-
     @Override
     public List<Question> getQuestionsPerFlowId(Long flowId) {
         return questionRepository.findByFlow_Id(flowId);

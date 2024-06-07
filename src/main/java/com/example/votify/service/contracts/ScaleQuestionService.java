@@ -8,7 +8,7 @@ import java.util.List;
 @Service
 public interface ScaleQuestionService {
 
-        void deleteAllByFlowId(Long flowId);
+    void deleteAllByFlowId(Long flowId);
 
     List<ScaleQuestion> findAllByFlowId(Long id);
 

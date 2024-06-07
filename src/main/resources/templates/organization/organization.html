@@ -32,7 +32,7 @@
                 <textarea th:text="${organization.getDescription()}" name="description-text-area"
                           id="description-text-area"></textarea>
                 <label for="organization-select-type" class="organization-label">Organization type</label>
-                <select id="organization-select-type">
+                <select id="organization-select-type" th:field="${organization.organizationType}" >
                     <option value="NONPROFIT">Non-profit</option>
                     <option value="SCHOOL">School</option>
                     <option value="COLLEGE">College</option>
@@ -42,7 +42,7 @@
                     <option value="GOVERNMENT_AGENCY">Government Agency</option>
                     <option value="TECHNOLOGY">Technology</option>
                     <option value="RND">RND</option>
-                    <option value="other">Other</option>
+                    <option value="OTHER">Other</option>
                 </select>
             </div>
             <div class="right-side-container">

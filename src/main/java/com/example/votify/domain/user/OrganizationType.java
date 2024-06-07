@@ -13,6 +13,7 @@ public enum OrganizationType {
     GOVERNMENT_AGENCY,
     TECHNOLOGY,
     RND,
-    OTHER;
+    OTHER
+
 
 }

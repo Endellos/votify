@@ -9,8 +9,6 @@ public interface InstallationService {
 
     List<Installation> getAllInstallationsForOrg(Long orgId);
 
-//    Installation getInstallationWithFlows(Long installationId);
-
 
     void deleteInstallationById(Long installationId);
 
