@@ -39,7 +39,7 @@ public class GoogleCloudStorageBucketRestServiceImpl implements GoogleCloudStora
             BlobId blobId = BlobId.of(BUCKET_NAME, blobName);
             BlobInfo blobInfo = BlobInfo.newBuilder(blobId).build();
             googleCloudStorage.createFrom(blobInfo, file.getInputStream());
-            URL publicUrl = generateSignedUrl(blobName, 5);
+            URL publicUrl = generateSignedUrl(blobName, 365*1440);// valid for one year
             logger.info("Public URL: " + publicUrl);
             return CompletableFuture.completedFuture(publicUrl.toString());
         } catch (IOException e) {
