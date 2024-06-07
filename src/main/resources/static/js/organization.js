@@ -69,6 +69,7 @@ changeButton.addEventListener("click", async () => {
     }
 });}
 
+
 changePasswordButton.addEventListener("click", async () => {
     const newPassword = document.querySelector("#new-password");
     const repeatPassword = document.querySelector("#repeat-password");

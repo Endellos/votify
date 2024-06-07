@@ -1,6 +1,5 @@
 package com.example.votify.presentation.dtos.organizationsDTOs;
 
-import com.example.votify.domain.user.OrganizationType;
 
 public class UpdateOrganizationDTO {
     private String description;

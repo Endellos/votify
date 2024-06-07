@@ -1,13 +1,7 @@
 package com.example.votify.presentation.controllers.rest;
-
 import com.example.votify.domain.project.Flow;
-import com.example.votify.domain.question.MultipleChoiceQuestion;
-import com.example.votify.domain.question.Question;
 import com.example.votify.exceptions.EntityNotFoundException;
-
-import com.example.votify.exceptions.FlowNotFoundException;
 import com.example.votify.presentation.dtos.flowDTOs.*;
-
 import com.example.votify.service.contracts.*;
 import org.modelmapper.ModelMapper;
 import org.slf4j.Logger;
@@ -16,7 +10,6 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-
 import java.util.List;
 
 
@@ -117,14 +110,13 @@ public class FlowRestController {
     }
 
 
-    // get a list of all flows from the database
     @GetMapping("/all")
     public ResponseEntity<List<FlowResponseDTO>> getAllFlows() {
-
         List<Flow> flows = flowService.getAllFlows();
         List<FlowResponseDTO> responseDTO = flows.stream().map(flow -> modelMapper.map(flow, FlowResponseDTO.class)).toList();
         return ResponseEntity.ok(responseDTO);
     }
+
 
     //delete a flow from the database
     @DeleteMapping("/{flowId}")

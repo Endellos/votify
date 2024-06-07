@@ -61,9 +61,7 @@ public class ProjectController {
                     project.getName(), project.getImageUrl());
             projectViewModels.add(projectViewModel);
         }
-
         model.addAttribute("projects", projectViewModels);
-
         return "/project/all-projects";
     }
 

@@ -89,8 +89,8 @@ public class StatementRestController {
                 return ResponseEntity.notFound().build();
             }
 
-            existingStatement.setStatement(requestDTO.getStatement());  // Assuming there is a setContent method
-            statementService.updateStatement(existingStatement.getId(),existingStatement.getStatement() );  // Assuming there is an update method taking the whole object
+            existingStatement.setStatement(requestDTO.getStatement());
+            statementService.updateStatement(existingStatement.getId(), existingStatement.getStatement());  // Assuming there is an update method taking the whole object
 
             StatementResponseDTO responseDTO = modelMapper.map(existingStatement, StatementResponseDTO.class);
             return ResponseEntity.ok(responseDTO);

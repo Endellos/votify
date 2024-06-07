@@ -1,6 +1,6 @@
 import {csrfToken, csrfHeaderName} from "./csrf.js";
 
-document.addEventListener('DOMContentLoaded', function() {
+document.addEventListener('DOMContentLoaded', function () {
     const overlay = document.getElementById('statement-overlay');
     const modal = document.getElementById('statementModal');
     const input = document.getElementById('fullWidthInput');
@@ -16,14 +16,14 @@ document.addEventListener('DOMContentLoaded', function() {
         warningOverlay.style.display = 'block';
     }
 
-    okButton.addEventListener('click', function() {
+    okButton.addEventListener('click', function () {
         warningOverlay.style.display = 'none';
         warningModal.style.display = 'none';
     });
 
     document.querySelectorAll('.edit-flow-item').forEach(item => {
-        item.addEventListener('click', function() {
-            // geting the flowId and projectId from the attributes of the clicked item
+        item.addEventListener('click', async function () {
+            // getting the flowId and projectId from the attributes of the clicked item
             const flowId = this.getAttribute('flow-id');
             const projectId = this.getAttribute('project-id');
 
@@ -31,76 +31,68 @@ document.addEventListener('DOMContentLoaded', function() {
             saveButton.setAttribute('data-flow-id', flowId);
             saveButton.setAttribute('data-project-id', projectId);
 
-            //  checking if a statement already exists for this flow
-            fetch(`/api/statement/${flowId}`)
-                .then(response => {
-                    if(response.ok) {
-                        return response.json();
-                    } else {
-                        throw new Error('No existing statement found.');
-                    }
-                })
-                .then(data => {
-                    if(data) {
-                        // showing error if the statement already exist a warning
+            // checking if a statement already exists for this flow
+            try {
+                const response = await fetch(`/api/statement/${flowId}`);
+                if (response.ok) {
+                    const data = await response.json();
+                    if (data) {
+                        // showing error if the statement already exists a warning
                         showWarning();
                     } else {
                         overlay.style.display = 'block';
                         modal.style.display = 'block';
                         input.focus();
                     }
-                })
-                .catch(error => {
-                    console.error('Error checking for existing statement:', error);
-                    overlay.style.display = 'block';
-                    modal.style.display = 'block';
-                    input.focus();
-                });
+                } else {
+                    throw new Error('No existing statement found.');
+                }
+            } catch (error) {
+                console.error('Error checking for existing statement:', error);
+                overlay.style.display = 'block';
+                modal.style.display = 'block';
+                input.focus();
+            }
         });
     });
 
-    clearButton.addEventListener('click', function() {
+    clearButton.addEventListener('click', function () {
         input.value = '';
     });
 
-    saveButton.addEventListener('click', function() {
+    saveButton.addEventListener('click', async function () {
         const statementContent = input.value;
         const flowId = this.getAttribute('data-flow-id');
-        const requestData = { statement: statementContent };
+        const requestData = {statement: statementContent};
 
-        // POST
-        fetch(`/api/statement/${flowId}`, {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/json',
-                [csrfHeaderName]: csrfToken
-            },
-            body: JSON.stringify(requestData)
-        })
-            .then(response => {
-                if (!response.ok) {
-                    throw new Error('Network response was not ok: ' + response.statusText);
-                }
-                return response.json();
-            })
-            .then(data => {
-                console.log('Data saved:', data);
-                overlay.style.display = 'none';
-                modal.style.display = 'none';
-            })
-            .catch(error => {
-                console.error('Error saving data:', error);
+        try {
+            const response = await fetch(`/api/statement/${flowId}`, {
+                method: 'POST', headers: {
+                    'Content-Type': 'application/json', [csrfHeaderName]: csrfToken
+                }, body: JSON.stringify(requestData)
             });
+
+            if (!response.ok) {
+                throw new Error('Network response was not ok: ' + response.statusText);
+            }
+
+            const data = await response.json();
+            console.log('Data saved:', data);
+            overlay.style.display = 'none';
+            modal.style.display = 'none';
+        } catch (error) {
+            console.error('Error saving data:', error);
+        }
     });
 
-    overlay.addEventListener('click', function(e) {
+    overlay.addEventListener('click', function (e) {
         if (e.target === overlay) {
             overlay.style.display = 'none';
             modal.style.display = 'none';
         }
     });
 
-    warningOverlay.addEventListener('click', function(e) {
+    warningOverlay.addEventListener('click', function (e) {
         if (e.target === warningOverlay) {
             warningOverlay.style.display = 'none';
             warningModal.style.display = 'none';

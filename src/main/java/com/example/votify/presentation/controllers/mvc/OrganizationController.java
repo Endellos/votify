@@ -63,7 +63,8 @@ public class OrganizationController {
 
 
     @PostMapping("/register")
-    public String registerOrganizationWithAdministrator(@Valid OrganizationRegisterViewModel organizationRegisterViewModel, BindingResult errors) {
+    public String registerOrganizationWithAdministrator(@Valid OrganizationRegisterViewModel organizationRegisterViewModel,
+                                                        BindingResult errors) {
 
         if (errors.hasErrors()) {
             logger.error(errors.toString());
@@ -88,7 +89,7 @@ public class OrganizationController {
         Organization org;
         try {
             org = organizationService.getOrganizationById(id);
-            model.addAttribute("organization", org);  // Pass the retrieved organization to the view
+            model.addAttribute("organization", org);
             return "organization/one-organization";
         } catch (Exception e) {
             model.addAttribute("errorCode", "404");

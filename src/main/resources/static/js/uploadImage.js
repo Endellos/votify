@@ -1,13 +1,13 @@
-import {csrfToken, csrfHeaderName} from "./csrf.js";
-// Trigger file selection when upload container is clicked
+import { csrfToken, csrfHeaderName } from "./csrf.js";
+
 const uploadContainer = document.getElementById('upload-container');
 uploadContainer.addEventListener('click', function () {
     document.getElementById('file-upload').click();
 });
 
 // function to upload the image after validating its extension
-function uploadImage() {
-    const input = document.getElementById('file-input');
+async function uploadImage() {
+    const input = document.getElementById('file-upload');
     const file = input.files[0];
 
     if (!file) {
@@ -24,23 +24,26 @@ function uploadImage() {
     const formData = new FormData();
     formData.append('file', file);
 
-    // fetch API to send the form data
-    fetch('/upload', {
-        method: 'POST',
-        headers: {
-            [csrfHeaderName]: csrfToken
-        },
-        body: formData
-    })
-        .then(response => response.json())
-        .then(data => {
-            console.log(data);
-            alert('Upload successful!');
-        })
-        .catch(error => {
-            console.error('Error uploading the file:', error);
-            alert('Upload failed.');
+    try {
+        const response = await fetch('/upload', {
+            method: 'POST',
+            headers: {
+                [csrfHeaderName]: csrfToken
+            },
+            body: formData
         });
+
+        if (!response.ok) {
+            throw new Error('Network response was not ok: ' + response.statusText);
+        }
+
+        const data = await response.json();
+        console.log(data);
+        alert('Upload successful!');
+    } catch (error) {
+        console.error('Error uploading the file:', error);
+        alert('Upload failed.');
+    }
 }
 
 const uploadButton = document.querySelector('button');
