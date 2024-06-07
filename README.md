@@ -52,11 +52,14 @@ docker run -d --name test-db -p 12223:5432 -e POSTGRES_DB=votify-test -e POSTGRE
 
 
 # if you want to login as a facilitator you can use the following account:
-- **Username: josie
-- **Password: test
+- **Username: `josie`
+- **Password: `test`
 - there you can see a list of installations and then you can cjhoose the installation and start the flow.
 - you can start answering questions of the flow
 
+# if you want to see all organizations and have the votify admin right for deleting and blocking organizations you need to use the following credentials:
+- **Username: `votify`
+- **Password: `test`
 
 
 ### if you decided to register password need tohave the following pattern: @Admin1234
