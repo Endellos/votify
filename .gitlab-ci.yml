@@ -27,6 +27,8 @@ before_script:
 
 build:
   stage: build
+  variables:
+    SPRING_PROFILES_ACTIVE: production
   before_script:
     - echo "Building application"
   script:
@@ -41,7 +43,6 @@ build:
     expire_in: 1 hours
     paths:
       - build/libs/*.jar
-      - build/resources/
 
 test:
   stage: test
