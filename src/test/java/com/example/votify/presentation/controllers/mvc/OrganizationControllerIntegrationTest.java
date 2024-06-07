@@ -31,7 +31,7 @@ public class OrganizationControllerIntegrationTest {
 
         mockMvc.perform(MockMvcRequestBuilders.get("/organization/all-organizations/1"))
                 .andExpect(status().isOk())
-                .andExpect(view().name("organization/one-organization.html"));
+                .andExpect(view().name("organization/one-organization"));
 
 
     }
