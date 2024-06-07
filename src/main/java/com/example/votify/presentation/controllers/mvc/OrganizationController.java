@@ -36,7 +36,8 @@ public class OrganizationController {
     }
 
     @GetMapping("/statistics")
-    public String getStatistics(){
+    public String getStatistics(Model model,@AuthenticationPrincipal CustomUser user ){
+        model.addAttribute("organizationName", organizationService.getOrganizationById(user.getOrganizationId()).getName());
         return "/organization/organization-statistics";
     }
 

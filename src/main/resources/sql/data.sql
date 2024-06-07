@@ -21,22 +21,22 @@ TRUNCATE TABLE "statement" CASCADE;
 
 -- Insert into organization table with specific ID
 INSERT INTO "organization" (id, name, description, organization_type, is_blocked)
-VALUES (1, 'City of Antwerp Group',
+VALUES (100, 'City of Antwerp Group',
         'The City of Antwerp Group is a collective entity within the municipal administration of Antwerp, responsible for coordinating city services and initiatives',
         'GOVERNMENT', FALSE);
 
 -- Insert into installation table with specific organization_id
 INSERT INTO "installation" (id, organization_id, city, country, location)
-VALUES (1, 1, 'Antwerp', 'Belgium', 'SCHOOL'),
-       (2, 1, 'Antwerp', 'Belgium', 'UNIVERSITY'),
-       (3, 1, 'Brussels', 'Belgium', 'LIBRARY');
+VALUES (1, 100, 'Antwerp', 'Belgium', 'SCHOOL'),
+       (2, 100, 'Antwerp', 'Belgium', 'UNIVERSITY'),
+       (3, 100, 'Brussels', 'Belgium', 'LIBRARY');
 
 -- Insert into users table with specific organization_id and ids
 INSERT INTO "users" (id, first_name, last_name, username, password, is_blocked, role, organization_id, dtype)
-VALUES (1, 'Hamed', 'Mahdavi', 'hamedAdmin', '$2a$10$znGn7kb5N/S4D2bc.veqEOFA5rfbZYNCeDT5CG5MCQ0Nh9hZHaiFa', FALSE,
-        'ORG_ADMIN', 1, 'DISC_ORG_ADMIN'),
-       (2, 'Josiane', 'Popa', 'josie', '$2a$10$znGn7kb5N/S4D2bc.veqEOFA5rfbZYNCeDT5CG5MCQ0Nh9hZHaiFa', FALSE,
-        'FACILITATOR', 1, 'ROLE_ORG_FACILITATOR');
+VALUES (100, 'Hamed', 'Mahdavi', 'hamedAdmin', '$2a$10$znGn7kb5N/S4D2bc.veqEOFA5rfbZYNCeDT5CG5MCQ0Nh9hZHaiFa', FALSE,
+        'ORG_ADMIN', 100, 'DISC_ORG_ADMIN'),
+       (200, 'Josiane', 'Popa', 'josie', '$2a$10$znGn7kb5N/S4D2bc.veqEOFA5rfbZYNCeDT5CG5MCQ0Nh9hZHaiFa', FALSE,
+        'FACILITATOR', 100, 'ROLE_ORG_FACILITATOR');
 
 -- Insert another user with specific id
 INSERT INTO "users" (id, first_name, last_name, username, password, is_blocked, block_expiration_time, role, dtype)
@@ -45,7 +45,7 @@ VALUES (3, 'hamed', 'mahdavi', 'votify', '$2a$10$znGn7kb5N/S4D2bc.veqEOFA5rfbZYN
 
 -- Insert into project table with specific organization_id
 INSERT INTO "project" (id, deadline, project_status, start_data, organization_id, description, image_url, name)
-VALUES (1, '2024-06-30', 'ONGOING', '2024-05-23', 1,
+VALUES (1, '2024-06-30', 'ONGOING', '2024-05-23', 100,
         'The Elections project aims to increase voter awareness and participation in the upcoming elections in Antwerp.',
         'https://habitatbroward.org/wp-content/uploads/2020/01/10-Benefits-Showing-Why-Education-Is-Important-to-Our-Society.jpg', 'Elections');
 
