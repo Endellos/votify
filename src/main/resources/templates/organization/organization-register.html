@@ -28,14 +28,14 @@
                     th:field="*{firstName}"
                     type="text"
                     id="first-name"
-                    placeholder="First name"
+                    placeholder="First name eg: John"
                     class="name-registration-input"
             />
             <input
                     th:field="*{lastName}"
                     type="text"
                     id="last-name"
-                    placeholder="Last name"
+                    placeholder="Last name eg: Doe"
                     class="name-registration-input"
             />
         </div>
@@ -43,23 +43,23 @@
                 th:field="*{email}"
                 type="text"
                 id="username"
-                placeholder="Pick a username"
+                placeholder="Pick a username eg: john.doe@gmail.com"
                 class="registration-input"
         />
         <input
                 th:field="*{password}"
                 type="password"
                 id="password"
-                placeholder="Pick a password"
+                placeholder="Pick a password eg: @Admin1234"
                 class="registration-input"
         />
-        <input type="password" id="password-repeat" placeholder="Repeat a password" class="registration-input"/>
+        <input type="password" id="password-repeat" placeholder="Repeat a password eg: @Admin1234" class="registration-input"/>
         <div class="repeat-password-notification"></div>
         <input
                 th:field="*{orgName}"
                 type="text"
                 id="organization-name"
-                placeholder="Organization name"
+                placeholder="Organization name eg: Votify organization"
                 class="registration-input"
         />
         <span class="login-text">Already have an account, <a class="login-link" th:href="@{/login}">login</a></span>
