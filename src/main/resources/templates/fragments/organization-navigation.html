@@ -10,7 +10,7 @@
             <a th:href="@{/interaction-session}" sec:authorize="hasRole('ROLE_FACILITATOR')">Take Notes</a>
             <a th:href="@{/installation}" sec:authorize="hasRole('ROLE_ORG_ADMIN')">Manage Installations</a>
             <a th:href="@{/flows}" sec:authorize="hasRole('ROLE_ORG_ADMIN')">Answer statistics</a>
-            <a th:href="@{/proposal/subtheme/1}" sec:authorize="hasRole('ROLE_ORG_ADMIN')">Proposals</a>
+            <a th:href="@{/proposal/}" sec:authorize="hasRole('ROLE_ORG_ADMIN')">Proposals</a>
         </div>
     </div>
     <div class="bottom-container">

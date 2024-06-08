@@ -70,7 +70,10 @@ public class ProposalServiceImp implements ProposalService {
 
     @Override
     public List<ProposalResponseDTO> getAllProposals() {
-        return List.of();
+        return proposalRepository
+                        .findAll()
+                        .stream()
+                        .map((proposal -> modelMapper.map(proposal, ProposalResponseDTO.class))).toList();
     }
 
     @Override
