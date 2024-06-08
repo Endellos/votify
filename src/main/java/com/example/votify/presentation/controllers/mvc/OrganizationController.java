@@ -46,7 +46,11 @@ public class OrganizationController {
     @GetMapping
     public String getOrganization(Model model, @AuthenticationPrincipal CustomUser user) {
         final Organization organization = organizationService.getOrganizationById(user.getOrganizationId());
-        model.addAttribute("organization", new OrganizationViewModel(organization.getName(), organization.getDescription(), organization.getOrganizationType().name()));
+
+        String orgType = organization.getOrganizationType() != null ? organization.getOrganizationType().name() : "NONPROFIT";
+
+        model.addAttribute("organization", new OrganizationViewModel(organization.getName(), organization.getDescription(),
+                orgType));
         return "/organization/organization";
     }
 
@@ -81,7 +85,6 @@ public class OrganizationController {
         model.addAttribute("organizations", organizationService.getAllOrganizations());
         return "organization/all-organizations";
     }
-
 
 
     @GetMapping("/all-organizations/{id}")
