@@ -242,15 +242,4 @@ values (100,100,200),
 values (1,1,2),
        (2,2,2);
 
-
-SELECT setval('organization_id_seq', (SELECT MAX(id) FROM "organization") + 1);
-SELECT setval('installation_id_seq', (SELECT MAX(id) FROM "installation") + 1);
-SELECT setval('users_id_seq', (SELECT MAX(id) FROM "users") + 1);
-SELECT setval('project_id_seq', (SELECT MAX(id) FROM "project") + 1);
-SELECT setval('subtheme_id_seq', (SELECT MAX(id) FROM "subtheme") + 1);
-SELECT setval('statement_id_seq', (SELECT MAX(id) FROM "statement") + 1);
-SELECT setval('flow_flow_id_seq', (SELECT MAX(flow_id) FROM "flow") + 1);
-SELECT setval('choice_id_seq', (SELECT MAX(id) FROM "choice") + 1);
-SELECT setval('installation_flows_id_seq', (SELECT MAX(id) FROM "installation_flows") + 1);
-
 COMMIT;
