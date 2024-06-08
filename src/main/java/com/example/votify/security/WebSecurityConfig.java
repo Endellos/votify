@@ -53,7 +53,8 @@ public class WebSecurityConfig {
                             antMatcher("/assets/*.svg"),
                             // TODO: Delete these 2 antMatchers later
                             antMatcher("/assets/*.fbx"),
-                            antMatcher("/assets/*.hdr")
+                            antMatcher("/assets/*.hdr"),
+                            antMatcher("/assets/*.gif")
 //                            for now, we are allowing all requests to the api
 //                            ,antMatcher("/api/**")
 //                           , antMatcher("/api/answers/create/multiple-choice")
