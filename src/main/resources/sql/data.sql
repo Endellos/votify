@@ -27,9 +27,9 @@ VALUES (100, 'City of Antwerp Group',
 
 -- Insert into installation table with specific organization_id
 INSERT INTO "installation" (id, organization_id, city, country, location)
-VALUES (1, 100, 'Antwerp', 'Belgium', 'SCHOOL'),
-       (2, 100, 'Antwerp', 'Belgium', 'UNIVERSITY'),
-       (3, 100, 'Brussels', 'Belgium', 'LIBRARY');
+VALUES (100, 100, 'Antwerp', 'Belgium', 'SCHOOL'),
+       (200, 100, 'Antwerp', 'Belgium', 'UNIVERSITY'),
+       (300, 100, 'Brussels', 'Belgium', 'LIBRARY');
 
 -- Insert into users table with specific organization_id and ids
 INSERT INTO "users" (id, first_name, last_name, username, password, is_blocked, role, organization_id, dtype)
@@ -45,15 +45,15 @@ VALUES (3, 'hamed', 'mahdavi', 'votify', '$2a$10$znGn7kb5N/S4D2bc.veqEOFA5rfbZYN
 
 -- Insert into project table with specific organization_id
 INSERT INTO "project" (id, deadline, project_status, start_data, organization_id, description, image_url, name)
-VALUES (1, '2024-06-30', 'ONGOING', '2024-05-23', 100,
+VALUES (100, '2024-06-30', 'ONGOING', '2024-05-23', 100,
         'The Elections project aims to increase voter awareness and participation in the upcoming elections in Antwerp.',
         'https://habitatbroward.org/wp-content/uploads/2020/01/10-Benefits-Showing-Why-Education-Is-Important-to-Our-Society.jpg', 'Elections');
 
 -- Insert into subtheme table with specific project_id
 INSERT INTO "subtheme" (id, project_id, name, description)
-VALUES (1, 1, 'Elections 2024',
+VALUES (100, 100, 'Elections 2024',
         'The Elections 2024 sub-theme focuses on increasing voter awareness and participation in the upcoming regional, federal, European, and municipal elections in Antwerp.'),
-       (2, 1, 'European Elections',
+       (200, 100, 'European Elections',
         'The European Elections sub-theme focuses on increasing voter awareness and participation in the European elections.');
 
 -- Insert into statement table with specific id
@@ -63,49 +63,49 @@ VALUES (1, 'Antwerp will hold several important elections in 2024, including reg
 
 -- Insert into flow table with specific subtheme_id
 INSERT INTO "flow" (flow_id, flow_type, is_active, subtheme_id, name)
-VALUES (1, 'CIRCULAR', TRUE, 1, '2024 Elections Circular Flow'),
-       (2, 'CIRCULAR', TRUE, 2, 'European Elections Circular Flow');
+VALUES (100, 'CIRCULAR', TRUE, 100, '2024 Elections Circular Flow'),
+       (200, 'CIRCULAR', TRUE, 200, 'European Elections Circular Flow');
 
 -- Insert into statement table with specific flow_flow_id
 INSERT INTO "statement" (id, flow_flow_id, statement)
-VALUES (3, 1, 'Antwerp will hold several important elections in 2024, including regional, federal, and European ones. Belgian nationals must vote, while EU and non-EU citizens must register.'),
-       (4, 2, 'The European elections on June 9, 2024, will elect representatives to the European Parliament. Belgian nationals and resident EU citizens aged 16+ can vote, with non-Belgian EU citizens needing to register.');
+VALUES (3, 100, 'Antwerp will hold several important elections in 2024, including regional, federal, and European ones. Belgian nationals must vote, while EU and non-EU citizens must register.'),
+       (4, 200, 'The European elections on June 9, 2024, will elect representatives to the European Parliament. Belgian nationals and resident EU citizens aged 16+ can vote, with non-Belgian EU citizens needing to register.');
 
 -- Insert into yes_no_question table with specific id and flow_flow_id
 INSERT INTO "yes_no_question" (id, flow_flow_id, question_content)
 VALUES
-    (101, 1, 'Are you aware of the upcoming regional, federal, European, and municipal elections in Antwerp in 2024?'),
-    (102, 1, 'Do you plan to participate in any of the upcoming elections in 2024?'),
-    (103, 1, 'Do you feel that efforts to encourage young people to vote have been effective?'),
-    (104, 1, 'Do you feel you have enough information about the candidates and their platforms to make an informed decision?'),
-    (105, 2, 'Do you plan to participate in the upcoming European elections in 2024?'),
-    (106, 2, 'Are you aware that 16 and 17-year-olds are eligible to vote in the European elections in Belgium for the first time?'),
-    (107, 2, 'Do you feel that efforts to encourage young people to vote have been effective?'),
-    (108, 2, 'Do you feel you have enough information about the different parliaments to make an informed decision?'),
-    (109, 2, 'Do you think the European Union plays an important role in your daily life?'),
-    (110, 2, 'Do you believe that your vote in the European elections can make a difference?'),
-    (111, 2, 'Are you satisfied with the current representation of your country in the European Parliament?'),
-    (112, 2, 'Do you think the European Union should have more power to address global issues such as climate change?'),
-    (113, 2, 'Are you aware of the main issues being debated in the upcoming European elections?'),
-    (114, 2, 'Do you think that more should be done to promote voter turnout in the European elections?'),
-    (115, 2, 'Do you feel that the media provides adequate coverage of the European elections and their importance?'),
-    (116, 2, 'Are you interested in learning more about the candidates running for the European Parliament?'),
-    (117, 2, 'Do you think that young people’s interests are adequately represented in the European Parliament?'),
-    (118, 2, 'Do you feel that the European Union effectively protects the rights of its citizens?');
+    (101, 100, 'Are you aware of the upcoming regional, federal, European, and municipal elections in Antwerp in 2024?'),
+    (102, 100, 'Do you plan to participate in any of the upcoming elections in 2024?'),
+    (103, 100, 'Do you feel that efforts to encourage young people to vote have been effective?'),
+    (104, 100, 'Do you feel you have enough information about the candidates and their platforms to make an informed decision?'),
+    (105, 200, 'Do you plan to participate in the upcoming European elections in 2024?'),
+    (106, 200, 'Are you aware that 16 and 17-year-olds are eligible to vote in the European elections in Belgium for the first time?'),
+    (107, 200, 'Do you feel that efforts to encourage young people to vote have been effective?'),
+    (108, 200, 'Do you feel you have enough information about the different parliaments to make an informed decision?'),
+    (109, 200, 'Do you think the European Union plays an important role in your daily life?'),
+    (110, 200, 'Do you believe that your vote in the European elections can make a difference?'),
+    (111, 200, 'Are you satisfied with the current representation of your country in the European Parliament?'),
+    (112, 200, 'Do you think the European Union should have more power to address global issues such as climate change?'),
+    (113, 200, 'Are you aware of the main issues being debated in the upcoming European elections?'),
+    (114, 200, 'Do you think that more should be done to promote voter turnout in the European elections?'),
+    (115, 200, 'Do you feel that the media provides adequate coverage of the European elections and their importance?'),
+    (116, 200, 'Are you interested in learning more about the candidates running for the European Parliament?'),
+    (117, 200, 'Do you think that young people’s interests are adequately represented in the European Parliament?'),
+    (118, 200, 'Do you feel that the European Union effectively protects the rights of its citizens?');
 
 -- Insert into open_question table with specific id and flow_flow_id
 INSERT INTO "open_question" (id, flow_flow_id, question_content)
 VALUES
-    (201, 1, 'What motivates you to participate in the elections?'),
-    (202, 1, 'What factors might prevent you from participating in the elections?'),
-    (203, 1, 'Where do you primarily get information about the upcoming elections?');
+    (201, 100, 'What motivates you to participate in the elections?'),
+    (202, 100, 'What factors might prevent you from participating in the elections?'),
+    (203, 100, 'Where do you primarily get information about the upcoming elections?');
 
 -- Insert into scale_question table with specific id and flow_flow_id
 INSERT INTO "scale_question" (id, flow_flow_id, question_content)
 VALUES
-    (301, 1, 'How well-informed do you feel about the upcoming elections?'),
-    (302, 2, 'How confident are you in your understanding of the European Unions role and functions?'),
-    (303, 2, 'How likely are you to vote in the upcoming European elections?');
+    (301, 100, 'How well-informed do you feel about the upcoming elections?'),
+    (302, 200, 'How confident are you in your understanding of the European Unions role and functions?'),
+    (303, 200, 'How likely are you to vote in the upcoming European elections?');
 
 -- Insert into scale_options table with specific option_number and question_id
 INSERT INTO "scale_options" (option_number, question_id, option_text)
@@ -131,8 +131,8 @@ VALUES
 -- Insert into single_choice_question table with specific id and flow_flow_id
 INSERT INTO "single_choice_question" (id, flow_flow_id, question_content)
 VALUES
-    (401, 1, 'Where do you primarily get information about the upcoming elections?'),
-    (402, 2, 'Where do you primarily get information about the upcoming elections?');
+    (401, 100, 'Where do you primarily get information about the upcoming elections?'),
+    (402, 200, 'Where do you primarily get information about the upcoming elections?');
 
 -- Insert into choice table with specific id and value
 INSERT INTO "choice" (id, value)
@@ -193,12 +193,12 @@ VALUES
 -- Insert into multiple_choice_question table with specific id and flow_flow_id
 INSERT INTO "multiple_choice_question" (id, flow_flow_id, question_content)
 VALUES
-    (501, 1, 'What motivates you to participate in the elections? (Select all that apply)'),
-    (502, 1, 'What factors might prevent you from participating in the elections? (Select all that apply)'),
-    (503, 1, 'What issues are most important to you in these elections?'),
-    (504, 2, 'What motivates you to participate in the European elections? (Select all that apply)'),
-    (505, 2, 'What factors might prevent you from participating in the European elections? (Select all that apply)'),
-    (506, 2, 'What issues are most important to you in the European elections?');
+    (501, 100, 'What motivates you to participate in the elections? (Select all that apply)'),
+    (502, 100, 'What factors might prevent you from participating in the elections? (Select all that apply)'),
+    (503, 100, 'What issues are most important to you in these elections?'),
+    (504, 200, 'What motivates you to participate in the European elections? (Select all that apply)'),
+    (505, 200, 'What factors might prevent you from participating in the European elections? (Select all that apply)'),
+    (506, 200, 'What issues are most important to you in the European elections?');
 
 -- Insert into multiple_choice_question_possible_choices table with specific multiple_choice_question_id and possible_choices_id
 INSERT INTO "multiple_choice_question_possible_choices" (multiple_choice_question_id, possible_choices_id)
@@ -237,6 +237,6 @@ VALUES
     (506, 140);
 
 INSERT INTO installation_flows(id,flows_id,installation_id)
-values (1,1,2),
-       (2,2,2);
+values (100,100,200),
+       (200,200,200);
 COMMIT;

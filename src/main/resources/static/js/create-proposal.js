@@ -1,3 +1,4 @@
+import {csrfToken, csrfHeaderName} from "./csrf.js";
 document.addEventListener('DOMContentLoaded', () => {
     const proposalForm = document.getElementById('proposalForm');
     const loadingSpinner = document.getElementById('loadingSpinner'); // Assuming you have a loading spinner element
@@ -13,7 +14,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
             const response = await fetch(`/api/proposals/add`, {
                 method: 'POST',
-                body: formData
+                body: formData,
+                headers: {
+                    [csrfHeaderName]: csrfToken
+                }
+
             });
 
             if (response.status === 201) {
