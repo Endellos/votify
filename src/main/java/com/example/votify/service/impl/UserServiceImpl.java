@@ -7,6 +7,7 @@ import com.example.votify.domain.user.User;
 import com.example.votify.domain.user.UserRole;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 
@@ -41,7 +42,7 @@ public class UserServiceImpl implements UserService {
     }
 
     @Override
-
+    @Transactional
     public void updatePassword(Long userId, String password) {
         userRepository.updatePasswordById(bCryptPasswordEncoder.encode(password),userId);
     }
