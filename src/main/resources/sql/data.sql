@@ -239,8 +239,6 @@ VALUES
 INSERT INTO installation_flows(id,flows_id,installation_id)
 values (100,100,200),
        (200,200,200);
-values (1,1,2),
-       (2,2,2);
 
 
 COMMIT;
