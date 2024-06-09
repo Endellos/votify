@@ -58,12 +58,14 @@
                                 class="delete-flow-item">
 
 
-                        <span
-                                th:attr="flow-id=${flow.getId()}, project-id=${projectId}"
+                        <a
+                                th:attr="flow-id=${flow.getId()}, project-id=${projectId}, flow-name=${flow.getName()}"
                                 aria-label="edit-statement"
                                 id="export-flow"
                                 class="export-flow"
-                                style="cursor: pointer;">📤</span>
+                                style="cursor: pointer;">📤
+
+                        </a>
 
                     </div>
                 </div>

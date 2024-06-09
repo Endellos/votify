@@ -6,6 +6,7 @@ exportButtons.forEach(button => {
     button.addEventListener("click", async function () {
         const flowId = this.getAttribute("flow-id");
         const projectId = this.getAttribute("project-id");
+        const flowName = this.getAttribute("flow-name");
 
         if (flowId) {
             try {
@@ -24,7 +25,7 @@ exportButtons.forEach(button => {
                 }
 
                 console.log("Export data:", data);
-                alert("Export completed successfully.");
+                window.location.href = '/api/flow/export/download/' + flowName + '.txt';
             } catch (error) {
                 console.error('Error during export:', error);
                 alert(`An error occurred during the export process: ${error.message}\nCheck the console for more details.`);

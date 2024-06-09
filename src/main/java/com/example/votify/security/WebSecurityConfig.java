@@ -68,6 +68,7 @@ public class WebSecurityConfig {
                             antMatcher("/proposal/subtheme/**"),
                             antMatcher("/{projectId}/create-subtheme"),
                             antMatcher("/api/flow/export"),
+                            antMatcher("/api/flow/export/download/**"),
                             antMatcher("/api/{projectId}/flows"),
                             antMatcher(HttpMethod.DELETE,"/api/installation/{installationId}"),
                             antMatcher("/api/installation/{installationId}/flows/{flowId}"),

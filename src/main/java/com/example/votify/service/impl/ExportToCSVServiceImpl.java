@@ -324,8 +324,7 @@ public class ExportToCSVServiceImpl implements ExportService {
 
         final Flow flow = flowRepository.findById(flowId).orElseThrow(() -> new RuntimeException("Flow not found"));
         final String fileName = flow.getName() + ".txt";
-        String userHome = System.getProperty("user.home");
-        Path downloadsPath = Paths.get(userHome, "Downloads", fileName);
+        Path downloadsPath = Paths.get("/", fileName);
 
         addMultipleChoiceQuestionsToTheTextFileToDownloadedInOsDownload(flowId);
         addOpenQuestionsToTheTextFileToDownloadedInOsDownload(flowId);
