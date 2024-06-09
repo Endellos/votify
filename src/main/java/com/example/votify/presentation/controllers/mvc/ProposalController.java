@@ -34,10 +34,10 @@ public class ProposalController {
         return "proposals/create-proposal";
     }
 
-    @GetMapping("/subtheme/{subthemeId}")
-    public String proposalsOfSubthemePage(Model model, @PathVariable Long subthemeId) {
+    @GetMapping("/")
+    public String proposalsOfSubthemePage(Model model) {
         logger.info("Loading proposals of subtheme page...");
-        model.addAttribute("proposals", proposalService.getAllProposalsOfSubtheme(subthemeId));
+        model.addAttribute("proposals", proposalService.getAllProposals());
 
 
         return "proposals/proposals";

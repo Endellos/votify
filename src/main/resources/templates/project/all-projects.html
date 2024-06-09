@@ -32,11 +32,11 @@
             <div class="single-project-back">
 
 
-                <button class="single-project-delete-button " id="single-project-delete-button" name="single-project-delete-button"
+                <button class="single-project-delete-button " id="single-project-delete-button"
+                        name="single-project-delete-button"
                         th:attr="project-id=${project.id}">
                     delete
                 </button>
-
 
 
                 <a th:href="@{'/' + ${project.getId()} + '/subthemes'}">
@@ -44,17 +44,11 @@
                 </a>
 
 
-
                 <div class="info-start-container">
                     <button th:onclick="|window.location.href='/' + ${project.getId()} + '/subthemes'|"
                             class="single-project-info-button ">
                         info
                     </button>
-                    <button th:onclick="|window.location.href='/' + ${project.getId()} + '/subthemes'|"
-                            class="single-project-start-button">
-                        start
-                    </button>
-
 
 
                 </div>

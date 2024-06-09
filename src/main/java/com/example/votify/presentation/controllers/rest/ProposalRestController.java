@@ -77,6 +77,7 @@ public class ProposalRestController {
     public ResponseEntity<ProposalResponseDTO> addNewProposal(@ModelAttribute @Valid CreateProposalRequestDTO requestDTO) {
 
         try {
+            logger.info("Adding new proposal: {}",requestDTO);
             ProposalResponseDTO responseDTO = proposalService.addProposal(
                     requestDTO.getSubthemeId(),
                     requestDTO.getEmail(),
@@ -87,11 +88,13 @@ public class ProposalRestController {
             return ResponseEntity.status(HttpStatus.CREATED).body(responseDTO);
 
         } catch (SubthemeNotFoundException e) {
+            logger.info("Subtheme Not Found");
             return ResponseEntity.notFound().build();
         } catch (ProposalContentNotAcceptableException e) {
+            logger.info("Proposal Content Not Acceptable");
             return ResponseEntity.status(HttpStatus.NOT_ACCEPTABLE).build();
         } catch (Exception e) {
-            System.out.println("Exception : " + e.getMessage());
+            logger.info("Exception : {}", e.getMessage());
             return ResponseEntity.internalServerError().build();
         }
     }
