@@ -35,9 +35,9 @@ public class ProposalController {
     }
 
     @GetMapping("/")
-    public String proposalsOfSubthemePage(Model model) {
+    public String proposalsOfSubthemePage(Model model, @AuthenticationPrincipal CustomUser customUser) {
         logger.info("Loading proposals of subtheme page...");
-        model.addAttribute("proposals", proposalService.getAllProposals());
+        model.addAttribute("proposals", proposalService.getProposalsByOrganizationId(customUser.getOrganizationId()));
 
 
         return "proposals/proposals";

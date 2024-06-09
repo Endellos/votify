@@ -1,5 +1,6 @@
 package com.example.votify.service.contracts;
 
+import com.example.votify.domain.idea.Proposal;
 import com.example.votify.presentation.dtos.proposalsDTOs.CommentResponseDTO;
 import com.example.votify.presentation.dtos.proposalsDTOs.ProposalResponseDTO;
 import org.springframework.web.multipart.MultipartFile;
@@ -33,4 +34,6 @@ public interface ProposalService {
     void sendEmailAskingForProposal(String email, Long flowId);
 
     boolean isUsersOrganizationOwnerOfProposal(Long organizationId, Long proposalId);
+
+    List<Proposal> getProposalsByOrganizationId(Long organizationId);
 }

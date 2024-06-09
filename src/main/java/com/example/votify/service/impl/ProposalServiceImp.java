@@ -22,6 +22,7 @@ import java.io.IOException;
 import java.time.LocalDateTime;
 import java.util.List;
 import java.util.concurrent.ExecutionException;
+import java.util.stream.Collectors;
 
 import static com.google.cloud.vision.v1.Likelihood.POSSIBLE_VALUE;
 import static com.google.cloud.vision.v1.Likelihood.UNLIKELY_VALUE;
@@ -183,6 +184,20 @@ public class ProposalServiceImp implements ProposalService {
                 .flatMap(project -> project.getSubthemes().stream())
                 .flatMap(subtheme -> subtheme.getProposals().stream())
                 .anyMatch(proposal -> proposal.getId().equals(proposalId));
+
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<Proposal> getProposalsByOrganizationId(Long organizationId) {
+        var org = organizationRepository.findWithProjectsById(organizationId).orElseThrow(() -> new EntityNotFoundException("Organization Not Found!"));
+
+        List<Proposal> proposals = org.getProjects().stream()
+                .flatMap(project -> project.getSubthemes().stream())
+                .flatMap(subtheme -> subtheme.getProposals().stream())
+                .collect(Collectors.toList());
+
+        return proposals;
 
     }
 
